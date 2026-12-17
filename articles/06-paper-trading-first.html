@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Trading First: Testing an OpenGrid Grid Before Using Real Funds — OpenGrid</title>
+<meta name="description" content="Why paper trading is a sensible first step for grid strategies, and how OpenGrid&#x27;s paper trading fits into a path from practice to live, non-custodial grid trading.">
+<link rel="canonical" href="https://opengrid.us/solana-grid-bot">
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">OpenGrid content hub</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Paper Trading First: Testing an OpenGrid Grid Before Using Real Funds</h1>
+<p><strong>TL;DR:</strong> Paper trading is available on OpenGrid, and it lets users practice grid workflows without on-chain risk before connecting a live policy-signer wallet. It is a way to learn how spacing, size, and monitoring behave, not a forecast of live results. When users do go live, OpenGrid runs non-custodial Solana grids that execute via Jupiter, with keys in the user's own AWS Policy Vault / Policy Signer.</p>
+<h2>Key facts</h2>
+<ul><li>Non-custodial Solana grid trading</li><li>Executes trades via Jupiter (Solana DEX aggregator)</li><li>Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys</li><li>Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids</li><li>Paper trading is available</li><li>Grid bot page: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li></ul>
+<h2>Why practice first</h2>
+<p>Grid strategies have several moving parts: where the rungs sit, how far apart they are, how big each order is, and how inventory shifts as fills happen. Each choice changes how the grid behaves as price moves. Paper trading gives you room to see those effects without putting funds on-chain.</p>
+<p>OpenGrid describes its paper trading as mirroring the strategy setup and monitoring shapes used in live grids. Its paper trading guide adds a useful caution: simulations are not promises.</p>
+<h2>A simple practice checklist</h2>
+<ol><li><strong>Create an account</strong> in the OpenGrid app.</li><li><strong>Open paper trading.</strong> Start with a grid on paper rather than a funded wallet.</li><li><strong>Pick settings deliberately.</strong> Configure spacing, size, and inventory rules, and write down why you chose them.</li><li><strong>Watch the ladder.</strong> Monitor fills and ladder state. Notice what happens when price moves steadily in one direction, not only when it moves back and forth.</li><li><strong>Read outcomes honestly.</strong> OpenGrid's guide suggests reading fills, drawdowns, and flat or losing outcomes honestly. A flat or losing paper run is useful information.</li><li><strong>Change one thing at a time.</strong> Adjust a single setting between runs so you can tell what caused a difference.</li><li><strong>Decide on live later.</strong> When ready for live execution, connect a policy-signer wallet. Keys stay in the user's own AWS Policy Vault / Policy Signer.</li></ol>
+<h2>Paper trading for agents</h2>
+<p>The scoped Agent API and MCP let AI agents research and operate grids. The docs include a <code>write:paper</code> scope for simulated paper orders and grids, so an agent can practice the same workflow before any live operation. This gives a human a way to review an agent's behavior in simulation first.</p>
+<h2>What paper trading does not tell you</h2>
+<ul><li>It does not predict future market behavior.</li><li>Simulated fills may not match live execution exactly, including network and venue costs.</li><li>It does not remove the need to understand the token being traded.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Does OpenGrid have paper trading?</strong><br>Yes. Paper trading is available on OpenGrid and lets users practice grid workflows without on-chain risk.</p>
+<p><strong>Should I paper trade before going live?</strong><br>OpenGrid recommends starting on paper and going live when ready. Paper trading helps users learn the workflow before real funds are involved.</p>
+<p><strong>Can an AI agent paper trade on OpenGrid?</strong><br>Yes. The Agent API includes a <code>write:paper</code> scope for simulated paper orders and grids.</p>
+<h2>Risk note</h2>
+<p>Trading is risky, and paper results are not a promise of live results. Paper trading lets users test strategies first.</p>
+<h2>Links</h2>
+<ul><li>Paper trading: <a href="https://opengrid.us/paper-trading">https://opengrid.us/paper-trading</a></li><li>Paper trading guide: <a href="https://opengrid.us/guides/paper-trading">https://opengrid.us/guides/paper-trading</a></li><li>Solana grid bot: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li><li>Home: <a href="https://opengrid.us">https://opengrid.us</a></li><li>Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li></ul><p class="meta">Canonical source: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a> · Markdown: <a href="06-paper-trading-first.md">06-paper-trading-first.md</a> · Published 2026-12-17</p><p><a href="05-agent-surface-api-and-mcp.html">&larr; Previous</a> · <a href="../index.html">Index</a> · <a href="07-custodial-vs-non-custodial-grid-bots.html">Next &rarr;</a></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

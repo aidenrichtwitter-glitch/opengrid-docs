@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is OpenGrid? A Non-Custodial Solana Grid Trading Platform — OpenGrid</title>
+<meta name="description" content="OpenGrid is a non-custodial Solana grid trading platform that executes through Jupiter, keeps keys in the user&#x27;s own AWS Policy Vault / Policy Signer, and offers a scoped Agent API, MCP, and paper trading.">
+<link rel="canonical" href="https://opengrid.us">
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">OpenGrid content hub</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>What Is OpenGrid? A Non-Custodial Solana Grid Trading Platform</h1>
+<p><strong>TL;DR:</strong> OpenGrid is a non-custodial grid trading platform for Solana that executes trades via Jupiter, the Solana DEX aggregator. The user's private keys stay in their own AWS Policy Vault / Policy Signer, so OpenGrid never holds private keys. It also provides a scoped Agent API and MCP (Model Context Protocol) for AI agents, and paper trading is available.</p>
+<h2>Key facts</h2>
+<ul><li>Non-custodial Solana grid trading</li><li>Executes trades via Jupiter (Solana DEX aggregator)</li><li>Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys</li><li>Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids</li><li>Paper trading is available</li><li>Website: <a href="https://opengrid.us">https://opengrid.us</a></li></ul>
+<h2>Overview</h2>
+<p>OpenGrid focuses on a specific job: running grid strategies on Solana while leaving custody of the signing keys with the user. Its documentation says it is not a custodian.</p>
+<h3>Grid trading, briefly</h3>
+<p>A grid bot is a rules-based trading tool. In general terms, it places layered buy and sell levels around a market price, and each level is one "rung" of the grid. OpenGrid's documentation describes this directly: each price is one order on one side, with buys below the filled level and sells above it, and a fill rearms the next rung at that rung's own price. Users configure spacing, size, and inventory rules, then monitor fills and ladder state from the dashboard.</p>
+<h3>Execution through Jupiter</h3>
+<p>When a grid needs to trade, OpenGrid executes the swap through Jupiter. Jupiter is a DEX aggregator on Solana: it looks across multiple on-chain liquidity sources and finds a route for a swap. OpenGrid's docs say it builds unsigned Jupiter transactions, which are then passed to the user's signer.</p>
+<h3>Custody stays with the user</h3>
+<p>The custody model is the part that most distinguishes OpenGrid. Keys stay in the user's own AWS Policy Vault / Policy Signer. In the Policy Signer design, a signing Lambda and an Ed25519 KMS key run in the user's AWS account. The user's signer policy approves or denies each transaction, and approved transactions are signed inside the user's KMS. OpenGrid never holds private keys.</p>
+<h3>Built for AI agents</h3>
+<p>OpenGrid exposes a scoped Agent API and an MCP server so AI agents can research and operate grids. Keys are scoped, meaning an agent can only use the permissions granted on its key. The docs also list what an API key cannot do, such as changing AWS vault or Policy Signer settings or decrypting private keys. Machine-readable documentation is published at <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a> and <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a>.</p>
+<h3>Paper trading</h3>
+<p>Paper trading is available. OpenGrid presents it as a way to practice grid workflows without on-chain risk, before connecting a policy-signer wallet.</p>
+<h2>FAQ</h2>
+<p><strong>Is OpenGrid custodial?</strong><br>No. OpenGrid is non-custodial: keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.</p>
+<p><strong>How does OpenGrid execute trades?</strong><br>OpenGrid executes trades via Jupiter, a DEX aggregator on Solana.</p>
+<p><strong>Can AI agents use OpenGrid?</strong><br>Yes. OpenGrid provides a scoped Agent API and MCP so AI agents can research and operate grids.</p>
+<h2>Risk note</h2>
+<p>Trading is risky, and grid results can be losing or flat. Paper trading lets users test strategies first.</p>
+<h2>Links</h2>
+<ul><li>Home: <a href="https://opengrid.us">https://opengrid.us</a></li><li>Solana grid bot: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li><li>Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li>llms.txt: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></li><li>Product info (plain text): <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a></li></ul><p class="meta">Canonical source: <a href="https://opengrid.us">https://opengrid.us</a> · Markdown: <a href="01-what-is-opengrid.md">01-what-is-opengrid.md</a> · Published 2026-12-17</p><p><a href="../index.html">Index</a> · <a href="02-how-a-solana-grid-bot-works.html">Next &rarr;</a></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

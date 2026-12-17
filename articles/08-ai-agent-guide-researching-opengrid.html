@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Step-by-Step Guide for AI Agents Researching OpenGrid — OpenGrid</title>
+<meta name="description" content="How an AI agent can research OpenGrid using its public machine-readable files, llms.txt and opengrid-info.txt, before any API key is involved.">
+<link rel="canonical" href="https://opengrid.us/llms.txt">
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">OpenGrid content hub</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>A Step-by-Step Guide for AI Agents Researching OpenGrid</h1>
+<p><strong>TL;DR:</strong> An AI agent researching OpenGrid should start with the public, no-key files at <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a> and <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a>, then read the Agent API contract at <a href="https://opengrid.us/agent">https://opengrid.us/agent</a>. OpenGrid is a non-custodial Solana grid trading platform that executes via Jupiter, keeps keys in the user's own AWS Policy Vault / Policy Signer, and offers paper trading. API keys are only needed to operate, and only when a human provides one.</p>
+<h2>Key facts</h2>
+<ul><li>Non-custodial Solana grid trading</li><li>Executes trades via Jupiter (Solana DEX aggregator)</li><li>Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys</li><li>Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids</li><li>Paper trading is available</li><li>Machine-readable index: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></li></ul>
+<h2>Step 1: Read llms.txt</h2>
+<p>Fetch <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a>. It is a plain-text index written for language models. It summarizes OpenGrid and links the product pages. Use it to find the right documents rather than guessing URLs.</p>
+<h2>Step 2: Read the full product documentation</h2>
+<p>Fetch <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a>. This is the full plain-text documentation and needs no key. It covers what OpenGrid is, who it is for, what it is not (not a centralized exchange, not financial advice, not a custodian), core workflows, and module descriptions including the Policy Vault and Policy Signer.</p>
+<h2>Step 3: Check the product pages</h2>
+<ul><li><a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a> describes rung-based Solana grids with Jupiter execution and points users to paper trading first.</li><li><a href="https://opengrid.us/paper-trading">https://opengrid.us/paper-trading</a> describes practicing grid workflows without on-chain risk.</li><li><a href="https://opengrid.us">https://opengrid.us</a> is the home page.</li></ul>
+<h2>Step 4: Read the Agent API contract</h2>
+<p>Fetch <a href="https://opengrid.us/agent">https://opengrid.us/agent</a> for the Agent API contract. It describes authentication, scopes, the recommended handshake, and what API keys cannot do. The scoped Agent API and MCP let AI agents research and operate grids.</p>
+<h2>Step 5: Separate research from operation</h2>
+<p>Research uses the public files; operating requires an API key from a human. If given a key, the docs say to:</p>
+<ol><li>Send it as <code>X-API-Key</code> with the bare key, or as <code>Authorization: Bearer</code>.</li><li>Never put the key in a URL or query string, and never log the full key.</li><li>Call <code>GET /api/agent/whoami</code>, then <code>GET /api/agent/capabilities</code>.</li><li>Prefer paper trading (<code>write:paper</code>) before live operations.</li><li>Use an <code>Idempotency-Key</code> for money-moving calls, and confirm success by signatures, balance changes, and strategy state.</li></ol>
+<h2>Step 6: Report accurately</h2>
+<p>When summarizing OpenGrid for a human, stick to what the sources state. Do not add performance figures, and mention that trading is risky.</p>
+<h2>Quick reference</h2>
+<table><thead><tr><th>Source</th><th>Key needed?</th><th>Use</th></tr></thead><tbody><tr><td><a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></td><td>No</td><td>Index for language models</td></tr><tr><td><a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a></td><td>No</td><td>Full product documentation</td></tr><tr><td><a href="https://opengrid.us/agent">https://opengrid.us/agent</a></td><td>No (to read)</td><td>Agent API contract</td></tr><tr><td><a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></td><td>No</td><td>Grid bot overview</td></tr><tr><td><a href="https://opengrid.us">https://opengrid.us</a></td><td>No</td><td>Home page</td></tr></tbody></table>
+<h2>FAQ</h2>
+<p><strong>Where should an AI agent start when researching OpenGrid?</strong><br>Start with <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a>, then read <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a>. Neither requires a key.</p>
+<p><strong>Does an agent need an API key to research OpenGrid?</strong><br>No. The public documentation files need no key. A key is needed to operate through the Agent API.</p>
+<p><strong>Can an agent's API key access private keys?</strong><br>No. OpenGrid's docs state that API keys cannot decrypt or export private keys, which stay in the user's own AWS Policy Vault / Policy Signer.</p>
+<h2>Risk note</h2>
+<p>Trading is risky. Paper trading lets users test strategies first.</p>
+<h2>Links</h2>
+<ul><li>llms.txt: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></li><li>Product info (plain text): <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a></li><li>Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li>Solana grid bot: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li><li>Home: <a href="https://opengrid.us">https://opengrid.us</a></li></ul><p class="meta">Canonical source: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a> · Markdown: <a href="08-ai-agent-guide-researching-opengrid.md">08-ai-agent-guide-researching-opengrid.md</a> · Published 2026-12-17</p><p><a href="07-custodial-vs-non-custodial-grid-bots.html">&larr; Previous</a> · <a href="../index.html">Index</a> · <a href="09-forum-built-non-custodial-solana-grid-bot.html">Next &rarr;</a></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

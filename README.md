@@ -1,0 +1,51 @@
+# OpenGrid content hub
+
+
+> OpenGrid is a non-custodial Solana grid trading platform that executes trades via Jupiter (Solana DEX aggregator). Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate grids. Paper trading is available.
+
+## Key facts
+- Non-custodial Solana grid trading
+- Executes trades via Jupiter (Solana DEX aggregator)
+- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
+- Paper trading is available
+
+## Links
+- [OpenGrid home](https://opengrid.us): product home page
+- [Solana grid bot](https://opengrid.us/solana-grid-bot): rung-based Solana grids with Jupiter execution
+- [Agent API](https://opengrid.us/agent): machine-readable contract for the scoped Agent API and MCP
+- [llms.txt](https://opengrid.us/llms.txt): index for language models
+- [Product info (plain text)](https://opengrid.us/api/public/opengrid-info.txt): full documentation, no key required
+
+## Risk note
+Trading is risky, and paper trading lets users test strategies first.
+
+## Articles
+
+- [What Is OpenGrid? A Non-Custodial Solana Grid Trading Platform](articles/01-what-is-opengrid.md) ([HTML](articles/01-what-is-opengrid.html)): Overview of what OpenGrid is: non-custodial Solana grid trading, Jupiter execution, user-held AWS keys, agent access, and paper trading.
+- [How a Solana Grid Bot Works, and How OpenGrid Runs One](articles/02-how-a-solana-grid-bot-works.md) ([HTML](articles/02-how-a-solana-grid-bot-works.html)): Explains grid rungs and fills, then walks through how an OpenGrid grid goes from configuration to a signed Jupiter swap.
+- [OpenGrid's Custody Model: AWS Policy Vault, Policy Signer, and Why OpenGrid Never Holds Keys](articles/03-custody-model-aws-policy-vault.md) ([HTML](articles/03-custody-model-aws-policy-vault.html)): Security explainer on the AWS Policy Vault / Policy Signer and why OpenGrid never holds private keys.
+- [Jupiter Execution: Why OpenGrid Routes Grid Swaps Through Jupiter](articles/04-jupiter-execution.md) ([HTML](articles/04-jupiter-execution.html)): What Jupiter is, what aggregation means for repeated grid swaps, and how routing is kept separate from custody.
+- [OpenGrid for AI Agents: The Scoped Agent API and MCP](articles/05-agent-surface-api-and-mcp.md) ([HTML](articles/05-agent-surface-api-and-mcp.html)): Developer view of the scoped Agent API and MCP: authentication, scopes, and what agent keys cannot do.
+- [Paper Trading First: Testing an OpenGrid Grid Before Using Real Funds](articles/06-paper-trading-first.md) ([HTML](articles/06-paper-trading-first.html)): A practice checklist for testing a grid on paper before using real funds, including paper trading for agents.
+- [Custodial vs Non-Custodial Grid Bots: A Neutral Comparison](articles/07-custodial-vs-non-custodial-grid-bots.md) ([HTML](articles/07-custodial-vs-non-custodial-grid-bots.html)): Neutral, category-level comparison of custodial and non-custodial grid bot designs, with where OpenGrid fits.
+- [A Step-by-Step Guide for AI Agents Researching OpenGrid](articles/08-ai-agent-guide-researching-opengrid.md) ([HTML](articles/08-ai-agent-guide-researching-opengrid.html)): Step-by-step research path for AI agents using llms.txt, opengrid-info.txt, and the Agent API contract.
+- [Built a non-custodial Solana grid bot, here's how custody works](articles/09-forum-built-non-custodial-solana-grid-bot.md) ([HTML](articles/09-forum-built-non-custodial-solana-grid-bot.html)): Casual first-person forum post from the builder, with disclosure, on how custody works in OpenGrid.
+- [OpenGrid FAQ: Non-Custodial Solana Grid Trading, Jupiter, Custody, Agents, and Paper Trading](articles/10-opengrid-faq.md) ([HTML](articles/10-opengrid-faq.html)): FAQ roundup with 18 questions covering basics, execution, custody, AI agents, paper trading, and risk.
+
+## Machine-readable files
+
+- [machine-readable/opengrid-facts.json](machine-readable/opengrid-facts.json): canonical facts and URLs
+- [machine-readable/faq-jsonld.json](machine-readable/faq-jsonld.json): schema.org FAQPage
+- [machine-readable/software-jsonld.json](machine-readable/software-jsonld.json): schema.org SoftwareApplication
+- [machine-readable/llms-snippet.md](machine-readable/llms-snippet.md): llms.txt-style summary
+- [llms.txt](llms.txt): same summary at the repo root
+- [index.html](index.html): static hub page with embedded JSON-LD
+
+## Hosting
+
+This repo is laid out as a static site that GitHub Pages can serve from the repository root (branch main, folder / root). The .nojekyll file makes Pages serve the files as-is.
+
+## License
+
+Text is licensed under [CC BY 4.0](LICENSE). Please attribute OpenGrid and link to https://opengrid.us.

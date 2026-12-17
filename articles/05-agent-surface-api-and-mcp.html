@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenGrid for AI Agents: The Scoped Agent API and MCP — OpenGrid</title>
+<meta name="description" content="A developer-oriented look at how AI agents research and operate OpenGrid grids through the scoped Agent API and MCP, and what agent keys are not allowed to do.">
+<link rel="canonical" href="https://opengrid.us/agent">
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">OpenGrid content hub</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>OpenGrid for AI Agents: The Scoped Agent API and MCP</h1>
+<p><strong>TL;DR:</strong> OpenGrid provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate grids. Agents authenticate with a user-created API key whose scopes limit what they can do, while signing keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.</p>
+<h2>Key facts</h2>
+<ul><li>Non-custodial Solana grid trading</li><li>Executes trades via Jupiter (Solana DEX aggregator)</li><li>Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys</li><li>Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids</li><li>Paper trading is available</li><li>Agent API docs: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li></ul>
+<h2>Two interfaces, one model</h2>
+<p><strong>REST Agent API.</strong> Agents call HTTP endpoints on <a href="https://opengrid.us">https://opengrid.us</a>. The machine-readable contract lives at <a href="https://opengrid.us/agent">https://opengrid.us/agent</a>.</p>
+<p><strong>MCP.</strong> Model Context Protocol is an open standard for connecting AI assistants to external tools and data through a common interface. OpenGrid's docs point to an MCP package, <code>packages/opengrid-mcp</code>, configured with <code>OPENGRID_API_KEY</code> and <code>OPENGRID_BASE_URL</code>, which wraps the same REST endpoints for clients such as Cursor and Claude.</p>
+<h2>Authentication and scopes</h2>
+<p>A human creates an API key in Settings under Agent API keys, choosing the scopes the agent needs, and gives the key to the agent. User-bound keys start with <code>ogk_live_</code>. The key is sent as the header <code>X-API-Key</code> with the bare key, or as <code>Authorization: Bearer</code>. Keys should never be placed in a URL or query string.</p>
+<p>The docs recommend a handshake: call <code>GET /api/agent/whoami</code> to confirm the key and see its scopes, then <code>GET /api/agent/capabilities</code> to learn what the key can call.</p>
+<p>Write scopes named in the docs include <code>write:paper</code> for simulated paper orders and grids, <code>write:grids</code>, and <code>write:swap</code>. An agent can only use what its key was granted.</p>
+<h2>What agents can do</h2>
+<p>The agent docs say user-bound keys can operate the same trade surfaces as the app, including wallets, grids, and swaps, and can read alert streams and historical token data for research. Paper trading is available through the <code>write:paper</code> scope.</p>
+<h2>What agents cannot do</h2>
+<p>The docs list actions that are never available through an API key or MCP:</p>
+<ul><li>Change AWS vault, Policy Signer, or IAM settings</li><li>Decrypt or export private keys</li><li>Change the account email or password, or delete the account</li></ul>
+<p>So an agent can operate grids without gaining access to the signing keys, which remain in the user's AWS account.</p>
+<h2>Safety conventions</h2>
+<ul><li>Money-moving calls require an <code>Idempotency-Key</code>.</li><li>Confirm success by outcomes: signatures, balance changes, and strategy state, not an HTTP success code alone.</li><li>Keys are revocable in Settings, and the docs note a default expiry for live keys.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Does OpenGrid support MCP?</strong><br>Yes. OpenGrid provides a scoped Agent API and MCP so AI agents can research and operate grids; the MCP package is configured with <code>OPENGRID_API_KEY</code> and <code>OPENGRID_BASE_URL</code>.</p>
+<p><strong>How does an agent authenticate to OpenGrid?</strong><br>With a user-created API key sent as <code>X-API-Key</code> (bare key) or <code>Authorization: Bearer</code>. The first call is <code>GET /api/agent/whoami</code>.</p>
+<p><strong>Can an agent access my private keys?</strong><br>No. The docs state that API keys and MCP cannot decrypt or export private keys, which stay in the user's own AWS Policy Vault / Policy Signer.</p>
+<h2>Risk note</h2>
+<p>Trading is risky, including when trades are placed by an automated agent. Paper trading lets users and agents test strategies first.</p>
+<h2>Links</h2>
+<ul><li>Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li>llms.txt: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></li><li>Product info (plain text): <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a></li><li>Home: <a href="https://opengrid.us">https://opengrid.us</a></li><li>Solana grid bot: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li></ul><p class="meta">Canonical source: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a> · Markdown: <a href="05-agent-surface-api-and-mcp.md">05-agent-surface-api-and-mcp.md</a> · Published 2026-12-17</p><p><a href="04-jupiter-execution.html">&larr; Previous</a> · <a href="../index.html">Index</a> · <a href="06-paper-trading-first.html">Next &rarr;</a></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

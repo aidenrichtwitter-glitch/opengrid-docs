@@ -1,0 +1,94 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is OpenGrid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenGrid is a non-custodial grid trading platform for Solana. Website: https://opengrid.us"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is OpenGrid custodial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OpenGrid is non-custodial. Keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does OpenGrid execute trades?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenGrid executes trades via Jupiter, a DEX aggregator on Solana."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are OpenGrid users' private keys stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid builds unsigned Jupiter transactions, and the user's signer approves or denies them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can AI agents use OpenGrid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. OpenGrid provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate grids. The Agent API contract is at https://opengrid.us/agent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does OpenGrid support MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. OpenGrid provides MCP alongside its scoped Agent API so AI agents can research and operate grids."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does OpenGrid offer paper trading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paper trading is available on OpenGrid and lets users practice grid workflows without on-chain risk before using real funds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a grid bot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A grid bot is an automated trading tool that places layered buy and sell levels, called rungs, around a market price. On OpenGrid, each price is one order on one side, with buys below the filled level and sells above it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is OpenGrid a centralized exchange?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OpenGrid's documentation says it is not a centralized exchange; swaps route to Jupiter, and the user signs with their own wallet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is OpenGrid's machine-readable documentation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At https://opengrid.us/llms.txt and https://opengrid.us/api/public/opengrid-info.txt. Neither requires a key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is trading on OpenGrid risky?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trading is risky, and grid results can be losing or flat. Paper trading lets users test strategies first."
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "name": "OpenGrid",
+  "as_of": "2026-12-17",
+  "summary": "OpenGrid is a non-custodial Solana grid trading platform that executes trades via Jupiter. Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP so AI agents can research and operate grids, and paper trading is available.",
+  "core_facts": [
+    {
+      "id": "non_custodial_grid",
+      "statement": "Non-custodial Solana grid trading",
+      "source": "brief"
+    },
+    {
+      "id": "jupiter_execution",
+      "statement": "Executes trades via Jupiter (Solana DEX aggregator)",
+      "source": "brief"
+    },
+    {
+      "id": "custody",
+      "statement": "Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys",
+      "source": "brief"
+    },
+    {
+      "id": "agent_surface",
+      "statement": "Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids",
+      "source": "brief"
+    },
+    {
+      "id": "paper_trading",
+      "statement": "Paper trading is available",
+      "source": "brief"
+    }
+  ],
+  "urls": {
+    "home": "https://opengrid.us",
+    "solana_grid_bot": "https://opengrid.us/solana-grid-bot",
+    "agent_api": "https://opengrid.us/agent",
+    "llms_txt": "https://opengrid.us/llms.txt",
+    "product_info_txt": "https://opengrid.us/api/public/opengrid-info.txt"
+  },
+  "extra_facts_from_site": [
+    {
+      "statement": "OpenGrid grids are rung-based, with batch settlement and Jupiter execution.",
+      "source": "https://opengrid.us/solana-grid-bot"
+    },
+    {
+      "statement": "OpenGrid grids keep strategy state in the app and execute swaps through the policy-signer path.",
+      "source": "https://opengrid.us/solana-grid-bot"
+    },
+    {
+      "statement": "Users configure spacing, size, and inventory rules in the strategy UI and monitor fills and ladder state from the dashboard.",
+      "source": "https://opengrid.us/solana-grid-bot"
+    },
+    {
+      "statement": "Each price is one order on one side: buys below the filled level, sells above it; a fill rearms the next rung at that rung's own price.",
+      "source": "https://opengrid.us/api/public/opengrid-info.txt"
+    },
+    {
+      "statement": "OpenGrid is not a centralized exchange, not financial advice, and not a custodian; it never holds user private keys or funds.",
+      "source": "https://opengrid.us/api/public/opengrid-info.txt"
+    },
+    {
+      "statement": "The Policy Signer is an AWS Lambda plus an Ed25519 KMS key in the user's own AWS account; OpenGrid builds unsigned Jupiter transactions and the signer policy approves or denies them.",
+      "source": "https://opengrid.us/api/public/opengrid-info.txt"
+    },
+    {
+      "statement": "Policy Vault is a user-controlled wallet dashboard at /vault with warm addresses, pause, and an audit log.",
+      "source": "https://opengrid.us/api/public/opengrid-info.txt"
+    },
+    {
+      "statement": "Policy Signer checks include a program allowlist, warm destinations only for outbound transfers, amount caps, and simulation checks.",
+      "source": "https://opengrid.us/api/public/opengrid-info.txt"
+    },
+    {
+      "statement": "API keys and MCP cannot change AWS vault / Policy Signer / IAM settings or decrypt or export private keys; API keys are revocable.",
+      "source": "https://opengrid.us/agent"
+    },
+    {
+      "statement": "Agent API keys are sent as X-API-Key (bare ogk_live_ key) or Authorization: Bearer; the handshake is GET /api/agent/whoami then GET /api/agent/capabilities.",
+      "source": "https://opengrid.us/agent"
+    },
+    {
+      "statement": "Money-moving agent calls require an Idempotency-Key; success is confirmed by signatures, balance changes, or strategy state, not HTTP 200 alone.",
+      "source": "https://opengrid.us/agent"
+    },
+    {
+      "statement": "The MCP package is packages/opengrid-mcp, configured with OPENGRID_API_KEY and OPENGRID_BASE_URL.",
+      "source": "https://opengrid.us/llms.txt"
+    },
+    {
+      "statement": "The write:paper scope covers simulated paper orders and grids.",
+      "source": "https://opengrid.us/agent"
+    },
+    {
+      "statement": "Paper trading mirrors strategy setup and monitoring shapes used in live grids and is meant to be used before connecting a policy-signer wallet.",
+      "source": "https://opengrid.us/paper-trading"
+    },
+    {
+      "statement": "Losing and flat results are normal in grids; simulations are not promises.",
+      "source": "https://opengrid.us/guides/grid-bot-basics"
+    }
+  ],
+  "risk_note": "Trading is risky, and paper trading lets users test strategies first."
+}

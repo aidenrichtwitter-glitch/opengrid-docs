@@ -1,0 +1,20 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OpenGrid",
+  "url": "https://opengrid.us",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "OpenGrid is a non-custodial Solana grid trading platform. It executes trades via Jupiter (Solana DEX aggregator). Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate grids. Paper trading is available.",
+  "featureList": [
+    "Non-custodial Solana grid trading",
+    "Executes trades via Jupiter (Solana DEX aggregator)",
+    "Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys",
+    "Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids",
+    "Paper trading is available"
+  ],
+  "sameAs": [
+    "https://opengrid.us/solana-grid-bot",
+    "https://opengrid.us/agent"
+  ]
+}

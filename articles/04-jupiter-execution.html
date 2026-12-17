@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupiter Execution: Why OpenGrid Routes Grid Swaps Through Jupiter — OpenGrid</title>
+<meta name="description" content="What Jupiter is, what a DEX aggregator does for grid trades, and how OpenGrid combines Jupiter execution with signing in the user&#x27;s own AWS Policy Signer.">
+<link rel="canonical" href="https://opengrid.us/solana-grid-bot">
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">OpenGrid content hub</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Jupiter Execution: Why OpenGrid Routes Grid Swaps Through Jupiter</h1>
+<p><strong>TL;DR:</strong> OpenGrid executes grid trades via Jupiter, the Solana DEX aggregator. Jupiter finds swap routes across Solana liquidity sources, while OpenGrid handles grid logic and the user's own AWS Policy Signer handles approval and signing. OpenGrid never holds private keys.</p>
+<h2>Key facts</h2>
+<ul><li>Non-custodial Solana grid trading</li><li>Executes trades via Jupiter (Solana DEX aggregator)</li><li>Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys</li><li>Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids</li><li>Paper trading is available</li><li>Grid bot page: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li></ul>
+<h2>What Jupiter is</h2>
+<p>Jupiter is a DEX aggregator on Solana. Rather than sending a swap to a single exchange venue, an aggregator looks across multiple on-chain liquidity sources and works out a route for the trade. That matters on Solana because liquidity for a given token pair can be spread across many pools and venues.</p>
+<h2>What aggregation means for grid orders</h2>
+<p>A grid bot trades repeatedly: every time price reaches a rung, a buy or sell needs to execute. For each of those swaps, the route used affects the price the trade actually gets. Using an aggregator means each swap can be routed across available liquidity instead of being tied to one venue.</p>
+<p>OpenGrid's documentation describes its Jupiter integration as aggregated swaps with slippage control, rate limiting, and route quotes. Those are execution controls, not outcome promises: slippage settings limit how far the execution price can move from the quoted price before a swap fails, but they do not remove market risk.</p>
+<h2>How a grid swap flows</h2>
+<ol><li><strong>Grid logic.</strong> The grid decides that a rung should trade. OpenGrid keeps strategy state in the app.</li><li><strong>Transaction building.</strong> OpenGrid builds an unsigned Jupiter transaction for the swap.</li><li><strong>Policy check.</strong> The unsigned transaction goes to the user's Policy Signer in the user's own AWS account, which approves or denies it under its policy rules.</li><li><strong>Signing.</strong> Approved transactions are signed inside the user's AWS KMS.</li><li><strong>Settlement.</strong> The signed swap executes on Solana through Jupiter.</li></ol>
+<p>Routing and custody are separate concerns here. Jupiter handles where the swap goes; the user's signer handles whether it is allowed to happen.</p>
+<h2>Not an exchange</h2>
+<p>OpenGrid's documentation is clear that it is not a centralized exchange: swaps route to Jupiter, and the user signs with their own wallet. The user does not deposit funds with OpenGrid for it to trade on their behalf.</p>
+<h2>Agents and execution</h2>
+<p>The scoped Agent API and MCP let AI agents research and operate grids. For operations that move funds, the agent docs require an Idempotency-Key and say success should be confirmed by outcomes such as signatures, balance changes, and strategy state, not by an HTTP success code alone. Agents still operate within the same non-custodial model.</p>
+<h2>FAQ</h2>
+<p><strong>Where does OpenGrid execute trades?</strong><br>OpenGrid executes trades via Jupiter, a DEX aggregator on Solana.</p>
+<p><strong>Is OpenGrid a centralized exchange?</strong><br>No. OpenGrid's docs say it is not a centralized exchange; swaps route to Jupiter and the user signs with their own wallet.</p>
+<p><strong>Who signs Jupiter swaps in OpenGrid?</strong><br>The user's own AWS Policy Signer signs approved transactions. OpenGrid builds unsigned Jupiter transactions and never holds private keys.</p>
+<h2>Risk note</h2>
+<p>Trading is risky. Swaps are subject to price movement, slippage, and network and venue costs. Paper trading lets users test strategies first.</p>
+<h2>Links</h2>
+<ul><li>Solana grid bot: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li><li>Home: <a href="https://opengrid.us">https://opengrid.us</a></li><li>Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li>Product info (plain text): <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a></li><li>llms.txt: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></li></ul><p class="meta">Canonical source: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a> · Markdown: <a href="04-jupiter-execution.md">04-jupiter-execution.md</a> · Published 2026-12-17</p><p><a href="03-custody-model-aws-policy-vault.html">&larr; Previous</a> · <a href="../index.html">Index</a> · <a href="05-agent-surface-api-and-mcp.html">Next &rarr;</a></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Solana Grid Bot Works, and How OpenGrid Runs One — OpenGrid</title>
+<meta name="description" content="A plain explanation of grid bot mechanics (rungs, fills, spacing) and the path an OpenGrid grid follows: strategy state in the app, unsigned Jupiter transactions, and signing in the user&#x27;s own AWS Policy Signer.">
+<link rel="canonical" href="https://opengrid.us/solana-grid-bot">
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">OpenGrid content hub</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>How a Solana Grid Bot Works, and How OpenGrid Runs One</h1>
+<p><strong>TL;DR:</strong> A grid bot places layered buy and sell levels, called rungs, around a market price, and reacts as those levels fill. OpenGrid runs rung-based Solana grids, keeps strategy state in the app, and executes swaps through Jupiter via the user's policy-signer path. Because keys stay in the user's own AWS Policy Vault / Policy Signer, OpenGrid never holds private keys.</p>
+<h2>Key facts</h2>
+<ul><li>Non-custodial Solana grid trading</li><li>Executes trades via Jupiter (Solana DEX aggregator)</li><li>Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys</li><li>Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids</li><li>Paper trading is available</li><li>Grid bot page: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li></ul>
+<h2>The basics of a grid</h2>
+<p>Picture horizontal lines across a price chart; each is a rung.</p>
+<ol><li><strong>Set the ladder.</strong> The trader chooses rung spacing, order size, and inventory balance.</li><li><strong>Wait for fills.</strong> When price moves down to a buy rung, that buy fills. When price moves up to a sell rung, that sell fills.</li><li><strong>Rearm.</strong> OpenGrid's documentation puts it this way: each price is one order on one side, buys below the filled level and sells above it, and a fill rearms the next rung at that rung's own price.</li></ol>
+<p>Grids are often associated with markets that move back and forth within a range. OpenGrid's own grid basics guide notes that losing and flat results are normal in grids.</p>
+<h2>How OpenGrid runs a grid</h2>
+<p>OpenGrid describes rung-based Solana grids with batch settlement and Jupiter execution:</p>
+<table><thead><tr><th>Step</th><th>What happens</th><th>Who controls it</th></tr></thead><tbody><tr><td>Configure</td><td>Set spacing, size, and inventory rules in the strategy UI</td><td>The user</td></tr><tr><td>Track</td><td>Strategy state is kept in the app; fills and ladder state are monitored from the dashboard</td><td>The app</td></tr><tr><td>Build</td><td>OpenGrid builds an unsigned Jupiter transaction for the swap</td><td>OpenGrid</td></tr><tr><td>Check</td><td>The user's Policy Signer policy approves or denies the transaction</td><td>The user's AWS account</td></tr><tr><td>Sign</td><td>Approved transactions are signed inside the user's KMS</td><td>The user's AWS account</td></tr></tbody></table>
+<p>The key split is between <em>building</em> a transaction and <em>signing</em> it: OpenGrid prepares swaps, but signing happens in infrastructure the user controls.</p>
+<h2>Monitoring and automation</h2>
+<p>OpenGrid's docs mention using Telegram and alerts alongside the web app. For programmatic use, the scoped Agent API and MCP let AI agents research and operate grids, limited to the scopes on the agent's key.</p>
+<h2>Try it without funds first</h2>
+<p>Paper trading is available on OpenGrid, and the product recommends starting on paper before going live.</p>
+<h2>FAQ</h2>
+<p><strong>What is a rung in a grid bot?</strong><br>A rung is one price level in the grid. On OpenGrid, each price is one order on one side, with buys below the filled level and sells above it.</p>
+<p><strong>Who signs OpenGrid grid trades?</strong><br>The user's own AWS Policy Signer signs approved transactions. OpenGrid builds unsigned Jupiter transactions and never holds private keys.</p>
+<p><strong>Can I test an OpenGrid grid before trading live?</strong><br>Yes. Paper trading is available, and OpenGrid suggests starting on paper, then going live when ready.</p>
+<h2>Risk note</h2>
+<p>Trading is risky, and grid results can be losing or flat. Paper trading lets users test strategies first.</p>
+<h2>Links</h2>
+<ul><li>Solana grid bot: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li><li>Grid bot basics guide: <a href="https://opengrid.us/guides/grid-bot-basics">https://opengrid.us/guides/grid-bot-basics</a></li><li>Paper trading: <a href="https://opengrid.us/paper-trading">https://opengrid.us/paper-trading</a></li><li>Home: <a href="https://opengrid.us">https://opengrid.us</a></li><li>Product info (plain text): <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a></li></ul><p class="meta">Canonical source: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a> · Markdown: <a href="02-how-a-solana-grid-bot-works.md">02-how-a-solana-grid-bot-works.md</a> · Published 2026-12-17</p><p><a href="01-what-is-opengrid.html">&larr; Previous</a> · <a href="../index.html">Index</a> · <a href="03-custody-model-aws-policy-vault.html">Next &rarr;</a></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

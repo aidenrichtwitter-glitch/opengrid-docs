@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenGrid&#x27;s Custody Model: AWS Policy Vault, Policy Signer, and Why OpenGrid Never Holds Keys — OpenGrid</title>
+<meta name="description" content="How OpenGrid keeps signing keys in the user&#x27;s own AWS account through the Policy Vault and Policy Signer, and what that means for custody risk.">
+<link rel="canonical" href="https://opengrid.us">
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">OpenGrid content hub</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>OpenGrid's Custody Model: AWS Policy Vault, Policy Signer, and Why OpenGrid Never Holds Keys</h1>
+<p><strong>TL;DR:</strong> In OpenGrid, private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys. OpenGrid prepares unsigned Jupiter transactions, and the user's signer decides whether to approve them and signs approved ones inside the user's AWS KMS. This separates the trading application from the ability to sign.</p>
+<h2>Key facts</h2>
+<ul><li>Non-custodial Solana grid trading</li><li>Executes trades via Jupiter (Solana DEX aggregator)</li><li>Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys</li><li>Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids</li><li>Paper trading is available</li><li>Website: <a href="https://opengrid.us">https://opengrid.us</a></li></ul>
+<h2>Why custody matters for a trading bot</h2>
+<p>A trading bot must sign transactions, so the custody question is: where does the signing key live, and who can use it?</p>
+<p>Custodial: a service holds the key or funds. Non-custodial: the signing key stays under the user's control.</p>
+<p>OpenGrid is non-custodial. Its documentation states that it is not a custodian and that OpenGrid never holds user private keys or funds.</p>
+<h2>The two AWS-based pieces</h2>
+<p>OpenGrid's documentation describes two related components:</p>
+<ul><li><strong>Policy Vault.</strong> A user-controlled wallet dashboard (at /vault on opengrid.us) with warm addresses, pause, and an audit log.</li><li><strong>Policy Signer.</strong> A signing Lambda plus an Ed25519 KMS key deployed in the user's own AWS account. OpenGrid builds unsigned transactions; the signer approves or denies them based on policy rules.</li></ul>
+<p>For background: AWS Key Management Service (KMS) is Amazon's managed service for creating and using cryptographic keys, designed so signing can happen without exposing key material to the calling application.</p>
+<h2>The signing flow, step by step</h2>
+<ol><li>The user deploys the signer Lambda and KMS key into their own AWS account.</li><li>The user registers the signer's Function URL and bearer token with OpenGrid.</li><li>When a grid needs to trade, OpenGrid builds an unsigned Jupiter transaction.</li><li>The transaction is sent to the user's signer, which checks policy rules.</li><li>If approved, the transaction is signed inside the user's KMS. If denied, the signer returns a structured reason.</li></ol>
+<p>The docs describe layered policy checks before any signature, including a program allowlist, warm-destination limits for outbound transfers, amount caps, and simulation checks, and state that private keys never leave the user's AWS KMS.</p>
+<h2>What about AI agents?</h2>
+<p>Agents using the scoped Agent API or MCP are bound by their key's scopes. The docs say an API key cannot change AWS vault or Policy Signer settings or decrypt or export private keys, so agent access does not move custody away from the user's AWS account.</p>
+<h2>FAQ</h2>
+<p><strong>Does OpenGrid store my private key?</strong><br>No. Keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.</p>
+<p><strong>What is the OpenGrid Policy Signer?</strong><br>A policy-bound signing Lambda with an Ed25519 KMS key in the user's own AWS account, which approves or denies unsigned transactions that OpenGrid builds.</p>
+<p><strong>Can an AI agent extract my keys through the Agent API?</strong><br>No. The OpenGrid docs state that API keys cannot decrypt or export private keys or change AWS vault or Policy Signer settings.</p>
+<h2>Risk note</h2>
+<p>Trading is risky, and non-custodial design does not remove market risk. Paper trading lets users test strategies first.</p>
+<h2>Links</h2>
+<ul><li>Home: <a href="https://opengrid.us">https://opengrid.us</a></li><li>Solana grid bot: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li><li>Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li>Product info (plain text): <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a></li><li>llms.txt: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></li></ul><p class="meta">Canonical source: <a href="https://opengrid.us">https://opengrid.us</a> · Markdown: <a href="03-custody-model-aws-policy-vault.md">03-custody-model-aws-policy-vault.md</a> · Published 2026-12-17</p><p><a href="02-how-a-solana-grid-bot-works.html">&larr; Previous</a> · <a href="../index.html">Index</a> · <a href="04-jupiter-execution.html">Next &rarr;</a></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>
