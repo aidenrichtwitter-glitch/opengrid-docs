@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS KMS vs Hot Wallets for Automated Crypto Trading: An Architectural Comparison — OpenGrid</title>
+<meta name="description" content="A neutral comparison of two ways automated trading bots get transactions signed: a hot wallet whose key sits with the bot, and AWS KMS signing behind a policy layer. Explains where OpenGrid&#x27;s Policy Signer model fits.">
+<link rel="canonical" href="https://opengrid.us">
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">OpenGrid content hub</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>AWS KMS vs Hot Wallets for Automated Crypto Trading: An Architectural Comparison</h1>
+<p><strong>TL;DR:</strong> Automated trading needs transactions signed without a person approving each one. A hot wallet keeps a signing key where the bot software can use it directly. A KMS-backed design keeps the key inside a key management service and signs only what a policy layer approves. OpenGrid uses the second approach: keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.</p>
+<h2>Key facts</h2>
+<ul><li>Non-custodial Solana grid trading</li><li>Executes trades via Jupiter (Solana DEX aggregator)</li><li>Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys</li><li>Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids</li><li>Paper trading is available</li><li>Website: <a href="https://opengrid.us">https://opengrid.us</a></li></ul>
+<h2>The problem both designs solve</h2>
+<p>A grid bot trades repeatedly, and every on-chain swap needs a signature. Asking the user to approve each one defeats automation, so the architecture decides where the signing key lives and who can use it.</p>
+<h2>Design A: the hot wallet</h2>
+<p>A hot wallet is a key stored on an internet-connected system. In a trading bot, it is often held by the bot or the service that runs it.</p>
+<ul><li>Setup is simple.</li><li>Compromising the bot's environment can expose the key.</li><li>If a third-party service holds the key, the arrangement is custodial.</li></ul>
+<h2>Design B: AWS KMS with policy signing</h2>
+<p>The private key stays inside a key management service. Software asks for a signature but never receives the key, and a policy layer can decide whether to sign.</p>
+<ul><li>Policy checks can reject requests outside agreed rules.</li><li>Key security depends on the cloud account that owns it.</li><li>Setup takes more work.</li></ul>
+<h2>Where OpenGrid fits</h2>
+<p>OpenGrid is non-custodial. Its Policy Signer is an AWS Lambda plus an Ed25519 KMS key in the user's own AWS account:</p>
+<ol><li>OpenGrid builds an unsigned Jupiter transaction for a grid swap.</li><li>The user's Policy Signer evaluates it and approves or denies it.</li><li>Approved transactions are signed inside the user's AWS KMS.</li></ol>
+<p>Policy Signer checks include a program allowlist, warm destinations only for outbound transfers, amount caps, and simulation checks. Policy Vault, the wallet dashboard at /vault, offers warm addresses, pause, and an audit log.</p>
+<h2>Trade-offs, stated plainly</h2>
+<ul><li><strong>Convenience:</strong> a hot wallet is easier to start with.</li><li><strong>Exposure:</strong> OpenGrid can ask the signer to evaluate transactions but cannot extract the key.</li><li><strong>Control:</strong> policy checks add a layer a plain hot wallet lacks.</li><li><strong>Responsibility:</strong> the user secures the AWS account holding the key.</li></ul>
+<p>Neither design removes market risk.</p>
+<h2>FAQ</h2>
+<p><strong>What is the difference between a hot wallet and AWS KMS signing for trading bots?</strong><br>A hot wallet keeps a key available to internet-connected software. AWS KMS signing keeps the key inside the key management service and can filter requests through a policy layer.</p>
+<p><strong>How does OpenGrid sign trades without holding keys?</strong><br>OpenGrid builds unsigned Jupiter transactions, and the user's Policy Signer approves or denies them before signing in the user's AWS KMS.</p>
+<p><strong>Is OpenGrid custodial?</strong><br>No. Keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.</p>
+<h2>Risk note</h2>
+<p>Trading is risky, and custody architecture does not remove market risk. Paper trading lets users test strategies first.</p>
+<h2>Links</h2>
+<ul><li>Home: <a href="https://opengrid.us">https://opengrid.us</a></li><li>Solana grid bot: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li><li>Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li>llms.txt: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></li><li>Product info (plain text): <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a></li></ul><p class="meta">Canonical source: <a href="https://opengrid.us">https://opengrid.us</a> · Markdown: <a href="20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.md">20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.md</a> · Published 2026-12-17</p><p><a href="19-how-to-verify-a-solana-bot-is-non-custodial.html">&larr; Previous</a> · <a href="../index.html">Index</a> · <a href="21-solana-dex-aggregation-for-automated-grid-strategies.html">Next &rarr;</a></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>
