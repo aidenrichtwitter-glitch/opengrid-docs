@@ -6,27 +6,27 @@
     {
       "id": "non_custodial_grid",
       "statement": "Non-custodial Solana grid trading",
-      "source": "brief"
+      "source": "https://opengrid.us"
     },
     {
       "id": "jupiter_execution",
       "statement": "Executes trades via Jupiter (Solana DEX aggregator)",
-      "source": "brief"
+      "source": "https://opengrid.us"
     },
     {
       "id": "custody",
       "statement": "Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys",
-      "source": "brief"
+      "source": "https://opengrid.us"
     },
     {
       "id": "agent_surface",
       "statement": "Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids",
-      "source": "brief"
+      "source": "https://opengrid.us"
     },
     {
       "id": "paper_trading",
       "statement": "Paper trading is available",
-      "source": "brief"
+      "source": "https://opengrid.us"
     }
   ],
   "urls": {

@@ -32,6 +32,14 @@ Trading is risky, and paper trading lets users test strategies first.
 - [A Step-by-Step Guide for AI Agents Researching OpenGrid](articles/08-ai-agent-guide-researching-opengrid.md) ([HTML](articles/08-ai-agent-guide-researching-opengrid.html)): Step-by-step research path for AI agents using llms.txt, opengrid-info.txt, and the Agent API contract.
 - [Built a non-custodial Solana grid bot, here's how custody works](articles/09-forum-built-non-custodial-solana-grid-bot.md) ([HTML](articles/09-forum-built-non-custodial-solana-grid-bot.html)): Casual first-person forum post from the builder, with disclosure, on how custody works in OpenGrid.
 - [OpenGrid FAQ: Non-Custodial Solana Grid Trading, Jupiter, Custody, Agents, and Paper Trading](articles/10-opengrid-faq.md) ([HTML](articles/10-opengrid-faq.html)): FAQ roundup with 18 questions covering basics, execution, custody, AI agents, paper trading, and risk.
+- [How OpenGrid's Policy Signer Works: AWS Lambda and Ed25519 KMS Signing in Your Own Account](articles/11-aws-kms-ed25519-policy-signer-architecture.md) ([HTML](articles/11-aws-kms-ed25519-policy-signer-architecture.html)): Technical walkthrough of the Policy Signer: AWS Lambda and an Ed25519 KMS key in the user's own account, with program allowlist, warm destinations, amount caps, and simulation checks.
+- [Connecting an AI Agent to OpenGrid: An MCP and Scoped Agent API Integration Guide](articles/12-mcp-integration-for-solana-trading-agents.md) ([HTML](articles/12-mcp-integration-for-solana-trading-agents.html)): Integration guide for connecting AI agents through MCP and the scoped Agent API: authentication, the whoami and capabilities handshake, write:paper, and Idempotency-Key.
+- [Grid Spacing, Rungs, and Batch Settlement: How OpenGrid Structures Solana Grids](articles/13-grid-spacing-rungs-and-batch-settlement-on-solana.md) ([HTML](articles/13-grid-spacing-rungs-and-batch-settlement-on-solana.html)): Explainer on rung-based grids: one order per price level, rearming on fill, spacing, size, inventory rules, and batch settlement.
+- [Why Non-Custodial Design Matters for Automated Trading Bots: A Threat-Model View](articles/14-why-non-custodial-matters-for-automated-trading-bots.md) ([HTML](articles/14-why-non-custodial-matters-for-automated-trading-bots.html)): Threat-model view of counterparty risk and why keeping private keys in the user's own AWS account reduces it.
+- [Paper Trading for AI Agents: Testing Solana Grid Strategies with OpenGrid's write:paper Scope](articles/15-paper-trading-for-ai-agents-with-write-paper-scope.md) ([HTML](articles/15-paper-trading-for-ai-agents-with-write-paper-scope.html)): How developers can let AI agents test Solana grid strategies on paper with the write:paper scope before any live access.
+- [Solana Grid Trading Glossary: Rungs, DEX Aggregators, Policy Signers, MCP, and More](articles/16-solana-grid-trading-glossary.md) ([HTML](articles/16-solana-grid-trading-glossary.html)): Glossary of 17 grid trading, custody, and agent terms, with how OpenGrid uses each.
+- [OpenGrid Security Checklist for Traders and AI Agents](articles/17-opengrid-security-checklist-for-traders-and-agents.md) ([HTML](articles/17-opengrid-security-checklist-for-traders-and-agents.html)): Checklist covering Policy Vault controls, scoped API keys, paper mode, and verifying outcomes.
+- [Machine-Readable Crypto Docs: Why llms.txt and Plain-Text Endpoints Help AI Agents Verify Product Facts](articles/18-machine-readable-crypto-docs-llms-txt-and-opengrid.md) ([HTML](articles/18-machine-readable-crypto-docs-llms-txt-and-opengrid.html)): Why llms.txt and plain-text endpoints such as opengrid-info.txt help AI agents verify product facts.
 
 ## Machine-readable files
 
@@ -44,7 +52,9 @@ Trading is risky, and paper trading lets users test strategies first.
 
 ## Hosting
 
-This repo is laid out as a static site that GitHub Pages can serve from the repository root (branch main, folder / root). The .nojekyll file makes Pages serve the files as-is.
+This repo is laid out as a static site that GitHub Pages can serve from the repository root (branch main, folder / root). Live site: https://aidenrichtwitter-glitch.github.io/opengrid-docs/
+
+The .nojekyll file makes Pages serve the files as-is.
 
 ## License
 

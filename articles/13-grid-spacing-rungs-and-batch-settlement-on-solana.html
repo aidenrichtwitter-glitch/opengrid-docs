@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid Spacing, Rungs, and Batch Settlement: How OpenGrid Structures Solana Grids — OpenGrid</title>
+<meta name="description" content="An explainer on rung-based Solana grids: one order per price level, buys below and sells above the filled level, rearming on fill, configurable spacing, and batch settlement, as described by OpenGrid.">
+<link rel="canonical" href="https://opengrid.us/solana-grid-bot">
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">OpenGrid content hub</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Grid Spacing, Rungs, and Batch Settlement: How OpenGrid Structures Solana Grids</h1>
+<p><strong>TL;DR:</strong> OpenGrid runs rung-based Solana grids with batch settlement and Jupiter execution. Each price level holds one order on one side, with buys below the filled level and sells above it, and a fill rearms the next rung at that rung's own price. Users set spacing, size, and inventory rules in the strategy UI and monitor fills and ladder state from the dashboard.</p>
+<h2>Key facts</h2>
+<ul><li>Non-custodial Solana grid trading</li><li>Executes trades via Jupiter (Solana DEX aggregator)</li><li>Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys</li><li>Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids</li><li>Paper trading is available</li><li>Solana grid bot: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li></ul>
+<h2>What a rung is</h2>
+<p>A grid is like a ladder laid over a price chart. Each step is a <strong>rung</strong>: a price level where the strategy is willing to trade. The distance between neighbouring rungs is the <strong>spacing</strong>.</p>
+<h2>One order per price level</h2>
+<p>OpenGrid's documentation says each price is one order on one side. Below the most recently filled level, orders are buys. Above it, orders are sells.</p>
+<h2>What happens on a fill</h2>
+<p>When an order fills, According to the docs, a fill rearms the next rung at that rung's own price. The filled price becomes the new reference, and the adjacent rung is set up at its own price for the next move.</p>
+<p>The docs also describe the grid engine as supporting standard and adaptive grids, with health monitoring, order replacement, and stop-loss.</p>
+<h2>Spacing, size, and inventory</h2>
+<p>Users configure three things in the strategy UI:</p>
+<ul><li><strong>Spacing</strong>, the distance between rungs.</li><li><strong>Size</strong>, the size of each order.</li><li><strong>Inventory rules</strong>, which govern how the strategy holds the tokens involved.</li></ul>
+<p>Fills and ladder state are monitored from the dashboard. These settings shape where rungs sit and how big each order is.</p>
+<h2>Batch settlement</h2>
+<p>The Solana grid bot page describes OpenGrid as running "rung-based Solana grids with batch settlement and Jupiter execution." The public pages name batch settlement without detailing its mechanics, so this article adds no details. What the docs make clear is where trades go: swaps execute through Jupiter, the Solana DEX aggregator.</p>
+<h2>Strategy state and signing</h2>
+<p>OpenGrid grids keep strategy state in the app and execute swaps through the policy-signer path. The ladder logic lives in OpenGrid, while signing stays with the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.</p>
+<h2>Trying it without funds</h2>
+<p>The grid bot basics guide recommends practicing on paper trading before funding a grid, then configuring spacing, size, and inventory and monitoring ladder fills.</p>
+<h2>FAQ</h2>
+<p><strong>What is a rung in an OpenGrid grid?</strong><br>A rung is one price level. OpenGrid keeps one order on each price, on one side: buys below the filled level and sells above it.</p>
+<p><strong>What happens when an OpenGrid grid order fills?</strong><br>A fill rearms the next rung at that rung's own price, so the ladder continues around the new filled level.</p>
+<p><strong>How are OpenGrid grid trades executed?</strong><br>Swaps execute through Jupiter, the Solana DEX aggregator, and are signed through the user's policy-signer path.</p>
+<h2>Risk note</h2>
+<p>Trading is risky. The OpenGrid guides note that losing and flat results are normal in grids. Paper trading lets users test strategies first.</p>
+<h2>Links</h2>
+<ul><li>Home: <a href="https://opengrid.us">https://opengrid.us</a></li><li>Solana grid bot: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li><li>Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li>Product info (plain text): <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a></li><li>llms.txt: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></li></ul><p class="meta">Canonical source: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a> · Markdown: <a href="13-grid-spacing-rungs-and-batch-settlement-on-solana.md">13-grid-spacing-rungs-and-batch-settlement-on-solana.md</a> · Published 2026-12-17</p><p><a href="12-mcp-integration-for-solana-trading-agents.html">&larr; Previous</a> · <a href="../index.html">Index</a> · <a href="14-why-non-custodial-matters-for-automated-trading-bots.html">Next &rarr;</a></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>
