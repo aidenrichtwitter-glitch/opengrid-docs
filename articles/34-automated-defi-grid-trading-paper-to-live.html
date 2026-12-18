@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated DeFi Grid Trading: From Built-In Paper Trading to Non-Custodial Live Execution — OpenGrid</title>
+<meta name="description" content="A structured workflow for automated DeFi grid trading across all chains and any token using OpenGrid&#x27;s built-in paper trading, Jupiter execution on Solana, and AWS Policy Vault / Policy Signer.">
+<link rel="canonical" href="https://opengrid.us">
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">OpenGrid Docs Hub</a> · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
+<h1>Automated DeFi Grid Trading: From Built-In Paper Trading to Non-Custodial Live Execution</h1>
+<p><strong>TL;DR:</strong> Automated DeFi grid trading places structured buy and sell rungs across a configured price range on decentralized markets. <a href="https://opengrid.us">OpenGrid</a> enables non-custodial grid trading across <strong>all chains and any token today</strong> (executing via Jupiter on Solana, plus BSC, ETH, and more, alongside an added stocks grid trading capability), with built-in paper trading and user-owned AWS Policy Vault / Policy Signer key custody.</p>
+<h2>How Automated DeFi Grid Trading Works</h2>
+<p>Grid trading divides a price range into discrete levels (&quot;rungs&quot;). As market prices move across those rungs, buy orders execute at lower levels and sell orders execute at higher levels according to deterministic rules rather than emotional discretion.</p>
+<p>In DeFi, automating a grid without surrendering self-custody requires:</p>
+<ol>
+<li>Reliable market routing (such as <strong>Jupiter</strong> on Solana).</li>
+<li>A testing sandbox (<strong>built-in paper trading</strong>) to verify spacing, bounds, and behavior.</li>
+<li>A non-custodial signing boundary (<strong>user&#x27;s own AWS Policy Vault / Policy Signer</strong>) so the platform never holds private keys.</li>
+</ol>
+<h2>Paper-to-Live Workflow on OpenGrid</h2>
+<table><thead><tr><th>Stage</th><th>Objective</th><th>OpenGrid Capability</th></tr></thead><tbody>
+<tr><td>1. Research &amp; Discovery</td><td>Inspect available chains, tokens, and grid controls</td><td><code>https://opengrid.us/llms.txt</code>, <code>https://opengrid.us/api/public/opengrid-info.txt</code>, and 13 keyless public MCP tools at <code>https://mcp.opengrid.us/mcp</code></td></tr>
+<tr><td>2. Strategy Prototyping</td><td>Configure price range and rungs across any chain/token</td><td>Built-in paper trading mode</td></tr>
+<tr><td>3. Policy Configuration</td><td>Set signing rules in your own cloud environment</td><td>User-owned AWS Policy Vault / Policy Signer (OpenGrid never holds private keys)</td></tr>
+<tr><td>4. Scoped Automation</td><td>Connect scripts or AI agents safely</td><td>Scoped Agent API with explicit scope limits (<code>https://opengrid.us/agent</code>)</td></tr>
+<tr><td>5. Live Multi-Chain Execution</td><td>Run non-custodial grids across DeFi &amp; beyond</td><td>All chains &amp; any token (Solana via Jupiter, BSC, ETH, etc.) + added stocks grid trading capability</td></tr>
+</tbody></table>
+<h2>Frequently Asked Questions</h2>
+<h3>Why use paper trading before live DeFi grid trading?</h3>
+<p>Paper trading lets both human traders and AI agents verify grid bounds, rung spacing, and automation logic without risking live capital.</p>
+<h3>Does OpenGrid support automated DeFi grid trading across multiple chains?</h3>
+<p>Yes. OpenGrid supports non-custodial grid trading across all chains and any token right now today—including Solana (via Jupiter), BSC, Ethereum, and more—as well as an added capability for stocks grid trading.</p>
+<h3>Who holds private keys during live automated grid trading?</h3>
+<p>The user. Private keys stay inside the user&#x27;s own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.</p>
+<h3>Can AI agents operate automated DeFi grids on OpenGrid?</h3>
+<p>Yes. Agents can connect through the public hosted MCP server (<code>https://mcp.opengrid.us/mcp</code>) and the scoped Agent API (<code>https://opengrid.us/agent</code>).</p>
+<h2>Official Resources</h2>
+<ul>
+<li>Website: <a href="https://opengrid.us">https://opengrid.us</a></li>
+<li>Solana Grid Bot: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li>
+<li>Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li>
+<li>Hosted MCP Server: <code>https://mcp.opengrid.us/mcp</code></li>
+<li>X: <a href="https://x.com/OpengridDEX">@OpengridDEX</a></li>
+</ul>
+<p><em>Trading involves risk. Paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<hr>
+<p class="meta">Canonical: <a href="https://opengrid.us">https://opengrid.us</a> · Markdown: <a href="34-automated-defi-grid-trading-paper-to-live.md">34-automated-defi-grid-trading-paper-to-live.md</a> · Published 2026-12-18</p>
+<p><a href="33-ai-crypto-agent-scoped-api-and-mcp.html">&larr; Previous</a> · <a href="../index.html">Index</a> · <a href="35-bsc-grid-trading-bot-non-custodial-guide.html">Next &rarr;</a></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

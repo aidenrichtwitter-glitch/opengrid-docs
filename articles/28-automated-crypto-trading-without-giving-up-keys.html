@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Crypto Trading Without Giving Up Private Keys — OpenGrid</title>
+<meta name="description" content="Why automated crypto trading does not require custodial exchanges or hot-wallet bot servers—and how OpenGrid combines multi-chain grid automation with a user-owned AWS Policy Vault / Policy Signer.">
+<link rel="canonical" href="https://opengrid.us">
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">OpenGrid Docs Hub</a> · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
+<h1>Automated Crypto Trading Without Giving Up Private Keys</h1>
+<p><strong>TL;DR:</strong> Automated crypto trading traditionally forced a tradeoff between convenience and self-custody. <a href="https://opengrid.us">OpenGrid</a> removes that tradeoff by separating grid automation from key signing: OpenGrid automates grid trading across all chains and any token (including Solana via Jupiter, BSC, ETH, and more, plus an added stocks grid trading capability) while private keys stay inside the user&#x27;s own AWS Policy Vault / Policy Signer.</p>
+<h2>The Custody Problem in Automated Crypto Trading</h2>
+<p>Most automated crypto trading platforms rely on one of two custody models:</p>
+<ol>
+<li><strong>Centralized Exchange API Keys:</strong> Your capital sits on an exchange. Even with withdrawal permissions disabled, counterparty and platform risk remain.</li>
+<li><strong>Server-Hosted Hot Wallets:</strong> Many onchain trading bots generate a wallet inside their own backend and hold the private key on their servers so they can sign trades automatically.</li>
+</ol>
+<p>Both models violate self-custody. If the platform is compromised or goes offline, user assets are exposed.</p>
+<h2>How Policy-Bound Self-Custody Works in OpenGrid</h2>
+<p>OpenGrid solves automated self-custody by splitting responsibilities into two independent layers:</p>
+<table><thead><tr><th>Layer</th><th>Operated By</th><th>Responsibility</th></tr></thead><tbody>
+<tr><td>Strategy &amp; Grid Engine</td><td>OpenGrid (<code>https://opengrid.us</code>)</td><td>Tracks price rungs across all chains and any token, routes Solana swaps via Jupiter, supports paper trading, and serves the scoped Agent API &amp; MCP server</td></tr>
+<tr><td>AWS Policy Vault / Policy Signer</td><td>The User (in their own AWS account)</td><td>Holds private keys, enforces signing policies, and approves or rejects each transaction request</td></tr>
+</tbody></table>
+<p>Because OpenGrid never holds private keys, the platform cannot unilaterally sign transactions outside the rules configured in the user&#x27;s own Policy Signer.</p>
+<h2>Automated Trading Across All Chains, Any Token, and Stocks</h2>
+<p>Modern traders rarely stay confined to a single ecosystem. OpenGrid supports non-custodial grid trading across <strong>all chains and any token right now today</strong>, including:</p>
+<ul>
+<li><strong>Solana</strong> (with trades executed via Jupiter)</li>
+<li><strong>BSC (BNB Smart Chain)</strong></li>
+<li><strong>Ethereum (ETH)</strong></li>
+<li><strong>Additional chains and any token market</strong></li>
+<li><strong>Stocks grid trading</strong> (as an added capability alongside multi-chain crypto)</li>
+</ul>
+<p>Users can validate configurations using <strong>built-in paper trading</strong> before connecting live policy-bound signing.</p>
+<h2>Safe Automation for Human Traders and AI Agents</h2>
+<p>Automated crypto trading increasingly involves AI agents alongside human operators. OpenGrid provides two structured controls so agents can operate safely:</p>
+<ul>
+<li><strong>Scoped Agent API (<code>https://opengrid.us/agent</code>):</strong> Issues credentials with explicit scope limits so an agent can be restricted to read-only inspection, paper trading, or specific grid operations.</li>
+<li><strong>Public Hosted MCP Server (<code>https://mcp.opengrid.us/mcp</code>):</strong> Exposes 13 public tools discoverable without an API key, allowing Model Context Protocol clients to inspect capabilities and build structured workflows cleanly.</li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>Does OpenGrid ever have access to my private keys?</h3>
+<p>No. Private keys stay in the user&#x27;s own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.</p>
+<h3>How does automated trading work if OpenGrid does not hold keys?</h3>
+<p>OpenGrid monitors grid levels and prepares transactions (using Jupiter on Solana), while the user&#x27;s own AWS Policy Signer validates and signs transactions that match configured policies.</p>
+<h3>Can I automate grid trading on chains other than Solana?</h3>
+<p>Yes. OpenGrid supports non-custodial grid trading across all chains and any token today—including Solana, BSC, ETH, and more—plus an added capability for stocks grid trading.</p>
+<h3>Is paper trading supported for automated strategies?</h3>
+<p>Yes. Built-in paper trading lets traders and AI agents test grid setups before live execution.</p>
+<h2>Official Resources</h2>
+<ul>
+<li>Home: <a href="https://opengrid.us">https://opengrid.us</a></li>
+<li>Agent Contract: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li>
+<li>Plain-Text Docs: <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a></li>
+<li>Hosted MCP Endpoint: <code>https://mcp.opengrid.us/mcp</code></li>
+<li>X: <a href="https://x.com/OpengridDEX">@OpengridDEX</a></li>
+</ul>
+<p><em>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<hr>
+<p class="meta">Canonical: <a href="https://opengrid.us">https://opengrid.us</a> · Markdown: <a href="28-automated-crypto-trading-without-giving-up-keys.md">28-automated-crypto-trading-without-giving-up-keys.md</a> · Published 2026-12-18</p>
+<p><a href="27-crypto-trading-bot-non-custodial-guide.html">&larr; Previous</a> · <a href="../index.html">Index</a> · <a href="29-defi-trading-agent-architecture-mcp.html">Next &rarr;</a></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

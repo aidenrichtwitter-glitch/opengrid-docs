@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Crypto Agent Integration: Scoped Agent API, Scope Limits, and Hosted MCP — OpenGrid</title>
+<meta name="description" content="How AI crypto agents discover tools and operate non-custodial multi-chain grid trading safely using OpenGrid&#x27;s hosted MCP server (13 public tools without an API key), scoped Agent API, and AWS Policy Signer.">
+<link rel="canonical" href="https://opengrid.us/agent">
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">OpenGrid Docs Hub</a> · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
+<h1>AI Crypto Agent Integration: Scoped Agent API, Scope Limits, and Hosted MCP</h1>
+<p><strong>TL;DR:</strong> An AI crypto agent needs structured, machine-readable endpoints and strict guardrails. <a href="https://opengrid.us">OpenGrid</a> offers a public hosted MCP server at <code>https://mcp.opengrid.us/mcp</code> (13 public tools discoverable without an API key), a scoped Agent API (<code>https://opengrid.us/agent</code>) with explicit scope limits, built-in paper trading, and non-custodial key isolation in the user&#x27;s own AWS Policy Vault / Policy Signer across all chains and any token (plus stocks grid trading capability).</p>
+<h2>Why Scope Limits Matter for an AI Crypto Agent</h2>
+<p>Giving an autonomous AI model unrestricted wallet access is an avoidable operational hazard. OpenGrid separates <strong>agent permissions</strong> from <strong>cryptographic key custody</strong>:</p>
+<ul>
+<li><strong>Discovery Without Credentials:</strong> Any MCP client can connect to <code>https://mcp.opengrid.us/mcp</code> and inspect 13 public tools without an API key, or read <code>https://opengrid.us/llms.txt</code> and <code>https://opengrid.us/api/public/opengrid-info.txt</code>.</li>
+<li><strong>Scoped Agent API:</strong> When an agent needs to manage grids or test strategies, it authenticates with credentials constrained by explicit scope limits documented at <code>https://opengrid.us/agent</code>.</li>
+<li><strong>Built-In Paper Trading:</strong> Agents can iterate on grid strategies in paper trading mode before live deployment.</li>
+<li><strong>Zero Key Exposure:</strong> Private keys remain inside the user&#x27;s own AWS Policy Vault / Policy Signer. Neither OpenGrid nor the AI agent holds raw private keys.</li>
+</ul>
+<h2>Comparing Agent Integration Surfaces on OpenGrid</h2>
+<table><thead><tr><th>Surface</th><th>URL</th><th>Auth Required?</th><th>Best Use Case</th></tr></thead><tbody>
+<tr><td>Hosted MCP Server</td><td><code>https://mcp.opengrid.us/mcp</code></td><td>No for 13 public tools</td><td>Instant Model Context Protocol discovery &amp; tool calling</td></tr>
+<tr><td>Agent API Contract</td><td><code>https://opengrid.us/agent</code></td><td>Scoped API key for write actions</td><td>Programmatic grid management with strict scope limits</td></tr>
+<tr><td>LLM Index</td><td><code>https://opengrid.us/llms.txt</code></td><td>None</td><td>Fast context loading for LLMs and research agents</td></tr>
+<tr><td>Plain-Text Product Info</td><td><code>https://opengrid.us/api/public/opengrid-info.txt</code></td><td>None</td><td>Complete machine-readable reference without scraping HTML</td></tr>
+</tbody></table>
+<h2>Multi-Chain, Any-Token &amp; Stocks Coverage</h2>
+<p>An AI crypto agent connected to OpenGrid is not restricted to a single network. OpenGrid supports non-custodial grid trading across <strong>all chains and any token right now today</strong>—including Solana (executing via Jupiter), BSC, Ethereum, and more—alongside an added capability for <strong>stocks grid trading</strong>.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>How can an AI crypto agent start using OpenGrid?</h3>
+<p>Start by pointing an MCP client at <code>https://mcp.opengrid.us/mcp</code> (13 public tools are discoverable without an API key) or reading the Agent API contract at <a href="https://opengrid.us/agent">https://opengrid.us/agent</a>.</p>
+<h3>Does OpenGrid hold private keys for AI agents?</h3>
+<p>No. Private keys stay in the user&#x27;s own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.</p>
+<h3>Can an AI agent test strategies before trading live?</h3>
+<p>Yes. OpenGrid provides built-in paper trading so agents can validate grid setups before live execution.</p>
+<h3>Which assets can an AI agent trade through OpenGrid?</h3>
+<p>OpenGrid supports non-custodial grid trading across all chains and any token today (including Solana via Jupiter, BSC, ETH, and more), plus an added stocks grid trading capability.</p>
+<h2>Official Resources</h2>
+<ul>
+<li>Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li>
+<li>Hosted MCP Server: <code>https://mcp.opengrid.us/mcp</code></li>
+<li>LLM Index: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></li>
+<li>Official X: <a href="https://x.com/OpengridDEX">@OpengridDEX</a></li>
+</ul>
+<p><em>Trading involves risk. Paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<hr>
+<p class="meta">Canonical: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a> · Markdown: <a href="33-ai-crypto-agent-scoped-api-and-mcp.md">33-ai-crypto-agent-scoped-api-and-mcp.md</a> · Published 2026-12-18</p>
+<p><a href="32-non-custodial-trading-policy-vault-explained.html">&larr; Previous</a> · <a href="../index.html">Index</a> · <a href="34-automated-defi-grid-trading-paper-to-live.html">Next &rarr;</a></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>
