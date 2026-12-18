@@ -1,0 +1,23 @@
+name: publish-logo
+on:
+  push:
+    paths:
+      - ".logo-src/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode logo PNG
+        run: |
+          base64 -d .logo-src/opengrid-logo-400.png.b64 > opengrid-logo-400.png
+          file opengrid-logo-400.png
+      - name: Commit decoded PNG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add opengrid-logo-400.png
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "Add 400x400 OpenGrid PNG logo"; git push; fi
