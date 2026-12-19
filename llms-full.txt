@@ -160,3 +160,49 @@
 
 ## Risk Disclosure
 Trading involves risk, and grid results can be losing or flat. Paper trading lets users test strategies first. Nothing in this file is financial advice.
+
+
+## Interactive Tool: Grid Rung & Spacing Calculator
+- URL: https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html
+- Capabilities: Live arithmetic and geometric rung spacing (USD & %), per-rung allocation, full rung price ladder table across Solana, Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and Stocks, plus copyable JSON grid spec and OpenGrid MCP paper-trading prompt snippet.
+
+## Wave 2 Guide Summaries (Articles 47–54)
+### Ethereum Grid Trading Bot: Non-Custodial Any-Token ETH Grid Automation with OpenGrid
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/47-ethereum-grid-trading-bot-non-custodial.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/47-ethereum-grid-trading-bot-non-custodial.md
+- Summary: Complete guide to running a non-custodial Ethereum grid trading bot for ETH and any ERC-20 token on OpenGrid, with AWS Policy Vault / Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+
+### BNB Chain (BSC) Grid Trading Bot: Non-Custodial Any-Token Grid Automation with OpenGrid
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.md
+- Summary: Complete guide to running a non-custodial BNB Chain (BSC) grid trading bot for BNB and any BEP-20 token on OpenGrid, with AWS Policy Vault / Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+
+### Bitcoin Grid Trading Bot: Non-Custodial BTC Grid Automation with OpenGrid
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/49-bitcoin-grid-trading-bot-non-custodial.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/49-bitcoin-grid-trading-bot-non-custodial.md
+- Summary: Complete guide to running a non-custodial Bitcoin grid trading bot for BTC markets on OpenGrid, with AWS Policy Vault / Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+
+### OpenGrid vs Pionex: Non-Custodial Grid Trading vs Custodial Exchange Grid Bots
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/50-opengrid-vs-pionex-custodial-grid-bots.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/50-opengrid-vs-pionex-custodial-grid-bots.md
+- Summary: Factual architectural comparison of OpenGrid vs Pionex and other custodial exchange grid bots: key custody, AWS Policy Signer, any-token multi-chain coverage, built-in paper trading, and AI agent MCP controls.
+
+### OpenGrid vs 3Commas & Bitsgap: Non-Custodial Policy Signer vs Exchange API-Key Grid Bots
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.md
+- Summary: Factual architectural comparison of OpenGrid vs 3Commas and Bitsgap: why an AWS Policy Vault / Policy Signer non-custodial grid bot differs from exchange API-key cloud bots across custody, any-token coverage, paper trading, and MCP agent controls.
+
+### Crypto Grid Trading Bot Comparison Matrix (2026): Non-Custodial, Multi-Chain & AI Agent Guide
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/52-crypto-grid-trading-comparison-matrix-2026.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/52-crypto-grid-trading-comparison-matrix-2026.md
+- Summary: Objective 2026 comparison matrix of crypto grid trading bot architectures: non-custodial AWS Policy Signer (OpenGrid) vs custodial CEX grid bots vs API-key cloud bots across custody, multi-chain coverage, paper trading, and MCP agent controls.
+
+### Stocks Grid Trading Bot Automation Guide: Automated Equity Grids Alongside Multi-Chain Crypto on OpenGrid
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/53-stocks-grid-trading-bot-automation-guide.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/53-stocks-grid-trading-bot-automation-guide.md
+- Summary: Factual guide to automated stocks grid trading as an added capability on OpenGrid alongside non-custodial multi-chain crypto grid trading, with built-in paper trading, rung geometry planning, scoped Agent API, and hosted MCP server.
+
+### Any-Token DEX Grid Trading Agent Guide: Automated DeFi Grid Trading with OpenGrid & MCP
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/54-any-token-dex-grid-trading-agent-guide.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/54-any-token-dex-grid-trading-agent-guide.md
+- Summary: Developer and trader guide to building an any-token DEX grid trading agent on OpenGrid: automated DeFi grid trading across all chains, AWS Policy Vault / Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
