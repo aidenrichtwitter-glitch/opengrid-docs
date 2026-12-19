@@ -49,6 +49,24 @@
 }
 ```
 
+## Multi-Chain Grid Trading Bot Hub
+- Hub page linking every chain guide, stocks, MCP / AI agent guides, comparisons, and the calculator: https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html
+- Solana grid trading bot: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html
+- Ethereum grid trading bot: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/47-ethereum-grid-trading-bot-non-custodial.html
+- BNB Chain (BSC) grid trading bot: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html
+- Base chain grid trading bot: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/40-base-grid-trading-bot-non-custodial.html
+- Arbitrum grid trading bot: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/41-arbitrum-grid-trading-bot-non-custodial.html
+- Polygon DEX grid trading bot: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/42-polygon-dex-grid-trading-bot.html
+- Sui grid trading bot: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/39-sui-grid-trading-bot-non-custodial.html
+- Avalanche DEX grid trading bot: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/43-avalanche-dex-grid-trading-bot.html
+- Bitcoin grid trading bot: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/49-bitcoin-grid-trading-bot-non-custodial.html
+- TON DEX grid trading bot: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/44-ton-dex-grid-trading-bot.html
+- Optimism DEX grid trading bot: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/45-optimism-dex-grid-trading-bot.html
+- Stocks grid trading bot: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/53-stocks-grid-trading-bot-automation-guide.html
+- Multi-chain AI agent grid trading & hosted MCP server: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/46-multi-chain-ai-agent-grid-trading-mcp.html
+- Crypto grid trading bot comparison matrix (2026): https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/52-crypto-grid-trading-comparison-matrix-2026.html
+- Grid rung & spacing calculator: https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html
+
 ## Chain Coverage Matrix (All Chains & Any Token Today)
 - **Solana:** Non-custodial grid trading executing via Jupiter (https://opengrid.us/solana-grid-bot)
 - **Sui:** Non-custodial any-token grid trading (https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/39-sui-grid-trading-bot-non-custodial.html)
