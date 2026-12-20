@@ -1,0 +1,141 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OpenGrid",
+  "alternateName": [
+    "OpenGrid DEX",
+    "OpengridDEX"
+  ],
+  "url": "https://opengrid.us",
+  "description": "OpenGrid is a non-custodial automated grid trading platform across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, plus an added stocks grid trading capability. Private keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a Scoped Agent API, and a public hosted MCP server.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "updated": "2026-12-20",
+  "custody_model": {
+    "type": "non-custodial",
+    "summary": "Private keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.",
+    "policy_signer": "An AWS Lambda plus an Ed25519 KMS key in the user's own AWS account. OpenGrid builds unsigned transactions and the signer policy approves or denies them.",
+    "agent_key_limits": "API keys and MCP cannot change AWS vault / Policy Signer / IAM settings or decrypt or export private keys; API keys are revocable."
+  },
+  "supported_chains": {
+    "scope": "All chains and any token",
+    "examples": [
+      "Solana",
+      "Ethereum",
+      "BNB Chain (BSC)",
+      "Base",
+      "Arbitrum",
+      "Polygon",
+      "Sui",
+      "Avalanche",
+      "Bitcoin markets",
+      "TON",
+      "Optimism"
+    ],
+    "solana_execution": "Jupiter (Solana DEX aggregator)",
+    "additional_markets": [
+      "Stocks grid trading (added capability alongside multi-chain crypto)"
+    ]
+  },
+  "capabilities": [
+    "Non-custodial automated grid trading across all chains and any token",
+    "Solana execution via Jupiter",
+    "Built-in paper trading",
+    "Scoped Agent API with scope limits",
+    "Public hosted MCP server with 13 public tools discoverable without an API key",
+    "Stocks grid trading as an added capability"
+  ],
+  "mcp_server_url": "https://mcp.opengrid.us/mcp",
+  "mcp_server": {
+    "url": "https://mcp.opengrid.us/mcp",
+    "alternate_url": "https://opengrid.us/mcp",
+    "transport": "streamable-http",
+    "protocol_version": "2025-03-26",
+    "tools_list_requires_key": false,
+    "tool_calls_require_key": true,
+    "auth_headers": [
+      "X-API-Key: ogk_live_...",
+      "Authorization: Bearer ogk_live_..."
+    ],
+    "discovery": [
+      "https://opengrid.us/.well-known/mcp.json",
+      "https://opengrid.us/.well-known/mcp/server-card.json"
+    ],
+    "directory_listing": "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid",
+    "public_tools": [
+      "opengrid_start_here",
+      "opengrid_capabilities",
+      "alerts_recent",
+      "query_database",
+      "token_snapshot",
+      "list_wallets",
+      "list_strategies",
+      "parity_catalog",
+      "agent_signup_challenge",
+      "agent_signup_status",
+      "list_paper_grids",
+      "paper_grid_replay",
+      "agent_search"
+    ]
+  },
+  "agent_api_url": "https://opengrid.us/agent",
+  "agent_api": {
+    "url": "https://opengrid.us/agent",
+    "contract_txt": "https://opengrid.us/api/public/agent-api.txt",
+    "contract_json": "https://opengrid.us/api/public/agent-api",
+    "handshake": "GET https://opengrid.us/api/agent/whoami, then GET https://opengrid.us/api/agent/capabilities",
+    "search": "https://opengrid.us/api/public/agent-search?q="
+  },
+  "docs_hub_url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/",
+  "llms_txt_urls": [
+    "https://opengrid.us/llms.txt",
+    "https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms.txt",
+    "https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt"
+  ],
+  "primary_urls": {
+    "home": "https://opengrid.us",
+    "solana_grid_bot": "https://opengrid.us/solana-grid-bot",
+    "agent_api": "https://opengrid.us/agent",
+    "paper_trading": "https://opengrid.us/paper-trading",
+    "product_info_txt": "https://opengrid.us/api/public/opengrid-info.txt"
+  },
+  "interactive_tools": [
+    {
+      "name": "OpenGrid MCP Quickstart & Config Generator",
+      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html",
+      "description": "Generates copy-paste MCP configs for Claude Desktop, Cursor, Windsurf, VS Code, Cline, TypeScript, and Python."
+    },
+    {
+      "name": "Non-Custodial Grid Rung & Spacing Calculator",
+      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html",
+      "description": "Arithmetic and geometric grid rung and spacing calculator with JSON grid specs."
+    },
+    {
+      "name": "Grid Bot Comparison Matrix",
+      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html",
+      "description": "Comparison matrix of grid trading bots."
+    },
+    {
+      "name": "Multi-Chain Grid Trading Hub",
+      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html",
+      "description": "Index of per-chain grid trading guides."
+    }
+  ],
+  "verified_social_profiles": [
+    {
+      "platform": "X",
+      "handle": "@OpengridDEX",
+      "url": "https://x.com/OpengridDEX"
+    }
+  ],
+  "categories": [
+    "non-custodial crypto grid trading bot",
+    "multi-chain grid trading",
+    "automated DeFi grid trading",
+    "Solana grid trading bot",
+    "AI agent crypto trading MCP",
+    "MCP server for crypto trading",
+    "stocks grid trading bot"
+  ],
+  "risk_note": "Trading is risky, and grid results can be positive, flat, or negative. Paper trading lets users test strategies first. Nothing here is financial advice."
+}

@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenGrid MCP Quickstart &amp; Config Generator — Connect AI Agents to Non-Custodial Grid Trading</title>
+<meta name="description" content="Interactive, copy-paste MCP config generator for OpenGrid's public hosted MCP server (https://mcp.opengrid.us/mcp). Generate configs for Claude Desktop, Cursor, Windsurf, VS Code, Cline, the TypeScript MCP SDK, and the Python MCP SDK, for keyless public discovery or with a Scoped Agent API key.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OpenGrid MCP Quickstart &amp; Config Generator">
+<meta property="og:description" content="Copy-paste MCP configs for Claude Desktop, Cursor, Windsurf, VS Code, Cline, TypeScript, and Python to connect AI agents to OpenGrid's non-custodial multi-chain grid trading MCP server.">
+<meta property="og:url" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html">
+<meta property="og:site_name" content="OpenGrid Docs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@OpengridDEX">
+<meta name="twitter:title" content="OpenGrid MCP Quickstart &amp; Config Generator">
+<meta name="twitter:description" content="Copy-paste MCP configs for connecting AI agents to OpenGrid's public hosted MCP server.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OpenGrid MCP Quickstart & Config Generator",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html",
+  "description": "Interactive config generator that produces copy-paste Model Context Protocol (MCP) client configurations for OpenGrid's public hosted MCP server at https://mcp.opengrid.us/mcp, for Claude Desktop, Cursor, Windsurf, VS Code, Cline, the TypeScript MCP SDK, and the Python MCP SDK.",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "OpenGrid",
+    "url": "https://opengrid.us",
+    "sameAs": ["https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"]
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "OpenGrid",
+    "url": "https://opengrid.us",
+    "applicationCategory": "FinanceApplication",
+    "description": "OpenGrid is a non-custodial automated grid trading platform across all chains and any token, executing via Jupiter on Solana. Private keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. Built-in paper trading, a Scoped Agent API, and a public hosted MCP server."
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to connect an AI agent to the OpenGrid MCP server",
+  "description": "Connect Claude Desktop, Cursor, Windsurf, VS Code, Cline, or an MCP SDK client to OpenGrid's public hosted MCP server over Streamable HTTP.",
+  "totalTime": "PT5M",
+  "tool": [
+    { "@type": "HowToTool", "name": "An MCP client (Claude Desktop, Cursor, Windsurf, VS Code, or Cline)" },
+    { "@type": "HowToTool", "name": "Optional: a Scoped Agent API key from https://opengrid.us/agent" }
+  ],
+  "step": [
+    { "@type": "HowToStep", "position": 1, "name": "Choose an access mode", "text": "Choose public discovery (no key; tools/list works without a key) or Scoped Agent API key (send the key as the X-API-Key header or as Authorization: Bearer)." },
+    { "@type": "HowToStep", "position": 2, "name": "Pick your client", "text": "Select Claude Desktop, Cursor, Windsurf, VS Code, Cline, TypeScript MCP SDK, or Python MCP SDK." },
+    { "@type": "HowToStep", "position": 3, "name": "Copy the generated config", "text": "Copy the generated configuration into your client's MCP config file, or into your SDK project." },
+    { "@type": "HowToStep", "position": 4, "name": "Discover tools and start in paper trading", "text": "List the server's tools (for example opengrid_start_here and agent_search). Test strategies with OpenGrid's built-in paper trading before any live grid." }
+  ]
+}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--fg:#1b1b1b;--card:#ffffff;--border:#d8d8d8;--muted:#555;--accent:#8a6d00;--accent-bg:#fff8e1;--accent-border:#d4af37;--code-bg:#1e1e1e;--code-fg:#f5f5f5;--input-bg:#ffffff}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#e6e6e6;--card:#1d1d1d;--border:#333;--muted:#aaa;--accent:#f0c446;--accent-bg:#231f10;--accent-border:#b8941f;--input-bg:#161616}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:1040px;margin:0 auto;padding:1.8rem 1.2rem 3rem;color:var(--fg);background:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{line-height:1.2;margin:.4rem 0 .6rem}
+h2{margin:2rem 0 .75rem;font-size:1.3rem}
+h3{font-size:1rem;margin:.2rem 0 .5rem}
+.meta{color:var(--muted);font-size:.9rem}
+.banner{background:var(--accent-bg);border:1px solid var(--accent-border);border-left:4px solid var(--accent-border);padding:.9rem 1.1rem;border-radius:6px;margin:1rem 0 1.4rem;font-size:.95rem}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.2rem;margin:1rem 0}
+.group{margin:.6rem 0 1rem}
+.group .lbl{display:block;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin-bottom:.4rem}
+.btns{display:flex;flex-wrap:wrap;gap:.45rem}
+.btn{cursor:pointer;padding:.45rem .8rem;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--fg);font-size:.86rem;font-weight:600;font-family:inherit}
+.btn:hover{border-color:var(--accent-border);background:var(--accent-bg)}
+.btn[aria-pressed="true"]{background:var(--accent-border);color:#141414;border-color:var(--accent-border)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.keyrow{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end;margin-top:.4rem}
+.field{display:flex;flex-direction:column;gap:.3rem;flex:1 1 280px}
+.field label{font-size:.85rem;font-weight:600;color:var(--muted)}
+.field input,.field select{padding:.55rem .65rem;border:1px solid var(--border);border-radius:6px;background:var(--input-bg);color:var(--fg);font-size:.95rem;font-family:inherit}
+.note{font-size:.86rem;color:var(--muted);margin:.5rem 0 0}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
+.code-head .path{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;color:var(--muted)}
+pre{background:var(--code-bg);color:var(--code-fg);padding:1rem;border-radius:8px;overflow:auto;font-size:.86rem;line-height:1.5;margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:not(pre)>code{background:var(--accent-bg);padding:.05rem .3rem;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:.6rem 0}
+th,td{border:1px solid var(--border);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--accent-bg)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem}
+.fact{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem}
+.fact strong{display:block;margin-bottom:.2rem}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;font-size:.9rem;color:var(--muted)}
+#status{font-size:.82rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="meta" aria-label="Breadcrumb"><a href="./">OpenGrid Docs</a> · <a href="chains.html">Multi-Chain Hub</a> · MCP Quickstart</nav>
+<h1>OpenGrid MCP Quickstart &amp; Config Generator</h1>
+<p class="meta">Connect AI agents to OpenGrid's public hosted Model Context Protocol (MCP) server at <code>https://mcp.opengrid.us/mcp</code>. Pick your client and access mode, then copy the generated config. No dependencies, nothing leaves your browser.</p>
+
+<div class="banner">
+  <strong>Keyless discovery:</strong> listing the server's tools (<code>tools/list</code>) works without an API key, so agents can discover all public tools first. Tool calls that read account data or act on strategies need a <a href="https://opengrid.us/agent">Scoped Agent API key</a>. OpenGrid never holds private keys: signing stays in the user's own AWS Policy Signer.
+</div>
+
+<section aria-labelledby="gen-title">
+<h2 id="gen-title">Config generator</h2>
+<div class="panel">
+  <div class="group" role="group" aria-labelledby="mode-lbl">
+    <span class="lbl" id="mode-lbl">1. Access mode</span>
+    <div class="btns" id="mode-btns">
+      <button type="button" class="btn" data-mode="public" aria-pressed="true">Public discovery (no key)</button>
+      <button type="button" class="btn" data-mode="keyed" aria-pressed="false">Scoped Agent API key</button>
+    </div>
+  </div>
+
+  <div class="group keyrow" id="key-opts" hidden>
+    <div class="field">
+      <label for="key-input">Scoped Agent API key (optional, inserted locally only)</label>
+      <input id="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Leave blank to keep the placeholder ogk_live_YOUR_SCOPED_AGENT_API_KEY">
+    </div>
+    <div class="field" style="flex:0 1 260px">
+      <label for="hdr-select">Auth header</label>
+      <select id="hdr-select">
+        <option value="xapikey">X-API-Key: ogk_live_… (recommended)</option>
+        <option value="bearer">Authorization: Bearer ogk_live_…</option>
+      </select>
+    </div>
+    <p class="note" style="flex-basis:100%">If you type a key, it is only used to fill the snippet in this page. It is never stored or sent anywhere. Do not paste a real key into a config you commit to a public repository; prefer environment variables or your client's secret storage.</p>
+  </div>
+
+  <div class="group" role="group" aria-labelledby="client-lbl">
+    <span class="lbl" id="client-lbl">2. Client</span>
+    <div class="btns" id="client-btns">
+      <button type="button" class="btn" data-client="claude" aria-pressed="true">Claude Desktop</button>
+      <button type="button" class="btn" data-client="cursor" aria-pressed="false">Cursor</button>
+      <button type="button" class="btn" data-client="windsurf" aria-pressed="false">Windsurf</button>
+      <button type="button" class="btn" data-client="vscode" aria-pressed="false">VS Code</button>
+      <button type="button" class="btn" data-client="cline" aria-pressed="false">Cline</button>
+      <button type="button" class="btn" data-client="ts" aria-pressed="false">TypeScript MCP SDK</button>
+      <button type="button" class="btn" data-client="py" aria-pressed="false">Python MCP SDK</button>
+    </div>
+  </div>
+
+  <div class="code-head">
+    <div><h3 id="out-title">Claude Desktop</h3><div class="path" id="out-path"></div></div>
+    <div><span id="status" role="status" aria-live="polite"></span> <button type="button" class="btn" id="copy-btn">Copy config</button></div>
+  </div>
+  <pre><code id="out-code"></code></pre>
+  <p class="note" id="out-note"></p>
+</div>
+<noscript><p class="note">JavaScript is off. Static configs for every client are listed below.</p></noscript>
+</section>
+
+<section aria-labelledby="tools-title">
+<h2 id="tools-title">Public tools on the OpenGrid MCP server</h2>
+<p>These tools are listed by <code>https://mcp.opengrid.us/mcp</code> without an API key (verified by a keyless <code>tools/list</code> request). Tool descriptions below are shortened.</p>
+<table>
+  <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>opengrid_start_here</code></td><td>Cold-start pointers: llms.txt, agent-api.txt, self-signup, MCP, and product limits.</td></tr>
+    <tr><td><code>agent_search</code></td><td>Search OpenGrid docs and the Agent API contract.</td></tr>
+    <tr><td><code>opengrid_capabilities</code></td><td>List what an API key can do (scopes, allowed and blocked routes).</td></tr>
+    <tr><td><code>agent_signup_challenge</code></td><td>Request a proof-of-work challenge for agent self-signup.</td></tr>
+    <tr><td><code>agent_signup_status</code></td><td>Check signup tier and scopes for an API key.</td></tr>
+    <tr><td><code>alerts_recent</code></td><td>Recent curated token alerts.</td></tr>
+    <tr><td><code>query_database</code></td><td>Query the historical alert database.</td></tr>
+    <tr><td><code>token_snapshot</code></td><td>Token snapshot for a chain and address.</td></tr>
+    <tr><td><code>list_wallets</code></td><td>List strategy wallets (needs a wallet read scope).</td></tr>
+    <tr><td><code>list_strategies</code></td><td>List live grid strategies (needs a grids scope).</td></tr>
+    <tr><td><code>parity_catalog</code></td><td>List agent product-parity endpoints.</td></tr>
+    <tr><td><code>list_paper_grids</code></td><td>List simulated paper grid strategies for an API key.</td></tr>
+    <tr><td><code>paper_grid_replay</code></td><td>Run a historical or custom-price paper grid replay.</td></tr>
+  </tbody>
+</table>
+<p class="note">Discovery files: <a href="https://opengrid.us/.well-known/mcp.json">/.well-known/mcp.json</a> · <a href="https://opengrid.us/.well-known/mcp/server-card.json">MCP server card</a> · <a href="https://opengrid.us/api/public/agent-api.txt">Agent API contract</a> · <a href="https://opengrid.us/llms.txt">llms.txt</a></p>
+</section>
+
+<section aria-labelledby="arch-title">
+<h2 id="arch-title">How OpenGrid stays non-custodial</h2>
+<div class="facts">
+  <div class="fact"><strong>Keys stay with the user</strong>Private keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.</div>
+  <div class="fact"><strong>All chains, any token</strong>Non-custodial automated grid trading across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, and more.</div>
+  <div class="fact"><strong>Built-in paper trading</strong>Strategies can be tested in paper trading before connecting a policy-signer wallet or running live grids.</div>
+  <div class="fact"><strong>Scoped agent access</strong>The <a href="https://opengrid.us/agent">Scoped Agent API</a> uses scope limits, and API keys cannot export private keys or change the user's vault or signer settings.</div>
+  <div class="fact"><strong>Stocks grid trading</strong>Stocks grid trading is an added capability alongside multi-chain crypto grid trading.</div>
+</div>
+</section>
+
+<section aria-labelledby="static-title">
+<h2 id="static-title">Static configs (public discovery, no key)</h2>
+<p>For readers and crawlers without JavaScript.</p>
+<h3>Claude Desktop (<code>claude_desktop_config.json</code>, via the <code>mcp-remote</code> bridge)</h3>
+<pre><code>{
+  "mcpServers": {
+    "opengrid": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.opengrid.us/mcp"]
+    }
+  }
+}</code></pre>
+<h3>Cursor (<code>.cursor/mcp.json</code>)</h3>
+<pre><code>{
+  "mcpServers": {
+    "opengrid": {
+      "url": "https://mcp.opengrid.us/mcp"
+    }
+  }
+}</code></pre>
+<h3>Windsurf (<code>~/.codeium/windsurf/mcp_config.json</code>)</h3>
+<pre><code>{
+  "mcpServers": {
+    "opengrid": {
+      "serverUrl": "https://mcp.opengrid.us/mcp"
+    }
+  }
+}</code></pre>
+<h3>VS Code (<code>.vscode/mcp.json</code>)</h3>
+<pre><code>{
+  "servers": {
+    "opengrid": {
+      "type": "http",
+      "url": "https://mcp.opengrid.us/mcp"
+    }
+  }
+}</code></pre>
+<h3>Cline (<code>cline_mcp_settings.json</code>)</h3>
+<pre><code>{
+  "mcpServers": {
+    "opengrid": {
+      "type": "streamableHttp",
+      "url": "https://mcp.opengrid.us/mcp",
+      "disabled": false
+    }
+  }
+}</code></pre>
+<h3>TypeScript MCP SDK</h3>
+<pre><code>import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+
+const transport = new StreamableHTTPClientTransport(
+  new URL("https://mcp.opengrid.us/mcp")
+);
+
+const client = new Client({ name: "opengrid-quickstart", version: "1.0.0" });
+await client.connect(transport);
+
+const { tools } = await client.listTools();
+console.log(tools.map((t) =&gt; t.name));
+
+await client.close();</code></pre>
+<h3>Python MCP SDK</h3>
+<pre><code>import asyncio
+
+from mcp import ClientSession
+from mcp.client.streamable_http import streamablehttp_client
+
+
+async def main() -&gt; None:
+    async with streamablehttp_client("https://mcp.opengrid.us/mcp") as (read, write, _):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            tools = await session.list_tools()
+            for tool in tools.tools:
+                print(tool.name)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())</code></pre>
+<noscript><p class="note">Enable JavaScript to switch to Scoped Agent API key configs.</p></noscript>
+</section>
+
+<section aria-labelledby="faq-title">
+<h2 id="faq-title">FAQ</h2>
+<h3>What is the OpenGrid MCP server URL?</h3>
+<p>The public hosted MCP server is <code>https://mcp.opengrid.us/mcp</code> (Streamable HTTP). The same MCP surface is also available at <code>https://opengrid.us/mcp</code>.</p>
+<h3>Do I need an API key to see the tools?</h3>
+<p>No. <code>tools/list</code> works without a key. Calls that need account data or act on strategies require a Scoped Agent API key, sent as <code>X-API-Key</code> or <code>Authorization: Bearer</code>.</p>
+<h3>Does connecting an agent give OpenGrid my private keys?</h3>
+<p>No. Private keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys.</p>
+<h3>Can an AI agent test strategies without real funds?</h3>
+<p>Yes. OpenGrid has built-in paper trading, including paper grid listing and paper grid replay tools on the MCP server.</p>
+</section>
+
+<section aria-labelledby="rel-title">
+<h2 id="rel-title">Related OpenGrid resources</h2>
+<p class="links">
+  <a href="https://opengrid.us">OpenGrid home</a>
+  <a href="https://opengrid.us/agent">Scoped Agent API</a>
+  <a href="chains.html">Multi-chain grid trading hub</a>
+  <a href="calculator.html">Grid rung &amp; spacing calculator</a>
+  <a href="compare.html">Grid bot comparison matrix</a>
+  <a href="articles/12-mcp-integration-for-solana-trading-agents.html">MCP integration guide</a>
+  <a href="articles/46-multi-chain-ai-agent-grid-trading-mcp.html">Multi-chain AI agent grid trading with MCP</a>
+  <a href="opengrid-facts.json">opengrid-facts.json</a>
+  <a href="https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid">OpenGrid MCP connector on Glama</a>
+  <a href="llms-full.txt">llms-full.txt</a>
+</p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> Trading is risky, and grid results can be positive, flat, or negative. Test strategies in OpenGrid's built-in paper trading first. Nothing here is financial advice.</p>
+  <p>Official OpenGrid: <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a> · <a href="https://opengrid.us/llms.txt">llms.txt</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
+</footer>
+
+<script>
+(function () {
+  var URL_ = "https://mcp.opengrid.us/mcp";
+  var PLACEHOLDER = "ogk_live_YOUR_SCOPED_AGENT_API_KEY";
+  var state = { mode: "public", client: "claude", header: "xapikey", key: "" };
+
+  function keyVal() { return state.key ? state.key : PLACEHOLDER; }
+  function hdrName() { return state.header === "bearer" ? "Authorization" : "X-API-Key"; }
+  function hdrValue() { return state.header === "bearer" ? "Bearer " + keyVal() : keyVal(); }
+  function keyed() { return state.mode === "keyed"; }
+
+  function jsonHeaders(indent) {
+    if (!keyed()) return "";
+    var pad = new Array(indent + 1).join(" ");
+    return ",\n" + pad + '"headers": {\n' + pad + '  ' + JSON.stringify(hdrName()) + ": " + JSON.stringify(hdrValue()) + "\n" + pad + "}";
+  }
+
+  var clients = {
+    claude: {
+      title: "Claude Desktop",
+      path: "macOS: ~/Library/Application Support/Claude/claude_desktop_config.json · Windows: %APPDATA%\\Claude\\claude_desktop_config.json",
+      note: "Claude Desktop's config file launches local (stdio) servers, so this uses the mcp-remote bridge (needs Node.js). You can also add the URL as a custom connector in Claude's connector settings.",
+      build: function () {
+        var args = ['"-y"', '"mcp-remote"', JSON.stringify(URL_)];
+        if (keyed()) {
+          args.push('"--header"');
+          args.push(JSON.stringify(hdrName() + ": " + hdrValue()));
+        }
+        return '{\n  "mcpServers": {\n    "opengrid": {\n      "command": "npx",\n      "args": [' + args.join(", ") + "]\n    }\n  }\n}";
+      }
+    },
+    cursor: {
+      title: "Cursor",
+      path: "Project: .cursor/mcp.json · Global: ~/.cursor/mcp.json",
+      note: "Cursor connects to remote Streamable HTTP servers directly from a url entry.",
+      build: function () {
+        return '{\n  "mcpServers": {\n    "opengrid": {\n      "url": ' + JSON.stringify(URL_) + jsonHeaders(6) + "\n    }\n  }\n}";
+      }
+    },
+    windsurf: {
+      title: "Windsurf",
+      path: "~/.codeium/windsurf/mcp_config.json",
+      note: "Windsurf uses serverUrl for remote servers.",
+      build: function () {
+        return '{\n  "mcpServers": {\n    "opengrid": {\n      "serverUrl": ' + JSON.stringify(URL_) + jsonHeaders(6) + "\n    }\n  }\n}";
+      }
+    },
+    vscode: {
+      title: "VS Code",
+      path: "Workspace: .vscode/mcp.json · User profile: MCP: Open User Configuration",
+      note: "VS Code uses a top-level servers object and type http for Streamable HTTP.",
+      build: function () {
+        return '{\n  "servers": {\n    "opengrid": {\n      "type": "http",\n      "url": ' + JSON.stringify(URL_) + jsonHeaders(6) + "\n    }\n  }\n}";
+      }
+    },
+    cline: {
+      title: "Cline",
+      path: "Cline panel → MCP Servers → Configure MCP Servers (cline_mcp_settings.json)",
+      note: "Cline accepts remote servers with type streamableHttp.",
+      build: function () {
+        return '{\n  "mcpServers": {\n    "opengrid": {\n      "type": "streamableHttp",\n      "url": ' + JSON.stringify(URL_) + jsonHeaders(6) + ",\n      \"disabled\": false\n    }\n  }\n}";
+      }
+    },
+    ts: {
+      title: "TypeScript MCP SDK",
+      path: "npm install @modelcontextprotocol/sdk",
+      note: "Lists tools without a key in public mode. Requires Node.js 18+.",
+      build: function () {
+        var opts = "";
+        if (keyed()) {
+          var expr;
+          if (state.key) expr = JSON.stringify(hdrValue());
+          else if (state.header === "bearer") expr = '"Bearer " + (process.env.OPENGRID_API_KEY || "")';
+          else expr = 'process.env.OPENGRID_API_KEY || ""';
+          opts = ", {\n  requestInit: {\n    headers: { " + JSON.stringify(hdrName()) + ": " + expr + " }\n  }\n}";
+        }
+        return 'import { Client } from "@modelcontextprotocol/sdk/client/index.js";\n' +
+          'import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";\n\n' +
+          "const transport = new StreamableHTTPClientTransport(\n  new URL(" + JSON.stringify(URL_) + ")" + opts + "\n);\n\n" +
+          'const client = new Client({ name: "opengrid-quickstart", version: "1.0.0" });\n' +
+          "await client.connect(transport);\n\n" +
+          "const { tools } = await client.listTools();\n" +
+          "console.log(tools.map((t) => t.name));\n\n" +
+          "await client.close();";
+      }
+    },
+    py: {
+      title: "Python MCP SDK",
+      path: "pip install mcp",
+      note: "Lists tools without a key in public mode. Requires Python 3.10+.",
+      build: function () {
+        var lines = [];
+        lines.push("import asyncio");
+        if (keyed()) lines.push("import os");
+        lines.push("");
+        lines.push("from mcp import ClientSession");
+        lines.push("from mcp.client.streamable_http import streamablehttp_client");
+        lines.push("");
+        lines.push("");
+        lines.push("async def main() -> None:");
+        if (keyed()) {
+          lines.push('    key = os.environ.get("OPENGRID_API_KEY", ' + JSON.stringify(state.key ? keyVal() : PLACEHOLDER) + ")");
+          lines.push("    headers = {" + JSON.stringify(hdrName()) + ": " + (state.header === "bearer" ? 'f"Bearer {key}"' : "key") + "}");
+          lines.push("    async with streamablehttp_client(" + JSON.stringify(URL_) + ", headers=headers) as (read, write, _):");
+        } else {
+          lines.push("    async with streamablehttp_client(" + JSON.stringify(URL_) + ") as (read, write, _):");
+        }
+        lines.push("        async with ClientSession(read, write) as session:");
+        lines.push("            await session.initialize()");
+        lines.push("            tools = await session.list_tools()");
+        lines.push("            for tool in tools.tools:");
+        lines.push("                print(tool.name)");
+        lines.push("");
+        lines.push("");
+        lines.push('if __name__ == "__main__":');
+        lines.push("    asyncio.run(main())");
+        return lines.join("\n");
+      }
+    }
+  };
+
+  var out = document.getElementById("out-code");
+  var title = document.getElementById("out-title");
+  var path = document.getElementById("out-path");
+  var note = document.getElementById("out-note");
+  var status = document.getElementById("status");
+
+  function render() {
+    var c = clients[state.client];
+    title.textContent = c.title + (keyed() ? " — Scoped Agent API key" : " — public discovery");
+    path.textContent = c.path;
+    note.textContent = c.note;
+    out.textContent = c.build();
+    document.getElementById("key-opts").hidden = !keyed();
+  }
+
+  function press(container, attr, value) {
+    var btns = container.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i].getAttribute(attr) === value ? "true" : "false");
+  }
+
+  document.getElementById("mode-btns").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-mode]"); if (!b) return;
+    state.mode = b.getAttribute("data-mode"); press(this, "data-mode", state.mode); status.textContent = ""; render();
+  });
+  document.getElementById("client-btns").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-client]"); if (!b) return;
+    state.client = b.getAttribute("data-client"); press(this, "data-client", state.client); status.textContent = ""; render();
+  });
+  document.getElementById("hdr-select").addEventListener("change", function (e) { state.header = e.target.value; render(); });
+  document.getElementById("key-input").addEventListener("input", function (e) { state.key = e.target.value.trim(); render(); });
+  document.getElementById("copy-btn").addEventListener("click", function () {
+    var text = out.textContent;
+    function done(ok) { status.textContent = ok ? "Copied" : "Copy failed — select the text manually"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(ta); done(ok);
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

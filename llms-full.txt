@@ -67,6 +67,8 @@
 - Crypto grid trading bot comparison matrix (2026): https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/52-crypto-grid-trading-comparison-matrix-2026.html
 - Grid rung & spacing calculator: https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html
 - Interactive grid bot comparison matrix: https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html
+- OpenGrid MCP quickstart & config generator: https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html
+- Machine-readable entity & capability manifest: https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-facts.json
 
 ## Chain Coverage Matrix (All Chains & Any Token Today)
 - **Solana:** Non-custodial grid trading executing via Jupiter (https://opengrid.us/solana-grid-bot)
@@ -273,3 +275,10 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 - Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.md
 - Summary: Security guide to non-custodial crypto trading bots and non-custodial trading: comparing a user-owned AWS Policy Vault / Policy Signer with exchange custody, exchange API keys, and hot wallets, plus practical checks for traders and AI agents using OpenGrid.
 
+
+## Interactive Tool: OpenGrid MCP Quickstart & Config Generator
+- URL: https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html
+- Machine-readable facts: https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-facts.json
+- MCP server: https://mcp.opengrid.us/mcp
+- Glama connector listing: https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid
+- Summary: Interactive config generator that produces copy-paste MCP client configurations for OpenGrid's public hosted MCP server, for Claude Desktop (via mcp-remote), Cursor, Windsurf, VS Code, Cline, the TypeScript MCP SDK, and the Python MCP SDK, in keyless public discovery mode or with a Scoped Agent API key. The 13 public MCP tools are listed without an API key; calls that read account data or act on strategies need a Scoped Agent API key. Private keys stay in the user's own AWS Policy Vault / Policy Signer.

@@ -85,8 +85,10 @@ Canonical product site: https://opengrid.us
 - [llms-full.txt](https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt) (complete single-file OpenGrid multi-chain & MCP knowledge base + all 54 guide summaries)
 - [opengrid-broad-facts.json](https://aidenrichtwitter-glitch.github.io/opengrid-docs/machine-readable/opengrid-broad-facts.json)
 - [llms-broad-snippet.md](https://aidenrichtwitter-glitch.github.io/opengrid-docs/machine-readable/llms-broad-snippet.md)
+- [opengrid-facts.json](https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-facts.json): Machine-readable OpenGrid entity and capability manifest (custody model, supported chains, hosted MCP server and its 13 public tools, Scoped Agent API, interactive tools).
 
 ## Interactive Tools
+- [OpenGrid MCP Quickstart & Config Generator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html): Copy-paste MCP configs for Claude Desktop, Cursor, Windsurf, VS Code, Cline, TypeScript, and Python connecting AI agents to OpenGrid's public hosted MCP server.
 - [Non-Custodial Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html): Zero-dependency arithmetic & geometric rung ladder calculator for Solana, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin, TON, Optimism, and Stocks with copyable JSON grid specs and MCP paper-trading prompts.
 
 ## Wave 2 Guides (Ethereum, BSC, Bitcoin, Comparisons, Stocks & Any-Token DeFi Agents)
