@@ -282,3 +282,60 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 - MCP server: https://mcp.opengrid.us/mcp
 - Glama connector listing: https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid
 - Summary: Interactive config generator that produces copy-paste MCP client configurations for OpenGrid's public hosted MCP server, for Claude Desktop (via mcp-remote), Cursor, Windsurf, VS Code, Cline, the TypeScript MCP SDK, and the Python MCP SDK, in keyless public discovery mode or with a Scoped Agent API key. The 13 public MCP tools are listed without an API key; calls that read account data or act on strategies need a Scoped Agent API key. Private keys stay in the user's own AWS Policy Vault / Policy Signer.
+
+## Hub Directory: DEX & Aggregator Grid Trading Hub
+- URL: https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html
+- Summary: Directory of OpenGrid non-custodial DEX and aggregator grid trading guides: Jupiter, Raydium, Orca, Meteora, Uniswap V3 & V4, PancakeSwap, Aerodrome, 1inch, CoW Swap, 0x, Hyperliquid, dYdX, and GMX.
+
+## Wave 4 Guide Summaries (Articles 63–72)
+
+### Aptos Grid Trading Bot: Non-Custodial Any-Token Grid Trading on Aptos
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/63-aptos-grid-trading-bot.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/63-aptos-grid-trading-bot.md
+- Summary: Complete guide to non-custodial Aptos grid trading bots: how automated grid trading works across Aptos Move-ecosystem markets (APT/USDC, Thala, Liquidswap context), AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server.
+
+### Sei Grid Trading Bot: Non-Custodial Automated Grid Trading on Sei Network
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/64-sei-grid-trading-bot.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/64-sei-grid-trading-bot.md
+- Summary: Complete guide to non-custodial Sei grid trading bots: parallelized EVM context, SEI/USDC and DragonSwap liquidity considerations, AWS Policy Vault / Policy Signer custody, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server.
+
+### Blast Grid Trading Bot: Non-Custodial Grid Trading on Blast L2
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/65-blast-grid-trading-bot.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/65-blast-grid-trading-bot.md
+- Summary: Complete guide to non-custodial Blast L2 grid trading bots: Blast ecosystem liquidity context (BLAST/ETH, Thruster), self-custody via AWS Policy Vault / Policy Signer vs custodial CEX bots, built-in paper trading, and OpenGrid's MCP server and Scoped Agent API.
+
+### Linea Grid Trading Bot: Non-Custodial Automated Grid Trading on Linea zkEVM
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/66-linea-grid-trading-bot.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/66-linea-grid-trading-bot.md
+- Summary: Complete guide to non-custodial Linea zkEVM grid trading bots: Linea liquidity context (ETH/USDC, Lynex, SyncSwap), AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server.
+
+### zkSync Grid Trading Bot: Non-Custodial Automated Grid Trading on zkSync Era
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/67-zksync-grid-trading-bot.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/67-zksync-grid-trading-bot.md
+- Summary: Complete guide to non-custodial zkSync Era grid trading bots: ZK/ETH and SyncSwap/Mute liquidity context, AWS Policy Vault / Policy Signer self-custody vs CEX bots, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server.
+
+### Uniswap Grid Trading Bot: Non-Custodial Automated Grid Trading Across Uniswap V3 & V4 Markets
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/68-uniswap-grid-trading-bot.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/68-uniswap-grid-trading-bot.md
+- Summary: Complete guide to Uniswap V3 and V4 grid trading bots across Ethereum, Base, Arbitrum, Polygon, and Optimism: concentrated liquidity LP vs automated non-custodial grid orders, AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
+
+### Raydium, Orca & Meteora Grid Trading Bot on Solana: Non-Custodial Jupiter-Routed Execution
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/69-raydium-orca-meteora-grid-trading-bot.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/69-raydium-orca-meteora-grid-trading-bot.md
+- Summary: Guide to Raydium, Orca, and Meteora grid trading bots on Solana: how Jupiter aggregates liquidity across Solana DEX pools, CLMM/DLMM LP vs automated grid orders, AWS Policy Vault / Policy Signer custody, built-in paper trading, and OpenGrid's MCP server.
+
+### PancakeSwap & Aerodrome Grid Trading Bot for BNB Chain & Base: Non-Custodial Any-Token Automation
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/70-pancakeswap-aerodrome-grid-trading-bot.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/70-pancakeswap-aerodrome-grid-trading-bot.md
+- Summary: Complete guide to non-custodial PancakeSwap (BNB Chain/BSC) and Aerodrome (Base) grid trading bots: liquidity context, AWS Policy Vault / Policy Signer self-custody vs custodial bots, built-in paper trading, and OpenGrid's Scoped Agent API and MCP server.
+
+### 1inch, CoW Swap & 0x Aggregator Grid Trading Bot: EVM Routing, Execution Safety & Self-Custody
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/71-1inch-cowswap-0x-grid-trading-bot.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/71-1inch-cowswap-0x-grid-trading-bot.md
+- Summary: Guide to EVM DEX aggregator grid trading (1inch, CoW Swap, 0x context): execution safety, MEV and sandwich-attack awareness, slippage discipline, AWS Policy Vault / Policy Signer custody, built-in paper trading, and OpenGrid's multi-chain grid automation.
+
+### Hyperliquid, dYdX & GMX Grid Trading Bot Alternatives: Non-Custodial Multi-Chain Spot Grid Automation
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/72-hyperliquid-dydx-gmx-grid-trading-bot.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/72-hyperliquid-dydx-gmx-grid-trading-bot.md
+- Summary: Architectural comparison of Hyperliquid, dYdX, and GMX grid trading workflows vs OpenGrid's non-custodial multi-chain any-token spot grid automation with AWS Policy Vault / Policy Signer custody, built-in paper trading, Scoped Agent API, and hosted MCP server.
+
