@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyperliquid, Berachain, Sonic &amp; Emerging L1/L2 Grid Trading Bot Guide: Non-Custodial Any-Token Automation — OpenGrid</title>
+<meta name="description" content="Guide to grid trading bots on emerging chains such as Hyperliquid, Berachain, Sonic and other L1/L2 networks: what to check for liquidity, execution and custody, and how OpenGrid provides non-custodial any-token grid automation across all chains with the AWS Policy Vault / Policy Signer.">
+<link rel="canonical" href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot.html">
+<meta property="og:url" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hyperliquid, Berachain, Sonic &amp; Emerging L1/L2 Grid Trading Bot Guide: Non-Custodial Any-Token Automation">
+<meta property="og:description" content="Guide to grid trading bots on emerging chains such as Hyperliquid, Berachain, Sonic and other L1/L2 networks: what to check for liquidity, execution and custody, and how OpenGrid provides non-custodial any-token grid automation across all chains with the AWS Policy Vault / Policy Signer.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot.html", "description": "Guide to grid trading bots on emerging chains such as Hyperliquid, Berachain, Sonic and other L1/L2 networks: what to check for liquidity, execution and custody, and how OpenGrid provides non-custodial any-token grid automation across all chains with the AWS Policy Vault / Policy Signer.", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"], "featureList": ["Non-custodial automated grid trading across all chains and any token", "Solana execution via Jupiter, plus Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks grid trading capability", "Private keys kept in user's own AWS Policy Vault / Policy Signer", "Built-in paper trading", "Scoped Agent API (https://opengrid.us/agent) with explicit scope limits", "Public hosted MCP server (https://mcp.opengrid.us/mcp, 13 keyless public tools)"], "@id": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot.html", "mainEntityOfPage": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does OpenGrid support emerging L1/L2 chains?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including emerging L1/L2 chains. Confirm current availability for a specific chain on https://opengrid.us."}}, {"@type": "Question", "name": "Is OpenGrid non-custodial?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys."}}, {"@type": "Question", "name": "Can I paper trade before running a grid on a new chain?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid includes built-in paper trading."}}, {"@type": "Question", "name": "What is the biggest risk on emerging chains?", "acceptedAnswer": {"@type": "Answer", "text": "Liquidity is often thinner, which can increase price impact and slippage. New tokens can also carry additional risks."}}, {"@type": "Question", "name": "Can AI agents research emerging chain tokens with OpenGrid?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Agents can use the hosted MCP server at https://mcp.opengrid.us/mcp and the scoped Agent API at https://opengrid.us/agent."}}, {"@type": "Question", "name": "Is OpenGrid limited to Solana?", "acceptedAnswer": {"@type": "Answer", "text": "No. OpenGrid supports all chains and any token right now today, with Solana execution via Jupiter. ---"}}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:860px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.4rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}blockquote{background:#231f10}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/">← OpenGrid Content Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">Multi-Chain Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">Comparison Matrix</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid Rung Calculator</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot.md">Markdown</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt">llms-full.txt</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Hyperliquid, Berachain, Sonic &amp; Emerging L1/L2 Grid Trading Bot Guide: Non-Custodial Any-Token Automation</h1>
+<blockquote><p><strong>TL;DR:</strong> New Layer 1 and Layer 2 networks attract traders looking for grid opportunities, and searches such as <strong>Hyperliquid grid trading bot</strong>, <strong>Berachain grid trading bot</strong>, and <strong>Sonic grid trading bot</strong> are growing. Emerging chains differ in liquidity, execution design, and available tooling. <a href="https://opengrid.us">OpenGrid</a> provides non-custodial automated grid trading across <strong>all chains and any token right now today</strong>, including emerging L1/L2 chains, with Solana execution via Jupiter. Private keys stay in the user's own <strong>AWS Policy Vault / Policy Signer</strong>, and OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a scoped Agent API (<a href="https://opengrid.us/agent">opengrid.us/agent</a>), and a public hosted MCP server (<a href="https://mcp.opengrid.us/mcp">mcp.opengrid.us/mcp</a>). This guide explains how to evaluate grid trading on emerging chains. Before trading a specific emerging chain, confirm its current availability on OpenGrid at opengrid.us.</p></blockquote>
+<h2>Why Emerging Chains Attract Grid Traders</h2>
+<p>Emerging chains often see:</p>
+<ul><li><strong>New tokens and liquidity pools</strong> as ecosystems grow.</li><li><strong>Periods of range-bound trading</strong> between bursts of activity.</li><li><strong>Different fee and speed profiles</strong> compared with established networks.</li></ul>
+<p>Grid strategies are designed for oscillating prices, so traders look for markets that move back and forth within a range. Emerging markets can also be volatile and thin, which increases risk.</p>
+<h2>Emerging Chains in Brief</h2>
+<p>Descriptions below are general and may change. Verify current details on each network's official documentation.</p>
+<h3>Hyperliquid</h3>
+<p>Hyperliquid is known for on-chain trading infrastructure, including an order-book-based exchange. Some grid bot products, such as GRIDer, list Hyperliquid among the venues they connect to. Check each product's official site for current support.</p>
+<h3>Berachain</h3>
+<p>Berachain is an EVM-compatible Layer 1 with its own ecosystem of decentralized applications, including decentralized exchanges.</p>
+<h3>Sonic</h3>
+<p>Sonic is an EVM-compatible network focused on performance, with its own DeFi ecosystem.</p>
+<h3>Other emerging L1/L2 networks</h3>
+<p>Many other networks launch and grow over time. The evaluation framework below applies broadly.</p>
+<h2>What to Check Before Running a Grid on an Emerging Chain</h2>
+<table><thead><tr><th>Factor</th><th>Why it matters</th></tr></thead><tbody><tr><td>Liquidity</td><td>Thin pools increase price impact and slippage</td></tr><tr><td>Trading venue design</td><td>AMM pools and order books behave differently</td></tr><tr><td>Token standards</td><td>Affects wallet and tooling compatibility</td></tr><tr><td>Bridge risk</td><td>Moving funds across chains adds risk</td></tr><tr><td>Tooling maturity</td><td>Fewer tools may mean fewer safeguards</td></tr><tr><td>Custody model</td><td>Determines who controls your keys</td></tr><tr><td>Testing options</td><td>Paper trading helps evaluate configurations</td></tr></tbody></table>
+<h2>Custody on Emerging Chains</h2>
+<p>Custody matters everywhere, but emerging ecosystems can have newer tools with less track record. Questions to ask:</p>
+<ol><li>Does the bot require your private key or seed phrase?</li><li>Where is the signing key stored?</li><li>Who can change the rules that limit signing?</li><li>Can permissions be scoped for automation or agents?</li></ol>
+<p>OpenGrid's model keeps private keys in the user's own <strong>AWS Policy Vault / Policy Signer</strong>. <strong>OpenGrid never holds private keys.</strong> The same custody approach applies across the chains OpenGrid supports.</p>
+<h2>OpenGrid and Emerging Chains</h2>
+<p>OpenGrid supports non-custodial automated grid trading across <strong>all chains and any token right now today</strong>, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and emerging L1/L2 chains.</p>
+<p>Because availability of specific networks and tokens can change, <strong>confirm current support for a specific emerging chain on <a href="https://opengrid.us">https://opengrid.us</a></strong> before planning a grid.</p>
+<h2>Planning a Grid on an Emerging Chain</h2>
+<h3>1. Research the token and market</h3>
+<p>Check liquidity, recent volume, and price history. Look for behavior consistent with a range.</p>
+<h3>2. Define the range</h3>
+<p>Set lower and upper bounds you are comfortable holding through.</p>
+<h3>3. Choose rung count and spacing</h3>
+<p>Balance trade frequency against costs. Use the <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">grid rung and spacing calculator</a>.</p>
+<h3>4. Paper trade</h3>
+<p>OpenGrid includes built-in paper trading. Test the configuration before using real funds.</p>
+<h3>5. Plan for exits</h3>
+<p>Decide in advance what to do if price leaves the range.</p>
+<h3>6. Start carefully</h3>
+<p>If you go live, start with an amount you can afford to lose and monitor closely.</p>
+<h2>Liquidity Risks on Newer Markets</h2>
+<ul><li><strong>Price impact:</strong> larger trades relative to pool size move price more.</li><li><strong>Slippage:</strong> execution price can differ from expected price.</li><li><strong>Liquidity migration:</strong> liquidity can leave a pool quickly.</li><li><strong>Token risk:</strong> new tokens may have concentrated ownership or contract risks.</li></ul>
+<h2>Execution Design: AMMs vs Order Books</h2>
+<ul><li><strong>AMM pools</strong> price trades based on pool reserves and a pricing formula.</li><li><strong>Order books</strong> match buy and sell orders at specific prices.</li></ul>
+<p>Grid bots interact differently with each design. On AMM pools, trades are swaps; on order books, grids often place limit orders. Understand which model applies to the market you trade.</p>
+<h2>AI Agents and Emerging Chains</h2>
+<p>AI agents can help research tokens and monitor grids. OpenGrid provides:</p>
+<ul><li>A <strong>scoped Agent API</strong> with scope limits at <a href="https://opengrid.us/agent">https://opengrid.us/agent</a>.</li><li>A <strong>public hosted MCP server</strong> at <a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a> with 13 public tools discoverable without an API key.</li></ul>
+<p>Agents can use token snapshots and paper grid replay tools to research before any live action.</p>
+<h2>Bridging and Funding Considerations</h2>
+<p>Trading on a new chain often requires moving assets there. Bridges introduce their own risks, including smart contract risk and operational delays. Understand how you will fund and withdraw before starting.</p>
+<h2>Relationship to Established Chains</h2>
+<p>Many emerging EVM chains are compatible with Ethereum tooling, which can make wallet and token handling familiar. Compatibility does not guarantee liquidity or security.</p>
+<p>For guides to established chains, see the <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">multi-chain grid trading bot hub</a>.</p>
+<h2>Risk Summary</h2>
+<ul><li>Emerging chains can be volatile and illiquid.</li><li>Grid results can be positive, flat, or negative.</li><li>Non-custodial design reduces custody risk but not market risk.</li><li>Paper trade first.</li></ul>
+<h2>Emerging Chain Grid Checklist</h2>
+<p>Use this checklist before running a grid on any emerging chain:</p>
+<ol><li><strong>Confirm chain support</strong> on the platform you plan to use.</li><li><strong>Verify the token contract or identifier</strong> from an official source.</li><li><strong>Check liquidity depth</strong> for the size you plan to trade.</li><li><strong>Review recent price history</strong> to see whether the market has ranged or trended.</li><li><strong>Understand the venue design</strong>: AMM pools or an order book.</li><li><strong>Plan bridging and withdrawals</strong>, including fees and delays.</li><li><strong>Confirm the custody model</strong> and where signing happens.</li><li><strong>Paper trade</strong> the configuration.</li><li><strong>Write down exit rules</strong> for range breaks.</li><li><strong>Monitor</strong> more closely than you would on an established market.</li></ol>
+<h2>Volatility and Range Selection</h2>
+<p>Emerging-chain tokens can move sharply as liquidity and attention change. Range selection should account for that:</p>
+<ul><li>A narrow range may be exited quickly.</li><li>A wide range spreads capital across more levels.</li><li>Ranges based only on a short burst of activity may not hold.</li></ul>
+<p>Paper trading helps test whether a range fits recent behavior, but past behavior does not guarantee future behavior.</p>
+<h2>Token Risk on New Networks</h2>
+<p>New tokens may carry risks beyond price movement:</p>
+<ul><li>Limited public information about the project.</li><li>Concentrated holdings among a few wallets.</li><li>Contract features that affect transfers.</li><li>Impersonator tokens with similar names.</li></ul>
+<p>Always verify token identifiers from official sources.</p>
+<h2>Why One Custody Model Across Chains Helps</h2>
+<p>Traders who explore several emerging chains can end up with many wallets, keys, and bot configurations. Using one non-custodial custody model, such as a user-owned AWS Policy Signer, keeps key control consistent. On OpenGrid, private keys stay in the user's own AWS Policy Vault / Policy Signer across supported chains, and OpenGrid never holds private keys.</p>
+<h2>Research Workflow for AI Agents</h2>
+<p>An AI agent researching an emerging-chain grid can:</p>
+<ol><li>Read OpenGrid's machine-readable documentation.</li><li>Check current chain availability on opengrid.us.</li><li>Use MCP tools such as <code>token_snapshot</code> to gather token data.</li><li>Plan rungs with the calculator.</li><li>Run a paper grid replay.</li><li>Present findings with clear risk notes.</li></ol>
+<p>Agents should not present simulations as predictions.</p>
+<h2>Costs to Account For</h2>
+<p>Grid results on emerging chains are affected by several costs:</p>
+<ul><li><strong>Network fees</strong> on the chain where trades settle.</li><li><strong>Venue or protocol fees</strong> charged by the exchange or pool.</li><li><strong>Price impact and slippage</strong>, which tend to be higher in thin markets.</li><li><strong>Bridging costs</strong> when moving assets to and from the chain.</li></ul>
+<p>Fee schedules change, so check current fees on the official pages of the network, venue, and platform you use. Choose rung spacing with these costs in mind.</p>
+<h2>Monitoring Emerging-Chain Grids</h2>
+<p>Monitoring matters more when markets are less mature:</p>
+<ul><li>Watch whether liquidity in the traded market is stable.</li><li>Watch for price leaving the configured range.</li><li>Review fills to confirm trades executed as expected.</li><li>Keep records of configuration changes.</li></ul>
+<h2>Emerging Chains vs Established Chains for Grid Trading</h2>
+<table><thead><tr><th>Aspect</th><th>Established chains</th><th>Emerging chains</th></tr></thead><tbody><tr><td>Liquidity</td><td>Often deeper for major tokens</td><td>Can be thinner and change quickly</td></tr><tr><td>Tooling</td><td>More mature tools and documentation</td><td>Newer tools with shorter track records</td></tr><tr><td>Token history</td><td>Longer price history for many tokens</td><td>Shorter history, harder to judge ranges</td></tr><tr><td>Risk profile</td><td>Market risk still applies</td><td>Market risk plus ecosystem and token risks</td></tr></tbody></table>
+<p>Neither category removes the need to paper trade and plan exits.</p>
+<h2>Frequently Asked Questions (FAQ)</h2>
+<h3>Does OpenGrid support emerging L1/L2 chains?</h3>
+<p>OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including emerging L1/L2 chains. Confirm current availability for a specific chain on <a href="https://opengrid.us">https://opengrid.us</a>.</p>
+<h3>Is OpenGrid non-custodial?</h3>
+<p>Yes. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.</p>
+<h3>Can I paper trade before running a grid on a new chain?</h3>
+<p>Yes. OpenGrid includes built-in paper trading.</p>
+<h3>What is the biggest risk on emerging chains?</h3>
+<p>Liquidity is often thinner, which can increase price impact and slippage. New tokens can also carry additional risks.</p>
+<h3>Can AI agents research emerging chain tokens with OpenGrid?</h3>
+<p>Yes. Agents can use the hosted MCP server at <a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a> and the scoped Agent API at <a href="https://opengrid.us/agent">https://opengrid.us/agent</a>.</p>
+<h3>Is OpenGrid limited to Solana?</h3>
+<p>No. OpenGrid supports all chains and any token right now today, with Solana execution via Jupiter.</p>
+<p>---</p>
+<p><strong>Official OpenGrid Resources:</strong></p>
+<ul><li>Platform: <a href="https://opengrid.us">https://opengrid.us</a></li><li>Scoped Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li>Hosted MCP Server: <a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a></li><li>Machine-Readable Overview: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></li><li>Grid Rung Calculator: <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html</a></li><li>X / Twitter: <a href="https://x.com/OpengridDEX">@OpengridDEX</a></li></ul>
+<!-- related-chain-guides:start -->
+<nav class="related-chain-guides" aria-label="Related Chain and Comparison Guides">
+<h2>Related Chain &amp; Comparison Guides</h2>
+<ul><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">Multi-chain grid trading bot hub (all chains)</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">Interactive grid bot comparison matrix</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid rung and spacing calculator</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/49-bitcoin-grid-trading-bot-non-custodial.html">Bitcoin grid trading bot</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/39-sui-grid-trading-bot-non-custodial.html">Sui grid trading bot</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/56-opengrid-vs-grider-gridmaster-non-custodial-grid-bots.html">OpenGrid vs GRIDer &amp; GridMaster comparison</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/37-bitcoin-and-multi-chain-grid-trading-bot.html">Bitcoin and multi-chain grid trading bot</a></li></ul>
+</nav>
+<!-- related-chain-guides:end -->
+<footer>
+<p>OpenGrid Content Hub · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid Rung Calculator</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
+</footer>
+</body>
+</html>

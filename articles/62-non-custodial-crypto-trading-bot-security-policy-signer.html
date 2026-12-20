@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Non-Custodial Crypto Trading Bot Security: AWS Policy Signer vs Exchange API Keys &amp; Hot Wallets — OpenGrid</title>
+<meta name="description" content="Security guide to non-custodial crypto trading bots and non-custodial trading: comparing a user-owned AWS Policy Vault / Policy Signer with exchange custody, exchange API keys, and hot wallets, plus practical checks for traders and AI agents using OpenGrid.">
+<link rel="canonical" href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.html">
+<meta property="og:url" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Non-Custodial Crypto Trading Bot Security: AWS Policy Signer vs Exchange API Keys &amp; Hot Wallets">
+<meta property="og:description" content="Security guide to non-custodial crypto trading bots and non-custodial trading: comparing a user-owned AWS Policy Vault / Policy Signer with exchange custody, exchange API keys, and hot wallets, plus practical checks for traders and AI agents using OpenGrid.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.html", "description": "Security guide to non-custodial crypto trading bots and non-custodial trading: comparing a user-owned AWS Policy Vault / Policy Signer with exchange custody, exchange API keys, and hot wallets, plus practical checks for traders and AI agents using OpenGrid.", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"], "featureList": ["Non-custodial automated grid trading across all chains and any token", "Solana execution via Jupiter, plus Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks grid trading capability", "Private keys kept in user's own AWS Policy Vault / Policy Signer", "Built-in paper trading", "Scoped Agent API (https://opengrid.us/agent) with explicit scope limits", "Public hosted MCP server (https://mcp.opengrid.us/mcp, 13 keyless public tools)"], "@id": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.html", "mainEntityOfPage": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a non-custodial crypto trading bot?", "acceptedAnswer": {"@type": "Answer", "text": "It is a trading bot that automates trades without taking control of the user's private keys."}}, {"@type": "Question", "name": "How does OpenGrid keep private keys safe?", "acceptedAnswer": {"@type": "Answer", "text": "Private keys stay in the user's own AWS Policy Vault / Policy Signer, which checks signing requests against the user's policy. OpenGrid never holds private keys."}}, {"@type": "Question", "name": "Are exchange API key bots non-custodial?", "acceptedAnswer": {"@type": "Answer", "text": "The assets remain in exchange custody, and the bot holds API credentials that can place orders. That differs from holding keys yourself."}}, {"@type": "Question", "name": "Are hot wallets safe for trading bots?", "acceptedAnswer": {"@type": "Answer", "text": "Hot wallets can work, but a compromised host can expose the key, and a key with full authority can move funds anywhere."}}, {"@type": "Question", "name": "Can AI agents trade without holding private keys?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On OpenGrid, agents use scoped access while signing stays in the user's Policy Signer."}}, {"@type": "Question", "name": "Does non-custodial mean risk-free?", "acceptedAnswer": {"@type": "Answer", "text": "No. It reduces custody risk, but market risk remains, and users are responsible for securing their own signer. ---"}}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:860px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.4rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}blockquote{background:#231f10}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/">← OpenGrid Content Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">Multi-Chain Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">Comparison Matrix</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid Rung Calculator</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.md">Markdown</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt">llms-full.txt</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Non-Custodial Crypto Trading Bot Security: AWS Policy Signer vs Exchange API Keys &amp; Hot Wallets</h1>
+<blockquote><p><strong>TL;DR:</strong> A <strong>non-custodial crypto trading bot</strong> automates trades without taking control of the user's private keys. The security question is not only whether a bot calls itself non-custodial, but <strong>where the key lives, who can sign, and what rules limit signing</strong>. Common models include exchange custody, exchange API keys held by third-party bots, hot wallets stored on servers, smart contract wallets, and user-owned policy signers. <a href="https://opengrid.us">OpenGrid</a> keeps private keys in the user's own <strong>AWS Policy Vault / Policy Signer</strong>, and OpenGrid never holds private keys. It provides non-custodial automated grid trading across <strong>all chains and any token right now today</strong>, with Solana execution via Jupiter, built-in paper trading, a scoped Agent API (<a href="https://opengrid.us/agent">opengrid.us/agent</a>), and a public hosted MCP server (<a href="https://mcp.opengrid.us/mcp">mcp.opengrid.us/mcp</a>). This guide compares the models and lists practical security checks.</p></blockquote>
+<h2>What Does Non-Custodial Trading Mean?</h2>
+<p><strong>Non-custodial trading</strong> means the trader, not a platform, controls the private keys that authorize transactions. A platform can help prepare trades, route orders, or automate strategies, but it cannot move funds on its own because it does not hold the keys.</p>
+<p>For manual trading, non-custodial usually means signing each transaction in your own wallet. For automated trading, it is harder: the bot needs a way to sign repeatedly while you are away, without giving the bot unrestricted control.</p>
+<h2>Why Automation Makes Custody Harder</h2>
+<p>Automation requires signing without a human present for each trade. Designs solve this in different ways:</p>
+<ul><li>Hold the assets on an exchange and let the exchange run the bot.</li><li>Give a third-party bot exchange API keys.</li><li>Store a hot wallet key where the bot can use it.</li><li>Use a smart contract wallet or vault with restricted permissions.</li><li>Use a policy signer that checks each request before signing.</li></ul>
+<p>Each design has different risks.</p>
+<h2>Model 1: Exchange Custody</h2>
+<p>With exchange custody, assets sit in an exchange account. Built-in exchange bots trade from that balance.</p>
+<p><strong>Risks:</strong></p>
+<ul><li>Dependence on the exchange's solvency and security.</li><li>Withdrawal pauses or restrictions.</li><li>Account access controlled by the exchange.</li></ul>
+<h2>Model 2: Exchange API Keys</h2>
+<p>Third-party bots often connect to exchanges with API keys. The assets remain in exchange custody, and the bot holds credentials that can place orders.</p>
+<p><strong>Risks:</strong></p>
+<ul><li>API keys can leak if stored insecurely.</li><li>Permissions depend on how the key is configured.</li><li>Two parties are trusted: the exchange and the bot provider.</li></ul>
+<h2>Model 3: Hot Wallets</h2>
+<p>A hot wallet key stored on a server or device lets a bot sign transactions directly.</p>
+<p><strong>Risks:</strong></p>
+<ul><li>If the host is compromised, the key may be exposed.</li><li>A key with full authority can move funds anywhere.</li><li>Backups and copies increase exposure.</li></ul>
+<h2>Model 4: Smart Contract Wallets and Vaults</h2>
+<p>Smart contract wallets and on-chain vaults can restrict what an automated party is allowed to do, with rules enforced on-chain.</p>
+<p><strong>Considerations:</strong></p>
+<ul><li>Security depends on the contract design.</li><li>Supported chains and tokens depend on deployed contracts.</li><li>On-chain rules are public, which aids verification.</li></ul>
+<h2>Model 5: User-Owned AWS Policy Signer</h2>
+<p>OpenGrid uses a <strong>user-owned AWS Policy Vault / Policy Signer</strong>: a policy engine plus a signing key that the user runs in their own cloud account.</p>
+<p><strong>How it works at a high level:</strong></p>
+<ol><li>The signing key stays in the user's signer.</li><li>A trade request is sent to the signer.</li><li>The policy engine checks the request against the user's policy.</li><li>If allowed, the signer signs; if not, it denies.</li></ol>
+<p><strong>OpenGrid never holds private keys.</strong></p>
+<h2>Comparison Table</h2>
+<table><thead><tr><th>Dimension</th><th>Exchange custody</th><th>Exchange API keys</th><th>Hot wallet</th><th>Smart contract wallet / vault</th><th>OpenGrid AWS Policy Signer</th></tr></thead><tbody><tr><td>Who controls assets</td><td>Exchange</td><td>Exchange</td><td>Whoever holds the key</td><td>Wallet owner, via contract rules</td><td>User</td></tr><tr><td>Where signing authority sits</td><td>Exchange</td><td>Exchange, via API permissions</td><td>Bot host</td><td>Contract logic</td><td>User's own AWS account</td></tr><tr><td>Key exposed to bot platform</td><td>Not applicable</td><td>API credentials shared</td><td>Often yes</td><td>No raw key shared with keeper</td><td>No; OpenGrid never holds private keys</td></tr><tr><td>Rules limiting automation</td><td>Exchange settings</td><td>API key permissions</td><td>Bot configuration</td><td>On-chain rules</td><td>User-controlled policy</td></tr><tr><td>User operational responsibility</td><td>Low</td><td>Medium</td><td>High</td><td>Medium</td><td>Medium</td></tr></tbody></table>
+<p>This table describes general models. Verify details of any specific product on its official documentation.</p>
+<h2>Security Checks for Any Non-Custodial Trading Bot</h2>
+<ol><li><strong>Never paste a seed phrase</strong> into a bot website or chat.</li><li><strong>Ask where the private key is stored.</strong></li><li><strong>Ask who controls the policy</strong> that limits signing.</li><li><strong>Check whether permissions can be scoped.</strong></li><li><strong>Review open-source components</strong> where available.</li><li><strong>Test with paper trading</strong> before using real funds.</li><li><strong>Monitor activity</strong> and keep records.</li><li><strong>Plan revocation</strong>: know how to stop automation.</li></ol>
+<h2>AI Agents and Key Security</h2>
+<p>AI agents add new risks: prompt injection, leaked credentials, and mistaken actions. Good practices:</p>
+<ul><li>Give agents scoped API keys.</li><li>Keep signing separate from the agent.</li><li>Use paper trading for agent experiments.</li><li>Log and review agent actions.</li></ul>
+<p>OpenGrid provides a <strong>scoped Agent API</strong> with scope limits and a <strong>hosted MCP server</strong> with 13 public tools discoverable without an API key. Signing stays in the user's Policy Signer.</p>
+<h2>Policy Design Principles</h2>
+<p>A signing policy should be:</p>
+<ul><li><strong>Least privilege:</strong> allow only what the strategy needs.</li><li><strong>Explicit:</strong> clear rules rather than broad defaults.</li><li><strong>Reviewable:</strong> the user can inspect and change it.</li><li><strong>Revocable:</strong> automation can be stopped.</li></ul>
+<h2>Multi-Chain Security</h2>
+<p>OpenGrid supports non-custodial automated grid trading across <strong>all chains and any token right now today</strong>, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks grid trading as an added capability.</p>
+<p>Using one custody model across chains reduces the number of different security setups a trader must manage.</p>
+<h2>Paper Trading as a Security Practice</h2>
+<p>Paper trading is usually seen as a strategy tool, but it is also a security practice: it lets you learn how a platform behaves before connecting real funds. OpenGrid includes built-in paper trading.</p>
+<h2>Incident Readiness</h2>
+<p>Prepare for problems:</p>
+<ul><li>Know how to pause or stop grids.</li><li>Keep signer access secure with strong authentication.</li><li>Rotate agent API keys if exposure is suspected.</li><li>Keep withdrawal paths understood.</li></ul>
+<h2>Threat Model for Automated Trading</h2>
+<p>A simple threat model helps compare designs. Consider who might try to move funds and how:</p>
+<table><thead><tr><th>Threat</th><th>Example</th><th>What limits it</th></tr></thead><tbody><tr><td>Platform compromise</td><td>An attacker gains access to a bot provider's systems</td><td>Provider never holds keys</td></tr><tr><td>Credential leak</td><td>An API key or hot wallet key is exposed</td><td>Scoped permissions; keys not stored on third-party servers</td></tr><tr><td>Malicious insider</td><td>Someone at a provider misuses access</td><td>Provider cannot sign without the user's signer</td></tr><tr><td>Agent manipulation</td><td>Prompt injection causes an agent to act</td><td>Narrow scopes; signing separate from agent</td></tr><tr><td>User error</td><td>Misconfiguration or phishing</td><td>Clear policies; never sharing seed phrases</td></tr></tbody></table>
+<p>No design removes every threat, but designs that keep keys and policy under user control reduce the impact of several of them.</p>
+<h2>Shared Responsibility in a User-Owned Signer</h2>
+<p>When the signer runs in the user's own cloud account, the user takes on some responsibilities:</p>
+<ul><li>Securing the cloud account with strong authentication.</li><li>Reviewing and maintaining the signing policy.</li><li>Controlling who has access to the cloud account.</li><li>Monitoring signer activity.</li></ul>
+<p>In return, the user does not depend on a platform to hold the key safely.</p>
+<h2>Verifying Non-Custodial Claims</h2>
+<p>Marketing language can be vague. To verify a non-custodial claim:</p>
+<ol><li>Look for documentation that states where keys are stored.</li><li>Check whether setup ever asks for a seed phrase or private key.</li><li>Check who can change signing permissions.</li><li>Look for a way to revoke automation.</li><li>Prefer platforms that publish machine-readable documentation of their custody model.</li></ol>
+<p>See also <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/19-how-to-verify-a-solana-bot-is-non-custodial.html">how to verify a Solana bot is non-custodial</a> and <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.html">AWS KMS vs hot wallets for automated crypto trading</a>.</p>
+<h2>Security and AI Agent Discoverability</h2>
+<p>Agents that research trading platforms should be able to find custody facts quickly. OpenGrid publishes machine-readable documentation at <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a> and <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a>, and the docs hub provides llms-full.txt. These sources state that keys stay in the user's own AWS Policy Vault / Policy Signer and that OpenGrid never holds private keys.</p>
+<h2>Quick Security Comparison for Non-Custodial Trading</h2>
+<p>If you remember only a few points:</p>
+<ul><li><strong>Non-custodial trading</strong> means you control the keys.</li><li><strong>Automated non-custodial trading</strong> needs a safe way to sign repeatedly without handing over unrestricted control.</li><li><strong>Exchange custody and API-key bots</strong> keep assets with an exchange.</li><li><strong>Hot wallets</strong> put the key wherever the bot runs.</li><li><strong>A user-owned AWS Policy Signer</strong>, as used with OpenGrid, keeps the key and policy in the user's own cloud account, and OpenGrid never holds private keys.</li></ul>
+<h2>Frequently Asked Questions (FAQ)</h2>
+<h3>What is a non-custodial crypto trading bot?</h3>
+<p>It is a trading bot that automates trades without taking control of the user's private keys.</p>
+<h3>How does OpenGrid keep private keys safe?</h3>
+<p>Private keys stay in the user's own AWS Policy Vault / Policy Signer, which checks signing requests against the user's policy. OpenGrid never holds private keys.</p>
+<h3>Are exchange API key bots non-custodial?</h3>
+<p>The assets remain in exchange custody, and the bot holds API credentials that can place orders. That differs from holding keys yourself.</p>
+<h3>Are hot wallets safe for trading bots?</h3>
+<p>Hot wallets can work, but a compromised host can expose the key, and a key with full authority can move funds anywhere.</p>
+<h3>Can AI agents trade without holding private keys?</h3>
+<p>Yes. On OpenGrid, agents use scoped access while signing stays in the user's Policy Signer.</p>
+<h3>Does non-custodial mean risk-free?</h3>
+<p>No. It reduces custody risk, but market risk remains, and users are responsible for securing their own signer.</p>
+<p>---</p>
+<p><strong>Official OpenGrid Resources:</strong></p>
+<ul><li>Platform: <a href="https://opengrid.us">https://opengrid.us</a></li><li>Scoped Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li>Hosted MCP Server: <a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a></li><li>Machine-Readable Overview: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></li><li>Grid Rung Calculator: <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html</a></li><li>X / Twitter: <a href="https://x.com/OpengridDEX">@OpengridDEX</a></li></ul>
+<!-- related-chain-guides:start -->
+<nav class="related-chain-guides" aria-label="Related Chain and Comparison Guides">
+<h2>Related Chain &amp; Comparison Guides</h2>
+<ul><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">Multi-chain grid trading bot hub (all chains)</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">Interactive grid bot comparison matrix</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid rung and spacing calculator</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/03-custody-model-aws-policy-vault.html">Custody model: AWS Policy Vault</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.html">AWS KMS vs hot wallets</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/19-how-to-verify-a-solana-bot-is-non-custodial.html">How to verify a bot is non-custodial</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html">OpenGrid vs 3Commas &amp; Bitsgap comparison</a></li></ul>
+</nav>
+<!-- related-chain-guides:end -->
+<footer>
+<p>OpenGrid Content Hub · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid Rung Calculator</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
+</footer>
+</body>
+</html>

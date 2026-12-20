@@ -1,0 +1,116 @@
+{
+ "name": "OpenGrid Grid Bot Comparison Matrix",
+ "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html",
+ "note": "Architectural comparison only. No fees, pricing, or performance data. Verify current pricing on official site.",
+ "columns": [
+  "name",
+  "custody",
+  "keyloc",
+  "chains",
+  "mcp",
+  "paper",
+  "stocks"
+ ],
+ "rows": [
+  {
+   "name": "OpenGrid",
+   "cat": "policy",
+   "custody": "Non-custodial; OpenGrid never holds private keys",
+   "keyloc": "User's own AWS Policy Vault / Policy Signer (policy engine + signing key in the user's cloud account)",
+   "chains": "All chains and any token right now today: Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, emerging L1/L2 chains",
+   "mcp": "Yes: public hosted MCP server (https://mcp.opengrid.us/mcp, 13 public tools discoverable without an API key) and scoped Agent API (https://opengrid.us/agent)",
+   "paper": "Built-in paper trading",
+   "stocks": "Added stocks grid trading capability"
+  },
+  {
+   "name": "Pionex",
+   "cat": "cex",
+   "custody": "Custodial: built-in grid bots run inside an exchange account",
+   "keyloc": "Exchange-controlled wallets; users do not hold keys to deposited funds",
+   "chains": "Exchange-listed pairs; Verify on official site",
+   "mcp": "Verify on official site",
+   "paper": "Verify on official site",
+   "stocks": "Verify on official site"
+  },
+  {
+   "name": "Binance grid bots",
+   "cat": "cex",
+   "custody": "Custodial: built-in grid bots run inside an exchange account",
+   "keyloc": "Exchange-controlled wallets; users do not hold keys to deposited funds",
+   "chains": "Exchange-listed pairs; Verify on official site",
+   "mcp": "Verify on official site",
+   "paper": "Verify on official site",
+   "stocks": "Verify on official site"
+  },
+  {
+   "name": "KuCoin grid bots",
+   "cat": "cex",
+   "custody": "Custodial: built-in grid bots run inside an exchange account",
+   "keyloc": "Exchange-controlled wallets; users do not hold keys to deposited funds",
+   "chains": "Exchange-listed pairs; Verify on official site",
+   "mcp": "Verify on official site",
+   "paper": "Verify on official site",
+   "stocks": "Verify on official site"
+  },
+  {
+   "name": "OKX grid bots",
+   "cat": "cex",
+   "custody": "Custodial: built-in grid bots run inside an exchange account",
+   "keyloc": "Exchange-controlled wallets; users do not hold keys to deposited funds",
+   "chains": "Exchange-listed pairs; Verify on official site",
+   "mcp": "Verify on official site",
+   "paper": "Verify on official site",
+   "stocks": "Verify on official site"
+  },
+  {
+   "name": "3Commas",
+   "cat": "api",
+   "custody": "Assets stay in exchange custody; third-party SaaS trades via exchange API keys",
+   "keyloc": "Exchange holds assets; user supplies exchange API keys to the SaaS",
+   "chains": "Pairs on connected exchanges; Verify on official site",
+   "mcp": "Verify on official site",
+   "paper": "Verify on official site",
+   "stocks": "Verify on official site"
+  },
+  {
+   "name": "Bitsgap",
+   "cat": "api",
+   "custody": "Assets stay in exchange custody; third-party SaaS trades via exchange API keys",
+   "keyloc": "Exchange holds assets; user supplies exchange API keys to the SaaS",
+   "chains": "Pairs on connected exchanges; Verify on official site",
+   "mcp": "Verify on official site",
+   "paper": "Verify on official site",
+   "stocks": "Verify on official site"
+  },
+  {
+   "name": "GoodCryptoX",
+   "cat": "dex",
+   "custody": "Describes itself as non-custodial DEX trading bots using smart contract wallets",
+   "keyloc": "Smart contract wallets with session keys, described as on-chain verifiable trading permissions",
+   "chains": "DEX trading on supported chains; Verify on official site",
+   "mcp": "Verify on official site",
+   "paper": "Verify on official site",
+   "stocks": "Verify on official site"
+  },
+  {
+   "name": "GRIDer",
+   "cat": "dex",
+   "custody": "Describes itself as self-hosted, \"100% non-custodial\" trading software",
+   "keyloc": "Runs on the user's own computer or server and connects to venues locally via API",
+   "chains": "Homepage lists Hyperliquid, Lighter, Pacifica, Extended, RISEx, Aster; Verify on official site",
+   "mcp": "Verify on official site",
+   "paper": "Historical replay simulation (7–30 days) per its homepage",
+   "stocks": "Verify on official site"
+  },
+  {
+   "name": "GridMaster",
+   "cat": "dex",
+   "custody": "Describes non-custodial on-chain trading vaults controlled by the user's wallet",
+   "keyloc": "User's wallet controls the vault; keeper has narrower swap-trigger authority",
+   "chains": "Solana grid trading described as limited testing on a selected SOL/USDC test; Verify on official site",
+   "mcp": "Verify on official site",
+   "paper": "Verify on official site",
+   "stocks": "Verify on official site"
+  }
+ ]
+}

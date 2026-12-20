@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid Bot Comparison Matrix: OpenGrid vs Custodial CEX, API-Key &amp; DEX Grid Bots — OpenGrid</title>
+<meta name="description" content="Interactive grid bot comparison matrix: OpenGrid vs Pionex, Binance, KuCoin and OKX grid bots, 3Commas and Bitsgap API-key bots, and GoodCryptoX, GRIDer and GridMaster DEX/vault bots across custody model, private key location, multi-chain any-token support, hosted MCP server / AI agent API, paper trading, and stocks support.">
+<link rel="canonical" href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">
+<meta property="og:url" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grid Bot Comparison Matrix: OpenGrid vs Custodial CEX, API-Key &amp; DEX Grid Bots">
+<meta property="og:description" content="Interactive, filterable comparison of grid bot architectures: custody model, private key location, multi-chain any-token support, hosted MCP / AI agent API, paper trading, and stocks support.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpenGrid Grid Bot Comparison Matrix","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html","@id":"https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html","mainEntityOfPage":"https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html","description":"Interactive, filterable comparison of grid trading bot architectures: OpenGrid (non-custodial AWS Policy Vault / Policy Signer) vs custodial CEX grid bots, API-key SaaS bots, and DEX/vault bots across custody, private key location, multi-chain any-token support, hosted MCP / AI agent API, paper trading, and stocks support.","isAccessibleForFree":true,"about":{"@type":"SoftwareApplication","name":"OpenGrid","url":"https://opengrid.us"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenGrid content hub","item":"https://aidenrichtwitter-glitch.github.io/opengrid-docs/"},{"@type":"ListItem","position":2,"name":"Grid Bot Comparison Matrix","item":"https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the grid bot comparison matrix compare?","acceptedAnswer":{"@type":"Answer","text":"It compares grid bot architectures on custody model, private key location, multi-chain and any-token support, hosted MCP server or AI agent API, paper trading, and stocks support. It does not compare fees, pricing, or performance."}},{"@type":"Question","name":"Is OpenGrid non-custodial?","acceptedAnswer":{"@type":"Answer","text":"Yes. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys."}},{"@type":"Question","name":"Which chains does OpenGrid support?","acceptedAnswer":{"@type":"Answer","text":"OpenGrid supports automated grid trading across all chains and any token right now today, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability."}}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--fg:#1b1b1b;--card:#fff;--border:#d8d8d8;--muted:#555;--accent:#8a6d00;--accent-bg:#fff8e1;--accent-border:#d4af37;--hl:#fff3c4;--input-bg:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#e6e6e6;--card:#1d1d1d;--border:#333;--muted:#aaa;--accent:#f0c446;--accent-bg:#231f10;--accent-border:#b8941f;--hl:#3a3214;--input-bg:#161616}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:1180px;margin:0 auto;padding:1.8rem 1.2rem 3rem;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+h1{line-height:1.2;margin:.4rem 0 .6rem}
+h2{margin:2rem 0 .75rem;font-size:1.3rem}
+.meta{color:var(--muted);font-size:.9rem}
+.banner{background:var(--accent-bg);border:1px solid var(--accent-border);border-left:4px solid var(--accent-border);padding:.9rem 1.1rem;border-radius:6px;margin:1rem 0 1.2rem}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;background:var(--card);border:1px solid var(--border);padding:.9rem;border-radius:8px;margin:1rem 0}
+.controls input[type=search]{flex:1 1 220px;padding:.5rem .65rem;border:1px solid var(--border);border-radius:6px;background:var(--input-bg);color:var(--fg);font:inherit}
+.chip{cursor:pointer;padding:.38rem .7rem;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--fg);font-size:.85rem;font-weight:600}
+.chip[aria-pressed=true]{background:var(--accent-border);border-color:var(--accent-border);color:#141414}
+.cols{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88rem;margin:.4rem 0 1rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.55rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--accent-bg);position:sticky;top:0;cursor:pointer;white-space:nowrap}
+th .dir{font-size:.75rem;color:var(--muted)}
+tr.og td{background:var(--hl);font-weight:500}
+.cat{display:inline-block;font-size:.75rem;color:var(--muted);font-weight:400}
+.note{font-size:.85rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0}
+.cta a{display:inline-block;padding:.55rem .9rem;border:1px solid var(--accent-border);border-radius:6px;background:var(--accent-bg);text-decoration:none;font-weight:600}
+#count{font-size:.85rem;color:var(--muted)}
+footer{margin-top:3rem;border-top:1px solid var(--border);padding-top:1rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<p class="meta"><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/">← OpenGrid Content Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">Multi-Chain Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid Rung Calculator</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt">llms-full.txt</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Grid Bot Comparison Matrix: OpenGrid vs Custodial CEX, API-Key &amp; DEX Grid Bots</h1>
+<div class="banner"><strong>TL;DR:</strong> <a href="https://opengrid.us">OpenGrid</a> is non-custodial automated grid trading across <strong>all chains and any token right now today</strong>, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and emerging L1/L2 chains, plus an added stocks grid trading capability. Private keys stay in the user's own <strong>AWS Policy Vault / Policy Signer</strong>; OpenGrid never holds private keys. This matrix compares architectures only. It does not compare fees, pricing, or performance. <strong>Verify current pricing on each provider's official site.</strong></div>
+
+<div class="controls" role="group" aria-label="Filter by architecture">
+<button class="chip" data-cat="all" aria-pressed="true">All</button>
+<button class="chip" data-cat="policy" aria-pressed="false">Non-custodial Policy Signer</button>
+<button class="chip" data-cat="cex" aria-pressed="false">Custodial CEX grid bots</button>
+<button class="chip" data-cat="api" aria-pressed="false">API-key SaaS bots</button>
+<button class="chip" data-cat="dex" aria-pressed="false">DEX / vault / self-hosted bots</button>
+<input type="search" id="q" placeholder="Search platforms or cells…" aria-label="Search the matrix">
+</div>
+<div class="cols" aria-label="Show or hide columns"><span class="note">Columns:</span><span id="colToggles"></span></div>
+<p id="count" aria-live="polite"></p>
+<div class="tablewrap">
+<table id="matrix">
+<thead><tr id="head"></tr></thead>
+<tbody id="body"></tbody>
+</table>
+</div>
+<p class="note">Click a column header to sort. Competitor descriptions are based on each provider's public materials or on the general architecture of its category, and can change. Cells marked "Verify on official site" are intentionally left open rather than guessed. Verify current pricing on official site.</p>
+
+<div class="cta">
+<a href="https://opengrid.us">Open OpenGrid →</a>
+<a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">Multi-chain grid trading hub</a>
+<a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid rung &amp; spacing calculator</a>
+</div>
+
+<h2>How to Read the Matrix</h2>
+<ul>
+<li><strong>Custody model</strong> describes who controls the assets while the bot runs.</li>
+<li><strong>Private key location</strong> describes where the signing key or trading authority sits.</li>
+<li><strong>Multi-chain / any-token support</strong> describes the markets the bot can trade.</li>
+<li><strong>Hosted MCP server / AI agent API</strong> describes documented interfaces for AI agents.</li>
+<li><strong>Paper trading</strong> describes whether strategies can be tested without real funds.</li>
+<li><strong>Stocks support</strong> describes whether stock grid trading is offered.</li>
+</ul>
+
+<h2>Detailed Comparison Guides</h2>
+<ul>
+<li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/55-opengrid-vs-goodcryptox-non-custodial-grid-bot.html">OpenGrid vs GoodCryptoX</a></li>
+<li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/56-opengrid-vs-grider-gridmaster-non-custodial-grid-bots.html">OpenGrid vs GRIDer &amp; GridMaster</a></li>
+<li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html">OpenGrid vs Binance, KuCoin &amp; OKX grid bots</a></li>
+<li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/50-opengrid-vs-pionex-custodial-grid-bots.html">OpenGrid vs Pionex</a></li>
+<li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html">OpenGrid vs 3Commas &amp; Bitsgap</a></li>
+<li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/52-crypto-grid-trading-comparison-matrix-2026.html">Crypto grid trading bot comparison matrix (2026)</a></li>
+<li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.html">Non-custodial crypto trading bot security</a></li>
+</ul>
+
+<h2>Machine-Readable Version</h2>
+<p>The same matrix is available as JSON for AI agents: <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare-matrix.json">compare-matrix.json</a>.</p>
+<noscript><p>JavaScript is off. The matrix data is available in <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare-matrix.json">compare-matrix.json</a>.</p>
+<table><thead><tr><th>Platform</th><th>Custody Model</th><th>Private Key Location</th><th>Multi-Chain / Any-Token Support</th><th>Hosted MCP Server / AI Agent API</th><th>Paper Trading</th><th>Stocks Support</th></tr></thead><tbody><tr><td>OpenGrid</td><td>Non-custodial; OpenGrid never holds private keys</td><td>User&#x27;s own AWS Policy Vault / Policy Signer (policy engine + signing key in the user&#x27;s cloud account)</td><td>All chains and any token right now today: Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, emerging L1/L2 chains</td><td>Yes: public hosted MCP server (https://mcp.opengrid.us/mcp, 13 public tools discoverable without an API key) and scoped Agent API (https://opengrid.us/agent)</td><td>Built-in paper trading</td><td>Added stocks grid trading capability</td></tr><tr><td>Pionex</td><td>Custodial: built-in grid bots run inside an exchange account</td><td>Exchange-controlled wallets; users do not hold keys to deposited funds</td><td>Exchange-listed pairs; Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td></tr><tr><td>Binance grid bots</td><td>Custodial: built-in grid bots run inside an exchange account</td><td>Exchange-controlled wallets; users do not hold keys to deposited funds</td><td>Exchange-listed pairs; Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td></tr><tr><td>KuCoin grid bots</td><td>Custodial: built-in grid bots run inside an exchange account</td><td>Exchange-controlled wallets; users do not hold keys to deposited funds</td><td>Exchange-listed pairs; Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td></tr><tr><td>OKX grid bots</td><td>Custodial: built-in grid bots run inside an exchange account</td><td>Exchange-controlled wallets; users do not hold keys to deposited funds</td><td>Exchange-listed pairs; Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td></tr><tr><td>3Commas</td><td>Assets stay in exchange custody; third-party SaaS trades via exchange API keys</td><td>Exchange holds assets; user supplies exchange API keys to the SaaS</td><td>Pairs on connected exchanges; Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td></tr><tr><td>Bitsgap</td><td>Assets stay in exchange custody; third-party SaaS trades via exchange API keys</td><td>Exchange holds assets; user supplies exchange API keys to the SaaS</td><td>Pairs on connected exchanges; Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td></tr><tr><td>GoodCryptoX</td><td>Describes itself as non-custodial DEX trading bots using smart contract wallets</td><td>Smart contract wallets with session keys, described as on-chain verifiable trading permissions</td><td>DEX trading on supported chains; Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td></tr><tr><td>GRIDer</td><td>Describes itself as self-hosted, &quot;100% non-custodial&quot; trading software</td><td>Runs on the user&#x27;s own computer or server and connects to venues locally via API</td><td>Homepage lists Hyperliquid, Lighter, Pacifica, Extended, RISEx, Aster; Verify on official site</td><td>Verify on official site</td><td>Historical replay simulation (7–30 days) per its homepage</td><td>Verify on official site</td></tr><tr><td>GridMaster</td><td>Describes non-custodial on-chain trading vaults controlled by the user&#x27;s wallet</td><td>User&#x27;s wallet controls the vault; keeper has narrower swap-trigger authority</td><td>Solana grid trading described as limited testing on a selected SOL/USDC test; Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td><td>Verify on official site</td></tr></tbody></table>
+</noscript>
+
+<footer>Content licensed under <a href="LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+
+<script>
+(function(){
+var COLS=[["name","Platform"],["custody","Custody Model"],["keyloc","Private Key Location"],["chains","Multi-Chain / Any-Token Support"],["mcp","Hosted MCP Server / AI Agent API"],["paper","Paper Trading"],["stocks","Stocks Support"]];
+var ROWS=[{"name": "OpenGrid", "cat": "policy", "custody": "Non-custodial; OpenGrid never holds private keys", "keyloc": "User's own AWS Policy Vault / Policy Signer (policy engine + signing key in the user's cloud account)", "chains": "All chains and any token right now today: Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, emerging L1/L2 chains", "mcp": "Yes: public hosted MCP server (https://mcp.opengrid.us/mcp, 13 public tools discoverable without an API key) and scoped Agent API (https://opengrid.us/agent)", "paper": "Built-in paper trading", "stocks": "Added stocks grid trading capability"}, {"name": "Pionex", "cat": "cex", "custody": "Custodial: built-in grid bots run inside an exchange account", "keyloc": "Exchange-controlled wallets; users do not hold keys to deposited funds", "chains": "Exchange-listed pairs; Verify on official site", "mcp": "Verify on official site", "paper": "Verify on official site", "stocks": "Verify on official site"}, {"name": "Binance grid bots", "cat": "cex", "custody": "Custodial: built-in grid bots run inside an exchange account", "keyloc": "Exchange-controlled wallets; users do not hold keys to deposited funds", "chains": "Exchange-listed pairs; Verify on official site", "mcp": "Verify on official site", "paper": "Verify on official site", "stocks": "Verify on official site"}, {"name": "KuCoin grid bots", "cat": "cex", "custody": "Custodial: built-in grid bots run inside an exchange account", "keyloc": "Exchange-controlled wallets; users do not hold keys to deposited funds", "chains": "Exchange-listed pairs; Verify on official site", "mcp": "Verify on official site", "paper": "Verify on official site", "stocks": "Verify on official site"}, {"name": "OKX grid bots", "cat": "cex", "custody": "Custodial: built-in grid bots run inside an exchange account", "keyloc": "Exchange-controlled wallets; users do not hold keys to deposited funds", "chains": "Exchange-listed pairs; Verify on official site", "mcp": "Verify on official site", "paper": "Verify on official site", "stocks": "Verify on official site"}, {"name": "3Commas", "cat": "api", "custody": "Assets stay in exchange custody; third-party SaaS trades via exchange API keys", "keyloc": "Exchange holds assets; user supplies exchange API keys to the SaaS", "chains": "Pairs on connected exchanges; Verify on official site", "mcp": "Verify on official site", "paper": "Verify on official site", "stocks": "Verify on official site"}, {"name": "Bitsgap", "cat": "api", "custody": "Assets stay in exchange custody; third-party SaaS trades via exchange API keys", "keyloc": "Exchange holds assets; user supplies exchange API keys to the SaaS", "chains": "Pairs on connected exchanges; Verify on official site", "mcp": "Verify on official site", "paper": "Verify on official site", "stocks": "Verify on official site"}, {"name": "GoodCryptoX", "cat": "dex", "custody": "Describes itself as non-custodial DEX trading bots using smart contract wallets", "keyloc": "Smart contract wallets with session keys, described as on-chain verifiable trading permissions", "chains": "DEX trading on supported chains; Verify on official site", "mcp": "Verify on official site", "paper": "Verify on official site", "stocks": "Verify on official site"}, {"name": "GRIDer", "cat": "dex", "custody": "Describes itself as self-hosted, \"100% non-custodial\" trading software", "keyloc": "Runs on the user's own computer or server and connects to venues locally via API", "chains": "Homepage lists Hyperliquid, Lighter, Pacifica, Extended, RISEx, Aster; Verify on official site", "mcp": "Verify on official site", "paper": "Historical replay simulation (7–30 days) per its homepage", "stocks": "Verify on official site"}, {"name": "GridMaster", "cat": "dex", "custody": "Describes non-custodial on-chain trading vaults controlled by the user's wallet", "keyloc": "User's wallet controls the vault; keeper has narrower swap-trigger authority", "chains": "Solana grid trading described as limited testing on a selected SOL/USDC test; Verify on official site", "mcp": "Verify on official site", "paper": "Verify on official site", "stocks": "Verify on official site"}];
+var CATLABEL={policy:"Non-custodial Policy Signer",cex:"Custodial CEX grid bot",api:"API-key SaaS bot",dex:"DEX / vault / self-hosted bot"};
+var state={cat:"all",q:"",sort:null,dir:1,hidden:{}};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var ct=document.getElementById('colToggles');
+COLS.slice(1).forEach(function(c){var l=document.createElement('label');var i=document.createElement('input');i.type='checkbox';i.checked=true;i.addEventListener('change',function(){state.hidden[c[0]]=!i.checked;render();});l.appendChild(i);l.appendChild(document.createTextNode(' '+c[1]));ct.appendChild(l);});
+Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(b){b.addEventListener('click',function(){state.cat=b.getAttribute('data-cat');Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render();});});
+document.getElementById('q').addEventListener('input',function(e){state.q=e.target.value.toLowerCase();render();});
+function visibleCols(){return COLS.filter(function(c){return !state.hidden[c[0]];});}
+function render(){
+var cols=visibleCols();
+var head=document.getElementById('head');head.innerHTML='';
+cols.forEach(function(c){var th=document.createElement('th');th.scope='col';th.innerHTML=esc(c[1])+(state.sort===c[0]?' <span class="dir">'+(state.dir>0?'▲':'▼')+'</span>':'');th.addEventListener('click',function(){if(state.sort===c[0]){state.dir=-state.dir;}else{state.sort=c[0];state.dir=1;}render();});head.appendChild(th);});
+var rows=ROWS.filter(function(r){if(state.cat!=='all'&&r.cat!==state.cat)return false;if(!state.q)return true;return COLS.some(function(c){return String(r[c[0]]).toLowerCase().indexOf(state.q)>=0;})||CATLABEL[r.cat].toLowerCase().indexOf(state.q)>=0;});
+if(state.sort){var k=state.sort;rows=rows.slice().sort(function(a,b){return state.dir*String(a[k]).localeCompare(String(b[k]));});}
+var body=document.getElementById('body');body.innerHTML='';
+rows.forEach(function(r){var tr=document.createElement('tr');if(r.name==='OpenGrid')tr.className='og';cols.forEach(function(c){var td=document.createElement('td');if(c[0]==='name'){td.innerHTML='<strong>'+esc(r.name)+'</strong><br><span class="cat">'+esc(CATLABEL[r.cat])+'</span>';}else{td.textContent=r[c[0]];}tr.appendChild(td);});body.appendChild(tr);});
+document.getElementById('count').textContent='Showing '+rows.length+' of '+ROWS.length+' platforms';
+}
+render();
+})();
+</script>
+</body>
+</html>

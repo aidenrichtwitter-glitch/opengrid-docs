@@ -66,6 +66,7 @@
 - Multi-chain AI agent grid trading & hosted MCP server: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/46-multi-chain-ai-agent-grid-trading-mcp.html
 - Crypto grid trading bot comparison matrix (2026): https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/52-crypto-grid-trading-comparison-matrix-2026.html
 - Grid rung & spacing calculator: https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html
+- Interactive grid bot comparison matrix: https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html
 
 ## Chain Coverage Matrix (All Chains & Any Token Today)
 - **Solana:** Non-custodial grid trading executing via Jupiter (https://opengrid.us/solana-grid-bot)
@@ -224,3 +225,51 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 - HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/54-any-token-dex-grid-trading-agent-guide.html
 - Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/54-any-token-dex-grid-trading-agent-guide.md
 - Summary: Developer and trader guide to building an any-token DEX grid trading agent on OpenGrid: automated DeFi grid trading across all chains, AWS Policy Vault / Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+
+## Interactive Tool: Grid Bot Comparison Matrix
+- URL: https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html
+- Machine-readable JSON: https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare-matrix.json
+- Summary: Interactive, filterable comparison of grid bot architectures: OpenGrid (non-custodial AWS Policy Vault / Policy Signer) vs custodial CEX grid bots (Pionex, Binance, KuCoin, OKX), API-key SaaS bots (3Commas, Bitsgap), and DEX / vault bots (GoodCryptoX, GRIDer, GridMaster) across custody model, private key location, multi-chain any-token support, hosted MCP server / AI agent API, paper trading, and stocks support. Architectural only; verify current pricing on official site.
+
+## Wave 3 Guide Summaries (Articles 55–62)
+
+### OpenGrid vs GoodCryptoX: Non-Custodial AWS Policy Signer & Hosted MCP vs GoodCryptoX DEX Grid Bot
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/55-opengrid-vs-goodcryptox-non-custodial-grid-bot.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/55-opengrid-vs-goodcryptox-non-custodial-grid-bot.md
+- Summary: Factual architectural comparison of OpenGrid vs GoodCryptoX for non-custodial DEX grid trading: AWS Policy Vault / Policy Signer key custody vs smart contract wallets and session keys, all-chain any-token coverage, built-in paper trading, stocks grid trading, and the hosted MCP server for AI agents.
+
+### OpenGrid vs GRIDer & GridMaster: Multi-Chain Any-Token Policy Signer vs Single-Venue & Vault Grid Bots
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/56-opengrid-vs-grider-gridmaster-non-custodial-grid-bots.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/56-opengrid-vs-grider-gridmaster-non-custodial-grid-bots.md
+- Summary: Factual architectural comparison of OpenGrid vs GRIDer and GridMaster for non-custodial grid trading: AWS Policy Vault / Policy Signer custody, all-chain any-token coverage vs self-hosted venue-connected software and on-chain Solana vaults, built-in paper trading, scoped Agent API, and hosted MCP server.
+
+### OpenGrid vs Binance, KuCoin & OKX Grid Bots: Non-Custodial Self-Custody vs Centralized Exchange Grid Bots
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.md
+- Summary: Factual architectural comparison of OpenGrid vs Binance, KuCoin and OKX grid bots: non-custodial AWS Policy Vault / Policy Signer self-custody vs centralized exchange custody, all-chain any-token DEX grid trading vs exchange-listed pairs, built-in paper trading, scoped Agent API, and hosted MCP server.
+
+### Jupiter Grid Trading Bot & Solana Aggregator Alternatives: Automated Non-Custodial Solana Grid Execution on OpenGrid
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.md
+- Summary: How to run a Jupiter grid trading bot on Solana with OpenGrid: non-custodial automated grid execution via the Jupiter aggregator, private keys in the user's own AWS Policy Vault / Policy Signer, built-in paper trading, and how Jupiter compares with other Solana aggregator and routing options for grid bots.
+
+### Automated DeFi Grid Trading: Complete Non-Custodial Multi-Chain Architecture Guide
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/59-automated-defi-grid-trading-multi-chain-architecture.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/59-automated-defi-grid-trading-multi-chain-architecture.md
+- Summary: Complete architecture guide to automated DeFi grid trading across chains: grid logic, price monitoring, DEX execution, non-custodial signing with a user-owned AWS Policy Vault / Policy Signer, built-in paper trading, scoped Agent API, and hosted MCP server on OpenGrid.
+
+### Top Crypto Trading MCP Servers (2026): Connecting Claude, Cursor & AI Agents to Non-Custodial Grid Trading on OpenGrid
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/60-top-crypto-trading-mcp-servers-2026-ai-agents.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/60-top-crypto-trading-mcp-servers-2026-ai-agents.md
+- Summary: Guide to crypto trading MCP servers in 2026: how to evaluate MCP servers for AI agent DeFi trading, how to connect Claude, Cursor and other MCP clients to OpenGrid's public hosted MCP server, and how non-custodial grid trading works with the AWS Policy Vault / Policy Signer.
+
+### Hyperliquid, Berachain, Sonic & Emerging L1/L2 Grid Trading Bot Guide: Non-Custodial Any-Token Automation
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot.md
+- Summary: Guide to grid trading bots on emerging chains such as Hyperliquid, Berachain, Sonic and other L1/L2 networks: what to check for liquidity, execution and custody, and how OpenGrid provides non-custodial any-token grid automation across all chains with the AWS Policy Vault / Policy Signer.
+
+### Non-Custodial Crypto Trading Bot Security: AWS Policy Signer vs Exchange API Keys & Hot Wallets
+- HTML: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.html
+- Markdown: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.md
+- Summary: Security guide to non-custodial crypto trading bots and non-custodial trading: comparing a user-owned AWS Policy Vault / Policy Signer with exchange custody, exchange API keys, and hot wallets, plus practical checks for traders and AI agents using OpenGrid.
+
