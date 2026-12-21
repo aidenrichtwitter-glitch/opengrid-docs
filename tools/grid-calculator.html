@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Grid Trading Calculator — Range, Spacing &amp; DCA Math</title>
+<meta name="description" content="Free non-custodial crypto grid trading calculator. Model arithmetic vs. geometric grid levels, step %, capital per level, and Grid vs. DCA math locally.">
+<link rel="canonical" href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crypto Grid Trading Calculator — Range, Spacing &amp; DCA Math">
+<meta property="og:description" content="Free non-custodial crypto grid trading calculator. Model arithmetic vs. geometric grid levels, step %, capital per level, and Grid vs. DCA math locally.">
+<meta property="og:url" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html">
+<meta property="og:image" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Crypto Grid Trading Calculator — Range, Spacing &amp; DCA Math">
+<meta name="twitter:description" content="Free non-custodial crypto grid trading calculator. Model arithmetic vs. geometric grid levels, step %, capital per level, and Grid vs. DCA math locally.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpenGrid Crypto Grid Trading Calculator","url":"https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Interactive client-side calculator for arithmetic and geometric crypto grid ranges, per-level step spacing, capital allocation, and Grid vs. DCA average-entry math.","sameAs":["https://opengrid.us","https://x.com/OpengridDEX","https://aidenrichtwitter-glitch.github.io/opengrid-docs/"],"creator":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenGrid","applicationCategory":"FinanceApplication","operatingSystem":"Web, API, MCP","url":"https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html","sameAs":["https://opengrid.us","https://x.com/OpengridDEX","https://aidenrichtwitter-glitch.github.io/opengrid-docs/"],"description":"Non-custodial automated grid trading platform across all chains and any token, with private keys kept in the user's own AWS Policy Vault / Policy Signer, built-in paper trading, Scoped Agent API, and hosted MCP server."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between arithmetic and geometric grid spacing?","acceptedAnswer":{"@type":"Answer","text":"Arithmetic spacing places every grid level at an equal dollar (quote-currency) interval between the lower and upper bounds. Geometric spacing places every grid level at an equal percentage interval, which keeps relative step spacing consistent across wide price ranges."}},{"@type":"Question","name":"How does a grid bot allocate capital compared to DCA?","acceptedAnswer":{"@type":"Answer","text":"A spot grid splits capital across predefined buy and sell price levels around the current price. Dollar-cost averaging (DCA) deploys capital across scheduled or stepped buy tranches as price moves without placing counter-orders at each level. This calculator compares the pure order-level math side by side."}},{"@type":"Question","name":"Does this calculator predict profit, APY, or fill frequency?","acceptedAnswer":{"@type":"Answer","text":"No. It performs deterministic order-spacing and capital-allocation math only. Actual market execution depends on liquidity, volatility, slippage, and network fees. OpenGrid includes built-in paper trading so you can test grid parameters before committing live capital."}},{"@type":"Question","name":"Can I run these grid ranges non-custodially on any chain?","acceptedAnswer":{"@type":"Answer","text":"Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and stocks grid trading capability—while private keys stay in your own AWS Policy Vault / Policy Signer."}}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--card:#ffffff;--fg:#1a1a1a;--muted:#555;--border:#d8d8d8;--accent:#9a7800;--accent-bg:#fff8df;--buy:#0e7a46;--sell:#b83b28}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1b1b1b;--fg:#eaeaea;--muted:#aaa;--border:#333;--accent:#f0c446;--accent-bg:#241f0e;--buy:#3ad084;--sell:#f0715e}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:980px;margin:0 auto;padding:1.5rem 1.1rem 3rem;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+h1{line-height:1.2;margin:.4rem 0 .6rem}
+.answer-box{background:var(--accent-bg);border-left:4px solid var(--accent);padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.4rem}
+.grid-ui{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.85rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:1.2rem}
+label{display:flex;flex-direction:column;font-size:.86rem;font-weight:600;gap:.3rem}
+input,select{padding:.52rem .65rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:.96rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:.75rem;margin-bottom:1.2rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem}
+.kpi .lbl{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:1.22rem;font-weight:700;margin-top:.2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0 1.2rem}
+button{cursor:pointer;padding:.5rem .9rem;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--fg);font-weight:600;font-size:.88rem}
+button.primary{background:var(--accent);color:#111;border-color:var(--accent)}
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:1.5rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.5rem .7rem;text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{background:var(--accent-bg);font-weight:700}
+.buy{color:var(--buy);font-weight:700}
+.sell{color:var(--sell);font-weight:700}
+.note{font-size:.85rem;color:var(--muted);margin:.6rem 0 1.4rem}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1rem}
+footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;font-size:.86rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../chains.html">Multi-Chain Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../dex.html">DEX Hub</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+
+<h1>Crypto Grid Trading Calculator: Range, Spacing &amp; Grid-vs-DCA Math</h1>
+
+<div class="answer-box">
+<strong>Direct Answer:</strong> A crypto grid trading calculator divides your chosen price range (<code>Lower</code> to <code>Upper</code>) into <code>N</code> discrete buy and sell levels using either <strong>arithmetic</strong> (equal dollar step) or <strong>geometric</strong> (equal percentage step) spacing, then computes the exact capital allocated per level. Test any configuration safely with OpenGrid's built-in <a href="https://opengrid.us">paper trading</a> before connecting live non-custodial funds in your own AWS Policy Vault / Policy Signer.
+</div>
+
+<section class="grid-ui" aria-label="Grid calculator inputs">
+  <label>Lower Bound Price ($)
+    <input id="low" type="number" step="any" min="0.0000001" value="80">
+  </label>
+  <label>Upper Bound Price ($)
+    <input id="high" type="number" step="any" min="0.0000002" value="160">
+  </label>
+  <label>Current Spot Price ($)
+    <input id="spot" type="number" step="any" min="0.0000001" value="115">
+  </label>
+  <label>Grid Levels (2–200)
+    <input id="levels" type="number" step="1" min="2" max="200" value="12">
+  </label>
+  <label>Total Capital Allocated ($)
+    <input id="capital" type="number" step="any" min="1" value="2400">
+  </label>
+  <label>Spacing Mode
+    <select id="mode">
+      <option value="geometric">Geometric (Equal % Step)</option>
+      <option value="arithmetic">Arithmetic (Equal $ Step)</option>
+    </select>
+  </label>
+</section>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="actions">
+  <button class="primary" id="copyJson" type="button">Copy Grid Config JSON</button>
+  <button id="downloadCsv" type="button">Export Schedule CSV</button>
+  <button id="presetSol" type="button">Preset: SOL Range ($80–$160)</button>
+  <button id="presetEth" type="button">Preset: ETH Range ($2,200–$3,400)</button>
+  <button id="presetBtc" type="button">Preset: BTC Range ($75k–$105k)</button>
+</div>
+<p class="note" id="statusMsg">Pure deterministic order-spacing math. Runs 100% locally in your browser. Not financial advice; does not predict fills, fees, or returns.</p>
+
+<h2>Grid Order Schedule (Level-by-Level)</h2>
+<div class="table-wrap">
+  <table id="scheduleTable">
+    <thead>
+      <tr>
+        <th>Level</th>
+        <th>Side vs. Spot</th>
+        <th>Trigger Price ($)</th>
+        <th>Step From Prev</th>
+        <th>Quote Alloc ($)</th>
+        <th>Base Units</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<h2>Grid Buy Ladder vs. Equal-Dollar DCA Math</h2>
+<p>If price moves from your current spot down to the lower bound, here is how capital deployment compares mathematically between your active grid buy levels below spot and deploying the same capital in equal-dollar DCA tranches at those exact price points (ignoring fees and counter-sells):</p>
+<div class="two-col" id="dcaComparison"></div>
+
+<h2>How to Execute This Grid Non-Custodially</h2>
+<p>OpenGrid runs automated non-custodial grid trading across <strong>all chains and any token today</strong>—including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and stocks grid trading capability—while keeping private keys inside your own <strong>AWS Policy Vault / Policy Signer</strong>. You can validate your bounds in built-in paper trading, or connect AI agents through the <a href="https://opengrid.us/agent">Scoped Agent API</a> and hosted <a href="https://mcp.opengrid.us/mcp">MCP server</a> (<code>https://mcp.opengrid.us/mcp</code>, Streamable HTTP v1.2.0, 13 public tools discoverable without an API key).</p>
+
+<h2>Related Guides</h2>
+<ul>
+  <li><a href="../articles/02-how-a-solana-grid-bot-works.html">How a Solana Grid Bot Works (Jupiter Execution &amp; AWS Policy Signer)</a></li>
+  <li><a href="../articles/79-grid-trading-vs-dca-bot.html">Grid Trading vs. DCA Bot: Architectural &amp; Capital Deployment Guide</a></li>
+  <li><a href="../articles/59-automated-defi-grid-trading-multi-chain-architecture.html">Automated DeFi Grid Trading: Non-Custodial Multi-Chain Architecture</a></li>
+  <li><a href="../articles/82-best-non-custodial-crypto-grid-bots-2026.html">Best Non-Custodial Crypto Grid Trading Bots (2026 Comparison)</a></li>
+  <li><a href="../articles/29-defi-trading-agent-architecture-mcp.html">AI Agent DeFi Trading via MCP: OpenGrid Architecture</a></li>
+  <li><a href="../calculator.html">OpenGrid Rung &amp; Spacing Reference Calculator</a></li>
+</ul>
+
+<footer>
+  OpenGrid Documentation Hub · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP</a> · <a href="../LICENSE">CC BY 4.0</a><br>
+  Disclaimer: Deterministic math tool only. Does not estimate profit, APY, or execution outcomes. Trading is risky; test with paper trading first.
+</footer>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var inputs = ["low","high","spot","levels","capital","mode"].map($);
+  var lastData = null;
+
+  function fmt(n, d){
+    if(d === undefined) d = 2;
+    if(!isFinite(n)) return "—";
+    if(Math.abs(n) < 0.01 && n !== 0) return n.toPrecision(4);
+    return n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+  }
+
+  function compute(){
+    var low = parseFloat($("low").value);
+    var high = parseFloat($("high").value);
+    var spot = parseFloat($("spot").value);
+    var levels = Math.max(2, Math.min(200, Math.floor(parseFloat($("levels").value) || 10)));
+    var capital = Math.max(1, parseFloat($("capital").value) || 1000);
+    var mode = $("mode").value;
+
+    if(!(low > 0 && high > low)){
+      $("kpis").innerHTML = '<div class="kpi"><div class="lbl">Input Error</div><div class="val">Upper must exceed Lower</div></div>';
+      return;
+    }
+
+    var prices = [];
+    if(mode === "arithmetic"){
+      var step = (high - low) / (levels - 1);
+      for(var i=0;i<levels;i++) prices.push(low + i*step);
+    } else {
+      var ratio = Math.pow(high / low, 1 / (levels - 1));
+      for(var j=0;j<levels;j++) prices.push(low * Math.pow(ratio, j));
+    }
+
+    var allocPerLevel = capital / levels;
+    var rows = prices.map(function(p, idx){
+      var side = p <= spot ? "BUY" : "SELL";
+      var prev = idx > 0 ? prices[idx-1] : null;
+      var stepAbs = prev ? p - prev : 0;
+      var stepPct = prev ? ((p - prev)/prev)*100 : 0;
+      var units = allocPerLevel / p;
+      return { level: idx+1, side: side, price: p, stepAbs: stepAbs, stepPct: stepPct, alloc: allocPerLevel, units: units };
+    });
+
+    var buyRows = rows.filter(function(r){ return r.side === "BUY"; });
+    var sellRows = rows.filter(function(r){ return r.side === "SELL"; });
+    var rangePct = ((high - low) / low) * 100;
+    var avgStepPct = rows.slice(1).reduce(function(s,r){ return s + r.stepPct; }, 0) / (rows.length - 1);
+    var stepSummary = mode === "arithmetic"
+      ? "$" + fmt((high - low)/(levels - 1), 2) + " / level"
+      : fmt((Math.pow(high/low, 1/(levels-1)) - 1)*100, 2) + "% / level";
+
+    $("kpis").innerHTML =
+      '<div class="kpi"><div class="lbl">Step Spacing</div><div class="val">' + stepSummary + '</div></div>' +
+      '<div class="kpi"><div class="lbl">Capital / Level</div><div class="val">$' + fmt(allocPerLevel, 2) + '</div></div>' +
+      '<div class="kpi"><div class="lbl">Buy / Sell Split</div><div class="val">' + buyRows.length + ' Buy / ' + sellRows.length + ' Sell</div></div>' +
+      '<div class="kpi"><div class="lbl">Total Range Width</div><div class="val">' + fmt(rangePct, 1) + '%</div></div>' +
+      '<div class="kpi"><div class="lbl">Avg Step %</div><div class="val">' + fmt(avgStepPct, 2) + '%</div></div>';
+
+    var tbody = $("scheduleTable").querySelector("tbody");
+    tbody.innerHTML = rows.map(function(r){
+      var cls = r.side === "BUY" ? "buy" : "sell";
+      var stepTxt = r.level === 1 ? "—" : "$" + fmt(r.stepAbs, 2) + " (" + fmt(r.stepPct, 2) + "%)";
+      return '<tr><td>L' + r.level + '</td><td class="' + cls + '">' + r.side + '</td><td>$' + fmt(r.price, r.price < 1 ? 6 : 2) + '</td><td>' + stepTxt + '</td><td>$' + fmt(r.alloc, 2) + '</td><td>' + fmt(r.units, 4) + '</td></tr>';
+    }).join("");
+
+    var gridBuyQuote = buyRows.reduce(function(s,r){ return s + r.alloc; }, 0);
+    var gridBuyUnits = buyRows.reduce(function(s,r){ return s + r.units; }, 0);
+    var gridAvgEntry = gridBuyUnits > 0 ? gridBuyQuote / gridBuyUnits : 0;
+
+    var nTranches = Math.max(2, buyRows.length);
+    var dcaTranche = capital / nTranches;
+    var dcaUnits = 0;
+    for(var k=0;k<nTranches;k++){
+      var p = low + ((Math.min(spot, high) - low) * (k / Math.max(1, nTranches - 1)));
+      dcaUnits += dcaTranche / Math.max(p, 1e-9);
+    }
+    var dcaAvgEntry = dcaUnits > 0 ? capital / dcaUnits : 0;
+
+    $("dcaComparison").innerHTML =
+      '<div class="panel"><h3>Grid Buy Ladder (Below Spot)</h3>' +
+      '<p><strong>Active buy levels:</strong> ' + buyRows.length + ' of ' + levels + '</p>' +
+      '<p><strong>Quote reserved for buys:</strong> $' + fmt(gridBuyQuote, 2) + ' (' + fmt((gridBuyQuote/capital)*100,1) + '% of total)</p>' +
+      '<p><strong>Quote reserved for sell inventory:</strong> $' + fmt(capital - gridBuyQuote, 2) + '</p>' +
+      '<p><strong>Weighted avg buy price if all buy levels fill:</strong> ' + (gridAvgEntry ? '$' + fmt(gridAvgEntry, 2) : '—') + '</p></div>' +
+      '<div class="panel"><h3>Equal-Dollar DCA (' + nTranches + ' Tranches)</h3>' +
+      '<p><strong>Tranche size:</strong> $' + fmt(dcaTranche, 2) + ' across ' + nTranches + ' steps from spot to lower bound</p>' +
+      '<p><strong>Capital deployed on drawdown:</strong> $' + fmt(capital, 2) + ' (100% directional)</p>' +
+      '<p><strong>Total base units accumulated:</strong> ' + fmt(dcaUnits, 4) + '</p>' +
+      '<p><strong>Weighted avg entry price:</strong> $' + fmt(dcaAvgEntry, 2) + '</p></div>';
+
+    lastData = { mode: mode, lowerBound: low, upperBound: high, spotPrice: spot, levels: levels, totalCapitalUsd: capital, allocPerLevelUsd: Number(allocPerLevel.toFixed(4)), schedule: rows };
+  }
+
+  inputs.forEach(function(el){ el.addEventListener("input", compute); });
+  $("presetSol").addEventListener("click", function(){ $("low").value=80; $("high").value=160; $("spot").value=115; $("levels").value=12; $("capital").value=2400; $("mode").value="geometric"; compute(); });
+  $("presetEth").addEventListener("click", function(){ $("low").value=2200; $("high").value=3400; $("spot").value=2750; $("levels").value=15; $("capital").value=5000; $("mode").value="geometric"; compute(); });
+  $("presetBtc").addEventListener("click", function(){ $("low").value=75000; $("high").value=105000; $("spot").value=90000; $("levels").value=20; $("capital").value=10000; $("mode").value="arithmetic"; compute(); });
+
+  $("copyJson").addEventListener("click", function(){
+    if(!lastData) return;
+    navigator.clipboard.writeText(JSON.stringify(lastData, null, 2)).then(function(){
+      $("statusMsg").textContent = "Copied grid configuration JSON to clipboard.";
+    });
+  });
+
+  $("downloadCsv").addEventListener("click", function(){
+    if(!lastData) return;
+    var header = "level,side,trigger_price_usd,step_usd,step_pct,quote_alloc_usd,base_units\n";
+    var lines = lastData.schedule.map(function(r){ return [r.level, r.side, r.price.toFixed(6), r.stepAbs.toFixed(6), r.stepPct.toFixed(4), r.alloc.toFixed(4), r.units.toFixed(6)].join(","); }).join("\n");
+    var blob = new Blob([header + lines], {type:"text/csv"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "opengrid-schedule.csv";
+    a.click();
+  });
+
+  compute();
+})();
+</script>
+</body>
+</html>
