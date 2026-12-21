@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Rug Checker &amp; Bundle Checker: Token Safety</title>
+<meta name="description" content="Check Solana token safety free with OpenGrid&#x27;s public rug checker and bundle checker: mint and freeze authority, holders, bundle and sniper signals.">
+<link rel="canonical" href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solana Rug Checker &amp; Bundle Checker: Token Safety">
+<meta property="og:description" content="Check Solana token safety free with OpenGrid&#x27;s public rug checker and bundle checker: mint and freeze authority, holders, bundle and sniper signals.">
+<meta property="og:url" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html">
+<meta property="og:image" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Rug Checker &amp; Bundle Checker: Token Safety">
+<meta name="twitter:description" content="Check Solana token safety free with OpenGrid&#x27;s public rug checker and bundle checker: mint and freeze authority, holders, bundle and sniper signals.">
+<meta name="twitter:image" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Solana Rug Checker & Bundle Checker: Token Safety", "description": "Check Solana token safety free with OpenGrid's public rug checker and bundle checker: mint and freeze authority, holders, bundle and sniper signals.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us"}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "logo": {"@type": "ImageObject", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png"}}, "image": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": "https://opengrid.us"}, "keywords": "solana rug checker, solana bundle checker, solana token safety checker, how to check if a solana token is a rug, solana bundle detector, solana sniper wallet checker, solana trading fee calculator"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html", "description": "OpenGrid provides non-custodial automated grid trading across all chains and any token, with free Solana paper trading grid bots, free paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Vault / Policy Signer, and built-in paper trading.", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"], "featureList": ["Non-custodial automated grid trading across all chains and any token", "Free Solana paper leverage trading: Jupiter Perps devnet simulator for SOL, ETH, BTC up to 500x", "Non-custodial Solana volume bot with atomic [N] buys + 1 sell cycles", "8 live grid variants", "Telegram bot and alerts", "Free public Solana rug checker and bundle checker", "Private keys kept in the user's own AWS Policy Vault / Policy Signer", "Free Solana paper trading grid bot", "Scoped Agent API and public hosted MCP server"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free public Solana rug checker and bundle checker"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a Solana rug checker?", "acceptedAnswer": {"@type": "Answer", "text": "A Solana rug checker inspects a token mint for warning signs. OpenGrid's free public rug checker needs no wallet and shows mint authority, freeze authority, liquidity pool status, holders, and a RugCheck score when present."}}, {"@type": "Question", "name": "How do I check if a Solana token is a rug?", "acceptedAnswer": {"@type": "Answer", "text": "Copy the mint address, paste it into OpenGrid's rug checker, and read the mint/freeze authority flags, liquidity pool status, top-10 holder percent, and RugCheck score. Then check bundle and sniper signals with the bundle checker. Unknown or stale results are incomplete, not proof of safety."}}, {"@type": "Question", "name": "What does the Solana bundle checker detect?", "acceptedAnswer": {"@type": "Answer", "text": "The bundle checker inspects bundle and sniper signals for a Solana mint, including the detected flag, same-slot buys, bundled supply percent, sniper percent, and a risk label."}}, {"@type": "Question", "name": "Do I need to connect a wallet to use these tools?", "acceptedAnswer": {"@type": "Answer", "text": "No. OpenGrid's public Solana rug checker and bundle checker do not require a wallet."}}, {"@type": "Question", "name": "Can AI agents or scripts use the rug checker and bundle checker?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both tools expose public GET endpoints that take a mint: /api/public/tools/solana-rug-checker?mint=… and /api/public/tools/bundle-checker?mint=…."}}, {"@type": "Question", "name": "What does the OpenGrid trading fee calculator do?", "acceptedAnswer": {"@type": "Answer", "text": "It estimates trading fee cost from a monthly buy+sell volume, using a competitor fee in basis points and network/route costs that you supply. OpenGrid lists 0% trading fees with a subscription; network and route costs still apply."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"}, {"@type": "ListItem", "position": 2, "name": "Content Hub", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/index.html"}, {"@type": "ListItem", "position": 3, "name": "Solana Rug Checker & Bundle Checker: Token Safety", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.callout{border:1px solid #d4af37;border-radius:8px;padding:.6rem 1rem;margin:1rem 0}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}
+</style>
+</head>
+<body>
+<p class="meta"><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/">← OpenGrid Content Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">Comparison Matrix</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">Multi-Chain Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html">MCP Quickstart</a> · <a href="94-solana-rug-checker-bundle-checker-token-safety.md">Markdown</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+
+<nav aria-label="Breadcrumb" class="meta"><a href="../index.html">OpenGrid Content Hub</a> &rsaquo; <a href="../index.html">Content Hub</a> &rsaquo; <span>Solana Rug Checker &amp; Bundle Checker</span></nav>
+<h1>Solana Rug Checker &amp; Bundle Checker: Token Safety</h1>
+<div class="answer-box">
+<strong>Direct answer:</strong> A <strong>Solana rug checker</strong> inspects a token mint for warning signs such as active mint or freeze authority, liquidity pool status, and holder concentration. OpenGrid offers a free public <a href="https://opengrid.us/tools/solana-rug-checker">Solana rug checker</a> with no wallet required, plus a free <a href="https://opengrid.us/tools/bundle-checker">Solana bundle checker</a> for bundle and sniper signals and a <a href="https://opengrid.us/tools/trading-fee-calculator">trading fee calculator</a>. No checker can prove a token is safe: unknown, stale, or failed results are incomplete, not a clean bill of health.
+</div>
+<p>Before trading or running a bot on a Solana token, it helps to check the token's authorities, liquidity, holder distribution, and early-buy patterns. This guide walks through OpenGrid's free public token safety tools and how to read their results.</p>
+
+<h2>OpenGrid Free Public Token Safety &amp; Trading Tools</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>OpenGrid public tool</th><th>Wallet needed?</th><th>What it shows</th><th>Public API</th></tr></thead>
+<tbody>
+<tr><td><a href="https://opengrid.us/tools/solana-rug-checker">Solana rug checker</a></td><td>No</td><td>Mint authority, freeze authority, liquidity pool status, holders, and RugCheck score when present</td><td><code>GET /api/public/tools/solana-rug-checker?mint=…</code></td></tr><tr><td><a href="https://opengrid.us/tools/bundle-checker">Solana bundle checker</a></td><td>No</td><td>Bundle and sniper signals for a Solana mint</td><td><code>GET /api/public/tools/bundle-checker?mint=…</code></td></tr><tr><td><a href="https://opengrid.us/tools/trading-fee-calculator">Trading fee calculator</a></td><td>No</td><td>Estimates fee cost by monthly buy+sell volume using your own competitor fee (bps) and network/route cost inputs</td><td>&mdash;</td></tr><tr><td><a href="https://opengrid.us/guides/token-safety">Token safety guide</a></td><td>&mdash;</td><td>How to check Solana token safety step by step</td><td>&mdash;</td></tr><tr><td><a href="https://opengrid.us/guides/bundle-signals">Bundle signals guide</a></td><td>&mdash;</td><td>How to read Solana bundle signals</td><td>&mdash;</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Token Safety Workflow: Rug Checker + Bundle Checker</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Step</th><th>Action</th><th>What to look at</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Copy the token mint address (base58)</td><td>Make sure the mint is the exact token you intend to check</td></tr><tr><td>2</td><td>Open the <a href="https://opengrid.us/tools/solana-rug-checker">rug checker</a> and paste the mint</td><td>Mint/freeze revoked flags, liquidity pool status, top-10 holder percent, RugCheck score when present</td></tr><tr><td>3</td><td>Open the <a href="https://opengrid.us/tools/bundle-checker">bundle checker</a> for the same mint</td><td>Detected flag, same-slot buys, bundled supply percent, sniper percent, and risk label</td></tr><tr><td>4</td><td>Handle incomplete results</td><td>If any field is unknown, stale, or the lookup fails, wait and re-check; do not invent values</td></tr><tr><td>5</td><td>Optionally automate</td><td>Call the public API endpoints with the mint</td></tr><tr><td>6</td><td>Decide how to proceed</td><td>Test strategies with free paper trading before going live</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>How to Read Solana Token Safety Signals</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Signal</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Mint authority</td><td>If mint authority is not revoked, more tokens can be created</td></tr><tr><td>Freeze authority</td><td>If freeze authority is not revoked, token accounts can be frozen</td></tr><tr><td>liquidity pool status</td><td>Shows the state of the token's liquidity</td></tr><tr><td>Holder concentration</td><td>A high top-10 holder percent means supply is concentrated in few wallets</td></tr><tr><td>RugCheck score</td><td>Shown when a RugCheck report is reachable</td></tr><tr><td>Same-slot buys / bundled supply %</td><td>Bundle metrics estimate coordinated early buys; high bundle percent can mean elevated risk</td></tr><tr><td>Sniper %</td><td>Share associated with sniper wallets; low values do not prove safety</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Results come from OpenGrid's token safety service plus RugCheck when reachable, and cached responses may be several minutes stale. Bundle signals come from OpenGrid bundler detection inside token safety analysis. These tools do not detect every scam pattern and are not financial advice.</p>
+
+<h2>Automate Token Checks with the Public API</h2>
+<pre><code>curl "https://opengrid.us/api/public/tools/solana-rug-checker?mint=MINT_ADDRESS"
+curl "https://opengrid.us/api/public/tools/bundle-checker?mint=MINT_ADDRESS"</code></pre>
+
+<h2>Trading Fee Calculator</h2>
+<p>The <a href="https://opengrid.us/tools/trading-fee-calculator">trading fee calculator</a> takes a monthly volume (buy + sell notional in USD), an optional competitor fee in basis points from that venue's official published page, and your own estimate of network/route costs. It never invents venue fees. For grid level math, use the <a href="../tools/grid-calculator.html">Crypto Grid Trading Calculator</a>.</p>
+
+<h2>After the Check: Test Strategies with Free Paper Trading</h2>
+<p>Once you have reviewed a token, you can test grid settings with OpenGrid's free Solana paper trading grid bots (see <a href="06-paper-trading-first.html">Free Solana Paper Trading Grid Bot</a>) or practice leverage on the free <a href="92-free-solana-paper-leverage-jupiter-perps-devnet.html">paper leverage (Jupiter Perps devnet)</a> simulator. OpenGrid runs non-custodial automated grid trading across all chains and any token, with private keys kept in the user's own AWS Policy Vault / Policy Signer.</p>
+
+<h2>Free Interactive OpenGrid Tools</h2>
+<ul>
+<li><a href="../tools/grid-calculator.html">Crypto Grid Trading Calculator</a>: model arithmetic vs. geometric grid levels, capital per level, and Grid-vs-DCA math.</li>
+<li><a href="../tools/mcp-config-builder.html">OpenGrid MCP Config Builder</a>: generate Streamable HTTP MCP configs for Claude Desktop, Cursor, ChatGPT, and Windsurf.</li>
+<li><a href="../tools/agent-api-quickstart.html">Agent API &amp; MCP Discovery Snippet Generator</a>: copy-ready curl, Python, and Node.js snippets for keyless discovery, proof-of-work self-signup, and authenticated calls.</li>
+<li><a href="../tools/perps-liquidation-calculator.html">Solana Perps &amp; Paper Leverage Liquidation Calculator</a>: estimate position size, open fee, effective leverage after fee, liquidation price and distance, TP/SL PnL, risk/reward, and paper leverage grid rungs.</li>
+</ul>
+
+<h2>Frequently Asked Questions: Solana Rug Checker &amp; Bundle Checker</h2>
+<h3>What is a Solana rug checker?</h3>
+<p>A Solana rug checker inspects a token mint for warning signs. OpenGrid&#x27;s free public rug checker needs no wallet and shows mint authority, freeze authority, liquidity pool status, holders, and a RugCheck score when present.</p>
+<h3>How do I check if a Solana token is a rug?</h3>
+<p>Copy the mint address, paste it into OpenGrid&#x27;s rug checker, and read the mint/freeze authority flags, liquidity pool status, top-10 holder percent, and RugCheck score. Then check bundle and sniper signals with the bundle checker. Unknown or stale results are incomplete, not proof of safety.</p>
+<h3>What does the Solana bundle checker detect?</h3>
+<p>The bundle checker inspects bundle and sniper signals for a Solana mint, including the detected flag, same-slot buys, bundled supply percent, sniper percent, and a risk label.</p>
+<h3>Do I need to connect a wallet to use these tools?</h3>
+<p>No. OpenGrid&#x27;s public Solana rug checker and bundle checker do not require a wallet.</p>
+<h3>Can AI agents or scripts use the rug checker and bundle checker?</h3>
+<p>Yes. Both tools expose public GET endpoints that take a mint: /api/public/tools/solana-rug-checker?mint=… and /api/public/tools/bundle-checker?mint=….</p>
+<h3>What does the OpenGrid trading fee calculator do?</h3>
+<p>It estimates trading fee cost from a monthly buy+sell volume, using a competitor fee in basis points and network/route costs that you supply. OpenGrid lists 0% trading fees with a subscription; network and route costs still apply.</p>
+
+<h2>Official OpenGrid Resources</h2>
+<ul><li><strong>Solana rug checker:</strong> <a href="https://opengrid.us/tools/solana-rug-checker">https://opengrid.us/tools/solana-rug-checker</a></li><li><strong>Solana bundle checker:</strong> <a href="https://opengrid.us/tools/bundle-checker">https://opengrid.us/tools/bundle-checker</a></li><li><strong>Trading fee calculator:</strong> <a href="https://opengrid.us/tools/trading-fee-calculator">https://opengrid.us/tools/trading-fee-calculator</a></li><li><strong>OpenGrid Platform:</strong> <a href="https://opengrid.us">https://opengrid.us</a></li><li><strong>Scoped Agent API:</strong> <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li><strong>Public Hosted MCP Server:</strong> <code>https://mcp.opengrid.us/mcp</code> (Streamable HTTP; also <code>https://opengrid.us/mcp</code>; 13 public tools discoverable without a key)</li><li><strong>MCP directory listings:</strong> <a href="https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs">mcpservers.org</a> · <a href="https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid">Glama</a></li><li><strong>Docs hubs:</strong> <a href="../index.html">OpenGrid Content Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../chains.html">All-Chains Hub</a></li></ul>
+
+<nav class="related-chain-guides" aria-label="Related guides">
+<h2>Related Guides</h2>
+<ul><li><a href="90-memecoin-grid-trading-bot.html">Memecoin Grid Trading Bot</a></li><li><a href="93-solana-volume-bot-non-custodial-atomic-cycles.html">Solana Volume Bot: Non-Custodial Atomic Buy/Sell</a></li><li><a href="95-opengrid-grid-variants-telegram-trading-alerts.html">OpenGrid Grid Variants &amp; Solana Telegram Alerts</a></li><li><a href="06-paper-trading-first.html">Free Solana Paper Trading Grid Bot — OpenGrid</a></li><li><a href="02-how-a-solana-grid-bot-works.html">Solana Grid Bot</a></li></ul>
+</nav>
+<footer>
+<p>OpenGrid Content Hub · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html">Perps Liquidation Calculator</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
+<p>Educational only, not financial advice. Trading, including leveraged and automated trading, involves market risk and can result in loss.</p>
+</footer>
+</body>
+</html>

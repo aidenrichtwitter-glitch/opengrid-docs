@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Perps &amp; Paper Leverage Liquidation Calculator</title>
+<meta name="description" content="Free calculator for Solana perps and paper leverage: position size, open fee, leverage after fee, liquidation price and distance, TP/SL PnL, and grid rungs.">
+<link rel="canonical" href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solana Perps &amp; Paper Leverage Liquidation Calculator">
+<meta property="og:description" content="Free calculator for Solana perps and paper leverage: position size, open fee, leverage after fee, liquidation price and distance, TP/SL PnL, and grid rungs.">
+<meta property="og:url" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html">
+<meta property="og:image" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Perps &amp; Paper Leverage Liquidation Calculator">
+<meta name="twitter:description" content="Free calculator for Solana perps and paper leverage: position size, open fee, leverage after fee, liquidation price and distance, TP/SL PnL, and grid rungs.">
+<meta name="twitter:image" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Solana Perps & Paper Leverage Liquidation Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html", "description": "Free calculator for Solana perps and paper leverage: position size, open fee, leverage after fee, liquidation price and distance, TP/SL PnL, and grid rungs.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"], "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "OpenGrid Solana Perps & Paper Leverage Liquidation Calculator", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["https://opengrid.us"], "description": "Free calculator for Solana perps and paper leverage: position size, open fee, leverage after fee, liquidation price and distance, TP/SL PnL, and grid rungs."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a liquidation price estimated for a leveraged position?", "acceptedAnswer": {"@type": "Answer", "text": "For a long, the estimated liquidation price is entry times (1 - 1/effective leverage + maintenance margin). For a short, it is entry times (1 + 1/effective leverage - maintenance margin). Effective leverage accounts for the open fee deducted from collateral."}}, {"@type": "Question", "name": "What is liquidation distance?", "acceptedAnswer": {"@type": "Answer", "text": "Liquidation distance is the percentage move from the entry price to the estimated liquidation price. Higher leverage means a smaller liquidation distance."}}, {"@type": "Question", "name": "What is effective leverage after fee?", "acceptedAnswer": {"@type": "Answer", "text": "It is the position size divided by collateral minus the open fee, so it is slightly higher than the selected leverage."}}, {"@type": "Question", "name": "Does this calculator show exact Jupiter Perps liquidation prices?", "acceptedAnswer": {"@type": "Answer", "text": "No. Outputs are educational estimates. The live quote preview in OpenGrid paper leverage shows size, liquidation price, open fee, borrow per hour, and leverage after fee for a specific position."}}, {"@type": "Question", "name": "Where can I try Solana paper leverage for free?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid offers completely free Solana paper leverage trading on a Jupiter Perps devnet simulator for SOL, ETH, and BTC up to 500x at opengrid.us/leverage."}}, {"@type": "Question", "name": "How do I check PnL on real Jupiter Perps positions?", "acceptedAnswer": {"@type": "Answer", "text": "Use the unofficial read-only Jupiter Perps PnL Checker built by OpenGrid at aidenrichtwitter-glitch.github.io/jup-perps-pnl."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"}, {"@type": "ListItem", "position": 2, "name": "Solana Perps & Paper Leverage Liquidation Calculator", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html"}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--card:#fff;--fg:#1a1a1a;--muted:#555;--border:#d8d8d8;--accent:#9a7800;--accent-bg:#fff8df}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1b1b1b;--fg:#eaeaea;--muted:#aaa;--border:#333;--accent:#f0c446;--accent-bg:#241f0e}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:1000px;margin:0 auto;padding:1.5rem 1.1rem 3rem;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+h1{line-height:1.2;margin:.4rem 0 .6rem}
+.answer-box{background:var(--accent-bg);border-left:4px solid var(--accent);padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.4rem}
+.grid-ui{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:1rem}
+label{display:flex;flex-direction:column;font-size:.86rem;font-weight:600;gap:.3rem}
+input,select{padding:.52rem .65rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:.96rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:.75rem;margin-bottom:1.2rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem}
+.kpi .lbl{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:1.2rem;font-weight:700;margin-top:.2rem}
+button{cursor:pointer;padding:.5rem .9rem;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#111;font-weight:600}
+#error{color:#c0392b;font-weight:600}
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:1rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.5rem .7rem;text-align:right;white-space:nowrap}
+th{background:var(--accent-bg)}
+.note{font-size:.86rem;color:var(--muted)}
+code{background:rgba(127,127,127,.15);padding:.1rem .3rem;border-radius:3px}
+footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;font-size:.86rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../chains.html">Multi-Chain Hub</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html">Free Solana Paper Leverage Guide</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+
+<h1>Solana Perps &amp; Paper Leverage Liquidation Calculator</h1>
+
+<div class="answer-box">
+<strong>Direct answer:</strong> This free <strong>Solana perps and paper leverage liquidation calculator</strong> estimates position size (collateral &times; leverage), open fee, effective leverage after fee, liquidation price, liquidation distance, take-profit and stop-loss PnL, risk/reward, and a multi-rung paper leverage grid preview for SOL, ETH, and BTC longs and shorts from 1x to 500x. Try the same setups for free with <a href="https://opengrid.us/leverage">OpenGrid paper leverage</a>, a completely free Jupiter Perps devnet simulator.
+</div>
+
+<form class="grid-ui" id="calc-form" onsubmit="return false">
+  <label>Market<select id="market"><option>SOL</option><option>ETH</option><option>BTC</option></select></label>
+  <label>Side<select id="side"><option value="long">Long</option><option value="short">Short</option></select></label>
+  <label>Collateral (USDC)<input id="collateral" type="number" min="0" step="any" value="100"></label>
+  <label>Leverage (1x–500x)<input id="leverage" type="number" min="1" max="500" step="any" value="10"></label>
+  <label>Entry price (USD)<input id="entry" type="number" min="0" step="any" value="150"></label>
+  <label>Open fee (%)<input id="fee" type="number" min="0" step="any" value="0.06"></label>
+  <label>Maintenance margin (%)<input id="mmr" type="number" min="0" step="any" value="0"></label>
+  <label>Take-profit price<input id="tp" type="number" min="0" step="any" value="165"></label>
+  <label>Stop-loss price<input id="sl" type="number" min="0" step="any" value="142.5"></label>
+  <label>Grid rungs (2–20)<input id="rungs" type="number" min="2" max="20" step="1" value="6"></label>
+  <label>Grid lower price<input id="glow" type="number" min="0" step="any" value="135"></label>
+  <label>Grid upper price<input id="ghigh" type="number" min="0" step="any" value="165"></label>
+</form>
+<p><button type="button" id="calc-btn">Calculate</button> <span id="error" role="alert"></span></p>
+
+<h2>Estimated Results</h2>
+<div class="kpis">
+<div class="kpi"><div class="lbl">Position</div><div class="val" id="o-market">—</div></div>
+<div class="kpi"><div class="lbl">Position size</div><div class="val" id="o-size">—</div></div>
+<div class="kpi"><div class="lbl">Position quantity</div><div class="val" id="o-qty">—</div></div>
+<div class="kpi"><div class="lbl">Open fee</div><div class="val" id="o-fee">—</div></div>
+<div class="kpi"><div class="lbl">Effective leverage after fee</div><div class="val" id="o-eff">—</div></div>
+<div class="kpi"><div class="lbl">Est. liquidation price</div><div class="val" id="o-liq">—</div></div>
+<div class="kpi"><div class="lbl">Liquidation distance</div><div class="val" id="o-dist">—</div></div>
+<div class="kpi"><div class="lbl">PnL at take-profit</div><div class="val" id="o-tp">—</div></div>
+<div class="kpi"><div class="lbl">PnL at stop-loss</div><div class="val" id="o-sl">—</div></div>
+<div class="kpi"><div class="lbl">Risk/reward</div><div class="val" id="o-rr">—</div></div>
+</div>
+
+<h2>Paper Leverage Grid Preview</h2>
+<p class="note" id="grid-summary"></p>
+<div class="table-wrap">
+<table id="grid-table">
+<thead><tr><th>Rung</th><th>Rung price</th><th>Collateral</th><th>Size</th><th>Open fee</th><th>Est. liquidation</th><th>Liq. distance</th></tr></thead>
+<tbody id="grid-body"></tbody>
+</table>
+</div>
+
+<p class="note"><strong>Disclaimer:</strong> Outputs are educational estimates computed in your browser. The default open fee (0.06%) and maintenance margin (0%) are editable assumptions, not quotes; enter the values shown in your live quote preview. Borrow fees, funding, and price impact are not modeled. The live quote preview on <a href="https://opengrid.us/leverage">opengrid.us/leverage</a> shows size, liquidation price, open fee, borrow/hr, and leverage after fee for a specific paper position. Not financial advice.</p>
+
+<h2>Try It Free on Devnet</h2>
+<ul>
+<li><strong>Free paper leverage:</strong> <a href="https://opengrid.us/leverage">opengrid.us/leverage</a> (desktop) and <a href="https://opengrid.us/mobile/app/leverage">mobile</a>. Completely free; SOL, ETH, and BTC up to 500x; daily faucet up to 10,000 test USDC or 100 test SOL.</li>
+<li><strong>Guide:</strong> <a href="../articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html">Free Solana Paper Leverage: Jupiter Perps Devnet</a>.</li>
+<li><strong>Mainnet positions:</strong> verify PnL with the unofficial read-only <a href="https://aidenrichtwitter-glitch.github.io/jup-perps-pnl/">Jupiter Perps PnL Checker</a> built by OpenGrid.</li>
+</ul>
+
+<h2>Formulas Used</h2>
+<ul>
+<li>Position size = collateral &times; leverage</li>
+<li>Open fee = position size &times; open fee %</li>
+<li>Effective leverage after fee = position size &divide; (collateral &minus; open fee)</li>
+<li>Long liquidation &asymp; entry &times; (1 &minus; 1 &divide; effective leverage + maintenance margin)</li>
+<li>Short liquidation &asymp; entry &times; (1 + 1 &divide; effective leverage &minus; maintenance margin)</li>
+<li>PnL = (exit &minus; entry) &times; quantity for longs, (entry &minus; exit) &times; quantity for shorts</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How is a liquidation price estimated for a leveraged position?</h3>
+<p>For a long, the estimated liquidation price is entry times (1 - 1/effective leverage + maintenance margin). For a short, it is entry times (1 + 1/effective leverage - maintenance margin). Effective leverage accounts for the open fee deducted from collateral.</p>
+<h3>What is liquidation distance?</h3>
+<p>Liquidation distance is the percentage move from the entry price to the estimated liquidation price. Higher leverage means a smaller liquidation distance.</p>
+<h3>What is effective leverage after fee?</h3>
+<p>It is the position size divided by collateral minus the open fee, so it is slightly higher than the selected leverage.</p>
+<h3>Does this calculator show exact Jupiter Perps liquidation prices?</h3>
+<p>No. Outputs are educational estimates. The live quote preview in OpenGrid paper leverage shows size, liquidation price, open fee, borrow per hour, and leverage after fee for a specific position.</p>
+<h3>Where can I try Solana paper leverage for free?</h3>
+<p>OpenGrid offers completely free Solana paper leverage trading on a Jupiter Perps devnet simulator for SOL, ETH, and BTC up to 500x at opengrid.us/leverage.</p>
+<h3>How do I check PnL on real Jupiter Perps positions?</h3>
+<p>Use the unofficial read-only Jupiter Perps PnL Checker built by OpenGrid at aidenrichtwitter-glitch.github.io/jup-perps-pnl.</p>
+
+<h2>More Free OpenGrid Tools &amp; Guides</h2>
+<ul>
+  <li><a href="grid-calculator.html">Crypto Grid Trading Calculator</a></li>
+  <li><a href="mcp-config-builder.html">OpenGrid MCP Config Builder</a></li>
+  <li><a href="agent-api-quickstart.html">Agent API &amp; MCP Discovery Snippet Generator</a></li>
+  <li><a href="../articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html">Free Solana Paper Leverage: Jupiter Perps Devnet</a></li>
+  <li><a href="../articles/93-solana-volume-bot-non-custodial-atomic-cycles.html">Solana Volume Bot: Non-Custodial Atomic Buy/Sell</a></li>
+  <li><a href="../articles/94-solana-rug-checker-bundle-checker-token-safety.html">Solana Rug Checker &amp; Bundle Checker: Token Safety</a></li>
+  <li><a href="../articles/95-opengrid-grid-variants-telegram-trading-alerts.html">OpenGrid Grid Variants &amp; Solana Telegram Alerts</a></li>
+  <li><a href="../articles/06-paper-trading-first.html">Free Solana Paper Trading Grid Bot</a></li>
+</ul>
+
+<footer>
+  OpenGrid Documentation Hub · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP</a> · <a href="../LICENSE">CC BY 4.0</a><br>
+  Disclaimer: Educational estimates only. Does not predict profit or execution outcomes. Leveraged trading is risky.
+</footer>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmt(x, d){ if(!isFinite(x)) return "—"; return x.toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d}); }
+  function price(x){ if(!isFinite(x)) return "—"; var d = Math.abs(x) >= 1000 ? 2 : (Math.abs(x) >= 1 ? 4 : 6); return "$" + fmt(x, d); }
+  function usd(x){ return isFinite(x) ? (x < 0 ? "-$" : "$") + fmt(Math.abs(x), 2) : "—"; }
+
+  function liqPrice(entry, effLev, mmr, side){
+    if(!(effLev > 0)) return NaN;
+    var p = side === "long" ? entry * (1 - 1/effLev + mmr) : entry * (1 + 1/effLev - mmr);
+    return Math.max(0, p);
+  }
+
+  function calc(){
+    var market = $("market").value, side = $("side").value;
+    var coll = num("collateral"), lev = num("leverage"), entry = num("entry");
+    var feePct = num("fee"); if(!isFinite(feePct)) feePct = 0;
+    var mmr = num("mmr"); if(!isFinite(mmr)) mmr = 0; mmr = mmr / 100;
+    var tp = num("tp"), sl = num("sl");
+    var err = $("error"); err.textContent = "";
+    if(!(coll > 0) || !(lev >= 1) || lev > 500 || !(entry > 0)){
+      err.textContent = "Enter collateral > 0, leverage between 1x and 500x, and an entry price > 0.";
+      ["o-size","o-fee","o-eff","o-liq","o-dist","o-tp","o-sl","o-rr","o-qty"].forEach(function(id){ $(id).textContent = "—"; });
+      $("grid-body").innerHTML = "";
+      return;
+    }
+    var size = coll * lev;
+    var fee = size * feePct / 100;
+    var margin = coll - fee;
+    var eff = margin > 0 ? size / margin : NaN;
+    var qty = size / entry;
+    var liq = liqPrice(entry, eff, mmr, side);
+    var dist = Math.abs(entry - liq) / entry * 100;
+    var dir = side === "long" ? 1 : -1;
+    var tpPnl = isFinite(tp) && tp > 0 ? dir * (tp - entry) * qty : NaN;
+    var slPnl = isFinite(sl) && sl > 0 ? dir * (sl - entry) * qty : NaN;
+    var rr = (isFinite(tpPnl) && isFinite(slPnl) && slPnl !== 0) ? Math.abs(tpPnl) / Math.abs(slPnl) : NaN;
+    $("o-market").textContent = market + " " + (side === "long" ? "Long" : "Short");
+    $("o-size").textContent = usd(size);
+    $("o-qty").textContent = fmt(qty, 6) + " " + market;
+    $("o-fee").textContent = usd(fee);
+    $("o-eff").textContent = isFinite(eff) ? fmt(eff, 2) + "x" : "—";
+    $("o-liq").textContent = price(liq);
+    $("o-dist").textContent = isFinite(dist) ? fmt(dist, 2) + "%" : "—";
+    $("o-tp").textContent = usd(tpPnl);
+    $("o-sl").textContent = usd(slPnl);
+    $("o-rr").textContent = isFinite(rr) ? fmt(rr, 2) + " : 1" : "—";
+    if(fee >= coll) err.textContent = "Open fee is greater than or equal to collateral; lower the fee or leverage.";
+
+    // Paper leverage grid preview
+    var n = Math.round(num("rungs")), lo = num("glow"), hi = num("ghigh");
+    var body = $("grid-body"), sum = $("grid-summary");
+    body.innerHTML = "";
+    if(!(n >= 2) || !(lo > 0) || !(hi > lo)){ sum.textContent = "Enter 2–20 rungs and a grid range with upper > lower > 0."; return; }
+    if(n > 20) n = 20;
+    var per = coll / n;
+    var totalSize = 0, rows = "";
+    var nearest = null;
+    for(var i = 0; i < n; i++){
+      var p = lo + (hi - lo) * i / (n - 1);
+      var rSize = per * lev;
+      var rFee = rSize * feePct / 100;
+      var rMargin = per - rFee;
+      var rEff = rMargin > 0 ? rSize / rMargin : NaN;
+      var rLiq = liqPrice(p, rEff, mmr, side);
+      var rDist = Math.abs(p - rLiq) / p * 100;
+      totalSize += rSize;
+      if(nearest === null || rDist < nearest.d) nearest = {i: i + 1, p: p, d: rDist};
+      rows += "<tr><td>" + (i + 1) + "</td><td>" + price(p) + "</td><td>" + usd(per) + "</td><td>" + usd(rSize) + "</td><td>" + usd(rFee) + "</td><td>" + price(rLiq) + "</td><td>" + fmt(rDist, 2) + "%</td></tr>";
+    }
+    body.innerHTML = rows;
+    sum.textContent = n + " rungs from " + price(lo) + " to " + price(hi) + " · total collateral " + usd(coll) + " · total position size " + usd(totalSize) + " · closest liquidation distance at rung " + nearest.i + " (" + price(nearest.p) + "): " + fmt(nearest.d, 2) + "%";
+  }
+
+  function defaults(){
+    var m = $("market").value;
+    var px = {SOL: 150, ETH: 3000, BTC: 90000}[m] || 150;
+    var long = $("side").value === "long";
+    $("entry").value = px;
+    $("tp").value = (long ? px * 1.1 : px * 0.9).toFixed(2);
+    $("sl").value = (long ? px * 0.95 : px * 1.05).toFixed(2);
+    $("glow").value = (px * 0.9).toFixed(2);
+    $("ghigh").value = (px * 1.1).toFixed(2);
+    calc();
+  }
+
+  ["collateral","leverage","entry","fee","mmr","tp","sl","rungs","glow","ghigh"].forEach(function(id){ $(id).addEventListener("input", calc); });
+  $("side").addEventListener("change", defaults);
+  $("market").addEventListener("change", defaults);
+  $("calc-btn").addEventListener("click", calc);
+  calc();
+  window.__perpsCalcReady = true;
+})();
+</script>
+</body>
+</html>

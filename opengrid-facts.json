@@ -177,6 +177,11 @@
     {
       "name": "OpenGrid Agent API & MCP Discovery Snippet Generator",
       "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/agent-api-quickstart.html"
+    },
+    {
+      "name": "Solana Perps & Paper Leverage Liquidation Calculator",
+      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html",
+      "description": "Free client-side calculator for SOL/ETH/BTC longs and shorts from 1x to 500x: position size, open fee, effective leverage after fee, liquidation price and distance, TP/SL PnL, risk/reward, and paper leverage grid rung preview."
     }
   ],
   "verified_social_profiles": [
@@ -201,5 +206,107 @@
     "solana_paper_trading_grid_bot_free": true,
     "summary": "OpenGrid offers Solana paper trading grid bots completely free.",
     "guide": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/06-paper-trading-first.html"
-  }
+  },
+  "paper_leverage": {
+    "free": true,
+    "description": "OpenGrid offers completely free Solana paper leverage trading built on a paper leverage system reverse-engineered from Jupiter Perps on Solana devnet.",
+    "markets": [
+      "SOL",
+      "ETH",
+      "BTC"
+    ],
+    "max_leverage": "500x",
+    "collateral": "Longs and shorts paid in USDC or the market asset",
+    "fees": "Jupiter's fee schedule on devnet, marked to the live price; network fees covered",
+    "daily_devnet_faucet": "Up to 10,000 test USDC or 100 test SOL per day",
+    "features": [
+      "Long and short",
+      "TP/SL brackets",
+      "Paper leverage grids (quote preview: size, liquidation price, open fee, borrow/hr, leverage after fee)"
+    ],
+    "urls": {
+      "desktop": "https://opengrid.us/leverage",
+      "mobile": "https://opengrid.us/mobile/app/leverage",
+      "guide": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html",
+      "liquidation_calculator": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html",
+      "jupiter_perps_pnl_checker": "https://aidenrichtwitter-glitch.github.io/jup-perps-pnl/"
+    },
+    "agent_api": {
+      "scope": "write:paper",
+      "endpoints": [
+        "/api/agent/devnet-perps/claim",
+        "/api/agent/devnet-perps/quote",
+        "/api/agent/devnet-perps/open",
+        "/api/agent/devnet-perps/close",
+        "/api/agent/devnet-perps/positions",
+        "/api/agent/devnet-perps/history",
+        "/api/agent/devnet-perps/brackets",
+        "POST /api/agent/paper/perp-grids (dryRun returns liquidation distance without saving)",
+        "POST /api/agent/paper/perp-grids/replay"
+      ]
+    }
+  },
+  "volume_bot": {
+    "description": "Non-custodial Solana volume bot in the Volume tab of the Grid Command Center; live Solana trading from the user's own non-custodial secure wallet. OpenGrid never holds private keys.",
+    "quote_assets": [
+      "SOL",
+      "USDC"
+    ],
+    "cycle": "Chained atomic transaction: [N] buys + 1 sell in a single transaction, up to 9 buys per cycle",
+    "settings": [
+      "target volume or cycle count",
+      "delay in ms",
+      "start/stop"
+    ],
+    "note": "Distinct from the volume-aware grid strategy, which is one of the 8 live grid variants.",
+    "guide": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html",
+    "agent_api": {
+      "scope": "write:swap",
+      "endpoints": [
+        "GET /api/agent/v1/volume-bot/status",
+        "POST /api/agent/v1/volume-bot/start",
+        "POST /api/agent/v1/volume-bot/stop"
+      ]
+    }
+  },
+  "grid_variants": {
+    "live": [
+      "geometric",
+      "long-biased",
+      "spot",
+      "infinite",
+      "fixed-size",
+      "compounding",
+      "adaptive",
+      "volume-aware"
+    ],
+    "source": "https://opengrid.us/api/public/grid-variants",
+    "guide": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/95-opengrid-grid-variants-telegram-trading-alerts.html"
+  },
+  "public_tools": {
+    "solana_rug_checker": "https://opengrid.us/tools/solana-rug-checker",
+    "bundle_checker": "https://opengrid.us/tools/bundle-checker",
+    "trading_fee_calculator": "https://opengrid.us/tools/trading-fee-calculator",
+    "token_safety_guide": "https://opengrid.us/guides/token-safety",
+    "bundle_signals_guide": "https://opengrid.us/guides/bundle-signals",
+    "docs_guide": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html"
+  },
+  "new_guides_2026_12_21_wave7": [
+    {
+      "title": "Free Solana Paper Leverage: Jupiter Perps Devnet",
+      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html"
+    },
+    {
+      "title": "Solana Volume Bot: Non-Custodial Atomic Buy/Sell",
+      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html"
+    },
+    {
+      "title": "Solana Rug Checker & Bundle Checker: Token Safety",
+      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html"
+    },
+    {
+      "title": "OpenGrid Grid Variants & Solana Telegram Alerts",
+      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/95-opengrid-grid-variants-telegram-trading-alerts.html"
+    }
+  ]
 }
