@@ -444,3 +444,54 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
       out.push("");
     });
     out.push("}");
+    out.push("main().catch(console.error);");
+    return out.join("\n");
+  }
+
+  var titles = { discover: "Keyless discovery", signup: "Proof-of-work self-signup", auth: "Authenticated whoami / capabilities", list: "MCP tools/list", call: "MCP tool call" };
+  var explains = {
+    discover: "Discovery endpoints are public and need no API key. Replace the example query \"grid\" with your own search term.",
+    signup: "Self-signup is POST-only: a GET on /api/agent/signup returns 404. Solve the proof-of-work before the challenge expires (300 seconds), then store the returned key securely.",
+    auth: "Replace YOUR_OPENGRID_API_KEY with your key. Send it bare in X-API-Key, or use Authorization: Bearer. A missing key returns HTTP 401.",
+    list: "tools/list works without a key on both https://mcp.opengrid.us/mcp and https://opengrid.us/mcp and returns 13 public tools.",
+    call: "MCP tool calls require an API key. Replace YOUR_OPENGRID_API_KEY with your key and adjust the arguments for the selected tool."
+  };
+
+  function syncControls() {
+    var a = els.action.value;
+    els.target.disabled = a !== "discover";
+    els.endpoint.disabled = !(a === "list" || a === "call");
+    els.tool.disabled = a !== "call";
+    els.auth.disabled = !(a === "auth" || a === "call");
+  }
+
+  function render() {
+    syncControls();
+    var st = steps();
+    var lang = els.lang.value;
+    var text = lang === "python" ? renderPython(st.list) : lang === "node" ? renderNode(st.list) : renderCurl(st.list);
+    $("og-output").textContent = text;
+    $("og-out-title").textContent = titles[els.action.value] + " · " + els.lang.options[els.lang.selectedIndex].text;
+    $("og-out-hint").textContent = st.hint;
+    $("og-explain").textContent = explains[els.action.value];
+    $("og-status").textContent = "";
+  }
+
+  Object.keys(els).forEach(function (k) { els[k].addEventListener("change", render); });
+  $("og-copy").addEventListener("click", function () {
+    var text = $("og-output").textContent;
+    var done = function () { $("og-status").textContent = "Copied to clipboard"; };
+    var fallback = function () {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { $("og-status").textContent = "Copy failed; select the snippet manually"; }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
