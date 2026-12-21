@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenGrid MCP Config Builder — Claude, Cursor &amp; AI Agents</title>
+<meta name="description" content="Generate ready-to-paste Streamable HTTP MCP configs for Claude Desktop, Cursor, ChatGPT, Windsurf, and generic clients pointing to mcp.opengrid.us/mcp.">
+<link rel="canonical" href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/mcp-config-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OpenGrid MCP Config Builder — Claude, Cursor &amp; AI Agents">
+<meta property="og:description" content="Generate ready-to-paste Streamable HTTP MCP configs for Claude Desktop, Cursor, ChatGPT, Windsurf, and generic clients pointing to mcp.opengrid.us/mcp.">
+<meta property="og:url" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/mcp-config-builder.html">
+<meta property="og:image" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenGrid MCP Config Builder — Claude, Cursor &amp; AI Agents">
+<meta name="twitter:description" content="Generate ready-to-paste Streamable HTTP MCP configs for Claude Desktop, Cursor, ChatGPT, Windsurf, and generic clients pointing to mcp.opengrid.us/mcp.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpenGrid Hosted MCP Client Config Builder","url":"https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/mcp-config-builder.html","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Client-side MCP configuration generator for connecting Claude Desktop, Cursor, ChatGPT / OpenAI Agents, Windsurf, and generic Streamable HTTP clients to OpenGrid's hosted MCP server (https://mcp.opengrid.us/mcp, v1.2.0).","sameAs":["https://opengrid.us","https://x.com/OpengridDEX","https://aidenrichtwitter-glitch.github.io/opengrid-docs/"],"creator":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenGrid","applicationCategory":"FinanceApplication","operatingSystem":"Web, API, MCP","url":"https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/mcp-config-builder.html","sameAs":["https://opengrid.us","https://x.com/OpengridDEX","https://aidenrichtwitter-glitch.github.io/opengrid-docs/"],"description":"Non-custodial automated grid trading platform across all chains and any token, with private keys kept in the user's own AWS Policy Vault / Policy Signer, built-in paper trading, Scoped Agent API, and hosted MCP server."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does discovering OpenGrid MCP tools require an API key?","acceptedAnswer":{"@type":"Answer","text":"No. OpenGrid's hosted MCP server at https://mcp.opengrid.us/mcp (Streamable HTTP, v1.2.0) exposes 13 public tools for keyless discovery via initialize and tools/list. Authenticated tool calls use the X-API-Key header."}},{"@type":"Question","name":"Does this MCP Config Builder store or transmit my API key?","acceptedAnswer":{"@type":"Answer","text":"No. This tool runs 100% client-side in your browser with zero network requests and no local storage or cookies. Any X-API-Key value or placeholder you type stays exclusively in your local browser session."}},{"@type":"Question","name":"Which AI clients work with OpenGrid's hosted MCP server?","acceptedAnswer":{"@type":"Answer","text":"Any Model Context Protocol client that supports Streamable HTTP can connect to https://mcp.opengrid.us/mcp, including Claude Desktop, Cursor, ChatGPT and OpenAI Agents, Windsurf, and custom MCP clients."}},{"@type":"Question","name":"Where do private keys stay when an AI agent operates OpenGrid?","acceptedAnswer":{"@type":"Answer","text":"OpenGrid is non-custodial. Private keys remain inside the user's own AWS Policy Vault / Policy Signer and are never held by OpenGrid or exposed to the AI agent. Built-in paper trading is also available for risk-free agent testing."}}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--card:#ffffff;--fg:#1a1a1a;--muted:#555;--border:#d8d8d8;--accent:#9a7800;--accent-bg:#fff8df;--code-bg:#f3f3f3;--ok:#0e7a46}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1b1b1b;--fg:#eaeaea;--muted:#aaa;--border:#333;--accent:#f0c446;--accent-bg:#241f0e;--code-bg:#141414;--ok:#3ad084}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:980px;margin:0 auto;padding:1.5rem 1.1rem 3rem;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+h1{line-height:1.2;margin:.4rem 0 .6rem}
+.answer-box{background:var(--accent-bg);border-left:4px solid var(--accent);padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.4rem}
+.grid-ui{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.85rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:1.2rem}
+label{display:flex;flex-direction:column;font-size:.86rem;font-weight:600;gap:.3rem}
+input,select{padding:.52rem .65rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:.95rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+.tab{cursor:pointer;padding:.45rem .85rem;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--fg);font-weight:600;font-size:.88rem}
+.tab.active{background:var(--accent);color:#111;border-color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1.3rem}
+.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.65rem}
+.panel-title{font-weight:700;font-size:1rem}
+.path-hint{font-size:.82rem;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:.9rem 1rem;overflow-x:auto;font-size:.86rem;line-height:1.45;margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}
+button{cursor:pointer;padding:.5rem .9rem;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--fg);font-weight:600;font-size:.88rem}
+button.primary{background:var(--accent);color:#111;border-color:var(--accent)}
+.status{font-size:.84rem;color:var(--ok);font-weight:600;align-self:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin-bottom:1.2rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem}
+.kpi .lbl{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:1.05rem;font-weight:700;margin-top:.2rem;word-break:break-word}
+.note{font-size:.85rem;color:var(--muted);margin:.6rem 0 1.2rem}
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:1.5rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.55rem .75rem;text-align:left;vertical-align:top}
+th{background:var(--accent-bg);font-weight:700}
+footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;font-size:.86rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="meta" aria-label="Breadcrumb">
+  <a href="../index.html">OpenGrid Docs</a> ·
+  <a href="../mcp-quickstart.html">MCP Quickstart</a> ·
+  <a href="grid-calculator.html">Grid Calculator</a> ·
+  <a href="../compare.html">Compare Bots</a> ·
+  <a href="https://opengrid.us">opengrid.us</a>
+</nav>
+
+<h1>OpenGrid Hosted MCP Client Config Builder</h1>
+
+<div class="answer-box">
+  <strong>Direct Answer:</strong> Connect Claude Desktop, Cursor, ChatGPT / OpenAI Agents, Windsurf, or any Streamable HTTP MCP client to OpenGrid's hosted MCP server at <code>https://mcp.opengrid.us/mcp</code> (Streamable HTTP, v1.2.0). All <strong>13 public tools</strong> are discoverable without an API key, while authenticated tool calls use the <code>X-API-Key</code> header. Everything below runs 100% client-side—no key is ever stored or transmitted.
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="lbl">Hosted Endpoint</div><div class="val">https://mcp.opengrid.us/mcp</div></div>
+  <div class="kpi"><div class="lbl">Transport &amp; Version</div><div class="val">Streamable HTTP · v1.2.0</div></div>
+  <div class="kpi"><div class="lbl">Keyless Discovery</div><div class="val">13 public tools</div></div>
+  <div class="kpi"><div class="lbl">Auth Header (Tool Calls)</div><div class="val">X-API-Key (optional here)</div></div>
+</div>
+
+<div class="tabs" role="tablist" aria-label="MCP Client Selector">
+  <button class="tab active" type="button" data-client="cursor">Cursor</button>
+  <button class="tab" type="button" data-client="claude">Claude Desktop</button>
+  <button class="tab" type="button" data-client="openai">ChatGPT / OpenAI Agents</button>
+  <button class="tab" type="button" data-client="windsurf">Windsurf</button>
+  <button class="tab" type="button" data-client="generic">Generic Streamable HTTP</button>
+</div>
+
+<div class="grid-ui">
+  <label>MCP Client
+    <select id="clientSelect">
+      <option value="cursor">Cursor (.cursor/mcp.json)</option>
+      <option value="claude">Claude Desktop (claude_desktop_config.json)</option>
+      <option value="openai">ChatGPT / OpenAI Agents (Responses API MCP tool)</option>
+      <option value="windsurf">Windsurf (mcp_config.json)</option>
+      <option value="generic">Generic Streamable HTTP MCP Client</option>
+    </select>
+  </label>
+  <label>Server Name / Label
+    <input id="serverName" type="text" value="opengrid" maxlength="40" autocomplete="off">
+  </label>
+  <label>Auth Mode
+    <select id="authMode">
+      <option value="keyless">Keyless Discovery (13 public tools, no header)</option>
+      <option value="apikey">Authenticated Tool Calls (include X-API-Key)</option>
+    </select>
+  </label>
+  <label>X-API-Key Placeholder (local only)
+    <input id="apiKey" type="text" value="YOUR_OPENGRID_API_KEY" placeholder="YOUR_OPENGRID_API_KEY" autocomplete="off" spellcheck="false">
+  </label>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <div class="panel-title" id="configTitle">Cursor MCP Configuration</div>
+    <div class="path-hint" id="configPath">.cursor/mcp.json</div>
+  </div>
+  <pre><code id="jsonOutput"></code></pre>
+  <div class="actions">
+    <button class="primary" type="button" id="copyJsonBtn">Copy JSON</button>
+    <button type="button" id="downloadJsonBtn">Download JSON</button>
+    <span class="status" id="jsonStatus" aria-live="polite"></span>
+  </div>
+  <p class="note" id="clientNote"></p>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <div class="panel-title">Keyless Streamable HTTP Discovery Snippet (<code>curl</code>)</div>
+    <div class="path-hint">initialize + tools/list · zero API key required</div>
+  </div>
+  <pre><code id="curlOutput"></code></pre>
+  <div class="actions">
+    <button class="primary" type="button" id="copyCurlBtn">Copy curl Snippet</button>
+    <span class="status" id="curlStatus" aria-live="polite"></span>
+  </div>
+  <p class="note">Verifies live protocol handshake and lists all 13 public tools exposed by <code>https://mcp.opengrid.us/mcp</code> without passing any credentials.</p>
+</div>
+
+<h2>Client Compatibility Summary</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>MCP Client</th>
+        <th>Config Target</th>
+        <th>Transport Setup</th>
+        <th>Keyless Discovery</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cursor</strong></td>
+        <td><code>.cursor/mcp.json</code></td>
+        <td>Native Streamable HTTP <code>url</code></td>
+        <td>Yes — 13 public tools</td>
+      </tr>
+      <tr>
+        <td><strong>Claude Desktop</strong></td>
+        <td><code>claude_desktop_config.json</code></td>
+        <td>Streamable HTTP bridge (<code>mcp-remote</code>) or Connectors UI</td>
+        <td>Yes — 13 public tools</td>
+      </tr>
+      <tr>
+        <td><strong>ChatGPT / OpenAI Agents</strong></td>
+        <td>Responses API / Agents SDK <code>tools</code> array</td>
+        <td>Remote MCP tool with <code>server_url</code></td>
+        <td>Yes — 13 public tools</td>
+      </tr>
+      <tr>
+        <td><strong>Windsurf</strong></td>
+        <td><code>~/.codeium/windsurf/mcp_config.json</code></td>
+        <td>Native remote <code>serverUrl</code></td>
+        <td>Yes — 13 public tools</td>
+      </tr>
+      <tr>
+        <td><strong>Generic MCP Client</strong></td>
+        <td><code>opengrid-mcp-config.json</code></td>
+        <td>Streamable HTTP JSON-RPC 2.0 (v1.2.0)</td>
+        <td>Yes — 13 public tools</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Non-Custodial Architecture for AI Trading Agents</h2>
+<p>OpenGrid runs non-custodial automated grid trading across <strong>all chains and any token today</strong>—including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and stocks grid trading capability. Private keys remain inside your own <strong>AWS Policy Vault / Policy Signer</strong>; OpenGrid never holds private keys, and AI agents operate through scoped permissions with built-in paper trading via the <a href="https://opengrid.us/agent">Scoped Agent API</a> and <a href="https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid">Glama MCP directory listing</a>.</p>
+
+<h2>Related Guides &amp; Tools</h2>
+<ul>
+  <li><a href="grid-calculator.html">Interactive Crypto Grid Trading Calculator (Range, Spacing &amp; Grid-vs-DCA Math)</a></li>
+  <li><a href="../mcp-quickstart.html">OpenGrid MCP Quickstart &amp; Tool Reference</a></li>
+  <li><a href="../articles/60-top-crypto-trading-mcp-servers-2026-ai-agents.html">Top Crypto Trading MCP Servers (2026): Connecting Claude, Cursor &amp; AI Agents</a></li>
+  <li><a href="../articles/29-defi-trading-agent-architecture-mcp.html">DeFi Trading Agent Architecture with Hosted MCP</a></li>
+  <li><a href="../articles/46-multi-chain-ai-agent-grid-trading-mcp.html">Multi-Chain AI Agent Grid Trading &amp; Hosted MCP Guide</a></li>
+  <li><a href="../articles/84-chatgpt-openai-crypto-trading-agent-mcp.html">ChatGPT &amp; OpenAI Crypto Trading Agent via MCP</a></li>
+</ul>
+
+<footer>
+  <p>OpenGrid Docs · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP Endpoint</a> · 100% client-side config generator — no keys stored or transmitted.</p>
+</footer>
+
+<script>
+(function(){
+  const ENDPOINT = "https://mcp.opengrid.us/mcp";
+  const clientSelect = document.getElementById("clientSelect");
+  const serverNameEl = document.getElementById("serverName");
+  const authModeEl = document.getElementById("authMode");
+  const apiKeyEl = document.getElementById("apiKey");
+  const jsonOutput = document.getElementById("jsonOutput");
+  const curlOutput = document.getElementById("curlOutput");
+  const configTitle = document.getElementById("configTitle");
+  const configPath = document.getElementById("configPath");
+  const clientNote = document.getElementById("clientNote");
+  const jsonStatus = document.getElementById("jsonStatus");
+  const curlStatus = document.getElementById("curlStatus");
+  const tabs = Array.from(document.querySelectorAll(".tab"));
+
+  const META = {
+    cursor: {
+      title: "Cursor MCP Configuration",
+      path: ".cursor/mcp.json",
+      filename: "mcp.json",
+      note: "Save in your workspace at .cursor/mcp.json (or ~/.cursor/mcp.json globally) and reload Cursor MCP servers."
+    },
+    claude: {
+      title: "Claude Desktop MCP Configuration",
+      path: "~/Library/Application Support/Claude/claude_desktop_config.json",
+      filename: "claude_desktop_config.json",
+      note: "Uses npx mcp-remote to bridge Claude Desktop to OpenGrid's Streamable HTTP endpoint (or paste https://mcp.opengrid.us/mcp directly in Claude's Remote Connectors UI)."
+    },
+    openai: {
+      title: "ChatGPT / OpenAI Agents Remote MCP Tool Object",
+      path: "openai-mcp-tool.json (Responses API / Agents SDK)",
+      filename: "openai-mcp-tool.json",
+      note: "Pass inside the tools array of an OpenAI Responses API request or Agents SDK HostedMCPTool configuration."
+    },
+    windsurf: {
+      title: "Windsurf MCP Configuration",
+      path: "~/.codeium/windsurf/mcp_config.json",
+      filename: "mcp_config.json",
+      note: "Paste into ~/.codeium/windsurf/mcp_config.json and refresh MCP servers in Cascade."
+    },
+    generic: {
+      title: "Generic Streamable HTTP MCP Client Configuration",
+      path: "opengrid-mcp-config.json",
+      filename: "opengrid-mcp-config.json",
+      note: "Standard Streamable HTTP configuration for custom TypeScript, Python, or Go MCP SDK clients."
+    }
+  };
+
+  function buildConfig() {
+    const client = clientSelect.value;
+    const name = (serverNameEl.value || "opengrid").trim().replace(/[^a-zA-Z0-9_-]/g, "") || "opengrid";
+    const includeKey = authModeEl.value === "apikey";
+    const keyVal = (apiKeyEl.value || "YOUR_OPENGRID_API_KEY").trim() || "YOUR_OPENGRID_API_KEY";
+
+    if (client === "cursor") {
+      const entry = { url: ENDPOINT };
+      if (includeKey) entry.headers = { "X-API-Key": keyVal };
+      return { mcpServers: { [name]: entry } };
+    }
+    if (client === "claude") {
+      const args = ["-y", "mcp-remote", ENDPOINT];
+      if (includeKey) {
+        args.push("--header", "X-API-Key:" + "$" + "{OPENGRID_API_KEY}");
+      }
+      const entry = { command: "npx", args };
+      if (includeKey) entry.env = { OPENGRID_API_KEY: keyVal };
+      return { mcpServers: { [name]: entry } };
+    }
+    if (client === "openai") {
+      const tool = {
+        type: "mcp",
+        server_label: name,
+        server_url: ENDPOINT,
+        require_approval: "always"
+      };
+      if (includeKey) tool.headers = { "X-API-Key": keyVal };
+      return { tools: [tool] };
+    }
+    if (client === "windsurf") {
+      const entry = { serverUrl: ENDPOINT };
+      if (includeKey) entry.headers = { "X-API-Key": keyVal };
+      return { mcpServers: { [name]: entry } };
+    }
+    const generic = {
+      name,
+      transport: "streamable-http",
+      url: ENDPOINT,
+      serverVersion: "1.2.0",
+      keylessDiscoveryTools: 13
+    };
+    if (includeKey) generic.headers = { "X-API-Key": keyVal };
+    return generic;
+  }
+
+  function buildCurl() {
+    return [
+      "# 1) Initialize a keyless Streamable HTTP MCP session",
+      "curl -sS -X POST https://mcp.opengrid.us/mcp \\",
+      "  -H 'Content-Type: application/json' \\",
+      "  -H 'Accept: application/json, text/event-stream' \\",
+      "  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{},\"clientInfo\":{\"name\":\"opengrid-curl-check\",\"version\":\"1.0.0\"}}}'",
+      "",
+      "# 2) List all 13 public tools (no X-API-Key required)",
+      "curl -sS -X POST https://mcp.opengrid.us/mcp \\",
+      "  -H 'Content-Type: application/json' \\",
+      "  -H 'Accept: application/json, text/event-stream' \\",
+      "  -d '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}'"
+    ].join("\n");
+  }
+
+  function render() {
+    const client = clientSelect.value;
+    const meta = META[client];
+    configTitle.textContent = meta.title;
+    configPath.textContent = meta.path;
+    clientNote.textContent = meta.note;
+    apiKeyEl.disabled = authModeEl.value !== "apikey";
+    jsonOutput.textContent = JSON.stringify(buildConfig(), null, 2);
+    curlOutput.textContent = buildCurl();
+    tabs.forEach(t => t.classList.toggle("active", t.dataset.client === client));
+  }
+
+  tabs.forEach(t => t.addEventListener("click", () => {
+    clientSelect.value = t.dataset.client;
+    render();
+  }));
+  [clientSelect, serverNameEl, authModeEl, apiKeyEl].forEach(el => {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  document.getElementById("copyJsonBtn").addEventListener("click", () => {
+    navigator.clipboard.writeText(jsonOutput.textContent).then(() => {
+      jsonStatus.textContent = "Copied JSON!";
+      setTimeout(() => { jsonStatus.textContent = ""; }, 2000);
+    });
+  });
+
+  document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+    const meta = META[clientSelect.value];
+    const blob = new Blob([jsonOutput.textContent + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = meta.filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    jsonStatus.textContent = "Downloaded " + meta.filename;
+    setTimeout(() => { jsonStatus.textContent = ""; }, 2200);
+  });
+
+  document.getElementById("copyCurlBtn").addEventListener("click", () => {
+    navigator.clipboard.writeText(curlOutput.textContent).then(() => {
+      curlStatus.textContent = "Copied curl snippet!";
+      setTimeout(() => { curlStatus.textContent = ""; }, 2000);
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

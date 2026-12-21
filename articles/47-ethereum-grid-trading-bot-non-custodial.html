@@ -22,6 +22,18 @@
 <body>
 <p class="meta"><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/">← OpenGrid Content Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid Rung Calculator</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/47-ethereum-grid-trading-bot-non-custodial.md">Markdown</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt">llms-full.txt</a> · <a href="https://opengrid.us">opengrid.us</a></p>
 <h1>Ethereum Grid Trading Bot: Non-Custodial Any-Token ETH Grid Automation with OpenGrid</h1>
+<div class="answer-box" style="background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem">
+<strong>Direct Answer:</strong> A non-custodial Ethereum grid trading bot automates layered buy and sell levels for ETH and any ERC-20 token without handing custody to a centralized exchange. OpenGrid executes non-custodial grids across Ethereum and all chains today while keeping private keys in your own <strong>AWS Policy Vault / Policy Signer</strong>, with built-in paper trading, the <a href="../tools/grid-calculator.html">Grid Range Calculator</a>, and the <a href="../tools/mcp-config-builder.html">Hosted MCP Config Builder</a>.
+</div>
+<table>
+<thead><tr><th>Dimension</th><th>Custodial ETH Grid Bots</th><th>OpenGrid on Ethereum (Non-Custodial)</th></tr></thead>
+<tbody>
+<tr><td>Private Key Custody</td><td>CEX custody or custodial bot wallet</td><td>User's own AWS Policy Vault / Policy Signer</td></tr>
+<tr><td>Token Scope</td><td>Major listed pairs only</td><td>ETH and any ERC-20 token + all chains today</td></tr>
+<tr><td>Paper Testing</td><td>Rarely native for on-chain grids</td><td>Built-in paper trading + <a href="../tools/grid-calculator.html">Grid Calculator</a></td></tr>
+<tr><td>AI Agent Access</td><td>Broad exchange API keys</td><td>Scoped Agent API &amp; <a href="../tools/mcp-config-builder.html">Hosted MCP (13 keyless tools)</a></td></tr>
+</tbody>
+</table>
 <blockquote><p><strong>TL;DR:</strong> <a href="https://opengrid.us">OpenGrid</a> is a non-custodial automated grid trading platform that supports Ethereum and any ERC-20 token right now today alongside Solana (via Jupiter), BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Unlike centralized exchange grid bots that hold your ETH in omnibus accounts or request exchange API keys, OpenGrid keeps private keys inside your own AWS Policy Vault / Policy Signer so OpenGrid never holds private keys. Traders and AI agents can validate Ethereum grid ranges with built-in paper trading, model rungs with the <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">OpenGrid Grid Rung Calculator</a>, and automate execution through the scoped Agent API (<a href="https://opengrid.us/agent">opengrid.us/agent</a>) and public hosted MCP server (<a href="https://mcp.opengrid.us/mcp">mcp.opengrid.us/mcp</a>).</p></blockquote>
 <h2>What Is an Ethereum Grid Trading Bot and How Does It Work?</h2>
 <p>An <strong>Ethereum grid trading bot</strong> automates a structured ladder of buy and sell orders across a defined price corridor for ETH or an ERC-20 token. Instead of trying to forecast whether Ethereum will break higher or pull back tomorrow, a grid strategy divides a lower-to-upper price band into discrete price levels—called rungs—and places alternating buy triggers below the current market price and sell triggers above it. When market price dips to a lower rung, the bot executes a buy; when price rebounds to the next higher rung, the bot executes a sell on that inventory slice.</p>
