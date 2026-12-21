@@ -8,6 +8,8 @@ canonical: "https://opengrid.us"
 
 # OpenGrid vs. HaasOnline, Shrimpy & WunderTrading: Non-Custodial Multi-Chain Alternatives
 
+> **Direct Answer / TL;DR:** HaasOnline, Shrimpy, and WunderTrading focus on CEX API-key automation, portfolio rebalancing, or signal copy-trading. OpenGrid is a non-custodial alternative built for on-chain automated grid trading with keys isolated in your own AWS Policy Signer, free Solana paper trading and paper leverage, non-custodial Solana volume bots, and a public hosted MCP server for AI agents.
+
 **At a glance:** **HaasOnline**, **Shrimpy**, and **WunderTrading** are centralized-exchange automation platforms focused on CEX scripting, portfolio rebalancing, and TradingView/copy-trading webhooks via exchange API keys. **OpenGrid** ([opengrid.us](https://opengrid.us)) provides a **non-custodial automated grid trading alternative across all chains and any token today**, keeping private keys inside your own **AWS Policy Vault / Policy Signer**, with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
 
 ---

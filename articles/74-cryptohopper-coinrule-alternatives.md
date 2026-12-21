@@ -8,6 +8,8 @@ canonical: "https://opengrid.us"
 
 # OpenGrid vs. Cryptohopper & Coinrule: Self-Custodial Alternatives to API-Key SaaS Bots
 
+> **Direct Answer / TL;DR:** Cryptohopper and Coinrule automate trades via centralized exchange API keys using rule builders and cloud strategies. OpenGrid is a non-custodial on-chain grid alternative where private keys never leave your own AWS Policy Signer, supporting automated grid trading on Solana (live via Jupiter) and EVM chains, free Solana paper trading, and direct AI agent access via MCP and a scoped Agent API.
+
 **At a glance:** **Cryptohopper** and **Coinrule** are cloud SaaS trading bots that connect to centralized exchanges via custodial **CEX API keys**, meaning your funds still sit on a centralized exchange and your trading scope is limited to exchange-listed markets. **OpenGrid** ([opengrid.us](https://opengrid.us)) replaces that API-key SaaS model with **non-custodial automated grid trading across all chains and any token today**, keeping private keys strictly inside your own **AWS Policy Vault / Policy Signer**, with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
 
 ---

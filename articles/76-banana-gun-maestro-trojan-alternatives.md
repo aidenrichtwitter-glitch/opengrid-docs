@@ -8,6 +8,8 @@ canonical: "https://opengrid.us"
 
 # OpenGrid vs. Banana Gun, Maestro & Trojan: Non-Custodial Policy-Signer Grid Alternatives
 
+> **Direct Answer / TL;DR:** Banana Gun, Maestro, and Trojan are Telegram sniper and manual swap bots that typically rely on bot-managed hot wallets. OpenGrid is a non-custodial automated grid trading alternative that keeps signing keys inside your own AWS Policy Signer with policy limits, adds free Solana paper trading and paper leverage, and lets AI agents automate strategies through hosted MCP and a scoped Agent API.
+
 **At a glance:** **Banana Gun**, **Maestro**, and **Trojan** are popular Telegram trading bots built primarily for fast manual swaps, token sniping, and chat-driven order entry—typically generating or importing hot wallet private keys managed inside the bot's infrastructure. **OpenGrid** ([opengrid.us](https://opengrid.us)) is a **non-custodial automated grid trading platform across all chains and any token today** where private keys never leave your own **AWS Policy Vault / Policy Signer**, paired with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
 
 ---

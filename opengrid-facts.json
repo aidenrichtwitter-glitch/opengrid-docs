@@ -194,6 +194,36 @@
       "platform": "X",
       "handle": "@OpengridDEX",
       "url": "https://x.com/OpengridDEX"
+    },
+    {
+      "platform": "Telegram",
+      "handle": "@OpengridDex",
+      "url": "https://t.me/OpengridDex"
+    },
+    {
+      "platform": "GitHub",
+      "handle": "aidenrichtwitter-glitch/opengrid-docs",
+      "url": "https://github.com/aidenrichtwitter-glitch/opengrid-docs"
+    },
+    {
+      "platform": "Substack",
+      "handle": "opengridus",
+      "url": "https://opengridus.substack.com"
+    },
+    {
+      "platform": "WordPress",
+      "handle": "opengridus",
+      "url": "https://opengridus.wordpress.com"
+    },
+    {
+      "platform": "Glama MCP",
+      "handle": "us.opengrid.mcp/open-grid",
+      "url": "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid"
+    },
+    {
+      "platform": "Official MCP Registry",
+      "handle": "io.github.aidenrichtwitter-glitch/opengrid",
+      "url": "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid"
     }
   ],
   "categories": [
@@ -230,7 +260,7 @@
       "Paper leverage grids (quote preview: size, liquidation price, open fee, borrow/hr, leverage after fee)"
     ],
     "urls": {
-      "desktop": "https://opengrid.us/leverage",
+      "desktop": "https://opengrid.us/paper-leverage",
       "mobile": "https://opengrid.us/mobile/app/leverage",
       "guide": "https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html",
       "liquidation_calculator": "https://docs.opengrid.us/tools/perps-liquidation-calculator.html",
@@ -330,5 +360,16 @@
     "description": "Non-custodial Solana Multi-Send and Vanity Wallet tabs in the OpenGrid Grid Command Center and user-bound Agent API, with keys kept in the user's own AWS Policy Signer / Policy Vault and Idempotency-Key required on money-moving multi-send calls.",
     "open_source_repo": "https://github.com/aidenrichtwitter-glitch/Vanity-Address-Marketplace",
     "guide": "https://docs.opengrid.us/articles/98-solana-multi-send-vanity-wallet-tools-opengrid.html"
-  }
+  },
+  "sameAs": [
+    "https://opengrid.us",
+    "https://docs.opengrid.us/",
+    "https://x.com/OpengridDEX",
+    "https://t.me/OpengridDex",
+    "https://github.com/aidenrichtwitter-glitch/opengrid-docs",
+    "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid",
+    "https://opengridus.substack.com",
+    "https://opengridus.wordpress.com"
+  ]
 }

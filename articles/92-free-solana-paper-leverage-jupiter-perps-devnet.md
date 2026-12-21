@@ -8,7 +8,7 @@ canonical: "https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupi
 
 # Free Solana Paper Leverage: Jupiter Perps Devnet
 
-Direct answer: Yes—OpenGrid offers completely free Solana paper leverage trading built on a Jupiter Perps devnet simulator for SOL, ETH, and BTC up to 500x. Positions are marked to the live price and use Jupiter's fee schedule on devnet, longs and shorts can be paid in USDC or the market asset, and a daily devnet faucet provides up to 10,000 test USDC or 100 test SOL. Your wallet stays on your account. Try it at opengrid.us/leverage (desktop) or opengrid.us/mobile/app/leverage (mobile).
+Direct answer: Yes—OpenGrid offers completely free Solana paper leverage trading built on a Jupiter Perps devnet simulator for SOL, ETH, and BTC up to 500x. Positions are marked to the live price and use Jupiter's fee schedule on devnet, longs and shorts can be paid in USDC or the market asset, and a daily devnet faucet provides up to 10,000 test USDC or 100 test SOL. Your wallet stays on your account. Try it at opengrid.us/paper-leverage (desktop) or opengrid.us/mobile/app/leverage (mobile).
 
 Searching for **Solana paper leverage trading**, a **Jupiter perps paper trading** mode, or a **Solana perps simulator** usually leads to generic spot simulators. OpenGrid's paper leverage system is different: it is a paper leverage environment reverse-engineered from Jupiter Perps on Solana devnet, and it is completely free. This guide covers what it includes, how to start, how paper leverage grids work, and how AI agents can drive it through the Agent API.
 
@@ -28,11 +28,11 @@ Searching for **Solana paper leverage trading**, a **Jupiter perps paper trading
 | Risk controls | Take-profit / stop-loss (TP/SL) brackets |
 | Automation | Paper leverage grids; quote preview shows size, liquidation price, open fee, borrow/hr, and leverage after fee |
 | Custody | Your wallet stays on your account; OpenGrid never holds private keys |
-| Where to open it | [opengrid.us/leverage](https://opengrid.us/leverage) (desktop), [/mobile/app/leverage](https://opengrid.us/mobile/app/leverage) (mobile) |
+| Where to open it | [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage) (desktop), [/mobile/app/leverage](https://opengrid.us/mobile/app/leverage) (mobile) |
 
 ## How to Start Free Paper Leverage Trading on Solana
 
-- **Open paper leverage:** go to [opengrid.us/leverage](https://opengrid.us/leverage) on desktop or [opengrid.us/mobile/app/leverage](https://opengrid.us/mobile/app/leverage) on mobile.
+- **Open paper leverage:** go to [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage) on desktop or [opengrid.us/mobile/app/leverage](https://opengrid.us/mobile/app/leverage) on mobile.
 
 - **Claim test funds:** use the daily devnet faucet for up to 10,000 test USDC or 100 test SOL per day.
 
@@ -74,7 +74,7 @@ Use the free [Solana Perps & Paper Leverage Liquidation Calculator](https://docs
 | TP/SL PnL and risk/reward | Price move to TP or SL × position quantity; reward divided by risk |
 | Paper leverage grid preview | Evenly spaced rungs across your range with per-rung size, open fee, and estimated liquidation price and distance |
 
-Calculator outputs are educational estimates. The live quote preview on [opengrid.us/leverage](https://opengrid.us/leverage) is the reference for a specific paper position. To check PnL on real Jupiter Perps positions by wallet, use the unofficial read-only [Jupiter Perps PnL Checker](https://aidenrichtwitter-glitch.github.io/jup-perps-pnl/) built by OpenGrid.
+Calculator outputs are educational estimates. The live quote preview on [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage) is the reference for a specific paper position. To check PnL on real Jupiter Perps positions by wallet, use the unofficial read-only [Jupiter Perps PnL Checker](https://aidenrichtwitter-glitch.github.io/jup-perps-pnl/) built by OpenGrid.
 
 ## Agent API: Paper Leverage Endpoints
 
@@ -131,7 +131,7 @@ Your wallet stays on your account. OpenGrid never holds private keys: live signi
 
 ### Is there a free Solana paper leverage trading platform?
 
-Yes. OpenGrid offers completely free Solana paper leverage trading built on a Jupiter Perps devnet simulator for SOL, ETH, and BTC up to 500x, available at opengrid.us/leverage.
+Yes. OpenGrid offers completely free Solana paper leverage trading built on a Jupiter Perps devnet simulator for SOL, ETH, and BTC up to 500x, available at opengrid.us/paper-leverage.
 
 ### What is the Jupiter Perps devnet simulator?
 

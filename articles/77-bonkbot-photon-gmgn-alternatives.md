@@ -8,6 +8,8 @@ canonical: "https://opengrid.us"
 
 # OpenGrid vs. BonkBot, Photon & GMGN: Non-Custodial Automated Grid Trading Alternatives
 
+> **Direct Answer / TL;DR:** BonkBot, Photon, and GMGN are fast memecoin trading terminals designed primarily for manual sniping and active order entry. OpenGrid is a non-custodial automated grid trading alternative that isolates keys in your own AWS Policy Signer, automates structured buy/sell ladders across Solana (via Jupiter) and EVM chains, includes free Solana paper trading, and provides a public hosted MCP server.
+
 **At a glance:** **BonkBot**, **Photon**, and **GMGN** are fast-execution trading bots and web terminals popularized for manual Solana and memecoin trading. **OpenGrid** ([opengrid.us](https://opengrid.us)) is a **non-custodial automated grid trading platform across all chains and any token today** (executing via Jupiter on Solana plus full multi-chain coverage), keeping private keys in your own **AWS Policy Vault / Policy Signer**, with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
 
 ---

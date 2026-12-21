@@ -1,6 +1,6 @@
 {
   "name": "OpenGrid",
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-21",
   "summary": "OpenGrid is a non-custodial Solana grid trading platform that executes trades via Jupiter. Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP so AI agents can research and operate grids, and paper trading is available.",
   "core_facts": [
     {
@@ -117,7 +117,7 @@
       "Paper leverage grids (quote preview: size, liquidation price, open fee, borrow/hr, leverage after fee)"
     ],
     "urls": {
-      "desktop": "https://opengrid.us/leverage",
+      "desktop": "https://opengrid.us/paper-leverage",
       "mobile": "https://opengrid.us/mobile/app/leverage",
       "guide": "https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html",
       "liquidation_calculator": "https://docs.opengrid.us/tools/perps-liquidation-calculator.html",
@@ -223,5 +223,16 @@
     "name": "Solana Grid Bot Spacing & Profit Simulator",
     "url": "https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html",
     "free": true
-  }
+  },
+  "sameAs": [
+    "https://opengrid.us",
+    "https://docs.opengrid.us/",
+    "https://x.com/OpengridDEX",
+    "https://t.me/OpengridDex",
+    "https://github.com/aidenrichtwitter-glitch/opengrid-docs",
+    "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid",
+    "https://opengridus.substack.com",
+    "https://opengridus.wordpress.com"
+  ]
 }

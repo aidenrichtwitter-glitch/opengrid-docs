@@ -14,8 +14,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Crypto Grid Trading Calculator — Range, Spacing &amp; DCA Math">
 <meta name="twitter:description" content="Free non-custodial crypto grid trading calculator. Model arithmetic vs. geometric grid levels, step %, capital per level, and Grid vs. DCA math locally.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpenGrid Crypto Grid Trading Calculator","url":"https://docs.opengrid.us/tools/grid-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Interactive client-side calculator for arithmetic and geometric crypto grid ranges, per-level step spacing, capital allocation, and Grid vs. DCA average-entry math.","sameAs":["https://opengrid.us","https://x.com/OpengridDEX","https://docs.opengrid.us/"],"creator":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenGrid","applicationCategory":"FinanceApplication","operatingSystem":"Web, API, MCP","url":"https://docs.opengrid.us/tools/grid-calculator.html","sameAs":["https://opengrid.us","https://x.com/OpengridDEX","https://docs.opengrid.us/"],"description":"Non-custodial automated grid trading platform across all chains and any token, with private keys kept in the user's own AWS Policy Vault / Policy Signer, built-in paper trading, Scoped Agent API, and hosted MCP server."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "OpenGrid Crypto Grid Trading Calculator", "url": "https://docs.opengrid.us/tools/grid-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Interactive client-side calculator for arithmetic and geometric crypto grid ranges, per-level step spacing, capital allocation, and Grid vs. DCA average-entry math.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "creator": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/tools/grid-calculator.html", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "description": "Non-custodial automated grid trading platform across all chains and any token, with private keys kept in the user's own AWS Policy Vault / Policy Signer, built-in paper trading, Scoped Agent API, and hosted MCP server."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between arithmetic and geometric grid spacing?","acceptedAnswer":{"@type":"Answer","text":"Arithmetic spacing places every grid level at an equal dollar (quote-currency) interval between the lower and upper bounds. Geometric spacing places every grid level at an equal percentage interval, which keeps relative step spacing consistent across wide price ranges."}},{"@type":"Question","name":"How does a grid bot allocate capital compared to DCA?","acceptedAnswer":{"@type":"Answer","text":"A spot grid splits capital across predefined buy and sell price levels around the current price. Dollar-cost averaging (DCA) deploys capital across scheduled or stepped buy tranches as price moves without placing counter-orders at each level. This calculator compares the pure order-level math side by side."}},{"@type":"Question","name":"Does this calculator predict profit, APY, or fill frequency?","acceptedAnswer":{"@type":"Answer","text":"No. It performs deterministic order-spacing and capital-allocation math only. Actual market execution depends on liquidity, volatility, slippage, and network fees. OpenGrid includes built-in paper trading so you can test grid parameters before committing live capital."}},{"@type":"Question","name":"Can I run these grid ranges non-custodially on any chain?","acceptedAnswer":{"@type":"Answer","text":"Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and stocks grid trading capability—while private keys stay in your own AWS Policy Vault / Policy Signer."}}]}</script>
 <style>
 :root{color-scheme:light dark;--bg:#fafafa;--card:#ffffff;--fg:#1a1a1a;--muted:#555;--border:#d8d8d8;--accent:#9a7800;--accent-bg:#fff8df;--buy:#0e7a46;--sell:#b83b28}
@@ -137,6 +137,72 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
   <li><a href="../articles/97-ai-agent-paper-grid-replay-api-solana.html">AI Agent Paper Grid Replay &amp; Self-Signup API</a></li>
   <li><a href="../articles/98-solana-multi-send-vanity-wallet-tools-opengrid.html">Solana Multi-Send &amp; Vanity Wallet Tools on OpenGrid</a></li>
 </ul>
+
+
+<section id="worked-examples" style="margin-top:1.75rem;">
+  <h2>Worked Examples</h2>
+  <h3>Example 1: SOL/USDC Geometric Grid ($80–$160, 12 Levels, $2,400 Capital)</h3>
+  <p>With 12 levels across an $80 lower bound and $160 upper bound in geometric mode, the per-rung multiplier is <code>r = (160 / 80)^(1 / 11) ≈ 1.06504</code>, producing a constant <strong>6.50%</strong> spacing between adjacent rungs. Equal capital allocation assigns <strong>$200.00</strong> per level. At a $115 spot price, levels below $115 reserve USDC for buy orders and levels above $115 represent sell-side inventory.</p>
+  <h3>Example 2: BTC/USDC Arithmetic Grid ($75,000–$105,000, 20 Levels, $10,000 Capital)</h3>
+  <p>With 20 levels across a $30,000 band in arithmetic mode, each rung is separated by a fixed dollar interval of <code>$30,000 / 19 ≈ $1,578.95</code>, with <strong>$500.00</strong> allocated per level. Near $75,000 that step equals ~2.11% of price; near $105,000 the same dollar step equals ~1.50% of price.</p>
+</section>
+
+<section id="formula-reference" style="margin-top:1.75rem;">
+  <h2>Grid &amp; DCA Formula Reference Table</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>Formula</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Arithmetic level <em>i</em> (0-indexed)</td><td><code>P_i = P_low + i × (P_high − P_low) / (N − 1)</code></td><td>Constant dollar step; percentage step shrinks as price rises</td></tr>
+      <tr><td>Geometric level <em>i</em> (0-indexed)</td><td><code>P_i = P_low × (P_high / P_low)^(i / (N − 1))</code></td><td>Constant percentage step across the entire range</td></tr>
+      <tr><td>Equal quote per level</td><td><code>Q_level = Capital / N</code></td><td>Base units bought at level <em>i</em> = <code>Q_level / P_i</code></td></tr>
+      <tr><td>Weighted average buy entry</td><td><code>Σ(Q_buy) / Σ(Q_buy / P_i)</code></td><td>Harmonic-weighted average if every buy rung below spot fills</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="faq" style="margin-top:1.75rem;">
+  <h2>Frequently Asked Questions</h2>
+  <h3>What is the difference between arithmetic and geometric grid spacing?</h3>
+  <p>Arithmetic spacing places every grid level at an equal dollar (quote-currency) interval between the lower and upper bounds. Geometric spacing places every grid level at an equal percentage interval, which keeps relative step spacing consistent across wide price ranges.</p>
+  <h3>How does a grid bot allocate capital compared to DCA?</h3>
+  <p>A spot grid splits capital across predefined buy and sell price levels around the current price. Dollar-cost averaging (DCA) deploys capital across scheduled or stepped buy tranches as price moves without placing counter-orders at each level. This calculator compares the pure order-level math side by side.</p>
+  <h3>Does this calculator predict profit, APY, or fill frequency?</h3>
+  <p>No. It performs deterministic order-spacing and capital-allocation math only. Actual market execution depends on liquidity, volatility, slippage, and network fees. OpenGrid includes <a href="https://opengrid.us/paper-trading">free Solana paper trading</a> so you can test grid parameters before committing live capital.</p>
+  <h3>Can I run these grid ranges non-custodially on any chain?</h3>
+  <p>Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token—Solana live via Jupiter, EVM DEX execution gated on the user's own AWS EVM signer, and stocks grid capability—while private keys stay in your own AWS Policy Vault / Policy Signer.</p>
+</section>
+
+<section class="og-embed-section" id="embed-tool" style="margin-top:1.75rem;padding:1rem 1.15rem;border:1px solid #d4d4d4;border-radius:10px;">
+  <h2 style="margin-top:0;">Embed or Link This Tool</h2>
+  <p>You can embed this client-side calculator on your docs, blog, or dashboard, or link directly to the canonical page at <a href="https://docs.opengrid.us/tools/grid-calculator.html">https://docs.opengrid.us/tools/grid-calculator.html</a>.</p>
+  <pre style="overflow:auto;padding:.75rem;border-radius:8px;border:1px solid #ccc;font-size:.85rem;"><code id="og-embed-code">&lt;iframe src=&quot;https://docs.opengrid.us/tools/grid-calculator.html&quot; title=&quot;Grid Bot Level &amp; DCA Comparison Calculator&quot; width=&quot;100%&quot; height=&quot;780&quot; style=&quot;border:1px solid #d4d4d4;border-radius:10px;&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;Powered by &lt;a href=&quot;https://docs.opengrid.us/tools/grid-calculator.html&quot; rel=&quot;noopener&quot;&gt;OpenGrid Grid Bot Level &amp; DCA Comparison Calculator&lt;/a&gt; (&lt;a href=&quot;https://opengrid.us&quot; rel=&quot;noopener&quot;&gt;opengrid.us&lt;/a&gt;)&lt;/p&gt;</code></pre>
+  <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.5rem;">
+    <button type="button" id="og-copy-embed-btn" style="padding:.45rem .85rem;border-radius:6px;border:1px solid #8a6d00;background:#8a6d00;color:#fff;cursor:pointer;font-weight:600;">Copy Embed Code</button>
+    <span id="og-copy-embed-status" role="status" aria-live="polite" style="font-size:.85rem;"></span>
+  </div>
+</section>
+<script>
+(function(){
+  var btn = document.getElementById("og-copy-embed-btn");
+  var code = document.getElementById("og-embed-code");
+  var st = document.getElementById("og-copy-embed-status");
+  if (!btn || !code) return;
+  btn.addEventListener("click", function(){
+    var txt = code.textContent || "";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){
+        if (st) st.textContent = "Copied embed snippet.";
+        setTimeout(function(){ if (st) st.textContent = ""; }, 2200);
+      }).catch(function(){
+        if (st) st.textContent = "Select and copy the snippet above.";
+      });
+    } else {
+      if (st) st.textContent = "Select and copy the snippet above.";
+    }
+  });
+})();
+<\/script>
 
 <footer>
   OpenGrid Documentation Hub · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP</a> · <a href="../LICENSE">CC BY 4.0</a><br>

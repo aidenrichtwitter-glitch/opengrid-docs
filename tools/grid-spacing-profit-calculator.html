@@ -16,8 +16,8 @@
 <meta name="twitter:title" content="Solana Grid Bot Spacing & Profit Simulator">
 <meta name="twitter:description" content="Free client-side Solana grid bot spacing and profit simulator: compare geometric, arithmetic, and long-biased rungs, capital per level, and fee break-even.">
 <meta name="twitter:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Solana Grid Bot Spacing & Profit Simulator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpenGrid Solana Grid Bot Spacing & Profit Simulator","url":"https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Solana Grid Bot Spacing & Profit Simulator", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "url": "https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "OpenGrid Solana Grid Bot Spacing & Profit Simulator", "url": "https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between geometric, arithmetic, and long-biased grid spacing?","acceptedAnswer":{"@type":"Answer","text":"Geometric grids place rungs at an equal percentage step (e.g. 2.0% between every level). Arithmetic grids place rungs at an equal dollar step (making percentage spacing wider at the bottom and tighter at the top). Long-biased grids use geometric price rungs while weighting more capital toward lower buy levels."}},{"@type":"Question","name":"How is break-even spread after fees calculated?","acceptedAnswer":{"@type":"Answer","text":"A completed grid cycle involves two sides (one buy fill and one sell fill), so the round-trip fee threshold is approximately 2 times the per-side venue fee percentage you enter. If a rung's percentage spacing is at or below 2x the fee rate, a single completed cycle would not clear fees."}},{"@type":"Question","name":"Are the per-cycle profit estimates guaranteed returns?","acceptedAnswer":{"@type":"Answer","text":"No. Every number in this simulator is deterministic arithmetic based solely on your editable inputs (range, grid count, capital, and venue fee). Real Solana markets experience slippage, price impact, priority fees, and directional trends outside the grid range."}},{"@type":"Question","name":"How can I test a grid configuration with live Solana prices for free?","acceptedAnswer":{"@type":"Answer","text":"After modeling your rungs here, you can deploy the exact range and level count in OpenGrid's free Solana paper trading grid bot at https://opengrid.us/paper-trading or replay it programmatically via OpenGrid's Agent API."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenGrid Content Hub","item":"https://docs.opengrid.us/"},{"@type":"ListItem","position":2,"name":"Solana Grid Bot Spacing & Profit Simulator","item":"https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html"}]}</script>
 <style>
@@ -159,6 +159,61 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;col
 <p>No. Every number in this simulator is deterministic arithmetic based solely on your editable inputs (range, grid count, capital, and venue fee). Real Solana markets experience slippage, price impact, priority fees, and directional trends outside the grid range.</p>
 <h3>How can I test a grid configuration with live Solana prices for free?</h3>
 <p>After modeling your rungs here, you can deploy the exact range and level count in OpenGrid's free Solana paper trading grid bot at https://opengrid.us/paper-trading or replay it programmatically via OpenGrid's Agent API.</p>
+
+
+<section id="worked-examples" style="margin-top:1.75rem;">
+  <h2>Worked Examples</h2>
+  <h3>Example 1: SOL/USDC Geometric Grid ($100–$180, 15 Grids, $3,000, 0.10% Fee/Side)</h3>
+  <p>Across 15 geometric rungs from $100 to $180, the gross step spacing is <code>(180/100)^(1/14) − 1 ≈ 4.29%</code> per rung. With a 0.10% fee per side, the round-trip fee break-even floor is <code>~0.20%</code>, leaving a hypothetical net spread of <strong>~4.09%</strong> on a completed one-rung buy-and-sell cycle (before slippage or priority fees).</p>
+  <h3>Example 2: Over-Dense Grid Warning ($140–$160, 40 Grids, 0.25% Fee/Side)</h3>
+  <p>Packing 40 rungs into a narrow $140–$160 band shrinks geometric rung spacing to <strong>~0.34%</strong>. At 0.25% fee per side, the round-trip break-even floor is <strong>0.50%</strong>, which exceeds the rung spacing—meaning completed one-rung cycles would be net negative on fees alone. Widening the range or reducing grid count restores positive net spread.</p>
+</section>
+
+<section id="formula-reference" style="margin-top:1.75rem;">
+  <h2>Spacing, Weighting &amp; Break-Even Formula Table</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>Formula</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Arithmetic Step %</td><td><code>((P_high − P_low) / (N − 1)) / P_i × 100</code></td><td>Percentage spread varies by rung price</td></tr>
+      <tr><td>Geometric Step %</td><td><code>((P_high / P_low)^(1 / (N − 1)) − 1) × 100</code></td><td>Uniform percentage spread across all rungs</td></tr>
+      <tr><td>Round-Trip Fee Floor</td><td><code>(1 + f) / (1 − f) − 1 ≈ 2f</code></td><td>Minimum gross spacing needed to clear buy + sell fees</td></tr>
+      <tr><td>Net Cycle Spread %</td><td><code>Gross Step % − Round-Trip Fee Floor %</code></td><td>Hypothetical 1-rung spread excluding slippage/gas</td></tr>
+      <tr><td>Weighting Modes</td><td>Equal / Long-Biased / Center-Weighted</td><td>Shifts capital concentration without changing rung prices</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="og-embed-section" id="embed-tool" style="margin-top:1.75rem;padding:1rem 1.15rem;border:1px solid #d4d4d4;border-radius:10px;">
+  <h2 style="margin-top:0;">Embed or Link This Tool</h2>
+  <p>You can embed this client-side calculator on your docs, blog, or dashboard, or link directly to the canonical page at <a href="https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html">https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html</a>.</p>
+  <pre style="overflow:auto;padding:.75rem;border-radius:8px;border:1px solid #ccc;font-size:.85rem;"><code id="og-embed-code">&lt;iframe src=&quot;https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html&quot; title=&quot;Grid Spacing &amp; Net Cycle Spread Calculator&quot; width=&quot;100%&quot; height=&quot;780&quot; style=&quot;border:1px solid #d4d4d4;border-radius:10px;&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;Powered by &lt;a href=&quot;https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html&quot; rel=&quot;noopener&quot;&gt;OpenGrid Grid Spacing &amp; Net Cycle Spread Calculator&lt;/a&gt; (&lt;a href=&quot;https://opengrid.us&quot; rel=&quot;noopener&quot;&gt;opengrid.us&lt;/a&gt;)&lt;/p&gt;</code></pre>
+  <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.5rem;">
+    <button type="button" id="og-copy-embed-btn" style="padding:.45rem .85rem;border-radius:6px;border:1px solid #8a6d00;background:#8a6d00;color:#fff;cursor:pointer;font-weight:600;">Copy Embed Code</button>
+    <span id="og-copy-embed-status" role="status" aria-live="polite" style="font-size:.85rem;"></span>
+  </div>
+</section>
+<script>
+(function(){
+  var btn = document.getElementById("og-copy-embed-btn");
+  var code = document.getElementById("og-embed-code");
+  var st = document.getElementById("og-copy-embed-status");
+  if (!btn || !code) return;
+  btn.addEventListener("click", function(){
+    var txt = code.textContent || "";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){
+        if (st) st.textContent = "Copied embed snippet.";
+        setTimeout(function(){ if (st) st.textContent = ""; }, 2200);
+      }).catch(function(){
+        if (st) st.textContent = "Select and copy the snippet above.";
+      });
+    } else {
+      if (st) st.textContent = "Select and copy the snippet above.";
+    }
+  });
+})();
+<\/script>
 
 <footer>
 <p>OpenGrid Content Hub &middot; <a href="https://opengrid.us">opengrid.us</a> &middot; <a href="https://opengrid.us/paper-trading">Free Paper Trading</a> &middot; <a href="https://opengrid.us/agent">Scoped Agent API</a> &middot; <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a></p>

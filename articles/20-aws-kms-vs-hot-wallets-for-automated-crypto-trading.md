@@ -11,6 +11,18 @@ canonical_url: https://opengrid.us
 
 **TL;DR:** Automated trading needs transactions signed without a person approving each one. A hot wallet keeps a signing key where the bot software can use it directly. A KMS-backed design keeps the key inside a key management service and signs only what a policy layer approves. OpenGrid uses the second approach: keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
 
+
+## AWS KMS Policy Signer vs. Hot Wallet: Side-by-Side Comparison
+
+| Dimension | AWS KMS / Policy Signer (OpenGrid) | Bot-Side Hot Wallet |
+|---|---|---|
+| **Private Key Location** | Inside the user's own AWS account (KMS / Policy Signer); OpenGrid never holds keys | Stored on the bot server, browser extension, or Telegram bot backend |
+| **Signing Policy Enforcement** | Enforced at the user's signer boundary (spend caps, allowlists, chain/route rules) | Application-level checks only; raw key can sign arbitrary transactions if exposed |
+| **Blast Radius if Bot Host Compromised** | Bounded by user-configured policy limits; attacker cannot export the key | Full wallet drain possible if host, env var, or database is compromised |
+| **Setup & Infrastructure** | Requires deploying a user-owned AWS Policy Signer (free paper trading requires no AWS setup) | Immediate key generation inside the app or bot |
+| **AI Agent & MCP Readiness** | Scoped `X-API-Key` + hosted MCP (`https://mcp.opengrid.us/mcp`) with signer policy guardrails | Giving an agent a raw private key exposes unrestricted signing authority |
+
+
 ## Key facts
 
 - Non-custodial Solana grid trading

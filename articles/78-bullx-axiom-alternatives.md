@@ -8,6 +8,8 @@ canonical: "https://opengrid.us"
 
 # OpenGrid vs. BullX & Axiom: Non-Custodial Multi-Chain Grid Automation Alternatives
 
+> **Direct Answer / TL;DR:** BullX and Axiom are high-speed on-chain trading terminals focused on manual execution, charts, and wallet tracking. OpenGrid is a non-custodial automated grid trading alternative where private keys remain in your own AWS Policy Signer, offering continuous grid automation on Solana (via Jupiter) and EVM chains, free Solana paper trading and paper leverage, and native MCP/Agent API integration.
+
 **At a glance:** **BullX** and **Axiom** are high-speed web trading terminals designed for active manual traders tracking live token feeds, order books, and rapid entries. **OpenGrid** ([opengrid.us](https://opengrid.us)) offers a **non-custodial automated grid trading alternative across all chains and any token today**, keeping your private keys strictly inside your own **AWS Policy Vault / Policy Signer**, with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
 
 ---
