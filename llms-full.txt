@@ -383,3 +383,138 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 - [Solana Rug Checker & Bundle Checker: Token Safety](https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html) ([Markdown](https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.md)): OpenGrid's free public Solana rug checker, bundle checker, and trading fee calculator, with a token safety workflow and public API endpoints.
 - [OpenGrid Grid Variants & Solana Telegram Alerts](https://docs.opengrid.us/articles/95-opengrid-grid-variants-telegram-trading-alerts.html) ([Markdown](https://docs.opengrid.us/articles/95-opengrid-grid-variants-telegram-trading-alerts.md)): The 8 live OpenGrid grid variants (geometric, long-biased, spot, infinite, fixed-size, compounding, adaptive, volume-aware) plus the Telegram trading bot and alerts workflow.
 - [Solana Perps & Paper Leverage Liquidation Calculator](https://docs.opengrid.us/tools/perps-liquidation-calculator.html): Free client-side calculator for SOL/ETH/BTC longs and shorts from 1x to 500x: position size, open fee, effective leverage after fee, liquidation price and distance, TP/SL PnL, risk/reward, and paper leverage grid rung preview.
+
+---
+
+# Solana Grid Bot Strategy Marketplace & Genomes
+
+> **Direct answer:** OpenGrid's Strategy Marketplace (`https://opengrid.us/marketplace`) lets traders browse, share, and import **grid strategy genomes** — reusable parameter presets containing token, grid levels, and price range metadata — directly into the grid builder, while `https://opengrid.us/trade-plan-paper` tracks four automated ML paper profiles (`conservative`, `watch`, `reckless`, `recheck`) using simulated capital only.
+
+- **Canonical URL:** https://docs.opengrid.us/articles/96-solana-grid-bot-strategy-marketplace-genomes.html
+- **Published / Updated:** 2026-12-21
+
+## Surfaces Overview
+
+| Surface | Route | Purpose | Capital |
+| --- | --- | --- | --- |
+| Strategy Marketplace (Genomes) | `https://opengrid.us/marketplace` | Browse, share, and import grid strategy genomes into the grid builder | None on import; free paper mode available |
+| Trade-Plan Paper Leaderboard | `https://opengrid.us/trade-plan-paper` | Compare `conservative`, `watch`, `reckless`, and `recheck` ML paper profiles | Simulated only |
+| Free Paper Trading | `https://opengrid.us/paper-trading` | Free Solana paper trading grid bots | Simulated only |
+| Telegram Paper Views | `/tradebot`, `/wl`, `/papertrade` | Continuous and daily 1 SOL trade-plan paper views | Simulated only |
+
+## Safe Testing Workflow
+1. Inspect genome token, price range, and rung count.
+2. Verify per-rung spacing vs. fees in the [Solana Grid Bot Spacing & Profit Simulator](https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html).
+3. Check token safety with OpenGrid's [Solana Rug Checker](https://opengrid.us/tools/solana-rug-checker) and [Bundle Checker](https://opengrid.us/tools/bundle-checker).
+4. Test in free paper trading before enabling live non-custodial execution via your own AWS Policy Signer.
+
+## FAQ
+### What is a grid strategy genome on OpenGrid?
+A strategy genome on OpenGrid is a shareable grid parameter preset published in the Strategy Marketplace (/marketplace). It bundles metadata such as the target token, grid levels, price range, and configuration parameters so another trader can inspect and import the setup into their own grid builder.
+
+### Does importing a strategy genome automatically trade real funds?
+No. Importing a genome loads its parameters into your grid builder so you can review, adjust, and test the configuration first. OpenGrid offers free Solana paper trading grid bots so you can evaluate any preset before connecting live capital.
+
+### What are OpenGrid's trade-plan paper profiles at /trade-plan-paper?
+OpenGrid runs four ML-driven trade-plan paper bot profiles — conservative, watch, reckless, and recheck — that execute the same trade-plan actions formatted in Telegram alerts using simulated capital with no real funds at risk. Their leaderboard is viewable at /trade-plan-paper and via Telegram /tradebot.
+
+### Is OpenGrid paper trading free for testing marketplace strategies?
+Yes. OpenGrid's Solana paper trading grid bots are completely free, and OpenGrid also provides free Jupiter Perps devnet paper leverage trading with daily test USDC and test SOL faucet claims.
+
+### Does OpenGrid hold my private keys if I move a tested strategy to live trading?
+No. OpenGrid is non-custodial. When you choose to deploy a live grid strategy, private keys remain in your own AWS Policy Signer / Policy Vault or connected wallet; OpenGrid never takes custody of user funds.
+
+### Are marketplace performance hints a guarantee of future results?
+No. Historical or simulated performance hints only describe how a parameter preset behaved under prior market conditions. Market volatility, liquidity, and slippage change continuously, so every strategy should be verified in paper mode first.
+
+---
+
+# AI Agent Paper Grid Replay & Self-Signup API
+
+> **Direct answer:** AI agents can inspect, dry-run, and replay Solana paper grids on OpenGrid using the hosted MCP server (`https://mcp.opengrid.us/mcp`, tools `list_paper_grids` and `paper_grid_replay`) or the REST Agent API (`POST /api/agent/paper/perp-grids` with `dryRun` liquidation distance and `POST /api/agent/paper/perp-grids/replay`), using scoped `ogk_live_…` keys created in Settings or via Proof-of-Work self-signup (`POST /api/agent/signup/challenge`).
+
+- **Canonical URL:** https://docs.opengrid.us/articles/97-ai-agent-paper-grid-replay-api-solana.html
+- **Published / Updated:** 2026-12-21
+
+## Key MCP Tools & REST Endpoints
+
+| Surface | Tool / Endpoint | Purpose | Saves State? |
+| --- | --- | --- | --- |
+| MCP | `list_paper_grids` | List paper grids for the authenticated user | Read-only |
+| MCP | `paper_grid_replay` | Replay a paper grid over a price series | No |
+| REST | `POST /api/agent/paper/perp-grids` | Create paper leverage grid; `dryRun` returns liquidation distance | Only if `dryRun` is false |
+| REST | `POST /api/agent/paper/perp-grids/replay` | Replay paper leverage grid over `prices` array | No |
+| REST | `POST /api/agent/paper/grids/:id/pause` / `/resume` | Pause or resume a paper grid | Updates state |
+| REST | `GET /api/agent/paper/grids/:id/fills` | Fetch one row per simulated fill | Read-only |
+
+## Auth & PoW Self-Signup
+- Pass `X-API-Key: ogk_live_…` or `Authorization: Bearer ogk_live_…`.
+- PoW Self-Signup: `POST /api/agent/signup/challenge` → solve `sha256(prefix + ":" + nonce)` leading zeros → `POST /api/agent/signup` → `201 { apiKey, claimCode, scopes }`.
+
+## FAQ
+### How can an AI agent backtest or replay a Solana paper grid on OpenGrid?
+Agents can call the MCP tool paper_grid_replay (alongside list_paper_grids) on https://mcp.opengrid.us/mcp, or send a REST request to POST /api/agent/paper/perp-grids/replay with the grid configuration and a price series. Replay requests do not save state or spend real capital.
+
+### What does dryRun do on POST /api/agent/paper/perp-grids?
+Passing dryRun on POST /api/agent/paper/perp-grids computes and returns the paper leverage grid's liquidation distance without saving the grid to the user's paper book, allowing agents to verify risk bounds before creating a paper position.
+
+### How does OpenGrid's Proof-of-Work (PoW) agent self-signup work?
+An autonomous agent requests POST https://opengrid.us/api/agent/signup/challenge to receive { challengeId, prefix, difficulty }, finds a nonce where sha256(prefix + ':' + nonce) hex starts with difficulty leading zeros, and submits POST https://opengrid.us/api/agent/signup with { challengeId, nonce, name } to receive an ogk_live_… API key and optional claimCode.
+
+### How should an AI agent pass its OpenGrid API key?
+Send X-API-Key: ogk_live_… or Authorization: Bearer ogk_live_… in the HTTP request headers. Never place the key in URL query parameters, never put Bearer inside the X-API-Key header, and never commit the secret to a repository.
+
+### Can AI agents inspect OpenGrid MCP tools without an API key first?
+Yes. Connecting to https://mcp.opengrid.us/mcp (Streamable HTTP) exposes 13 keyless-discoverable tools including opengrid_start_here, opengrid_capabilities, list_paper_grids, paper_grid_replay, agent_signup_challenge, and agent_signup_status.
+
+### Are paper trading endpoints isolated from live wallet funds?
+Yes. Paper grid and devnet paper leverage endpoints use the write:paper scope and simulated balances only. Live non-custodial wallet operations require separate explicit scopes (such as write:grids or write:swap) and an Idempotency-Key on mutating requests.
+
+---
+
+# Solana Multi-Send & Vanity Wallet Tools on OpenGrid
+
+> **Direct answer:** OpenGrid includes **Solana Multi-Send** (batch SOL/SPL distribution) and **Vanity Wallet** management inside the Grid Command Center and user-bound Agent API — keeping private keys in the user's own AWS Policy Signer / Policy Vault with `Idempotency-Key` protection on every money-moving multi-send request.
+
+- **Canonical URL:** https://docs.opengrid.us/articles/98-solana-multi-send-vanity-wallet-tools-opengrid.html
+- **Published / Updated:** 2026-12-21
+
+## Capabilities & Security
+
+| Tool | Purpose | Security Controls |
+| --- | --- | --- |
+| Solana Multi-Send | Batch SOL/SPL distribution across wallets | Non-custodial AWS Policy Signer; `Idempotency-Key` required on Agent API |
+| Vanity Wallet Groups | Manage custom Solana address groups | Keys stay in user's own signer boundary; strict key-owner binding |
+| Open-Source Vanity Repo | [Vanity-Address-Marketplace](https://github.com/aidenrichtwitter-glitch/Vanity-Address-Marketplace) | Split-key generation via LIT Protocol secure servers + miners |
+
+## Pre-Flight Token Safety Tools
+- [Solana Rug Checker](https://opengrid.us/tools/solana-rug-checker)
+- [Solana Bundle Checker](https://opengrid.us/tools/bundle-checker)
+- [Trading Fee Calculator](https://opengrid.us/tools/trading-fee-calculator)
+
+## FAQ
+### Where are the Solana Multi-Send and Vanity Wallet tools located in OpenGrid?
+Multi-Send and Vanity Wallet workflows are built into the OpenGrid Grid Command Center alongside grid execution and volume bot tabs, and are also exposed on the user-bound Agent API surface with wallet ownership checks and Idempotency-Key protection.
+
+### Does OpenGrid take custody of private keys when using Multi-Send or Vanity Wallets?
+No. OpenGrid is non-custodial. Private keys remain inside the user's own AWS Policy Signer / Policy Vault or connected wallet; OpenGrid never stores or accesses raw user private keys on its own servers.
+
+### Why is an Idempotency-Key required for Multi-Send via the Agent API?
+Money-moving Agent API requests — including swaps, sends, bridges, and multi-send — require an Idempotency-Key header so network retries cannot accidentally submit duplicate transfers on-chain.
+
+### What is OpenGrid's open-source Vanity-Address-Marketplace project?
+Vanity-Address-Marketplace (github.com/aidenrichtwitter-glitch/Vanity-Address-Marketplace) is Aiden Rich's public open-source project for generating, buying, selling, and decrypting vanity wallet addresses by splitting key generation between LIT Protocol secure servers and individual miners.
+
+### How should traders verify a Solana token before distributing it with Multi-Send?
+Run the SPL mint address through OpenGrid's public Solana Rug Checker (opengrid.us/tools/solana-rug-checker) and Bundle Checker (opengrid.us/tools/bundle-checker) first to review mint/freeze authority, holder concentration, and bundle signals without connecting a wallet.
+
+### Can AI agents call Multi-Send and Vanity endpoints on behalf of a user?
+Only when the user explicitly grants a user-bound ogk_live_… API key with live operation scopes. Wallet ownership is enforced server-side, body/path userId values are ignored in favor of the key owner, and every mutating call is logged for auditability.
+
+---
+
+# Solana Grid Bot Spacing & Profit Simulator
+
+- **Canonical URL:** https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html
+- **Type:** Free client-side interactive web tool (zero dependencies)
+- **Capabilities:** Models geometric, arithmetic, and long-biased Solana grid rungs, per-level spacing %, capital per rung, break-even spread after editable round-trip venue fees (2x fee%), and hypothetical 1-rung cycle math. Educational only, not financial advice.

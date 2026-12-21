@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Grid Bot Strategy Marketplace & Genomes</title>
+<meta name="description" content="Explore OpenGrid's Strategy Marketplace (grid strategy genomes), /trade-plan-paper ML paper profiles, and how to test Solana grid presets free in paper mode.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/96-solana-grid-bot-strategy-marketplace-genomes.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solana Grid Bot Strategy Marketplace & Genomes">
+<meta property="og:description" content="Explore OpenGrid's Strategy Marketplace (grid strategy genomes), /trade-plan-paper ML paper profiles, and how to test Solana grid presets free in paper mode.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/96-solana-grid-bot-strategy-marketplace-genomes.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Grid Bot Strategy Marketplace & Genomes">
+<meta name="twitter:description" content="Explore OpenGrid's Strategy Marketplace (grid strategy genomes), /trade-plan-paper ML paper profiles, and how to test Solana grid presets free in paper mode.">
+<meta name="twitter:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","Article"],"headline":"Solana Grid Bot Strategy Marketplace & Genomes","description":"Explore OpenGrid's Strategy Marketplace (grid strategy genomes), /trade-plan-paper ML paper profiles, and how to test Solana grid presets free in paper mode.","datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntityOfPage":"https://docs.opengrid.us/articles/96-solana-grid-bot-strategy-marketplace-genomes.html","url":"https://docs.opengrid.us/articles/96-solana-grid-bot-strategy-marketplace-genomes.html","author":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us"},"publisher":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us","logo":{"@type":"ImageObject","url":"https://docs.opengrid.us/opengrid-logo-400.png"}},"image":"https://docs.opengrid.us/opengrid-logo-400.png","about":{"@type":"SoftwareApplication","name":"OpenGrid","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://opengrid.us","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenGrid","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://opengrid.us","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a grid strategy genome on OpenGrid?","acceptedAnswer":{"@type":"Answer","text":"A strategy genome on OpenGrid is a shareable grid parameter preset published in the Strategy Marketplace (/marketplace). It bundles metadata such as the target token, grid levels, price range, and configuration parameters so another trader can inspect and import the setup into their own grid builder."}},{"@type":"Question","name":"Does importing a strategy genome automatically trade real funds?","acceptedAnswer":{"@type":"Answer","text":"No. Importing a genome loads its parameters into your grid builder so you can review, adjust, and test the configuration first. OpenGrid offers free Solana paper trading grid bots so you can evaluate any preset before connecting live capital."}},{"@type":"Question","name":"What are OpenGrid's trade-plan paper profiles at /trade-plan-paper?","acceptedAnswer":{"@type":"Answer","text":"OpenGrid runs four ML-driven trade-plan paper bot profiles — conservative, watch, reckless, and recheck — that execute the same trade-plan actions formatted in Telegram alerts using simulated capital with no real funds at risk. Their leaderboard is viewable at /trade-plan-paper and via Telegram /tradebot."}},{"@type":"Question","name":"Is OpenGrid paper trading free for testing marketplace strategies?","acceptedAnswer":{"@type":"Answer","text":"Yes. OpenGrid's Solana paper trading grid bots are completely free, and OpenGrid also provides free Jupiter Perps devnet paper leverage trading with daily test USDC and test SOL faucet claims."}},{"@type":"Question","name":"Does OpenGrid hold my private keys if I move a tested strategy to live trading?","acceptedAnswer":{"@type":"Answer","text":"No. OpenGrid is non-custodial. When you choose to deploy a live grid strategy, private keys remain in your own AWS Policy Signer / Policy Vault or connected wallet; OpenGrid never takes custody of user funds."}},{"@type":"Question","name":"Are marketplace performance hints a guarantee of future results?","acceptedAnswer":{"@type":"Answer","text":"No. Historical or simulated performance hints only describe how a parameter preset behaved under prior market conditions. Market volatility, liquidity, and slippage change continuously, so every strategy should be verified in paper mode first."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenGrid Content Hub","item":"https://docs.opengrid.us/"},{"@type":"ListItem","position":2,"name":"Strategy Marketplace & Genomes","item":"https://docs.opengrid.us/articles/96-solana-grid-bot-strategy-marketplace-genomes.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.callout{border:1px solid #d4af37;border-radius:8px;padding:.6rem 1rem;margin:1rem 0}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<nav aria-label="Breadcrumb" class="meta"><a href="../index.html">OpenGrid Content Hub</a> &rsaquo; <span>Strategy Marketplace & Genomes</span></nav>
+<article>
+<h1>Solana Grid Bot Strategy Marketplace & Genomes</h1>
+<p class="meta">Published 2026-12-21 · Updated 2026-12-21 · OpenGrid Documentation · <a href="96-solana-grid-bot-strategy-marketplace-genomes.md">Markdown version</a></p>
+
+<div class="answer-box">
+<strong>Direct answer:</strong> OpenGrid's Strategy Marketplace (<code>https://opengrid.us/marketplace</code>) lets traders browse, share, and import <strong>grid strategy genomes</strong> — reusable parameter presets containing token, grid level count, and price range metadata — directly into the grid builder, while <code>https://opengrid.us/trade-plan-paper</code> tracks four automated ML paper profiles (<code>conservative</code>, <code>watch</code>, <code>reckless</code>, and <code>recheck</code>) with zero real capital at risk.
+</div>
+
+<h2>How OpenGrid Strategy Genomes Work</h2>
+<p>Building a Solana grid bot from scratch requires choosing a price band, rung count, spacing mode, and capital allocation. OpenGrid's <strong>Strategy Marketplace</strong> simplifies this workflow by packaging those settings into portable <strong>strategy genomes</strong>. Each published genome records its target token, grid levels, price range, and descriptive metadata so other users can inspect the structure and import it into their own grid builder in one step.</p>
+<p>Importantly, importing a genome does not grant anyone custody of your wallet or automatically submit live orders. You keep full control over every parameter before deciding whether to run it in <a href="https://opengrid.us/paper-trading">free Solana paper trading</a> or deploy it through your own non-custodial AWS Policy Signer.</p>
+
+<h2>Strategy Marketplace vs. Trade-Plan Paper Profiles</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Surface</th><th>OpenGrid Route</th><th>What It Provides</th><th>Capital Used</th></tr></thead>
+<tbody>
+<tr><td><strong>Strategy Marketplace (Genomes)</strong></td><td><code>https://opengrid.us/marketplace</code></td><td>Browse, share, and import public grid parameter presets (token, grid levels, range, metadata) into the grid builder</td><td>None on import; test free in paper mode or deploy non-custodially</td></tr>
+<tr><td><strong>Trade-Plan Paper Leaderboard</strong></td><td><code>https://opengrid.us/trade-plan-paper</code></td><td>Four ML-driven paper profiles (<code>conservative</code>, <code>watch</code>, <code>reckless</code>, <code>recheck</code>) executing the same trade-plan shown in Telegram alerts</td><td>Simulated only (no real capital)</td></tr>
+<tr><td><strong>Public Paper Trading</strong></td><td><code>https://opengrid.us/paper-trading</code></td><td>Free Solana paper trading grid bots with live market price tracking</td><td>Simulated only (free)</td></tr>
+<tr><td><strong>Telegram Paper Views</strong></td><td><code>/tradebot</code>, <code>/wl</code>, <code>/papertrade</code></td><td>Continuous and daily 1 SOL trade-plan paper views, watchlist performance, and topic breakdowns</td><td>Simulated only</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Understanding the Four Trade-Plan Paper Profiles</h2>
+<p>Alongside user-shared grid genomes, OpenGrid's ensemble Lifecycle &amp; Trade-Plan ML pipeline drives four distinct simulated profiles that act on the same trade-plan formatting delivered in Telegram alerts:</p>
+<ul>
+<li><strong>Conservative:</strong> Tighter risk posture for observing lower-aggressiveness alert execution without risking capital.</li>
+<li><strong>Watch:</strong> Monitoring-oriented simulated profile for comparing entries on tracked tokens.</li>
+<li><strong>Reckless:</strong> Higher-aggressiveness simulated profile designed to show how looser entry criteria behave under fast Solana volatility.</li>
+<li><strong>Recheck:</strong> Follow-up evaluation profile that tracks re-evaluated trade-plan states.</li>
+</ul>
+<p>Because all four profiles run exclusively on simulated balances and report side-by-side on <code>/trade-plan-paper</code> and via Telegram <code>/tradebot</code>, traders and researchers can compare rule sets transparently without exposing a live wallet.</p>
+
+<h2>Recommended Workflow: Inspect, Simulate, Then Decide</h2>
+<ol>
+<li><strong>Inspect the genome parameters:</strong> Check the token liquidity, lower/upper price range, grid count, and spacing mode before importing.</li>
+<li><strong>Model spacing and fee break-even:</strong> Plug the genome's lower bound, upper bound, grid count, and estimated venue fee into the <a href="../tools/grid-spacing-profit-calculator.html">Solana Grid Bot Spacing &amp; Profit Simulator</a> to confirm per-rung spacing clears round-trip fees.</li>
+<li><strong>Check token safety:</strong> Before testing or trading any unfamiliar SPL mint, run it through OpenGrid's public <a href="https://opengrid.us/tools/solana-rug-checker">Solana Rug Checker</a> and <a href="https://opengrid.us/tools/bundle-checker">Bundle Checker</a>.</li>
+<li><strong>Run free paper trading first:</strong> Validate fill behavior in <a href="https://opengrid.us/paper-trading">OpenGrid Paper Trading</a> (or via the <a href="97-ai-agent-paper-grid-replay-api-solana.html">Agent Paper Grid Replay API</a>) before ever enabling live non-custodial signing.</li>
+</ol>
+
+<h2>Security &amp; Non-Custodial Guardrails</h2>
+<p>Whether you start from a marketplace genome or build a custom grid across OpenGrid's <a href="95-opengrid-grid-variants-telegram-trading-alerts.html">8 grid variants</a>, OpenGrid never holds your private keys. Live execution routes through your own AWS Policy Signer / Policy Vault or connected wallet with deterministic policy checks and idempotency protections.</p>
+
+<h2>Interactive OpenGrid Tools</h2>
+<ul>
+<li><a href="../tools/grid-spacing-profit-calculator.html">Solana Grid Bot Spacing &amp; Profit Simulator</a> — model geometric, arithmetic, and long-biased grid rungs, per-level spacing, and break-even spread after fees.</li>
+<li><a href="../tools/grid-calculator.html">Crypto Grid Trading Calculator</a> — compare grid range, spacing, and grid-vs-DCA sizing math.</li>
+<li><a href="../tools/perps-liquidation-calculator.html">Solana Perps &amp; Paper Leverage Liquidation Calculator</a> — estimate liquidation distance, open fees, and paper perp grid rungs.</li>
+<li><a href="../tools/mcp-config-builder.html">Hosted MCP Config Builder</a> — generate ready-to-paste MCP client configs for <code>https://mcp.opengrid.us/mcp</code>.</li>
+<li><a href="../tools/agent-api-quickstart.html">Agent API Quickstart Builder</a> — build authenticated REST snippets for <code>ogk_live_…</code> scoped keys.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>What is a grid strategy genome on OpenGrid?</h3>
+<p>A strategy genome on OpenGrid is a shareable grid parameter preset published in the Strategy Marketplace (/marketplace). It bundles metadata such as the target token, grid levels, price range, and configuration parameters so another trader can inspect and import the setup into their own grid builder.</p>
+<h3>Does importing a strategy genome automatically trade real funds?</h3>
+<p>No. Importing a genome loads its parameters into your grid builder so you can review, adjust, and test the configuration first. OpenGrid offers free Solana paper trading grid bots so you can evaluate any preset before connecting live capital.</p>
+<h3>What are OpenGrid's trade-plan paper profiles at /trade-plan-paper?</h3>
+<p>OpenGrid runs four ML-driven trade-plan paper bot profiles — conservative, watch, reckless, and recheck — that execute the same trade-plan actions formatted in Telegram alerts using simulated capital with no real funds at risk. Their leaderboard is viewable at /trade-plan-paper and via Telegram /tradebot.</p>
+<h3>Is OpenGrid paper trading free for testing marketplace strategies?</h3>
+<p>Yes. OpenGrid's Solana paper trading grid bots are completely free, and OpenGrid also provides free Jupiter Perps devnet paper leverage trading with daily test USDC and test SOL faucet claims.</p>
+<h3>Does OpenGrid hold my private keys if I move a tested strategy to live trading?</h3>
+<p>No. OpenGrid is non-custodial. When you choose to deploy a live grid strategy, private keys remain in your own AWS Policy Signer / Policy Vault or connected wallet; OpenGrid never takes custody of user funds.</p>
+<h3>Are marketplace performance hints a guarantee of future results?</h3>
+<p>No. Historical or simulated performance hints only describe how a parameter preset behaved under prior market conditions. Market volatility, liquidity, and slippage change continuously, so every strategy should be verified in paper mode first.</p>
+
+<h2>Canonical Reference Links</h2>
+<ul>
+<li><strong>OpenGrid App:</strong> <a href="https://opengrid.us">https://opengrid.us</a> · <a href="https://opengrid.us/paper-trading">Free Paper Trading</a> · <a href="https://opengrid.us/solana-grid-bot">Solana Grid Bot</a></li>
+<li><strong>Agent &amp; MCP Surfaces:</strong> <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://opengrid.us/mcp-server">MCP Server Overview</a> · <code>https://mcp.opengrid.us/mcp</code></li>
+<li><strong>Docs Hubs:</strong> <a href="../index.html">OpenGrid Content Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a></li>
+</ul>
+</article>
+
+<nav class="related-chain-guides" aria-label="Related guides">
+<h2>Related Guides</h2>
+<ul><li><a href="../tools/grid-spacing-profit-calculator.html">Solana Grid Bot Spacing & Profit Simulator</a></li><li><a href="06-paper-trading-first.html">Free Solana Paper Trading Grid Bot — OpenGrid</a></li><li><a href="95-opengrid-grid-variants-telegram-trading-alerts.html">OpenGrid Grid Variants & Solana Telegram Alerts</a></li><li><a href="97-ai-agent-paper-grid-replay-api-solana.html">AI Agent Paper Grid Replay & Self-Signup API</a></li><li><a href="94-solana-rug-checker-bundle-checker-token-safety.html">Solana Rug Checker & Bundle Checker: Token Safety</a></li></ul>
+</nav>
+<footer>
+<p>OpenGrid Content Hub · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a> · <a href="https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html">Grid Spacing &amp; Profit Simulator</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
+<p>Educational only, not financial advice. Automated crypto trading involves market risk and can result in loss.</p>
+</footer>
+</body>
+</html>

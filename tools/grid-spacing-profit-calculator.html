@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Grid Bot Spacing & Profit Simulator</title>
+<meta name="description" content="Free client-side Solana grid bot spacing and profit simulator: compare geometric, arithmetic, and long-biased rungs, capital per level, and fee break-even.">
+<link rel="canonical" href="https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solana Grid Bot Spacing & Profit Simulator">
+<meta property="og:description" content="Free client-side Solana grid bot spacing and profit simulator: compare geometric, arithmetic, and long-biased rungs, capital per level, and fee break-even.">
+<meta property="og:url" content="https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Grid Bot Spacing & Profit Simulator">
+<meta name="twitter:description" content="Free client-side Solana grid bot spacing and profit simulator: compare geometric, arithmetic, and long-biased rungs, capital per level, and fee break-even.">
+<meta name="twitter:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Solana Grid Bot Spacing & Profit Simulator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpenGrid Solana Grid Bot Spacing & Profit Simulator","url":"https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between geometric, arithmetic, and long-biased grid spacing?","acceptedAnswer":{"@type":"Answer","text":"Geometric grids place rungs at an equal percentage step (e.g. 2.0% between every level). Arithmetic grids place rungs at an equal dollar step (making percentage spacing wider at the bottom and tighter at the top). Long-biased grids use geometric price rungs while weighting more capital toward lower buy levels."}},{"@type":"Question","name":"How is break-even spread after fees calculated?","acceptedAnswer":{"@type":"Answer","text":"A completed grid cycle involves two sides (one buy fill and one sell fill), so the round-trip fee threshold is approximately 2 times the per-side venue fee percentage you enter. If a rung's percentage spacing is at or below 2x the fee rate, a single completed cycle would not clear fees."}},{"@type":"Question","name":"Are the per-cycle profit estimates guaranteed returns?","acceptedAnswer":{"@type":"Answer","text":"No. Every number in this simulator is deterministic arithmetic based solely on your editable inputs (range, grid count, capital, and venue fee). Real Solana markets experience slippage, price impact, priority fees, and directional trends outside the grid range."}},{"@type":"Question","name":"How can I test a grid configuration with live Solana prices for free?","acceptedAnswer":{"@type":"Answer","text":"After modeling your rungs here, you can deploy the exact range and level count in OpenGrid's free Solana paper trading grid bot at https://opengrid.us/paper-trading or replay it programmatically via OpenGrid's Agent API."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenGrid Content Hub","item":"https://docs.opengrid.us/"},{"@type":"ListItem","position":2,"name":"Solana Grid Bot Spacing & Profit Simulator","item":"https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html"}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--card:#fff;--fg:#1a1a1a;--muted:#555;--border:#d8d8d8;--accent:#9a7800;--accent-bg:#fff8df;--warn:#b42318;--warn-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1b1b1b;--fg:#eaeaea;--muted:#aaa;--border:#333;--accent:#f0c446;--accent-bg:#241f0e;--warn:#f97066;--warn-bg:#2c1414;--ok:#47cd89;--ok-bg:#10281c}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:1040px;margin:0 auto;padding:1.5rem 1.1rem 3rem;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+h1{line-height:1.2;margin:.4rem 0 .6rem}
+.answer-box{background:var(--accent-bg);border-left:4px solid var(--accent);padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.4rem}
+.grid-ui{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.85rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:1rem}
+label{display:flex;flex-direction:column;font-size:.86rem;font-weight:600;gap:.3rem}
+.hint{font-size:.76rem;font-weight:400;color:var(--muted)}
+input,select{padding:.52rem .65rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:.96rem}
+.error-box{display:none;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem;font-weight:600}
+.warn-banner{display:none;background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--warn);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.75rem;margin-bottom:1.2rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem}
+.kpi .lbl{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:1.22rem;font-weight:700;margin-top:.2rem}
+.kpi .sub{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:10px;margin:1rem 0 1.5rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.5rem .65rem;text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(3),td:nth-child(3){text-align:left}
+thead th{background:var(--accent-bg);font-weight:700}
+.badge-buy{color:var(--ok);font-weight:600}
+.badge-sell{color:var(--warn);font-weight:600}
+.badge-ref{color:var(--accent);font-weight:600}
+footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">&larr; OpenGrid Docs Hub</a> &middot; <a href="../compare.html">Comparison Matrix</a> &middot; <a href="grid-calculator.html">Grid vs. DCA Calculator</a> &middot; <a href="perps-liquidation-calculator.html">Perps Liquidation Calculator</a> &middot; <a href="mcp-config-builder.html">MCP Config Builder</a> &middot; <a href="agent-api-quickstart.html">Agent API Quickstart</a></p>
+
+<h1>Solana Grid Bot Spacing & Profit Simulator</h1>
+<div class="answer-box">
+<strong>100% client-side, zero dependencies:</strong> Model Solana grid bot rung prices, per-level spacing %, capital per rung, and break-even spread after fees across <strong>geometric</strong>, <strong>arithmetic</strong>, and <strong>long-biased</strong> grid modes. All fee and cycle figures use your editable inputs for educational math only — not a guaranteed return.
+</div>
+
+<section class="grid-ui" aria-label="Grid simulator inputs">
+  <label>Trading Pair
+    <input id="pair" type="text" value="SOL/USDC" maxlength="24">
+    <span class="hint">Label only (e.g. SOL/USDC, JUP/USDC)</span>
+  </label>
+  <label>Grid Type
+    <select id="gridType">
+      <option value="geometric" selected>Geometric (equal % step)</option>
+      <option value="arithmetic">Arithmetic (equal $ step)</option>
+      <option value="long-biased">Long-Biased (heavier lower rungs)</option>
+    </select>
+    <span class="hint">Spacing &amp; capital weight mode</span>
+  </label>
+  <label>Lower Price ($)
+    <input id="lower" type="number" step="any" min="0.000001" value="120">
+    <span class="hint">Bottom of grid range</span>
+  </label>
+  <label>Upper Price ($)
+    <input id="upper" type="number" step="any" min="0.000001" value="180">
+    <span class="hint">Top of grid range</span>
+  </label>
+  <label>Reference / Current Price ($)
+    <input id="refPrice" type="number" step="any" min="0.000001" value="150">
+    <span class="hint">Tags Buy vs. Sell rungs</span>
+  </label>
+  <label>Grid Count (Levels)
+    <input id="grids" type="number" step="1" min="2" max="200" value="10">
+    <span class="hint">2 to 200 levels</span>
+  </label>
+  <label>Total Capital ($ USDC)
+    <input id="capital" type="number" step="any" min="1" value="1000">
+    <span class="hint">Allocated across all rungs</span>
+  </label>
+  <label>Est. Venue Fee (% per side)
+    <input id="feePct" type="number" step="0.01" min="0" max="25" value="0.25">
+    <span class="hint">Editable user input (not guaranteed)</span>
+  </label>
+</section>
+
+<div id="errorBox" class="error-box" role="alert"></div>
+<div id="warnBanner" class="warn-banner" role="status"></div>
+
+<section class="kpis" aria-label="Calculated grid summary">
+  <div class="kpi"><div class="lbl">Per-Level Spacing</div><div class="val" id="kpiSpacing">—</div><div class="sub" id="kpiSpacingSub">—</div></div>
+  <div class="kpi"><div class="lbl">Capital Per Rung</div><div class="val" id="kpiCap">—</div><div class="sub" id="kpiCapSub">—</div></div>
+  <div class="kpi"><div class="lbl">Break-Even Spread (2&times; Fee)</div><div class="val" id="kpiBreakeven">—</div><div class="sub" id="kpiBreakevenSub">Round-trip fee floor</div></div>
+  <div class="kpi"><div class="lbl">Net Spread After Fees</div><div class="val" id="kpiNetSpread">—</div><div class="sub" id="kpiNetSpreadSub">Hypothetical 1-rung cycle</div></div>
+  <div class="kpi"><div class="lbl">Est. Net / Filled Cycle</div><div class="val" id="kpiCyclePnl">—</div><div class="sub" id="kpiCycleSub">Based on editable inputs only</div></div>
+</section>
+
+<h2>Interactive Grid Rung Table (<span id="tablePair">SOL/USDC</span>)</h2>
+<div class="tablewrap">
+<table id="rungTable">
+  <thead>
+    <tr>
+      <th>Level</th>
+      <th>Rung Price ($)</th>
+      <th>Side vs. Ref</th>
+      <th>Step Spacing</th>
+      <th>Weight (%)</th>
+      <th>Capital ($)</th>
+      <th>Base Qty</th>
+      <th>Net Spread (%)</th>
+      <th>Est. Net / 1 Cycle ($)</th>
+    </tr>
+  </thead>
+  <tbody id="rungBody"></tbody>
+</table>
+</div>
+
+<h2>Test This Grid Free on OpenGrid</h2>
+<p>Ready to test these exact levels against live Solana prices without risking capital? Open <a href="https://opengrid.us/paper-trading">OpenGrid Free Solana Paper Trading</a>, compare published presets in the <a href="../articles/96-solana-grid-bot-strategy-marketplace-genomes.html">Strategy Marketplace &amp; Genomes Guide</a>, or replay a price series via the <a href="../articles/97-ai-agent-paper-grid-replay-api-solana.html">AI Agent Paper Grid Replay API</a>.</p>
+
+<h2>All Interactive OpenGrid Tools</h2>
+<ul>
+  <li><strong>Solana Grid Bot Spacing &amp; Profit Simulator</strong> (this tool)</li>
+  <li><a href="grid-calculator.html">Crypto Grid Trading Calculator (Range, Spacing &amp; Grid-vs-DCA Math)</a></li>
+  <li><a href="perps-liquidation-calculator.html">Solana Perps &amp; Paper Leverage Liquidation Calculator</a></li>
+  <li><a href="mcp-config-builder.html">Hosted MCP Config Builder</a></li>
+  <li><a href="agent-api-quickstart.html">Agent API Quickstart Builder</a></li>
+</ul>
+
+<h2>Related Guides</h2>
+<ul>
+  <li><a href="../articles/96-solana-grid-bot-strategy-marketplace-genomes.html">Solana Grid Bot Strategy Marketplace &amp; Genomes</a></li>
+  <li><a href="../articles/97-ai-agent-paper-grid-replay-api-solana.html">AI Agent Paper Grid Replay &amp; Self-Signup API</a></li>
+  <li><a href="../articles/98-solana-multi-send-vanity-wallet-tools-opengrid.html">Solana Multi-Send &amp; Vanity Wallet Tools on OpenGrid</a></li>
+  <li><a href="../articles/13-grid-spacing-rungs-and-batch-settlement-on-solana.html">Grid Spacing, Rungs, and Batch Settlement on Solana</a></li>
+  <li><a href="../articles/95-opengrid-grid-variants-telegram-trading-alerts.html">OpenGrid Grid Variants &amp; Solana Telegram Alerts</a></li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>What is the difference between geometric, arithmetic, and long-biased grid spacing?</h3>
+<p>Geometric grids place rungs at an equal percentage step (e.g. 2.0% between every level). Arithmetic grids place rungs at an equal dollar step (making percentage spacing wider at the bottom and tighter at the top). Long-biased grids use geometric price rungs while weighting more capital toward lower buy levels.</p>
+<h3>How is break-even spread after fees calculated?</h3>
+<p>A completed grid cycle involves two sides (one buy fill and one sell fill), so the round-trip fee threshold is approximately 2 times the per-side venue fee percentage you enter. If a rung's percentage spacing is at or below 2x the fee rate, a single completed cycle would not clear fees.</p>
+<h3>Are the per-cycle profit estimates guaranteed returns?</h3>
+<p>No. Every number in this simulator is deterministic arithmetic based solely on your editable inputs (range, grid count, capital, and venue fee). Real Solana markets experience slippage, price impact, priority fees, and directional trends outside the grid range.</p>
+<h3>How can I test a grid configuration with live Solana prices for free?</h3>
+<p>After modeling your rungs here, you can deploy the exact range and level count in OpenGrid's free Solana paper trading grid bot at https://opengrid.us/paper-trading or replay it programmatically via OpenGrid's Agent API.</p>
+
+<footer>
+<p>OpenGrid Content Hub &middot; <a href="https://opengrid.us">opengrid.us</a> &middot; <a href="https://opengrid.us/paper-trading">Free Paper Trading</a> &middot; <a href="https://opengrid.us/agent">Scoped Agent API</a> &middot; <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a></p>
+<p>Educational calculator only, not financial advice. Hypothetical per-cycle numbers assume a completed buy/sell fill at your entered fee and do not account for slippage, priority fees, or price moving outside your range.</p>
+</footer>
+
+<script>
+(function () {
+  const els = {
+    pair: document.getElementById("pair"),
+    gridType: document.getElementById("gridType"),
+    lower: document.getElementById("lower"),
+    upper: document.getElementById("upper"),
+    refPrice: document.getElementById("refPrice"),
+    grids: document.getElementById("grids"),
+    capital: document.getElementById("capital"),
+    feePct: document.getElementById("feePct"),
+    errorBox: document.getElementById("errorBox"),
+    warnBanner: document.getElementById("warnBanner"),
+    kpiSpacing: document.getElementById("kpiSpacing"),
+    kpiSpacingSub: document.getElementById("kpiSpacingSub"),
+    kpiCap: document.getElementById("kpiCap"),
+    kpiCapSub: document.getElementById("kpiCapSub"),
+    kpiBreakeven: document.getElementById("kpiBreakeven"),
+    kpiBreakevenSub: document.getElementById("kpiBreakevenSub"),
+    kpiNetSpread: document.getElementById("kpiNetSpread"),
+    kpiNetSpreadSub: document.getElementById("kpiNetSpreadSub"),
+    kpiCyclePnl: document.getElementById("kpiCyclePnl"),
+    kpiCycleSub: document.getElementById("kpiCycleSub"),
+    tablePair: document.getElementById("tablePair"),
+    rungBody: document.getElementById("rungBody"),
+  };
+
+  function fmtPrice(v) {
+    if (v >= 1000) return v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (v >= 1) return v.toFixed(4);
+    if (v >= 0.01) return v.toFixed(5);
+    return v.toPrecision(4);
+  }
+  function fmtUsd(v) {
+    return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function fmtPct(v) {
+    return v.toFixed(2) + "%";
+  }
+
+  function showError(msg) {
+    els.errorBox.textContent = msg;
+    els.errorBox.style.display = "block";
+    els.warnBanner.style.display = "none";
+    els.kpiSpacing.textContent = "—";
+    els.kpiSpacingSub.textContent = "Fix input error";
+    els.kpiCap.textContent = "—";
+    els.kpiCapSub.textContent = "—";
+    els.kpiBreakeven.textContent = "—";
+    els.kpiNetSpread.textContent = "—";
+    els.kpiCyclePnl.textContent = "—";
+    els.rungBody.innerHTML = "";
+  }
+
+  function recalc() {
+    const pair = (els.pair.value || "SOL/USDC").trim();
+    const gridType = els.gridType.value;
+    const lower = parseFloat(els.lower.value);
+    const upper = parseFloat(els.upper.value);
+    const refPrice = parseFloat(els.refPrice.value);
+    const grids = parseInt(els.grids.value, 10);
+    const capital = parseFloat(els.capital.value);
+    const feePct = parseFloat(els.feePct.value);
+
+    els.tablePair.textContent = pair;
+
+    if (!Number.isFinite(lower) || lower <= 0) return showError("Lower price must be greater than 0.");
+    if (!Number.isFinite(upper) || upper <= lower) return showError("Upper price must be greater than lower price.");
+    if (!Number.isFinite(refPrice) || refPrice <= 0) return showError("Reference price must be greater than 0.");
+    if (!Number.isInteger(grids) || grids < 2 || grids > 200) return showError("Grid count must be an integer between 2 and 200.");
+    if (!Number.isFinite(capital) || capital <= 0) return showError("Total capital must be greater than 0.");
+    if (!Number.isFinite(feePct) || feePct < 0 || feePct >= 25) return showError("Estimated venue fee must be between 0% and 25% per side.");
+
+    els.errorBox.style.display = "none";
+
+    const intervals = grids - 1;
+    const prices = [];
+    if (gridType === "arithmetic") {
+      const step = (upper - lower) / intervals;
+      for (let i = 0; i < grids; i++) prices.push(lower + step * i);
+    } else {
+      const ratio = Math.pow(upper / lower, 1 / intervals);
+      for (let i = 0; i < grids; i++) prices.push(lower * Math.pow(ratio, i));
+    }
+
+    // Capital weights: equal for geometric/arithmetic; linear 2x bias toward lower rungs for long-biased
+    const rawWeights = [];
+    for (let i = 0; i < grids; i++) {
+      if (gridType === "long-biased") {
+        const fracFromBottom = intervals > 0 ? i / intervals : 0;
+        rawWeights.push(2.0 - 1.2 * fracFromBottom); // 2.0 at bottom down to 0.8 at top
+      } else {
+        rawWeights.push(1.0);
+      }
+    }
+    const weightSum = rawWeights.reduce((a, b) => a + b, 0);
+    const weights = rawWeights.map((w) => w / weightSum);
+
+    const breakevenPct = feePct * 2;
+    const stepPcts = [];
+    const netSpreads = [];
+    const cyclePnls = [];
+    const caps = weights.map((w) => capital * w);
+
+    for (let i = 0; i < grids; i++) {
+      let spPct;
+      if (i < grids - 1) {
+        spPct = ((prices[i + 1] - prices[i]) / prices[i]) * 100;
+      } else {
+        spPct = ((prices[i] - prices[i - 1]) / prices[i - 1]) * 100;
+      }
+      stepPcts.push(spPct);
+      const netSp = spPct - breakevenPct;
+      netSpreads.push(netSp);
+      cyclePnls.push(caps[i] * (netSp / 100));
+    }
+
+    const minSp = Math.min.apply(null, stepPcts);
+    const maxSp = Math.max.apply(null, stepPcts);
+    const minCap = Math.min.apply(null, caps);
+    const maxCap = Math.max.apply(null, caps);
+    const minNet = Math.min.apply(null, netSpreads);
+    const maxNet = Math.max.apply(null, netSpreads);
+    const minPnl = Math.min.apply(null, cyclePnls);
+    const maxPnl = Math.max.apply(null, cyclePnls);
+
+    if (gridType === "arithmetic") {
+      els.kpiSpacing.textContent = fmtPct(minSp) + " – " + fmtPct(maxSp);
+      els.kpiSpacingSub.textContent = "Fixed $" + fmtPrice((upper - lower) / intervals) + " step";
+    } else {
+      els.kpiSpacing.textContent = fmtPct(stepPcts[0]);
+      els.kpiSpacingSub.textContent = gridType === "long-biased" ? "Geometric rungs + lower bias" : "Constant geometric step";
+    }
+
+    if (gridType === "long-biased") {
+      els.kpiCap.textContent = fmtUsd(minCap) + " – " + fmtUsd(maxCap);
+      els.kpiCapSub.textContent = "Heavier weight at lower rungs";
+    } else {
+      els.kpiCap.textContent = fmtUsd(caps[0]);
+      els.kpiCapSub.textContent = "Equal across " + grids + " rungs";
+    }
+
+    els.kpiBreakeven.textContent = fmtPct(breakevenPct);
+    els.kpiBreakevenSub.textContent = "2 × " + fmtPct(feePct) + " editable venue fee";
+
+    if (Math.abs(maxNet - minNet) < 0.005) {
+      els.kpiNetSpread.textContent = fmtPct(minNet);
+    } else {
+      els.kpiNetSpread.textContent = fmtPct(minNet) + " – " + fmtPct(maxNet);
+    }
+    els.kpiNetSpreadSub.textContent = minNet <= 0 ? "Below break-even on some/all rungs" : "Clears round-trip fee floor";
+
+    if (Math.abs(maxPnl - minPnl) < 0.005) {
+      els.kpiCyclePnl.textContent = fmtUsd(minPnl);
+    } else {
+      els.kpiCyclePnl.textContent = fmtUsd(minPnl) + " – " + fmtUsd(maxPnl);
+    }
+    els.kpiCycleSub.textContent = "Hypothetical 1-rung buy+sell fill";
+
+    if (minNet <= 0) {
+      els.warnBanner.textContent = "Warning: Minimum rung spacing (" + fmtPct(minSp) + ") is at or below the round-trip fee break-even (" + fmtPct(breakevenPct) + "). Consider fewer grid levels, a wider range, or lower venue fees.";
+      els.warnBanner.style.display = "block";
+    } else {
+      els.warnBanner.style.display = "none";
+    }
+
+    let html = "";
+    for (let i = 0; i < grids; i++) {
+      const p = prices[i];
+      const diffPct = Math.abs(p - refPrice) / refPrice;
+      let sideHtml;
+      if (diffPct < 0.0005) sideHtml = '<span class="badge-ref">Ref</span>';
+      else if (p < refPrice) sideHtml = '<span class="badge-buy">Buy</span>';
+      else sideHtml = '<span class="badge-sell">Sell</span>';
+
+      const stepUsd = i < grids - 1 ? prices[i + 1] - p : p - prices[i - 1];
+      const qty = caps[i] / p;
+      html += "<tr>" +
+        "<td>#" + (i + 1) + "</td>" +
+        "<td>$" + fmtPrice(p) + "</td>" +
+        "<td>" + sideHtml + "</td>" +
+        "<td>" + fmtPct(stepPcts[i]) + " ($" + fmtPrice(stepUsd) + ")</td>" +
+        "<td>" + (weights[i] * 100).toFixed(2) + "%</td>" +
+        "<td>" + fmtUsd(caps[i]) + "</td>" +
+        "<td>" + qty.toFixed(4) + "</td>" +
+        "<td>" + fmtPct(netSpreads[i]) + "</td>" +
+        "<td>" + fmtUsd(cyclePnls[i]) + "</td>" +
+        "</tr>";
+    }
+    els.rungBody.innerHTML = html;
+  }
+
+  ["input", "change"].forEach((evt) => {
+    Object.values(els).forEach((el) => {
+      if (el && (el.tagName === "INPUT" || el.tagName === "SELECT")) {
+        el.addEventListener(evt, recalc);
+      }
+    });
+  });
+  recalc();
+})();
+</script>
+</body>
+</html>

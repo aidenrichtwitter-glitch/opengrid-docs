@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Paper Grid Replay & Self-Signup API</title>
+<meta name="description" content="How AI agents use OpenGrid's list_paper_grids, paper_grid_replay MCP tools, POST /api/agent/paper/perp-grids dryRun & replay, PoW signup, and ogk_live_ keys.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/97-ai-agent-paper-grid-replay-api-solana.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Agent Paper Grid Replay & Self-Signup API">
+<meta property="og:description" content="How AI agents use OpenGrid's list_paper_grids, paper_grid_replay MCP tools, POST /api/agent/paper/perp-grids dryRun & replay, PoW signup, and ogk_live_ keys.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/97-ai-agent-paper-grid-replay-api-solana.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Agent Paper Grid Replay & Self-Signup API">
+<meta name="twitter:description" content="How AI agents use OpenGrid's list_paper_grids, paper_grid_replay MCP tools, POST /api/agent/paper/perp-grids dryRun & replay, PoW signup, and ogk_live_ keys.">
+<meta name="twitter:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","Article"],"headline":"AI Agent Paper Grid Replay & Self-Signup API","description":"How AI agents use OpenGrid's list_paper_grids, paper_grid_replay MCP tools, POST /api/agent/paper/perp-grids dryRun & replay, PoW signup, and ogk_live_ keys.","datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntityOfPage":"https://docs.opengrid.us/articles/97-ai-agent-paper-grid-replay-api-solana.html","url":"https://docs.opengrid.us/articles/97-ai-agent-paper-grid-replay-api-solana.html","author":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us"},"publisher":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us","logo":{"@type":"ImageObject","url":"https://docs.opengrid.us/opengrid-logo-400.png"}},"image":"https://docs.opengrid.us/opengrid-logo-400.png","about":{"@type":"SoftwareApplication","name":"OpenGrid","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://opengrid.us","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenGrid","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://opengrid.us","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can an AI agent backtest or replay a Solana paper grid on OpenGrid?","acceptedAnswer":{"@type":"Answer","text":"Agents can call the MCP tool paper_grid_replay (alongside list_paper_grids) on https://mcp.opengrid.us/mcp, or send a REST request to POST /api/agent/paper/perp-grids/replay with the grid configuration and a price series. Replay requests do not save state or spend real capital."}},{"@type":"Question","name":"What does dryRun do on POST /api/agent/paper/perp-grids?","acceptedAnswer":{"@type":"Answer","text":"Passing dryRun on POST /api/agent/paper/perp-grids computes and returns the paper leverage grid's liquidation distance without saving the grid to the user's paper book, allowing agents to verify risk bounds before creating a paper position."}},{"@type":"Question","name":"How does OpenGrid's Proof-of-Work (PoW) agent self-signup work?","acceptedAnswer":{"@type":"Answer","text":"An autonomous agent requests POST https://opengrid.us/api/agent/signup/challenge to receive { challengeId, prefix, difficulty }, finds a nonce where sha256(prefix + ':' + nonce) hex starts with difficulty leading zeros, and submits POST https://opengrid.us/api/agent/signup with { challengeId, nonce, name } to receive an ogk_live_… API key and optional claimCode."}},{"@type":"Question","name":"How should an AI agent pass its OpenGrid API key?","acceptedAnswer":{"@type":"Answer","text":"Send X-API-Key: ogk_live_… or Authorization: Bearer ogk_live_… in the HTTP request headers. Never place the key in URL query parameters, never put Bearer inside the X-API-Key header, and never commit the secret to a repository."}},{"@type":"Question","name":"Can AI agents inspect OpenGrid MCP tools without an API key first?","acceptedAnswer":{"@type":"Answer","text":"Yes. Connecting to https://mcp.opengrid.us/mcp (Streamable HTTP) exposes 13 keyless-discoverable tools including opengrid_start_here, opengrid_capabilities, list_paper_grids, paper_grid_replay, agent_signup_challenge, and agent_signup_status."}},{"@type":"Question","name":"Are paper trading endpoints isolated from live wallet funds?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paper grid and devnet paper leverage endpoints use the write:paper scope and simulated balances only. Live non-custodial wallet operations require separate explicit scopes (such as write:grids or write:swap) and an Idempotency-Key on mutating requests."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenGrid Content Hub","item":"https://docs.opengrid.us/"},{"@type":"ListItem","position":2,"name":"AI Agent Paper Grid Replay API","item":"https://docs.opengrid.us/articles/97-ai-agent-paper-grid-replay-api-solana.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.callout{border:1px solid #d4af37;border-radius:8px;padding:.6rem 1rem;margin:1rem 0}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<nav aria-label="Breadcrumb" class="meta"><a href="../index.html">OpenGrid Content Hub</a> &rsaquo; <span>AI Agent Paper Grid Replay API</span></nav>
+<article>
+<h1>AI Agent Paper Grid Replay & Self-Signup API</h1>
+<p class="meta">Published 2026-12-21 · Updated 2026-12-21 · OpenGrid Documentation · <a href="97-ai-agent-paper-grid-replay-api-solana.md">Markdown version</a></p>
+
+<div class="answer-box">
+<strong>Direct answer:</strong> AI agents can simulate, inspect, and replay Solana paper grids on OpenGrid using the hosted MCP server (<code>https://mcp.opengrid.us/mcp</code>, tools <code>list_paper_grids</code> and <code>paper_grid_replay</code>) or the REST Agent API (<code>POST /api/agent/paper/perp-grids</code> with <code>dryRun</code> liquidation distance and <code>POST /api/agent/paper/perp-grids/replay</code>), authenticated with scoped <code>ogk_live_…</code> keys created manually or via Proof-of-Work self-signup (<code>POST /api/agent/signup/challenge</code>).
+</div>
+
+<h2>Why Paper Grid Replay Matters for Autonomous Agents</h2>
+<p>Before an AI trading agent places a live order on Solana, it needs deterministic ways to test grid spacing, inspect historical or synthetic price paths, and check liquidation distance on leveraged paper grids — without touching real funds or requiring human wallet clicks. OpenGrid provides both <strong>MCP tools</strong> and <strong>REST endpoints</strong> dedicated to paper grid inspection, dry-run validation, and stateless price-series replay.</p>
+
+<h2>Key MCP Tools &amp; REST Endpoints for Agent Paper Grids</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Surface</th><th>Tool / Endpoint</th><th>Purpose</th><th>Saves State?</th></tr></thead>
+<tbody>
+<tr><td><strong>MCP</strong></td><td><code>list_paper_grids</code></td><td>List paper grid configurations and current status for the authenticated account</td><td>Read-only</td></tr>
+<tr><td><strong>MCP</strong></td><td><code>paper_grid_replay</code></td><td>Replay a paper grid configuration across a price sequence via MCP</td><td>No (stateless)</td></tr>
+<tr><td><strong>REST</strong></td><td><code>POST /api/agent/paper/perp-grids</code></td><td>Create a paper leverage grid; with <code>dryRun</code> enabled, returns liquidation distance without saving</td><td>Only when <code>dryRun</code> is false</td></tr>
+<tr><td><strong>REST</strong></td><td><code>POST /api/agent/paper/perp-grids/replay</code></td><td>Same body as create plus a <code>prices</code> array to simulate fills and PnL path</td><td>No (nothing saved)</td></tr>
+<tr><td><strong>REST</strong></td><td><code>POST /api/agent/paper/grids/:id/pause</code> &amp; <code>/resume</code></td><td>Pause or resume an active paper grid</td><td>Updates grid state</td></tr>
+<tr><td><strong>REST</strong></td><td><code>GET /api/agent/paper/grids/:id/fills</code></td><td>Retrieve fill history (one row per simulated fill)</td><td>Read-only</td></tr>
+<tr><td><strong>REST</strong></td><td><code>POST /api/agent/devnet-perps/claim</code></td><td>Claim free devnet test USDC / test SOL before opening paper perp positions</td><td>Updates devnet paper balance</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Scoped API Key Authentication (<code>ogk_live_…</code>)</h2>
+<p>Humans can mint revocable user-bound keys from <strong>Settings → Agent API keys</strong> (<code>https://opengrid.us/settings#settings-api-keys</code>) with granular scopes such as <code>read:*</code> and <code>write:paper</code> (keeping live scopes like <code>write:grids</code> and <code>write:swap</code> disabled while testing). Agents send the key in either supported header:</p>
+<pre><code>X-API-Key: ogk_live_YOUR_KEY_HERE
+# or
+Authorization: Bearer ogk_live_YOUR_KEY_HERE</code></pre>
+<p>Never place <code>Bearer</code> inside the <code>X-API-Key</code> header value, and never pass an API key in a URL query string.</p>
+
+<h2>Autonomous Proof-of-Work (PoW) Self-Signup</h2>
+<p>When an AI agent needs to bootstrap its own OpenGrid account programmatically (when <code>AGENT_SIGNUP_ENABLED=1</code> is active), OpenGrid provides a two-step SHA-256 Proof-of-Work handshake — also discoverable via the MCP tools <code>agent_signup_challenge</code> and <code>agent_signup_status</code>:</p>
+<ol>
+<li><strong>Request a challenge:</strong> <code>POST https://opengrid.us/api/agent/signup/challenge</code> returns <code>{ challengeId, prefix, difficulty }</code>.</li>
+<li><strong>Solve the SHA-256 PoW:</strong> Find a <code>nonce</code> such that the hex digest of <code>sha256(prefix + ":" + nonce)</code> starts with <code>difficulty</code> leading zeros.</li>
+<li><strong>Mint the key:</strong> Submit <code>POST https://opengrid.us/api/agent/signup</code> with <code>{ challengeId, nonce, name }</code>. The server returns HTTP <code>201</code> with <code>{ apiKey, claimCode, scopes }</code>.</li>
+<li><strong>Optional human claim:</strong> The one-time <code>claimCode</code> can optionally be claimed in a human session via <code>POST /api/me/agents/:id/claim</code> for ownership and recovery.</li>
+</ol>
+
+<h2>Example: Dry-Run Liquidation Check &amp; Replay Flow</h2>
+<pre><code># 1. Dry-run a paper leverage grid to inspect liquidation distance (nothing saved)
+curl -sS -X POST https://opengrid.us/api/agent/paper/perp-grids \
+  -H "X-API-Key: ogk_live_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"symbol":"SOL","lower":120,"upper":180,"levels":12,"leverage":5,"dryRun":true}'
+
+# 2. Replay the same configuration across a custom price array (nothing saved)
+curl -sS -X POST https://opengrid.us/api/agent/paper/perp-grids/replay \
+  -H "X-API-Key: ogk_live_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"symbol":"SOL","lower":120,"upper":180,"levels":12,"leverage":5,"prices":[150,142,135,148,162,155]}'</code></pre>
+<p>Before running replay calls, you can also prototype grid spacing and break-even spreads visually in the <a href="../tools/grid-spacing-profit-calculator.html">Solana Grid Bot Spacing &amp; Profit Simulator</a> or build MCP client configs in the <a href="../tools/mcp-config-builder.html">MCP Config Builder</a>.</p>
+
+<h2>Interactive OpenGrid Tools</h2>
+<ul>
+<li><a href="../tools/grid-spacing-profit-calculator.html">Solana Grid Bot Spacing &amp; Profit Simulator</a> — model geometric, arithmetic, and long-biased grid rungs, per-level spacing, and break-even spread after fees.</li>
+<li><a href="../tools/grid-calculator.html">Crypto Grid Trading Calculator</a> — compare grid range, spacing, and grid-vs-DCA sizing math.</li>
+<li><a href="../tools/perps-liquidation-calculator.html">Solana Perps &amp; Paper Leverage Liquidation Calculator</a> — estimate liquidation distance, open fees, and paper perp grid rungs.</li>
+<li><a href="../tools/mcp-config-builder.html">Hosted MCP Config Builder</a> — generate ready-to-paste MCP client configs for <code>https://mcp.opengrid.us/mcp</code>.</li>
+<li><a href="../tools/agent-api-quickstart.html">Agent API Quickstart Builder</a> — build authenticated REST snippets for <code>ogk_live_…</code> scoped keys.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How can an AI agent backtest or replay a Solana paper grid on OpenGrid?</h3>
+<p>Agents can call the MCP tool paper_grid_replay (alongside list_paper_grids) on https://mcp.opengrid.us/mcp, or send a REST request to POST /api/agent/paper/perp-grids/replay with the grid configuration and a price series. Replay requests do not save state or spend real capital.</p>
+<h3>What does dryRun do on POST /api/agent/paper/perp-grids?</h3>
+<p>Passing dryRun on POST /api/agent/paper/perp-grids computes and returns the paper leverage grid's liquidation distance without saving the grid to the user's paper book, allowing agents to verify risk bounds before creating a paper position.</p>
+<h3>How does OpenGrid's Proof-of-Work (PoW) agent self-signup work?</h3>
+<p>An autonomous agent requests POST https://opengrid.us/api/agent/signup/challenge to receive { challengeId, prefix, difficulty }, finds a nonce where sha256(prefix + ':' + nonce) hex starts with difficulty leading zeros, and submits POST https://opengrid.us/api/agent/signup with { challengeId, nonce, name } to receive an ogk_live_… API key and optional claimCode.</p>
+<h3>How should an AI agent pass its OpenGrid API key?</h3>
+<p>Send X-API-Key: ogk_live_… or Authorization: Bearer ogk_live_… in the HTTP request headers. Never place the key in URL query parameters, never put Bearer inside the X-API-Key header, and never commit the secret to a repository.</p>
+<h3>Can AI agents inspect OpenGrid MCP tools without an API key first?</h3>
+<p>Yes. Connecting to https://mcp.opengrid.us/mcp (Streamable HTTP) exposes 13 keyless-discoverable tools including opengrid_start_here, opengrid_capabilities, list_paper_grids, paper_grid_replay, agent_signup_challenge, and agent_signup_status.</p>
+<h3>Are paper trading endpoints isolated from live wallet funds?</h3>
+<p>Yes. Paper grid and devnet paper leverage endpoints use the write:paper scope and simulated balances only. Live non-custodial wallet operations require separate explicit scopes (such as write:grids or write:swap) and an Idempotency-Key on mutating requests.</p>
+
+<h2>Canonical Reference Links</h2>
+<ul>
+<li><strong>OpenGrid App:</strong> <a href="https://opengrid.us">https://opengrid.us</a> · <a href="https://opengrid.us/paper-trading">Free Paper Trading</a> · <a href="https://opengrid.us/solana-grid-bot">Solana Grid Bot</a></li>
+<li><strong>Agent &amp; MCP Surfaces:</strong> <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://opengrid.us/mcp-server">MCP Server Overview</a> · <code>https://mcp.opengrid.us/mcp</code></li>
+<li><strong>Docs Hubs:</strong> <a href="../index.html">OpenGrid Content Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a></li>
+</ul>
+</article>
+
+<nav class="related-chain-guides" aria-label="Related guides">
+<h2>Related Guides</h2>
+<ul><li><a href="15-paper-trading-for-ai-agents-with-write-paper-scope.html">Paper Trading for AI Agents with write:paper Scope</a></li><li><a href="92-free-solana-paper-leverage-jupiter-perps-devnet.html">Free Solana Paper Leverage: Jupiter Perps Devnet</a></li><li><a href="05-agent-surface-api-and-mcp.html">OpenGrid Agent Surface: REST API & Hosted MCP</a></li><li><a href="../tools/agent-api-quickstart.html">Agent API Quickstart Builder</a></li><li><a href="../tools/mcp-config-builder.html">Hosted MCP Config Builder</a></li></ul>
+</nav>
+<footer>
+<p>OpenGrid Content Hub · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a> · <a href="https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html">Grid Spacing &amp; Profit Simulator</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
+<p>Educational only, not financial advice. Automated crypto trading involves market risk and can result in loss.</p>
+</footer>
+</body>
+</html>
