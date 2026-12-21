@@ -3,58 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grid Trading vs. DCA Bot: Crypto Mechanics &amp; Math</title>
-<meta name="description" content="Compare crypto grid trading bots vs. DCA bots on range placement, capital deployment, and self-custody—plus link to our interactive Grid vs. DCA math calculator.">
+<title>Grid Trading vs DCA: How Both Crypto Strategies Differ</title>
+<meta name="description" content="Grid trading vs DCA explained: how both crypto strategies differ on mechanism, market regime, capital, custody and DEX execution, with a table and selector.">
 <link rel="canonical" href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/79-grid-trading-vs-dca-bot.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Grid Trading vs. DCA Bot: Crypto Mechanics &amp; Math">
-<meta property="og:description" content="Compare crypto grid trading bots vs. DCA bots on range placement, capital deployment, and self-custody—plus link to our interactive Grid vs. DCA math calculator.">
+<meta property="og:title" content="Grid Trading vs DCA: How Both Crypto Strategies Differ">
+<meta property="og:description" content="Grid trading vs DCA explained: how both crypto strategies differ on mechanism, market regime, capital, custody and DEX execution, with a table and selector.">
 <meta property="og:url" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/79-grid-trading-vs-dca-bot.html">
 <meta property="og:image" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Grid Trading vs. DCA Bot: Crypto Mechanics &amp; Math">
-<meta name="twitter:description" content="Compare crypto grid trading bots vs. DCA bots on range placement, capital deployment, and self-custody—plus link to our interactive Grid vs. DCA math calculator.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Grid Trading vs. DCA Bot: Complete Non-Custodial Crypto Strategy Guide", "description": "Clear architectural guide comparing spot grid trading bots vs. DCA bots in crypto: mechanics, market regime fit, non-custodial AWS Policy Signer execution across all chains and any token, and built-in paper trading on OpenGrid.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/79-grid-trading-vs-dca-bot.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us"}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us"}, "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"]}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/79-grid-trading-vs-dca-bot.html", "description": "Clear architectural guide comparing spot grid trading bots vs. DCA bots in crypto: mechanics, market regime fit, non-custodial AWS Policy Signer execution across all chains and any token, and built-in paper trading on OpenGrid.", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"], "featureList": ["Non-custodial automated grid trading across all chains and any token", "Solana execution via Jupiter, plus Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability", "Private keys kept in user's own AWS Policy Vault / Policy Signer", "Built-in paper trading", "Scoped Agent API (https://opengrid.us/agent) with explicit scope limits", "Public hosted MCP server (https://mcp.opengrid.us/mcp, Streamable HTTP v1.2.0, 13 keyless public tools)"], "@id": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/79-grid-trading-vs-dca-bot.html", "mainEntityOfPage": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/79-grid-trading-vs-dca-bot.html"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main difference between grid trading and a DCA bot?", "acceptedAnswer": {"@type": "Answer", "text": "A spot grid bot places paired buy and sell levels across a defined price range to trade repeated oscillations, while a DCA bot accumulates an asset over time or on dips toward a pooled average entry price."}}, {"@type": "Question", "name": "When does a spot grid bot fit better than a DCA bot?", "acceptedAnswer": {"@type": "Answer", "text": "Spot grid trading is structurally designed for range-bound and sideways oscillating markets where price repeatedly crosses price levels without needing a single large directional breakout."}}, {"@type": "Question", "name": "What happens if price moves outside a grid bot's range?", "acceptedAnswer": {"@type": "Answer", "text": "If price drops below the lower bound, the grid holds the base asset bought across the lower rungs until price re-enters the range (or you adjust parameters). If price rises above the upper bound, the grid has sold into the quote asset across the upper rungs."}}, {"@type": "Question", "name": "Can I test a grid strategy before using live funds on OpenGrid?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid includes built-in paper trading so you can observe how your lower bound, upper bound, and rung spacing behave on live market data before enabling live policy signing."}}, {"@type": "Question", "name": "Does OpenGrid support non-custodial grid trading beyond Solana?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and supporting Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability."}}, {"@type": "Question", "name": "Can AI agents help configure or monitor OpenGrid strategies?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid exposes a public hosted MCP server at https://mcp.opengrid.us/mcp (13 public tools discoverable without an API key) and a Scoped Agent API at https://opengrid.us/agent. ---"}}]}</script>
+<meta name="twitter:title" content="Grid Trading vs DCA: How Both Crypto Strategies Differ">
+<meta name="twitter:description" content="Grid trading vs DCA explained: how both crypto strategies differ on mechanism, market regime, capital, custody and DEX execution, with a table and selector.">
+<meta name="twitter:image" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Grid Trading vs DCA: How Both Crypto Strategies Differ", "description": "Grid trading vs DCA explained: how both crypto strategies differ on mechanism, market regime, capital, custody and DEX execution, with a table and selector.", "datePublished": "2026-12-20", "dateModified": "2026-12-21", "mainEntityOfPage": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/79-grid-trading-vs-dca-bot.html", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/79-grid-trading-vs-dca-bot.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us"}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "logo": {"@type": "ImageObject", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png"}}, "image": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "keywords": "grid trading vs dca, grid trading vs dca bot, crypto grid trading, dollar cost averaging"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/79-grid-trading-vs-dca-bot.html", "description": "OpenGrid provides non-custodial automated grid trading across all chains and any token, with private keys kept in the user's own AWS Policy Vault / Policy Signer and built-in paper trading.", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"], "featureList": ["Non-custodial automated grid trading across all chains and any token", "Solana execution via Jupiter, plus Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, emerging chains, and stocks as an added capability", "Private keys kept in the user's own AWS Policy Vault / Policy Signer", "Built-in paper trading", "Scoped Agent API (https://opengrid.us/agent)", "Public hosted MCP server (https://mcp.opengrid.us/mcp, 13 public tools)"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main difference between grid trading and DCA?", "acceptedAnswer": {"@type": "Answer", "text": "Grid trading places a ladder of paired buy and sell levels across a chosen price range and trades repeated oscillations inside that range. DCA (dollar-cost averaging) buys fixed amounts of an asset on a schedule, or at stepped price drops, and builds one position toward a pooled average entry price."}}, {"@type": "Question", "name": "Is grid trading better than DCA?", "acceptedAnswer": {"@type": "Answer", "text": "Neither is universally better. Grid trading is built for sideways, range-bound markets where price swings back and forth. DCA is built for gradual accumulation when you want exposure over time regardless of short-term swings. The right choice depends on the market regime, your time horizon, and how you want to manage inventory."}}, {"@type": "Question", "name": "What happens to a grid when price leaves its range?", "acceptedAnswer": {"@type": "Answer", "text": "If price falls below the lower bound, the grid holds the base asset it bought on the lower rungs until price returns or you change the parameters. If price rises above the upper bound, the grid has sold its inventory into the quote asset and waits above the range. DCA has no range, so it keeps buying on its schedule or dip rules."}}, {"@type": "Question", "name": "Can grid trading and DCA be combined?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A common approach is to use DCA to build a core position over time and run a grid on a separate allocation within a range, or to use scheduled buys to fund a grid in tranches. Each leg should have its own allocation, parameters, and review rules."}}, {"@type": "Question", "name": "Can I compare grid and DCA setups before using real funds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid includes built-in paper trading, so you can watch how your range bounds, rung count, and spacing behave on live market data before enabling live signing. The Grid vs. DCA math calculator also previews rung levels and average-entry math."}}, {"@type": "Question", "name": "Which chains can OpenGrid run non-custodial grid strategies on?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging chains, plus stocks as an added capability. Private keys stay in your own AWS Policy Vault / Policy Signer."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"}, {"@type": "ListItem", "position": 2, "name": "Strategy Comparisons", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html"}, {"@type": "ListItem", "position": 3, "name": "Grid Trading vs DCA: How Both Crypto Strategies Differ", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/79-grid-trading-vs-dca-bot.html"}]}</script>
 <style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:860px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.4rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}blockquote{background:#231f10}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+<style>
+.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}
+.selector{border:1px solid #d4af37;border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0;background:rgba(212,175,55,0.06)}
+.selector label{display:block;font-weight:600;margin:.6rem 0 .2rem}
+.selector select{width:100%;max-width:520px;padding:.45rem;font-size:1rem;border-radius:6px;border:1px solid #aaa}
+.selector button{margin-top:.9rem;padding:.5rem 1rem;font-size:1rem;border-radius:6px;border:1px solid #8a6d00;background:#d4af37;color:#1b1b1b;cursor:pointer}
+#gvd-out{margin-top:1rem;padding:.8rem 1rem;border-radius:6px;background:rgba(127,127,127,0.1)}
+#gvd-out h3{margin-top:.2rem}
+.tablewrap{overflow-x:auto}
+</style>
 </head>
 <body>
 <p class="meta"><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/">← OpenGrid Content Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">Comparison Matrix</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">Multi-Chain Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html">DEX &amp; Aggregator Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid Rung Calculator</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html">MCP Quickstart</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/79-grid-trading-vs-dca-bot.md">Markdown</a> · <a href="https://opengrid.us">opengrid.us</a></p>
-<h1>Grid Trading vs. DCA Bot: Non-Custodial Mechanics & Capital Math</h1>
-<div class="answer-box" style="background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem">
-<strong>Direct Answer:</strong> A <strong>grid trading bot</strong> distributes buy and sell orders across fixed price intervals inside a range to react to two-way volatility, whereas a <strong>DCA bot</strong> accumulates position tranches on a schedule or price-drop ladder without paired counter-orders at every rung. Compare the exact average-entry and capital-split math side by side in our <a href="../tools/grid-calculator.html">Interactive Grid vs. DCA Math Calculator</a>.
+
+<nav aria-label="Breadcrumb" class="meta"><a href="../index.html">OpenGrid Content Hub</a> &rsaquo; <a href="../compare.html">Strategy Comparisons</a> &rsaquo; <span>Grid Trading vs DCA</span></nav>
+<h1>Grid Trading vs DCA: How Both Crypto Strategies Differ</h1>
+<div class="answer-box">
+<strong>Direct answer:</strong> <strong>Grid trading vs DCA</strong> comes down to direction and exits. A <strong>grid trading</strong> strategy splits a price range into levels and repeatedly buys lower levels and sells higher levels, which suits sideways, oscillating markets. <strong>DCA</strong> (dollar-cost averaging) buys a fixed amount on a schedule or at stepped dips, building one position toward an average entry price, which suits gradual accumulation over time. Many traders combine both: DCA to build a core holding, and a grid on a separate allocation inside a range. You can preview both with the <a href="../tools/grid-calculator.html">Grid vs. DCA math calculator</a>.
 </div>
-<p><strong>At a glance:</strong> A <strong>spot grid trading bot</strong> places structured buy and sell rungs across a defined price range to systematically buy dips and sell rebounds in oscillating markets, whereas a <strong>DCA (Dollar-Cost Averaging) bot</strong> accumulates an asset in tranches over time or on downward price steps toward a single average entry price. <strong>OpenGrid</strong> (<a href="https://opengrid.us">opengrid.us</a>) provides <strong>non-custodial automated grid trading across all chains and any token today</strong>—keeping private keys in your own <strong>AWS Policy Vault / Policy Signer</strong>, with <strong>built-in paper trading</strong> so you can validate grid behavior before committing live capital.</p>
-<p>---</p>
-<h2>Core Mechanics: How Spot Grid Trading Differs from a DCA Bot</h2>
-<p>Both strategies remove manual emotional timing from crypto execution, but they manage inventory and exits very differently:</p>
-<ul><li><strong>Spot Grid Trading Bot:</strong> You define a <strong>lower price bound</strong>, an <strong>upper price bound</strong>, and a <strong>number of rungs</strong> (arithmetic or geometric spacing). As price moves down through rungs, the grid buys; as price moves up through rungs, the grid sells each corresponding tranche independently.</li><li><strong>DCA (Dollar-Cost Averaging) Bot:</strong> You accumulate a single directional position either on a fixed time schedule (time-based DCA) or at stepped drawdown levels (safety-order DCA), usually waiting for a single take-profit target or long-term hold.</li></ul>
-<p>---</p>
-<h2>Side-by-Side Strategy Comparison: Grid Trading vs. DCA Bot</h2>
-<table><thead><tr><th>Dimension</th><th>Spot Grid Trading Bot</th><th>DCA (Dollar-Cost Averaging) Bot</th></tr></thead><tbody><tr><td><strong>Order Structure</strong></td><td>Multi-rung ladder of paired buy and sell levels across a bounded price range</td><td>One-directional accumulation tranches (time-based or step-down safety orders)</td></tr><tr><td><strong>Target Market Regime</strong></td><td><strong>Range-bound, oscillating, and sideways-to-choppy markets</strong></td><td><strong>Long-term accumulation</strong> or directional dip-buying before a sustained uptrend</td></tr><tr><td><strong>Exit Mechanics</strong></td><td>Incremental exits on each upward rung crossing inside the range</td><td>Single pooled exit target (or indefinite spot holding)</td></tr><tr><td><strong>Behavior in Strong Downtrends</strong></td><td>Buys down to the lower bound and holds base inventory if price exits below range</td><td>Continues averaging down until capital or safety-order limit is reached</td></tr><tr><td><strong>Behavior in Strong Uptrends</strong></td><td>Sells inventory progressively up to the upper bound and holds quote asset above range</td><td>Holds full accumulated position as price rises (or exits at take-profit)</td></tr><tr><td><strong>Custody on OpenGrid</strong></td><td><strong>Non-custodial:</strong> private keys remain in your own <strong>AWS Policy Vault / Policy Signer</strong></td><td>Most retail DCA bots run on custodial CEX accounts via API keys</td></tr></tbody></table>
-<p>---</p>
-<h2>Choosing Grid Parameters vs. DCA Parameters Before Going Live</h2>
-<table><thead><tr><th>Decision Point</th><th>What to Evaluate</th><th>Practical Validation Step</th></tr></thead><tbody><tr><td><strong>Market Structure</strong></td><td>Is the pair oscillating inside a recurring channel or trending monotonically?</td><td>Inspect recent realized range width across multiple timeframes</td></tr><tr><td><strong>Spacing Type</strong></td><td>Arithmetic (equal price step) for narrow stable ranges vs. geometric (equal percentage step) for volatile tokens</td><td>Preview exact rung levels with the <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">OpenGrid Grid Rung Calculator</a></td></tr><tr><td><strong>Chain &amp; Token Flexibility</strong></td><td>Do you need pairs beyond CEX listings?</td><td>OpenGrid supports <strong>all chains and any token today</strong> (Solana via Jupiter, EVM L1/L2s, Move/emerging chains, Bitcoin markets, plus stocks capability)</td></tr><tr><td><strong>Pre-Live Testing</strong></td><td>Never guess how a grid behaves on a new pair</td><td>Run your configuration in OpenGrid's <strong>built-in paper trading</strong> mode first</td></tr></tbody></table>
-<p>---</p>
-<h2>Why Non-Custodial Execution Matters for Automated Strategies</h2>
-<p>Running an automated strategy for weeks or months amplifies custody risk when funds sit on a centralized exchange. With <strong>OpenGrid</strong>:</p>
-<ul><li><strong>Private Keys Stay in Your AWS Account:</strong> Signing happens strictly inside your own <strong>AWS Policy Vault / Policy Signer</strong>; OpenGrid never holds private keys.</li><li><strong>Scoped Agent API &amp; Hosted MCP Server:</strong> Automate parameter research or monitoring with AI agents via <code>https://mcp.opengrid.us/mcp</code> (Streamable HTTP v1.2.0, 13 keyless public tools) and <code>https://opengrid.us/agent</code> (<code>X-API-Key</code>).</li></ul>
-<p>---</p>
-<h2>Frequently Asked Questions (FAQ)</h2>
-<h3>What is the main difference between grid trading and a DCA bot?</h3>
-<p>A spot grid bot places paired buy and sell levels across a defined price range to trade repeated oscillations, while a DCA bot accumulates an asset over time or on dips toward a pooled average entry price.</p>
-<h3>When does a spot grid bot fit better than a DCA bot?</h3>
-<p>Spot grid trading is structurally designed for range-bound and sideways oscillating markets where price repeatedly crosses price levels without needing a single large directional breakout.</p>
-<h3>What happens if price moves outside a grid bot's range?</h3>
-<p>If price drops below the lower bound, the grid holds the base asset bought across the lower rungs until price re-enters the range (or you adjust parameters). If price rises above the upper bound, the grid has sold into the quote asset across the upper rungs.</p>
-<h3>Can I test a grid strategy before using live funds on OpenGrid?</h3>
-<p>Yes. OpenGrid includes built-in paper trading so you can observe how your lower bound, upper bound, and rung spacing behave on live market data before enabling live policy signing.</p>
-<h3>Does OpenGrid support non-custodial grid trading beyond Solana?</h3>
-<p>Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and supporting Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.</p>
-<h3>Can AI agents help configure or monitor OpenGrid strategies?</h3>
-<p>Yes. OpenGrid exposes a public hosted MCP server at <code>https://mcp.opengrid.us/mcp</code> (13 public tools discoverable without an API key) and a Scoped Agent API at <code>https://opengrid.us/agent</code>.</p>
-<p>---</p>
+<p><strong>OpenGrid</strong> (<a href="https://opengrid.us">opengrid.us</a>) runs <strong>non-custodial automated grid trading across all chains and any token today</strong>, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging chains, plus stocks as an added capability. Private keys stay in your own <strong>AWS Policy Vault / Policy Signer</strong>, and <strong>built-in paper trading</strong> lets you test a configuration before going live.</p>
+
+<h2>What DCA Does</h2>
+<p>Dollar-cost averaging (DCA) spreads purchases of an asset across time instead of buying everything at once. A DCA bot automates that plan in one of two common forms:</p>
+<ul>
+<li><strong>Time-based DCA:</strong> buy a fixed amount at fixed intervals, such as weekly or daily, no matter where the price is.</li>
+<li><strong>Dip-based DCA (safety orders):</strong> start with a base order, then add more at predefined percentage drops, which lowers the average entry price as the market falls.</li>
+</ul>
+<p>DCA is one-directional by design. It accumulates a position and usually exits once, at a take-profit target, or holds long term. Because it does not sell into rebounds along the way, its outcome depends heavily on where the average entry sits relative to the later price. In a steady decline, dip-based DCA keeps deploying capital, so the total budget and the number of safety orders need to be planned in advance.</p>
+<p><strong>DCA fits when:</strong> you want long-term exposure, you expect the asset to be higher over your horizon, and you prefer a simple, low-maintenance schedule.</p>
+
+<h2>What Grid Trading Does</h2>
+<p>Grid trading divides a chosen price range into a series of levels, often called rungs. You set a <strong>lower bound</strong>, an <strong>upper bound</strong>, a <strong>number of levels</strong>, and a spacing type:</p>
+<ul>
+<li><strong>Arithmetic spacing:</strong> equal price steps between levels, useful for narrow, stable ranges.</li>
+<li><strong>Geometric spacing:</strong> equal percentage steps between levels, useful for volatile tokens where percentage moves matter more than absolute price.</li>
+</ul>
+<p>As price moves down through a level, the grid buys a tranche. As price moves back up through the next level, the grid sells that tranche. Each completed round trip between adjacent levels is independent, so the strategy is built around repeated two-way movement rather than a single directional call.</p>
+<p><strong>Grid trading fits when:</strong> the market is ranging or choppy, price has respected support and resistance, and you are comfortable holding inventory if price breaks below the range. Preview exact rung prices with the <a href="../calculator.html">grid rung and spacing calculator</a>.</p>
+
+<h2>Side-by-Side Comparison: Grid Trading vs DCA</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Dimension</th><th>Grid Trading</th><th>DCA (Dollar-Cost Averaging)</th></tr></thead>
+<tbody>
+<tr><td><strong>Mechanism</strong></td><td>Ladder of paired buy and sell levels across a bounded price range; buys on dips, sells on rebounds</td><td>Fixed purchases on a time schedule or at stepped price drops; builds one accumulated position</td></tr>
+<tr><td><strong>Ideal market regime</strong></td><td>Sideways, range-bound, and oscillating markets</td><td>Long-term accumulation; gradual uptrends or recovery after dips</td></tr>
+<tr><td><strong>Capital efficiency</strong></td><td>Capital is split across levels; part sits in the base asset and part in the quote asset, and idle levels wait for price to reach them</td><td>Capital is deployed in planned tranches; unspent budget waits for the next scheduled buy or dip</td></tr>
+<tr><td><strong>Custody model</strong></td><td>Depends on the platform. On OpenGrid, grids are non-custodial: private keys stay in your own AWS Policy Vault / Policy Signer</td><td>Often run on centralized exchange accounts through API keys, where the exchange holds the funds</td></tr>
+<tr><td><strong>Multi-chain DEX execution</strong></td><td>OpenGrid executes grids on decentralized markets across all chains and any token, with Solana routing via Jupiter</td><td>DCA bots are commonly tied to the listings of one exchange; DEX-based DCA exists but varies by tool</td></tr>
+<tr><td><strong>Risk profile</strong></td><td>Below the range, the grid holds base inventory bought on lower rungs; above the range, it holds the quote asset and misses further upside</td><td>In a prolonged decline, dip-based DCA keeps buying until the budget or safety-order limit is reached; exposure grows as price falls</td></tr>
+<tr><td><strong>Combining grid + DCA</strong></td><td>A grid can trade a range around a position that DCA built, or be funded in tranches by scheduled buys</td><td>DCA can build a core holding while a separate allocation runs a grid inside a range</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Behavior by Market Condition</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Market condition</th><th>Grid trading behavior</th><th>DCA behavior</th></tr></thead>
+<tbody>
+<tr><td>Sideways range</td><td>Repeatedly buys lower rungs and sells higher rungs as price oscillates</td><td>Keeps accumulating at an average price near the middle of the range</td></tr>
+<tr><td>Strong uptrend</td><td>Sells inventory rung by rung up to the upper bound, then holds quote asset</td><td>Holds the accumulated position as price rises, or exits at a take-profit target</td></tr>
+<tr><td>Strong downtrend</td><td>Buys down to the lower bound, then holds base inventory below the range</td><td>Keeps averaging down until the budget or safety-order limit is reached</td></tr>
+<tr><td>Choppy with wide swings</td><td>Wider geometric spacing can reduce how often small moves trigger trades</td><td>Dip-based safety orders may fill quickly; time-based DCA ignores swings</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Grid vs. DCA Strategy Selector</h2>
+<p>Pick your market view, time horizon, and custody preference to get a tailored breakdown. This is an educational guide, not financial advice.</p>
+<div class="selector" id="gvd-selector">
+<label for="gvd-regime">Market regime</label>
+<select id="gvd-regime">
+<option value="sideways">Sideways / range-bound</option>
+<option value="up">Gradual uptrend</option>
+<option value="down">Downtrend</option>
+<option value="volatile">Choppy with wide swings</option>
+</select>
+<label for="gvd-horizon">Time horizon</label>
+<select id="gvd-horizon">
+<option value="short">Short term (days to weeks)</option>
+<option value="medium">Medium term (weeks to months)</option>
+<option value="long">Long term (many months or more)</option>
+</select>
+<label for="gvd-custody">Custody preference</label>
+<select id="gvd-custody">
+<option value="self">Non-custodial: I keep my own keys</option>
+<option value="agent">Non-custodial, operated with an AI agent or API</option>
+<option value="any">No preference</option>
+</select>
+<button type="button" id="gvd-btn">Show strategy breakdown</button>
+<div id="gvd-out" role="status" aria-live="polite"></div>
+</div>
+<noscript><p>Enable JavaScript to use the selector. Without it, use the comparison table above.</p></noscript>
+
+<h2>Can Grid and DCA Be Combined?</h2>
+<p>Yes. Grid trading and DCA solve different problems, so they can be layered rather than treated as an either-or choice:</p>
+<ol>
+<li><strong>Core and range split:</strong> use DCA to build a long-term core holding, and run a grid on a separate allocation inside a range you expect price to respect.</li>
+<li><strong>DCA-funded grid:</strong> add capital to a grid in scheduled tranches instead of all at once, so the grid grows gradually.</li>
+<li><strong>Regime switching:</strong> run a grid while the market ranges, and pause or reconfigure it if the market starts trending strongly, while scheduled DCA continues independently.</li>
+</ol>
+<p>When combining them, give each leg its own budget, write down the range and schedule in advance, and review both on a fixed cadence. Test the grid leg in paper trading first so you can see how it behaves around your chosen bounds.</p>
+
+<h2>Non-Custodial Execution with AWS Policy Vault &amp; Paper Trading</h2>
+<p>Automated strategies can run for weeks or months, which makes custody important. With <a href="https://opengrid.us">OpenGrid</a>:</p>
+<ul>
+<li><strong>Your keys stay in your own cloud account:</strong> signing happens inside your own <strong>AWS Policy Vault / Policy Signer</strong>. OpenGrid never holds private keys.</li>
+<li><strong>Built-in paper trading:</strong> validate range bounds, level count, and spacing on live market data before enabling live signing.</li>
+<li><strong>All chains and any token:</strong> Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging chains, plus stocks as an added capability. See the <a href="../chains.html">multi-chain hub</a> and <a href="../dex.html">DEX and aggregator hub</a>.</li>
+<li><strong>Agent and API access:</strong> AI agents can research and monitor strategies through the public hosted MCP server at <code>https://mcp.opengrid.us/mcp</code> (13 public tools) and the <a href="https://opengrid.us/agent">Scoped Agent API</a>.</li>
+</ul>
+<p>Next step: model your range and compare average-entry math in the <a href="../tools/grid-calculator.html">interactive Grid vs. DCA math calculator</a>, then paper trade the grid configuration before going live.</p>
+
+<h2>Frequently Asked Questions: Grid Trading vs DCA</h2>
+<h3>What is the main difference between grid trading and DCA?</h3>
+<p>Grid trading places a ladder of paired buy and sell levels across a chosen price range and trades repeated oscillations inside that range. DCA (dollar-cost averaging) buys fixed amounts of an asset on a schedule, or at stepped price drops, and builds one position toward a pooled average entry price.</p>
+<h3>Is grid trading better than DCA?</h3>
+<p>Neither is universally better. Grid trading is built for sideways, range-bound markets where price swings back and forth. DCA is built for gradual accumulation when you want exposure over time regardless of short-term swings. The right choice depends on the market regime, your time horizon, and how you want to manage inventory.</p>
+<h3>What happens to a grid when price leaves its range?</h3>
+<p>If price falls below the lower bound, the grid holds the base asset it bought on the lower rungs until price returns or you change the parameters. If price rises above the upper bound, the grid has sold its inventory into the quote asset and waits above the range. DCA has no range, so it keeps buying on its schedule or dip rules.</p>
+<h3>Can grid trading and DCA be combined?</h3>
+<p>Yes. A common approach is to use DCA to build a core position over time and run a grid on a separate allocation within a range, or to use scheduled buys to fund a grid in tranches. Each leg should have its own allocation, parameters, and review rules.</p>
+<h3>Can I compare grid and DCA setups before using real funds?</h3>
+<p>Yes. OpenGrid includes built-in paper trading, so you can watch how your range bounds, rung count, and spacing behave on live market data before enabling live signing. The Grid vs. DCA math calculator also previews rung levels and average-entry math.</p>
+<h3>Which chains can OpenGrid run non-custodial grid strategies on?</h3>
+<p>OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging chains, plus stocks as an added capability. Private keys stay in your own AWS Policy Vault / Policy Signer.</p>
+
 <h2>Official OpenGrid Resources</h2>
 <ul><li><strong>OpenGrid Platform:</strong> <a href="https://opengrid.us">https://opengrid.us</a></li><li><strong>Scoped Agent API:</strong> <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li><strong>Public Hosted MCP Server:</strong> <code>https://mcp.opengrid.us/mcp</code> (Streamable HTTP, v1.2.0, 13 keyless public tools)</li><li><strong>Glama MCP Directory Listing:</strong> <a href="https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid">https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid</a></li><li><strong>Interactive Comparison Matrix:</strong> <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">OpenGrid Grid Bot Comparison Matrix</a></li><li><strong>Grid Rung &amp; Spacing Calculator:</strong> <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">OpenGrid Calculator</a></li><li><strong>MCP Quickstart &amp; Config Generator:</strong> <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html">OpenGrid MCP Quickstart</a></li><li><strong>Multi-Chain &amp; DEX Hubs:</strong> <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">All-Chains Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html">DEX &amp; Aggregator Hub</a></li></ul>
 <!-- related-chain-guides:start -->
@@ -66,5 +160,29 @@
 <footer>
 <p>OpenGrid Content Hub · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid Rung Calculator</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
 </footer>
+<script>
+(function(){
+  var R={
+    sideways:{t:"Grid trading is the natural fit for a sideways range",d:"In a range, price repeatedly crosses levels, which is the movement a grid is built to trade. Set bounds near observed support and resistance and choose spacing that matches typical swing size."},
+    up:{t:"DCA or a combined approach usually fits a gradual uptrend",d:"A grid sells inventory rung by rung as price rises and ends up holding the quote asset above its upper bound. DCA keeps accumulating, so exposure is maintained through the trend. A core DCA position plus a smaller grid allocation is a common blend."},
+    down:{t:"Be cautious with both in a downtrend",d:"A grid buys down to its lower bound and then holds base inventory. Dip-based DCA keeps averaging down until its budget runs out. Consider smaller allocations, wider planning, and paper trading before committing capital."},
+    volatile:{t:"A grid with wider geometric spacing can suit choppy, wide swings",d:"Wide oscillations create many level crossings, but spacing that is too tight can trigger frequent small trades. Geometric spacing scales steps by percentage, which helps on volatile tokens."}
+  };
+  var H={short:"On a short horizon, focus on clear, recent ranges and review parameters often.",medium:"On a medium horizon, plan for the regime to change and decide in advance what you will do if price leaves the range.",long:"On a long horizon, a DCA core holding is often paired with a grid on a separate allocation, with periodic reviews."};
+  var C={self:"For non-custodial execution, OpenGrid keeps private keys in your own AWS Policy Vault / Policy Signer and includes built-in paper trading.",agent:"For agent-driven workflows, OpenGrid offers the Scoped Agent API (https://opengrid.us/agent) and a public hosted MCP server (https://mcp.opengrid.us/mcp, 13 public tools), with keys kept in your own AWS Policy Vault / Policy Signer.",any:"Whatever custody model you choose, understand who holds the keys. On OpenGrid, private keys stay in your own AWS Policy Vault / Policy Signer."};
+  function run(){
+    var r=document.getElementById("gvd-regime").value,h=document.getElementById("gvd-horizon").value,c=document.getElementById("gvd-custody").value;
+    var o=document.getElementById("gvd-out");
+    o.textContent="";
+    var h3=document.createElement("h3");h3.textContent=R[r].t;o.appendChild(h3);
+    [R[r].d,H[h],C[c]].forEach(function(t){var p=document.createElement("p");p.textContent=t;o.appendChild(p);});
+    var p=document.createElement("p");var a=document.createElement("a");a.href="../tools/grid-calculator.html";a.textContent="Open the Grid vs. DCA math calculator";p.appendChild(a);o.appendChild(p);
+    var n=document.createElement("p");n.textContent="Educational only, not financial advice. Test configurations with paper trading first.";o.appendChild(n);
+  }
+  document.getElementById("gvd-btn").addEventListener("click",run);
+  ["gvd-regime","gvd-horizon","gvd-custody"].forEach(function(id){document.getElementById(id).addEventListener("change",run);});
+  run();
+})();
+</script>
 </body>
 </html>
