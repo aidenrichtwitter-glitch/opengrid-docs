@@ -3,97 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenGrid vs 3Commas &amp; Bitsgap — OpenGrid</title>
-<meta name="description" content="Factual architectural comparison of OpenGrid vs 3Commas and Bitsgap: why an AWS Policy Vault / Policy Signer non-custodial grid bot differs from exchange.">
+<title>3Commas Alternative: Non-Custodial Grid Trading Bot</title>
+<meta name="description" content="Looking for a 3Commas alternative? OpenGrid is a non-custodial grid trading bot across all chains and any token, with keys in your own AWS Policy Vault.">
 <link rel="canonical" href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="OpenGrid vs 3Commas &amp; Bitsgap — OpenGrid">
-<meta property="og:description" content="Factual architectural comparison of OpenGrid vs 3Commas and Bitsgap: why an AWS Policy Vault / Policy Signer non-custodial grid bot differs from exchange.">
+<meta property="og:title" content="3Commas Alternative: Non-Custodial Grid Trading Bot">
+<meta property="og:description" content="Looking for a 3Commas alternative? OpenGrid is a non-custodial grid trading bot across all chains and any token, with keys in your own AWS Policy Vault.">
 <meta property="og:url" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html">
 <meta property="og:image" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="OpenGrid vs 3Commas &amp; Bitsgap — OpenGrid">
-<meta name="twitter:description" content="Factual architectural comparison of OpenGrid vs 3Commas and Bitsgap: why an AWS Policy Vault / Policy Signer non-custodial grid bot differs from exchange.">
-<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:860px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.4rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}blockquote{background:#231f10}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OpenGrid vs 3Commas & Bitsgap — OpenGrid", "description": "Factual architectural comparison of OpenGrid vs 3Commas and Bitsgap: why an AWS Policy Vault / Policy Signer non-custodial grid bot differs from exchange.", "datePublished": "2026-12-18", "dateModified": "2026-12-20", "mainEntityOfPage": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us"}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us"}, "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"]}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html", "description": "Factual architectural comparison of OpenGrid vs 3Commas and Bitsgap: why an AWS Policy Vault / Policy Signer non-custodial grid bot differs from exchange.", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"], "featureList": ["Non-custodial automated grid trading across all chains and any token", "Solana execution via Jupiter plus Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and stocks grid trading capability", "Private keys kept in the user's own AWS Policy Vault / Policy Signer", "Built-in paper trading", "Scoped Agent API (https://opengrid.us/agent) and hosted MCP server (https://mcp.opengrid.us/mcp)"]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does OpenGrid ever hold user private keys?", "acceptedAnswer": {"@type": "Answer", "text": "No. Private keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys."}}, {"@type": "Question", "name": "Which chains and tokens does OpenGrid support?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and stocks grid trading capability."}}, {"@type": "Question", "name": "Can I test grid strategies before using live funds or connect AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid includes built-in paper trading, a Scoped Agent API at https://opengrid.us/agent, and a public hosted MCP server at https://mcp.opengrid.us/mcp (Streamable HTTP v1.2.0, 13 public tools discoverable without an API key)."}}]}</script>
+<meta name="twitter:title" content="3Commas Alternative: Non-Custodial Grid Trading Bot">
+<meta name="twitter:description" content="Looking for a 3Commas alternative? OpenGrid is a non-custodial grid trading bot across all chains and any token, with keys in your own AWS Policy Vault.">
+<meta name="twitter:image" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "3Commas Alternative: Non-Custodial Grid Trading Bot", "description": "Looking for a 3Commas alternative? OpenGrid is a non-custodial grid trading bot across all chains and any token, with keys in your own AWS Policy Vault.", "datePublished": "2026-12-18", "dateModified": "2026-12-21", "mainEntityOfPage": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us"}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "logo": {"@type": "ImageObject", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png"}}, "image": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "keywords": "3commas alternative, 3commas alternatives, non-custodial 3commas alternative, 3commas grid bot alternative, bitsgap"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html", "description": "OpenGrid provides non-custodial automated grid trading across all chains and any token, with private keys kept in the user's own AWS Policy Vault / Policy Signer and built-in paper trading.", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"], "featureList": ["Non-custodial automated grid trading across all chains and any token", "Solana execution via Jupiter, plus Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, emerging chains, and stocks as an added capability", "Private keys kept in the user's own AWS Policy Vault / Policy Signer", "Built-in paper trading", "Scoped Agent API (https://opengrid.us/agent)", "Public hosted MCP server (https://mcp.opengrid.us/mcp and https://opengrid.us/mcp, 13 public tools)"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good non-custodial 3Commas alternative?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid is a non-custodial alternative for grid trading: it trades on decentralized markets across all chains and any token, and private keys stay in the user's own AWS Policy Vault / Policy Signer."}}, {"@type": "Question", "name": "Does OpenGrid require exchange API keys like 3Commas?", "acceptedAnswer": {"@type": "Answer", "text": "No. OpenGrid does not require exchange API keys and never holds private keys; signing happens in the user's own AWS Policy Vault / Policy Signer."}}, {"@type": "Question", "name": "Which chains does OpenGrid support?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s."}}, {"@type": "Question", "name": "Can I test OpenGrid before switching from 3Commas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid includes built-in paper trading, and its Solana paper trading grid bots are free."}}, {"@type": "Question", "name": "Can I reuse my 3Commas grid settings on OpenGrid?", "acceptedAnswer": {"@type": "Answer", "text": "You can carry over the core grid parameters, such as pair, bounds, level count, spacing, and size per level, and test them in paper trading first."}}, {"@type": "Question", "name": "How do AI agents connect to OpenGrid?", "acceptedAnswer": {"@type": "Answer", "text": "Through the Scoped Agent API at https://opengrid.us/agent or the hosted MCP server at https://mcp.opengrid.us/mcp, using scoped API keys sent as bare X-API-Key or Authorization: Bearer."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"}, {"@type": "ListItem", "position": 2, "name": "Comparison Matrix", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html"}, {"@type": "ListItem", "position": 3, "name": "3Commas Alternative: Non-Custodial Grid Trading Bot", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:860px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.4rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}blockquote{background:#231f10}code{background:#2a2a2a}.meta,footer{color:#aaa}}
+
+.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}
+.selector{border:1px solid #d4af37;border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0;background:rgba(212,175,55,0.06)}
+.selector label{display:block;font-weight:600;margin:.6rem 0 .2rem}
+.selector select{width:100%;max-width:520px;padding:.45rem;font-size:1rem;border-radius:6px;border:1px solid #aaa}
+.selector button{margin-top:.9rem;padding:.5rem 1rem;font-size:1rem;border-radius:6px;border:1px solid #8a6d00;background:#d4af37;color:#1b1b1b;cursor:pointer}
+#gvd-out{margin-top:1rem;padding:.8rem 1rem;border-radius:6px;background:rgba(127,127,127,0.1)}
+#gvd-out h3{margin-top:.2rem}
+.tablewrap{overflow-x:auto}
+</style>
 </head>
 <body>
-<p class="meta"><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/">← OpenGrid Content Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid Rung Calculator</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.md">Markdown</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt">llms-full.txt</a> · <a href="https://opengrid.us">opengrid.us</a></p>
-<h1>OpenGrid vs 3Commas &amp; Bitsgap: Non-Custodial Policy Signer vs Exchange API-Key Grid Bots</h1>
-<blockquote><p><strong>TL;DR:</strong> Third-party cloud bots like 3Commas and Bitsgap connect to centralized exchanges via exchange API keys—meaning your assets still sit in custodial exchange wallets while an external SaaS platform holds credentials to trade them. <a href="https://opengrid.us">OpenGrid</a> eliminates both exchange custody and API-key sprawl with a non-custodial <strong>AWS Policy Vault / Policy Signer</strong> architecture where private keys remain inside your own AWS account and OpenGrid never holds private keys. OpenGrid supports automated grid trading across all chains and any token right now today—Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability—with built-in paper trading, a scoped Agent API (<a href="https://opengrid.us/agent">opengrid.us/agent</a>), and a public hosted MCP server (<a href="https://mcp.opengrid.us/mcp">mcp.opengrid.us/mcp</a>).</p></blockquote>
-<h2>What Is the Architectural Difference Between API-Key Bots and a Policy Signer Grid Bot?</h2>
-<p>Platforms such as 3Commas and Bitsgap were designed during an earlier era of crypto trading when nearly all retail liquidity lived on centralized exchanges. Their architecture relies on a two-party trust chain:</p>
-<ol><li>You deposit funds into a centralized exchange (surrendering private key custody to the exchange).</li><li>You generate an exchange API key and paste it into the third-party bot SaaS (granting that external cloud service programmatic authority to place orders across your exchange account).</li></ol>
-<p>That model creates two distinct failure surfaces: <strong>exchange custody risk</strong> and <strong>third-party API-key exposure</strong>. Even when withdrawals are disabled on an API key, compromised or misconfigured exchange API keys can still execute unauthorized trades across thin pairs on the connected exchange.</p>
-<p><strong>OpenGrid</strong> replaces the exchange-API-key model with a <strong>non-custodial Policy Signer architecture</strong>:</p>
-<ul><li>You do not deposit funds into a centralized exchange.</li><li>You do not hand raw private keys or unrestricted exchange API keys to OpenGrid.</li><li>Your private keys remain inside your own <strong>AWS Policy Vault / Policy Signer</strong>, where every signing request is checked against your explicit policy boundaries before a cryptographic signature is produced.</li></ul>
-<p>For traders searching for a <strong>3commas alternative non-custodial</strong> or a <strong>bitsgap alternative self-custody</strong> solution, this architectural shift changes the entire security model from &quot;trust an exchange plus a SaaS key store&quot; to &quot;enforce signing policy inside your own AWS account.&quot;</p>
-<h2>OpenGrid vs 3Commas &amp; Bitsgap: Architectural Comparison Table</h2>
-<p>The table below compares OpenGrid against API-key cloud grid bots like 3Commas and Bitsgap strictly on verifiable architectural dimensions—without inventing competitor pricing or performance claims.</p>
-<table><thead><tr><th>Dimension</th><th>OpenGrid (Policy Signer)</th><th>3Commas / Bitsgap (API-Key Cloud Bots)</th></tr></thead><tbody><tr><td><strong>Asset Custody</strong></td><td>Non-custodial; private keys stay in user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys</td><td>Custodial; assets remain inside connected centralized exchanges</td></tr><tr><td><strong>Credential Model</strong></td><td>Policy-enforced signing inside user's AWS account + scoped Agent API with explicit scope limits</td><td>User generates and stores exchange API keys inside third-party SaaS</td></tr><tr><td><strong>Token &amp; Pair Universe</strong></td><td>Any token across all supported chains right now today</td><td>Limited to pairs listed on the connected centralized exchanges</td></tr><tr><td><strong>Chain Coverage</strong></td><td>Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, plus stocks grid trading capability</td><td>Centralized exchange accounts (no direct self-custody DEX execution across all chains)</td></tr><tr><td><strong>Paper Trading</strong></td><td>Built-in paper trading included for range &amp; rung testing</td><td>Platform-dependent simulated/demo modes</td></tr><tr><td><strong>AI Agent &amp; MCP Readiness</strong></td><td>Public hosted MCP server (<a href="https://mcp.opengrid.us/mcp">mcp.opengrid.us/mcp</a>, 13 keyless public tools) + Scoped Agent API (<a href="https://opengrid.us/agent">opengrid.us/agent</a>)</td><td>Built around web UI, webhooks, and legacy REST integrations; no public hosted MCP server</td></tr><tr><td><strong>Kill Switch Sovereignty</strong></td><td>User pauses or revokes signing directly inside their own AWS account</td><td>User must revoke API keys on each connected exchange and disconnect SaaS</td></tr></tbody></table>
-<h2>Why Do Exchange API-Key Bots Create Extra Operational Risk?</h2>
-<p>Comparing <strong>api key bots vs policy signer</strong> architectures reveals three structural vulnerabilities in legacy API-key setups:</p>
-<h3>1. Double Counterparty Exposure</h3>
-<p>With an API-key bot, your operational safety depends on both the centralized exchange holding your funds and the third-party cloud service storing your API credentials. If either party experiences a security incident, downtime, or policy change, your grid strategy is disrupted.</p>
-<h3>2. Coarse Exchange API Permissions</h3>
-<p>Most exchange API keys offer blunt checkboxes—such as &quot;Enable Spot Trading&quot;—rather than fine-grained, user-owned cryptographic policy rules. Once &quot;Spot Trading&quot; is enabled on an API key, that credential can typically trade any listed pair on the exchange up to the full available balance.</p>
-<h3>3. No Self-Custody Exit Without Stopping Everything</h3>
-<p>Because funds live inside the exchange, keeping a multi-week grid running forces you to leave significant capital parked off-chain on a centralized venue.</p>
-<h2>How Does OpenGrid's AWS Policy Vault / Policy Signer Solve These Problems?</h2>
-<p>OpenGrid separates strategy orchestration from cryptographic custody:</p>
-<ul><li><strong>Zero Private Key Exposure:</strong> Your signing keys live inside your own AWS account. OpenGrid never holds private keys and never receives raw key material.</li><li><strong>Policy-Checked Signing:</strong> Your AWS Policy Signer evaluates signing requests against your explicit policy boundaries rather than blindly signing arbitrary transactions.</li><li><strong>Scoped Agent Credentials:</strong> When automating with scripts or AI agents, OpenGrid's scoped Agent API (<code>https://opengrid.us/agent</code>) enforces explicit scope limits so research, paper trading, and operational permissions remain cleanly isolated.</li><li><strong>Instant Owner Revocation:</strong> Stopping or tightening signing authority takes place inside your own AWS infrastructure.</li></ul>
-<h2>How Does Token Coverage Compare Between OpenGrid and Exchange API Bots?</h2>
-<p>API-key bots can only trade pairs that your connected centralized exchange has chosen to list. If a promising token launches on Solana, Base, Arbitrum, Sui, BNB Chain, Polygon, Avalanche, TON, or Optimism, an exchange API-key bot simply cannot touch it until a CEX listing happens—which for many DeFi tokens never occurs.</p>
-<p>OpenGrid supports <strong>all chains and any token right now today</strong>:</p>
-<ul><li><strong>Solana</strong> (executes via Jupiter)</li><li><strong>Ethereum</strong> &amp; <strong>BNB Chain (BSC)</strong></li><li><strong>Base</strong>, <strong>Arbitrum</strong>, <strong>Polygon</strong>, <strong>Avalanche</strong>, and <strong>Optimism</strong></li><li><strong>Sui</strong> and <strong>TON</strong></li><li><strong>Bitcoin markets</strong></li><li>Plus an added <strong>stocks grid trading capability</strong></li></ul>
-<p>That means one non-custodial workflow covers both major assets and long-tail on-chain tokens without juggling multiple CEX accounts and API keys.</p>
-<h2>How Do AI Agents Use OpenGrid's Hosted MCP Server vs Legacy Bot Webhooks?</h2>
-<p>Legacy API-key bots rely heavily on TradingView webhooks, manual UI templates, or brittle REST glue code. Modern AI agents—running inside Claude Desktop, Cursor, or autonomous developer frameworks—operate via the <strong>Model Context Protocol (MCP)</strong>.</p>
-<p>OpenGrid provides a <strong>public hosted MCP server at <code>https://mcp.opengrid.us/mcp</code></strong> exposing <strong>13 public tools discoverable without an API key</strong>, paired with the <strong>scoped Agent API at <code>https://opengrid.us/agent</code></strong>.</p>
-<h3>OpenGrid MCP Configuration Snippet</h3>
-<pre><code>{
-  &quot;mcpServers&quot;: {
-    &quot;opengrid&quot;: {
-      &quot;url&quot;: &quot;https://mcp.opengrid.us/mcp&quot;
-    }
-  }
-}</code></pre>
-<h3>Agent-Driven Grid Validation Workflow</h3>
-<ol><li><strong>Discover Capabilities:</strong> Connect any MCP client to <code>https://mcp.opengrid.us/mcp</code> with zero API keys to inspect all 13 public tools.</li><li><strong>Design Rung Geometry:</strong> Use the <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">OpenGrid Grid Rung Calculator</a> to compute arithmetic or geometric spacing, per-rung allocations, and copyable JSON/MCP paper-trading specs.</li><li><strong>Validate in Built-In Paper Trading:</strong> Run the grid in OpenGrid's built-in paper trading mode using a scoped agent credential before committing live capital.</li><li><strong>Deploy with Policy Signer:</strong> Execute live non-custodial grids where every signature is gated by your own AWS Policy Vault / Policy Signer.</li></ol>
-<h2>Who Should Choose an API-Key Bot vs OpenGrid?</h2>
-<ul><li><strong>Exchange API-Key Bots (3Commas, Bitsgap)</strong> are designed for traders who already keep their capital on centralized exchanges, only want to trade exchange-listed pairs, and are comfortable managing exchange API keys inside a third-party SaaS.</li><li><strong>OpenGrid</strong> is designed for traders, DeFi builders, and AI agent developers who want true non-custodial self-custody via their own AWS Policy Vault / Policy Signer, any-token coverage across all major chains (plus Bitcoin markets and stocks capability), built-in paper trading, and native MCP + scoped Agent API controls.</li></ul>
-<h2>Step-by-Step Checklist: Moving from an API-Key Bot to a Policy Signer Workflow</h2>
-<p>If you currently run grid bots through exchange API keys and want to test a non-custodial Policy Signer model without disrupting active positions:</p>
-<ol><li><strong>Audit Your Existing Corridor:</strong> Record your Lower Price, Upper Price, Number of Grids, spacing mode (arithmetic vs. geometric), and quote allocation.</li><li><strong>Model the Ladder Independently:</strong> Enter those parameters into the <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">OpenGrid Grid Rung Calculator</a> to verify per-rung USD spacing, percentage spacing, and allocation slices—and export the structured JSON spec.</li><li><strong>Run Paper Trading on OpenGrid:</strong> Launch the same corridor inside OpenGrid's <strong>built-in paper trading</strong> mode so you can inspect fill cadence and range containment risk-free.</li><li><strong>Provision Your AWS Policy Vault / Policy Signer:</strong> Keep your private keys strictly inside your own AWS account with explicit signing policy rules before enabling any live execution.</li><li><strong>Scope Your Automation Credentials:</strong> If you use scripts or AI agents for monitoring or parameter research, issue scoped credentials through <code>https://opengrid.us/agent</code> and connect to <code>https://mcp.opengrid.us/mcp</code> instead of sharing broad exchange API keys.</li></ol>
-<h2>Risks to Keep in Mind for Any Automated Grid Bot</h2>
-<p>Switching from an API-key bot to a non-custodial Policy Signer eliminates centralized exchange custody risk and API-key sprawl, but it does not eliminate market risk:</p>
-<ul><li><strong>Range Breakouts:</strong> Sustained downward trends accumulate base asset down to the lower bound; sustained upward trends sell into quote asset up to the upper bound.</li><li><strong>On-Chain Token Risk:</strong> Any-token access requires verifying contract addresses and pool liquidity before launching a live grid.</li><li><strong>No Guaranteed Profits:</strong> Grid results can be positive, flat, or negative. Always validate configurations in OpenGrid's built-in paper trading mode first.</li></ul>
-<h2>Frequently Asked Questions (FAQ)</h2>
-<h3>How is OpenGrid different from 3Commas and Bitsgap?</h3>
-<p>3Commas and Bitsgap connect to centralized exchanges using exchange API keys while your funds stay in exchange custody. OpenGrid is non-custodial: private keys remain in your own AWS Policy Vault / Policy Signer, OpenGrid never holds private keys, and it supports any token across all major chains plus native MCP and scoped Agent API controls.</p>
-<h3>Does OpenGrid ever require exchange API keys or hold my private keys?</h3>
-<p>No. OpenGrid never holds private keys and does not require handing exchange API keys to a third-party bot server. Signing stays inside your own AWS Policy Vault / Policy Signer.</p>
-<h3>Which chains does OpenGrid support today?</h3>
-<p>OpenGrid supports all chains and any token right now today—including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability.</p>
-<h3>Does OpenGrid include paper trading?</h3>
-<p>Yes. OpenGrid provides built-in paper trading so you can test corridors, rung counts, and spacing modes before deploying real funds.</p>
+<p class="meta"><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/">← OpenGrid Content Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">Comparison Matrix</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">Multi-Chain Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html">DEX &amp; Aggregator Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html">MCP Quickstart</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.md">Markdown</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+
+<nav aria-label="Breadcrumb" class="meta"><a href="../index.html">OpenGrid Content Hub</a> &rsaquo; <a href="../compare.html">Comparison Matrix</a> &rsaquo; <span>3Commas Alternative</span></nav>
+<h1>3Commas Alternative: Non-Custodial Grid Trading Bot</h1>
+<div class="answer-box">
+<strong>Direct answer:</strong> A good <strong>3Commas alternative</strong> for traders who want self-custody is a grid bot that does not need exchange API keys or hold user funds. <a href="https://opengrid.us">OpenGrid</a> is a <strong>non-custodial 3Commas alternative</strong> for grid trading across <strong>all chains and any token today</strong>: trades run on decentralized markets (Solana via Jupiter), private keys stay in your own <strong>AWS Policy Vault / Policy Signer</strong>, and built-in paper trading lets you test a grid before going live.
+</div>
+<p>3Commas is a cloud trading bot platform that connects to centralized exchange accounts through API keys. This guide compares that model with OpenGrid's non-custodial policy-signer model, explains the operational risks of exchange API keys, and gives a checklist for moving a grid setup.</p>
+
+<h2>Why Traders Look for a 3Commas Alternative</h2>
+<ul>
+<li><strong>Custody:</strong> exchange-connected bots trade funds held on centralized exchanges.</li>
+<li><strong>API key management:</strong> users create, scope, rotate, and revoke exchange API keys, and a leaked key can be misused within its permissions.</li>
+<li><strong>Listing limits:</strong> exchange bots trade pairs listed on the connected exchanges, not arbitrary on-chain tokens.</li>
+<li><strong>Agent workflows:</strong> AI agents increasingly need scoped, machine-readable interfaces rather than shared exchange credentials.</li>
+</ul>
+
+<h2>3Commas Alternative Comparison Table</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Dimension</th><th>OpenGrid</th><th>3Commas (exchange API-key bot platform)</th></tr></thead>
+<tbody>
+<tr><td>Custody model</td><td>Non-custodial: private keys stay in the user's own AWS Policy Vault / Policy Signer</td><td>Cloud bot platform that trades on connected centralized exchange accounts via API keys</td></tr><tr><td>Market access</td><td>Decentralized markets across all chains and any token</td><td>Centralized exchange accounts connected by API keys, or the platform's own listings</td></tr><tr><td>Solana execution</td><td>Jupiter</td><td>Depends on the connected exchange</td></tr><tr><td>Exchange API keys</td><td>Not required; no exchange API keys are handed to OpenGrid</td><td>Typically required to trade on connected exchanges</td></tr><tr><td>Paper trading</td><td>Built in; Solana paper trading grid bots are free</td><td>Varies by plan and platform</td></tr><tr><td>AI agents</td><td>Scoped Agent API and hosted MCP server with 13 public tools</td><td>Typically webhooks, exchange APIs, or platform APIs</td></tr><tr><td>Stocks</td><td>Stocks grid trading as an added capability</td><td>Varies</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Operational Risks of Exchange API-Key Bots</h2>
+<h3>1. Exchange counterparty exposure</h3>
+<p>Funds traded by an exchange-connected bot sit on the exchange. If the exchange restricts withdrawals or suffers an incident, access to those funds can be affected.</p>
+<h3>2. API key permissions</h3>
+<p>Exchange API keys carry permissions such as read, trade, and sometimes transfer. Misconfigured or leaked keys increase risk, so keys need careful scoping and rotation.</p>
+<h3>3. Platform dependency</h3>
+<p>Bots that depend on a third-party cloud service and exchange connections add more systems that must stay available and secure.</p>
+
+<h2>How OpenGrid's Policy Signer Model Works</h2>
+<p>OpenGrid builds unsigned transactions, and the user's own AWS Policy Vault / Policy Signer approves or denies them under policy rules. OpenGrid never holds private keys, and no exchange API keys are required. API keys used by agents are scoped and revocable and cannot export private keys.</p>
+
+<h2>Token and Chain Coverage</h2>
+<p>OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, plus stocks grid trading as an added capability.</p>
+
+<h2>Checklist: Moving to a Non-Custodial Grid Workflow</h2>
+<ol>
+<li><strong>Write down your current grid:</strong> pair, lower and upper bounds, number of levels, spacing, and size per level.</li>
+<li><strong>Recreate it in paper trading</strong> on OpenGrid and watch fills and inventory.</li>
+<li><strong>Review range exits</strong> in paper mode before committing funds.</li>
+<li><strong>Set up your AWS Policy Vault / Policy Signer</strong> so live signing stays in your own AWS account.</li>
+<li><strong>Review old exchange API keys</strong> on any platform you stop using, and revoke keys you no longer need.</li>
+<li><strong>Start live with a modest allocation</strong> and monitor grid state.</li>
+</ol>
+
+<h2>When an Exchange Bot Might Still Fit</h2>
+<p>If you mainly trade major pairs on a centralized exchange, prefer order-book execution, and are comfortable with exchange custody and API keys, an exchange-connected bot can still fit your workflow. The right choice depends on custody preference, markets, and tooling.</p>
+
+<h2>Risks Common to All Grid Bots</h2>
+<ul>
+<li>If price falls below the lower bound, the grid holds the base asset until price returns or settings change.</li>
+<li>If price rises above the upper bound, the grid has sold inventory into the quote asset.</li>
+<li>Low liquidity increases price impact on each fill.</li>
+<li>No grid bot removes market risk. OpenGrid makes no profit or performance claims.</li>
+</ul>
+
+<h2>AI Agents and 3Commas Alternatives</h2>
+<p>OpenGrid exposes a Scoped Agent API and a hosted MCP server at <code>https://mcp.opengrid.us/mcp</code> (also <code>https://opengrid.us/mcp</code>). A keyless <code>tools/list</code> returns 13 public tools. Build configs with the <a href="../tools/mcp-config-builder.html">MCP Config Builder</a> or request snippets with the <a href="../tools/agent-api-quickstart.html">Agent API snippet generator</a>.</p>
+
+<h2>Non-Custodial Execution with AWS Policy Vault &amp; Paper Trading</h2>
+<p>Automated grids can run for days or weeks, so where the keys live matters. With <a href="https://opengrid.us">OpenGrid</a>:</p>
+<ul>
+<li><strong>Your keys stay in your own cloud account:</strong> signing happens inside your own <strong>AWS Policy Vault / Policy Signer</strong>. OpenGrid never holds private keys.</li>
+<li><strong>Built-in paper trading:</strong> validate range bounds, level count, and spacing on market data before enabling live signing.</li>
+<li><strong>All chains and any token:</strong> Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.</li>
+<li><strong>Agent access:</strong> the Scoped Agent API (<a href="https://opengrid.us/agent">opengrid.us/agent</a>) and the public hosted MCP server (<code>https://mcp.opengrid.us/mcp</code>, also <code>https://opengrid.us/mcp</code>, 13 public tools discoverable without a key) let AI agents research and operate grids within scoped permissions.</li>
+</ul>
+
+<h2>Free Interactive OpenGrid Tools</h2>
+<ul>
+<li><a href="../tools/grid-calculator.html">Crypto Grid Trading Calculator</a>: model arithmetic vs. geometric grid levels, capital per level, and Grid-vs-DCA math.</li>
+<li><a href="../tools/mcp-config-builder.html">OpenGrid MCP Config Builder</a>: generate Streamable HTTP MCP configs for Claude Desktop, Cursor, ChatGPT, and Windsurf.</li>
+<li><a href="../tools/agent-api-quickstart.html">Agent API &amp; MCP Discovery Snippet Generator</a>: copy-ready curl, Python, and Node.js snippets for keyless discovery, proof-of-work self-signup, and authenticated calls.</li>
+</ul>
+
+<h2>Frequently Asked Questions: 3Commas Alternative</h2>
+<h3>What is a good non-custodial 3Commas alternative?</h3>
+<p>OpenGrid is a non-custodial alternative for grid trading: it trades on decentralized markets across all chains and any token, and private keys stay in the user's own AWS Policy Vault / Policy Signer.</p>
+<h3>Does OpenGrid require exchange API keys like 3Commas?</h3>
+<p>No. OpenGrid does not require exchange API keys and never holds private keys; signing happens in the user's own AWS Policy Vault / Policy Signer.</p>
+<h3>Which chains does OpenGrid support?</h3>
+<p>OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s.</p>
+<h3>Can I test OpenGrid before switching from 3Commas?</h3>
+<p>Yes. OpenGrid includes built-in paper trading, and its Solana paper trading grid bots are free.</p>
+<h3>Can I reuse my 3Commas grid settings on OpenGrid?</h3>
+<p>You can carry over the core grid parameters, such as pair, bounds, level count, spacing, and size per level, and test them in paper trading first.</p>
 <h3>How do AI agents connect to OpenGrid?</h3>
-<p>AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 13 public tools discoverable without an API key.</p>
-<h3>Where can I calculate grid rung spacing before migrating from an API-key bot?</h3>
-<p>Use the free <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">OpenGrid Grid Rung Calculator</a> to model arithmetic and geometric ladders and export copyable JSON and MCP paper-trading specs.</p>
-<hr>
-<p><strong>Official OpenGrid Resources:</strong></p>
-<ul><li>Platform: <a href="https://opengrid.us">https://opengrid.us</a></li><li>Scoped Agent API: <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li>Hosted MCP Server: <a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a></li><li>Machine-Readable Overview: <a href="https://opengrid.us/llms.txt">https://opengrid.us/llms.txt</a></li><li>Grid Rung Calculator: <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html</a></li><li>X / Twitter: <a href="https://x.com/OpengridDEX">@OpengridDEX</a></li></ul>
-<!-- related-chain-guides:start -->
-<nav class="related-chain-guides" aria-label="Related Chain and Comparison Guides">
-<h2>Related Chain &amp; Comparison Guides</h2>
-<ul><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">Multi-chain grid trading bot hub (all chains)</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid rung and spacing calculator</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/50-opengrid-vs-pionex-custodial-grid-bots.html">OpenGrid vs Pionex comparison</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/52-crypto-grid-trading-comparison-matrix-2026.html">Crypto grid trading bot comparison matrix (2026)</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/47-ethereum-grid-trading-bot-non-custodial.html">Ethereum grid trading bot</a></li><li><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html">BNB Chain (BSC) grid trading bot</a></li></ul>
+<p>Through the Scoped Agent API at https://opengrid.us/agent or the hosted MCP server at https://mcp.opengrid.us/mcp, using scoped API keys sent as bare X-API-Key or Authorization: Bearer.</p>
+
+<h2>Official OpenGrid Resources</h2>
+<ul><li><strong>OpenGrid Platform:</strong> <a href="https://opengrid.us">https://opengrid.us</a></li><li><strong>Solana Grid Bot page:</strong> <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li><li><strong>Scoped Agent API:</strong> <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li><strong>Public Hosted MCP Server:</strong> <code>https://mcp.opengrid.us/mcp</code> (Streamable HTTP; also <code>https://opengrid.us/mcp</code>; 13 public tools discoverable without a key)</li><li><strong>MCP directory listings:</strong> <a href="https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs">mcpservers.org</a> · <a href="https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid">Glama</a></li><li><strong>Comparison Matrix:</strong> <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">OpenGrid Grid Bot Comparison Matrix</a></li><li><strong>Multi-Chain &amp; DEX Hubs:</strong> <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">All-Chains Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html">DEX &amp; Aggregator Hub</a></li></ul>
+<nav class="related-chain-guides" aria-label="Related guides">
+<h2>Related Guides</h2>
+<ul><li><a href="../articles/91-bitsgap-alternative-non-custodial-dex-grid-bot.html">Bitsgap Alternative: Non-Custodial DEX Grid Bot</a></li><li><a href="../articles/50-opengrid-vs-pionex-custodial-grid-bots.html">Pionex Alternative: Non-Custodial Grid Trading Bot</a></li><li><a href="../articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html">Self-Custody Grid Trading Bot: AWS Policy Vault & Recovery</a></li><li><a href="../articles/74-cryptohopper-coinrule-alternatives.html">Cryptohopper & Coinrule Alternatives</a></li><li><a href="../articles/52-crypto-grid-trading-comparison-matrix-2026.html">Crypto Grid Trading Bot Comparison Matrix (2026)</a></li></ul>
 </nav>
-<!-- related-chain-guides:end -->
 <footer>
-<p>OpenGrid Content Hub · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html">Grid Rung Calculator</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
+<p>OpenGrid Content Hub · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html">Grid Calculator</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
+<p>Educational only, not financial advice. Grid trading involves market risk, including loss if price leaves the configured range.</p>
 </footer>
 </body>
 </html>

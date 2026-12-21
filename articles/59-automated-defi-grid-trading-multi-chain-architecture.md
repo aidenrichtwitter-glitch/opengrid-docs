@@ -1,255 +1,152 @@
 ---
-title: "Automated DeFi Grid Trading: Complete Non-Custodial Multi-Chain Architecture Guide"
+title: "Automated DeFi Grid Trading: Non-Custodial Multi-Chain Guide"
 slug: "59-automated-defi-grid-trading-multi-chain-architecture"
-description: "Complete architecture guide to automated DeFi grid trading across chains: grid logic, price monitoring, DEX execution, non-custodial signing with a user-owned AWS Policy Vault / Policy Signer, built-in paper trading, scoped Agent API, and hosted MCP server on OpenGrid."
-date: "2026-12-20"
-canonical: "https://opengrid.us"
-keywords: "automated defi grid trading, defi grid trading bot, multi-chain grid trading, non-custodial grid trading, automated grid trading bot"
+description: "Automated DeFi grid trading explained: how on-chain grid bots place buy and sell levels on DEXs, non-custodial signing, multi-chain coverage, and paper trading."
+date: "2026-12-21"
+canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/59-automated-defi-grid-trading-multi-chain-architecture.html"
 ---
 
-# Automated DeFi Grid Trading: Complete Non-Custodial Multi-Chain Architecture Guide
+# Automated DeFi Grid Trading: Non-Custodial Multi-Chain Guide
 
-> **TL;DR:** **Automated DeFi grid trading** runs a grid strategy on decentralized markets without manual order placement. A complete system has several layers: grid configuration, price monitoring, trade decision logic, DEX execution, signing and custody, risk controls, testing, and monitoring. [OpenGrid](https://opengrid.us) provides non-custodial automated grid trading across **all chains and any token right now today**, executing via Jupiter on Solana. Private keys stay in the user's own **AWS Policy Vault / Policy Signer**, and OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) with 13 public tools discoverable without an API key. This guide walks through each architectural layer and how to evaluate one.
+Direct answer: Automated DeFi grid trading uses software to place a ladder of buy and sell levels across a chosen price range on decentralized markets, then executes swaps automatically as price crosses each level. On OpenGrid, automated DeFi grid trading is non-custodial across all chains and any token today: Solana swaps route through Jupiter, other supported networks include Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, and private keys stay in your own AWS Policy Vault / Policy Signer. Built-in paper trading lets you test a grid before going live.
+
+**OpenGrid** ([opengrid.us](https://opengrid.us)) is a non-custodial automated grid trading platform for all chains and any token, with stocks grid trading as an added capability. This guide explains how automated DeFi grid trading works layer by layer, how custody and signing differ from custodial bots, how to configure and recover a grid, and how AI agents can drive the workflow through the Scoped Agent API and MCP.
 
 ## What Is Automated DeFi Grid Trading?
 
-Grid trading divides a price range into levels. Buy levels sit below the current price and sell levels sit above it. As price moves back and forth across levels, the strategy buys lower and sells higher.
+Grid trading divides a price range into evenly spaced (arithmetic) or percentage-spaced (geometric) levels. When price falls to a lower level the grid buys; when price rises to a higher level it sells. The goal is to trade repeated oscillations inside the range rather than predict direction. "DeFi" grid trading does this on decentralized markets, using on-chain swaps or DEX liquidity instead of a centralized exchange order book.
 
-**DeFi** grid trading does this on decentralized markets, such as DEX liquidity pools, rather than on a centralized exchange order book. **Automated** means software watches prices and triggers trades according to the configured plan.
-
-The appeal is consistency: the bot follows rules instead of reacting emotionally. The risk is the same as any grid: if price trends out of the range, the strategy can end up holding a losing position.
+Automation matters because a grid can have many levels and price can cross them at any hour. An automated DeFi grid bot watches prices, decides which level has been crossed, builds the swap, gets it signed under the user's custody rules, and records the result.
 
 ## The Layers of an Automated DeFi Grid System
 
-| Layer | Responsibility |
-| --- | --- |
-| 1. Configuration | Token, chain, range, rungs, spacing, allocation |
-| 2. Price monitoring | Track the market price of the traded pair |
-| 3. Decision logic | Decide when a rung has been crossed and which trade to make |
-| 4. Execution | Build and route the swap on the relevant chain |
-| 5. Signing and custody | Sign transactions without exposing keys |
-| 6. Risk controls | Limits, policies, and stop conditions |
-| 7. Testing | Paper trading or simulation before live funds |
-| 8. Monitoring | Track fills, positions, and range status |
-| 9. Agent interfaces | Let AI agents configure and monitor within scopes |
+| Layer | What it does | What to check |
+|---|---|---|
+| 1. Grid configuration | Defines the pair, lower and upper bounds, number of levels, spacing type, and size per level | Bounds reflect observed support and resistance; spacing is wider than typical costs and noise |
+| 2. Price monitoring | Tracks the current price of the pair from market data sources | Fresh data; stale prices should not trigger trades |
+| 3. Decision logic | Maps price crossings to buy or sell actions and tracks inventory per level | Each level's state is recorded so a crossing is not acted on twice |
+| 4. DEX execution | Builds the swap on decentralized markets (Solana via Jupiter) | Slippage settings, liquidity, and token contract verification |
+| 5. Signing and custody | Signs the transaction under policy rules | Keys stay with the user; on OpenGrid, in the user's own AWS Policy Vault / Policy Signer |
+| 6. Risk controls | Bounds, stops, and allocation limits | A written plan for price leaving the range |
+| 7. Paper trading | Runs the same configuration without real funds | Behavior at range edges before going live |
+| 8. Monitoring | Shows fills, inventory, and grid state | Alerts or logs for failed or skipped actions |
+| 9. Agent interfaces | Lets AI agents read and operate grids within scopes | Scoped permissions; keys never exposed to the agent |
 
-## Layer 1: Grid Configuration
+## Custodial vs Non-Custodial Automated DeFi Grid Trading
 
-A grid configuration typically includes:
-
-- **Chain and token.** Which market the grid trades.
-- **Lower and upper bounds.** The price range.
-- **Number of rungs.** How many levels divide the range.
-- **Spacing.** Arithmetic (equal price steps) or geometric (equal percentage steps).
-- **Allocation.** How much capital is assigned to the grid.
-
-The [grid rung and spacing calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) helps generate arithmetic or geometric ladders and export a JSON grid spec.
-
-## Layer 2: Price Monitoring
-
-The system needs a reliable view of price. On decentralized markets, price can come from pool states, aggregators, or oracles. Each source has trade-offs in latency and robustness. A grid should not react to obviously bad data, such as a momentary price spike caused by a single large trade in a thin pool.
-
-## Layer 3: Decision Logic
-
-Decision logic maps price movements to actions:
-
-1. Detect that price crossed a rung.
-2. Determine whether the crossed rung is a buy or sell level.
-3. Check that the grid is active and within its rules.
-4. Prepare the corresponding trade.
-
-Good grid logic avoids duplicate triggers, for example by tracking which rungs have already been acted on.
-
-## Layer 4: Execution on Decentralized Markets
-
-Execution turns a decision into a swap. On Solana, OpenGrid executes trades via **Jupiter**, which aggregates liquidity across Solana DEXs. On other chains, swaps route through the decentralized markets available there.
-
-Execution quality depends on liquidity, price impact, slippage tolerance, and network conditions. Grid lines are triggers, not guaranteed fill prices.
-
-## Layer 5: Signing and Custody
-
-Custody is the most important architectural choice for an automated bot, because the bot must be able to trade while you are away.
-
-Common models:
-
-| Model | Who holds the key | Notes |
-| --- | --- | --- |
-| Custodial exchange bot | The exchange | Convenient, but assets sit with the exchange |
-| API-key cloud bot | The exchange holds assets; a SaaS holds API keys | Adds a third party that can place orders |
-| Hot wallet bot | A key stored on a server or device | Key exposure depends on host security |
-| Smart contract wallet / vault | Contract-controlled account | Rules enforced on-chain |
-| User-owned policy signer | User's own cloud signer | Key and policy stay in the user's account |
-
-OpenGrid uses the last model. Private keys stay in the user's own **AWS Policy Vault / Policy Signer**, and **OpenGrid never holds private keys**. The signer checks signing requests against the user's policy before producing a signature.
-
-## Layer 6: Risk Controls
-
-Risk controls limit what automation can do:
-
-- **Policy rules** in the signer restrict what can be signed.
-- **Grid bounds** define where the strategy operates.
-- **Allocation limits** cap how much capital a grid uses.
-- **Scopes** on agent keys restrict what agents can do.
-
-Risk controls cannot eliminate market risk.
-
-## Layer 7: Testing with Paper Trading
-
-OpenGrid includes **built-in paper trading**. Paper trading lets users and agents test configurations without real funds. It is useful for checking how often rungs trigger and how the grid behaves near range edges.
-
-Paper results are simulations and do not predict future performance.
-
-## Layer 8: Monitoring
-
-Monitoring answers:
-
-- Which rungs have filled?
-- Where is price relative to the range?
-- Has price left the range?
-- Are trades executing as expected?
-
-A written plan for range exits helps avoid emotional decisions.
-
-## Layer 9: Agent Interfaces
-
-AI agents increasingly research and operate trading strategies. OpenGrid provides:
-
-- A **scoped Agent API** with scope limits at [https://opengrid.us/agent](https://opengrid.us/agent).
-- A **public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with 13 public tools discoverable without an API key.
-
-Public MCP tools include documentation search, token snapshots, and paper grid replay. Scoped tools require an API key with appropriate scopes.
+| Dimension | OpenGrid (non-custodial) | Custodial exchange grid bots | Self-hosted bot scripts |
+|---|---|---|---|
+| Where private keys live | In the user's own AWS Policy Vault / Policy Signer | With the exchange, which holds user funds | Often in a local file or environment variable on the host |
+| Who can move funds | Only transactions approved by the user's signer policy | The exchange and anyone who compromises the account | Whoever controls the host and key file |
+| Market type | Decentralized markets across all chains and any token | The exchange's listed pairs | Depends on the integrations the developer builds |
+| Solana execution | Jupiter | Not applicable to exchange order books | Varies |
+| Testing before live | Built-in paper trading | Varies by exchange | Varies by project |
+| AI agent access | Scoped Agent API and hosted MCP server | Usually exchange API keys | Custom |
 
 ## Multi-Chain Considerations
 
-OpenGrid supports automated grid trading across **all chains and any token right now today**, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and emerging L1/L2 chains.
+Automated DeFi grid trading across chains shares the same grid logic, but execution details differ by network: transaction formats, confirmation times, native gas tokens, and liquidity depth. OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana (via Jupiter), Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s. Only Jupiter on Solana is named here as a verified execution route; for other chains, check current availability in the OpenGrid app.
 
-Each chain differs in:
+- **Liquidity:** thin pools increase price impact on each grid fill. Check depth before choosing a size per level.
 
-- **Transaction costs and speed.**
-- **Liquidity depth** for specific tokens.
-- **Token standards**, such as SPL on Solana, ERC-20 on Ethereum and EVM chains, and BEP-20 on BNB Chain.
-- **Wallet and signing formats.**
+- **Volatility:** long-tail tokens often move in wide percentage swings, where geometric spacing can be more practical than equal price steps.
 
-A multi-chain platform lets traders apply one strategy and one custody model across these environments. See the [multi-chain grid trading bot hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html).
+- **Token verification:** confirm the contract or mint address before configuring any grid on a new token.
 
-## Stocks Grid Trading
+## Configuration and Recovery Checklist
 
-OpenGrid also offers **stocks grid trading** as an added capability alongside multi-chain crypto. No performance claims are made here.
+| Step | Action | Why it matters |
+|---|---|---|
+| 1 | Choose the chain, pair, and quote asset | Determines liquidity and execution route |
+| 2 | Set lower and upper bounds from recent ranges | Defines where the grid trades and where it stops |
+| 3 | Pick level count and arithmetic or geometric spacing | Controls trade frequency and size of each step |
+| 4 | Set size per level within your allocation | Limits exposure if price trends out of range |
+| 5 | Run the configuration in paper trading | Shows fills and inventory behavior without real funds |
+| 6 | Review paper results, including one-directional moves | A grid that trends out of range holds inventory |
+| 7 | Enable live signing through your AWS Policy Vault / Policy Signer | Keeps keys in your own cloud account |
+| 8 | After a restart or interruption, check grid state and inventory before resuming | Prevents duplicate or missed level actions |
 
-## Reference Architecture Flow
-
-1. User or agent configures a grid.
-2. Configuration is paper traded.
-3. Live grid monitors price.
-4. A rung crossing triggers a trade decision.
-5. Execution layer builds and routes the swap.
-6. User's Policy Signer checks policy and signs.
-7. Trade settles on-chain.
-8. Monitoring updates grid state.
-
-## How to Evaluate an Automated DeFi Grid Platform
-
-1. Is it non-custodial, and where exactly does the key live?
-2. Who controls the signing policy?
-3. Which chains and tokens are supported today?
-4. How are swaps routed?
-5. Is paper trading available?
-6. Are agent interfaces documented and scoped?
-7. Are risk disclosures clear?
-
-## Common Mistakes
-
-- Choosing a range without studying recent price behavior.
-- Using spacing so tight that costs outweigh moves.
-- Skipping paper trading.
-- Ignoring liquidity.
-- Having no plan for range exits.
+Plan spacing with the [crypto grid trading calculator](../tools/grid-calculator.html), which models arithmetic and geometric levels and capital per level.
 
 ## Grid Behavior in Different Market Conditions
 
-Understanding how grids behave helps set realistic expectations:
+- **Sideways range:** price crosses levels repeatedly, which is the condition grids are built for.
 
-| Market condition | Typical grid behavior |
-| --- | --- |
-| Sideways, oscillating | Rungs trigger repeatedly as price crosses levels |
-| Strong uptrend | Grid sells into strength and may end holding mostly quote currency while price moves above the range |
-| Strong downtrend | Grid buys into weakness and may end holding the base token below the range |
-| Low volatility | Few rungs trigger; little activity |
-| Sudden gap or crash | Price may jump across several rungs; liquidity may thin |
+- **Strong uptrend:** the grid sells inventory rung by rung and can end up holding the quote asset above the upper bound.
 
-This table is a qualitative description of grid mechanics, not a performance claim.
+- **Strong downtrend:** the grid buys down to the lower bound and then holds the base asset until price returns or you change parameters.
 
-## Data Quality and Trigger Reliability
+- **High volatility:** wider geometric spacing can reduce frequent small trades, but swings can still push price outside the range.
 
-Automated grids depend on price data. On decentralized markets, a single large swap can move the price in a thin pool for a moment. Architecture choices that improve reliability include:
+## AI Agents and Automated DeFi Grid Trading
 
-- Using aggregated or well-sourced prices rather than a single thin pool.
-- Avoiding duplicate triggers for the same rung.
-- Respecting slippage limits so trades are not executed at unexpectedly poor prices.
-- Recording each decision so it can be reviewed later.
+AI agents can research and operate OpenGrid through the Scoped Agent API and the hosted MCP server. A keyless MCP `tools/list` returns 13 public tools, including `list_paper_grids` and `paper_grid_replay` for paper-trading workflows. Tool calls require an API key sent as the bare key in `X-API-Key` or as `Authorization: Bearer`. Generate ready-to-run requests with the [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html).
 
-## Idempotency and Failure Handling
+## Stocks Grid Trading
 
-Automation must handle failures safely:
+OpenGrid also offers stocks grid trading as an added capability alongside multi-chain crypto grids. The same principles apply: define a range, test in paper trading, and keep custody in your own AWS Policy Vault / Policy Signer.
 
-- **Failed transactions** should not be retried blindly in a way that duplicates trades.
-- **Idempotency keys** help ensure a request processed twice does not create two trades.
-- **Partial fills or unexpected outcomes** should be reconciled against on-chain state.
+## Non-Custodial Execution with AWS Policy Vault & Paper Trading
 
-These are general reliability principles for automated trading systems.
+Automated grids can run for days or weeks, so where the keys live matters. With [OpenGrid](https://opengrid.us):
 
-## Observability
+- **Your keys stay in your own cloud account:** signing happens inside your own **AWS Policy Vault / Policy Signer**. OpenGrid never holds private keys.
 
-A well-run grid system records:
+- **Built-in paper trading:** validate range bounds, level count, and spacing on market data before enabling live signing.
 
-- Configuration changes.
-- Trigger events.
-- Submitted and confirmed transactions.
-- Signer approvals and denials.
-- Errors and retries.
+- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
 
-Observability helps users and agents understand what happened and why.
+- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 13 public tools discoverable without a key) let AI agents research and operate grids within scoped permissions.
 
-## From Paper to Live
+## Free Interactive OpenGrid Tools
 
-A careful path from paper to live:
+- [Crypto Grid Trading Calculator](../tools/grid-calculator.html): model arithmetic vs. geometric grid levels, capital per level, and Grid-vs-DCA math.
 
-1. Configure the grid.
-2. Paper trade it over a meaningful period.
-3. Review triggers, range behavior, and costs.
-4. Adjust spacing or bounds.
-5. Confirm signer policy.
-6. Go live with a limited allocation.
-7. Monitor and review.
+- [OpenGrid MCP Config Builder](../tools/mcp-config-builder.html): generate Streamable HTTP MCP configs for Claude Desktop, Cursor, ChatGPT, and Windsurf.
 
-See also [automated DeFi grid trading from paper to live](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/34-automated-defi-grid-trading-paper-to-live.html).
+- [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html): copy-ready curl, Python, and Node.js snippets for keyless discovery, proof-of-work self-signup, and authenticated calls.
 
-## Frequently Asked Questions (FAQ)
+## Frequently Asked Questions: Automated DeFi Grid Trading
 
 ### What is automated DeFi grid trading?
-It is grid trading run by software on decentralized markets, where the bot buys and sells at preset levels as price moves within a range.
+
+Automated DeFi grid trading uses software to place a ladder of buy and sell levels across a chosen price range on decentralized markets and execute swaps automatically as price crosses each level, aiming to trade repeated oscillations inside the range.
 
 ### Is OpenGrid non-custodial?
+
 Yes. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
 
-### Which chains does OpenGrid support?
-All chains and any token right now today, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability.
+### Which chains support automated DeFi grid trading on OpenGrid?
 
-### Does OpenGrid offer paper trading?
-Yes. OpenGrid includes built-in paper trading.
+OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, plus stocks grid trading as an added capability.
 
-### Can AI agents use OpenGrid for automated DeFi grid trading?
-Yes. Agents can use the scoped Agent API at https://opengrid.us/agent and the hosted MCP server at https://mcp.opengrid.us/mcp.
+### Does OpenGrid offer paper trading for DeFi grids?
+
+Yes. OpenGrid includes built-in paper trading so you can test range bounds, level count, and spacing before enabling live signing.
+
+### Can AI agents run automated DeFi grid trading on OpenGrid?
+
+Yes. AI agents can use the Scoped Agent API and the hosted MCP server at https://mcp.opengrid.us/mcp, which lists 13 public tools without a key; tool calls require an API key.
 
 ### Is automated grid trading profitable?
-No outcome is guaranteed. Grid results can be positive, flat, or negative, depending on the market, configuration, and costs.
 
----
+No outcome is guaranteed. Grid results depend on market movement and the chosen parameters, and a grid can hold losing inventory if price leaves its range. OpenGrid makes no profit or performance claims.
 
-**Official OpenGrid Resources:**
-- Platform: [https://opengrid.us](https://opengrid.us)
-- Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
-- Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
-- Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
-- Grid Rung Calculator: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
-- X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)
+## Official OpenGrid Resources
+
+- **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
+- **Solana Grid Bot page:** [https://opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)
+- **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
+- **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
+- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+
+## Related Guides
+
+- [DeFi Grid Trading Bot: Non-Custodial Paper-to-Live Guide](../articles/34-automated-defi-grid-trading-paper-to-live.html)
+- [Grid Trading vs DCA: How Both Crypto Strategies Differ](../articles/79-grid-trading-vs-dca-bot.html)
+- [Any-Token DEX Grid Trading Agent Guide](../articles/54-any-token-dex-grid-trading-agent-guide.html)
+- [Solana Grid Bot: Non-Custodial Jupiter Grid Trading](../articles/02-how-a-solana-grid-bot-works.html)
+- [Free Solana Paper Trading Grid Bot](../articles/06-paper-trading-first.html)
+- [Crypto Range Trading & Sideways Market Grid Strategy](../articles/80-crypto-range-trading-sideways-market-bot.html)

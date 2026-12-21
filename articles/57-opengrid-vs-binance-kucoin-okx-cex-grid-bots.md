@@ -1,180 +1,144 @@
 ---
-title: "OpenGrid vs Binance, KuCoin & OKX Grid Bots: Non-Custodial Self-Custody vs Centralized Exchange Grid Bots"
+title: "Self-Custody Grid Trading Bot: AWS Policy Vault &amp; Recovery"
 slug: "57-opengrid-vs-binance-kucoin-okx-cex-grid-bots"
-description: "Factual architectural comparison of OpenGrid vs Binance, KuCoin and OKX grid bots: non-custodial AWS Policy Vault / Policy Signer self-custody vs centralized exchange custody, all-chain any-token DEX grid trading vs exchange-listed pairs, built-in paper trading, scoped Agent API, and hosted MCP server."
-date: "2026-12-20"
-canonical: "https://opengrid.us"
-keywords: "binance grid bot alternative, kucoin grid bot alternative, okx grid bot alternative, non-custodial grid trading bot, opengrid vs binance grid bot"
+description: "Self-custody grid trading bot guide: execution modes, AWS Policy Vault / Policy Signer configuration, restart and recovery, and paper-to-live steps on OpenGrid."
+date: "2026-12-21"
+canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html"
 ---
 
-# OpenGrid vs Binance, KuCoin & OKX Grid Bots: Non-Custodial Self-Custody vs Centralized Exchange Grid Bots
+# Self-Custody Grid Trading Bot: AWS Policy Vault & Recovery
 
-> **TL;DR:** Binance, KuCoin, and OKX each offer built-in grid trading bots inside their centralized exchanges. To use them, you hold funds in an exchange account, and the bot trades pairs listed on that exchange. [OpenGrid](https://opengrid.us) is different by design: it is **non-custodial**, private keys stay in the user's own **AWS Policy Vault / Policy Signer**, and OpenGrid never holds private keys. OpenGrid supports automated grid trading across **all chains and any token right now today**, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability. It includes built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). This guide compares architecture only; verify exchange fees, bot availability, and terms on each exchange's official pages.
+Direct answer: A self-custody grid trading bot automates grid buys and sells while the private keys stay under the user's own control instead of with an exchange or bot provider. OpenGrid is a self-custody grid trading bot platform for all chains and any token today: private keys stay in your own AWS Policy Vault / Policy Signer, OpenGrid never holds private keys, Solana execution goes through Jupiter, and built-in paper trading lets you test a grid before live signing.
 
-## What Are Centralized Exchange Grid Bots?
+This guide covers what makes a grid bot self-custodial, the execution modes available, how to configure a policy vault signer, and how to restart and recover a grid safely. It also compares self-custody grids with centralized exchange grid bots such as those on Binance, KuCoin, and OKX.
 
-A centralized exchange (CEX) grid bot is a trading automation feature built into an exchange's own interface. The major exchanges, including Binance, KuCoin, and OKX, offer strategy trading menus where users can configure grid bots on supported trading pairs.
+## What Makes a Grid Trading Bot Self-Custody?
 
-The common architecture looks like this:
+Self-custody means the user, not a third party, controls the keys that authorize transactions. For a grid bot, three checks help verify the claim:
 
-1. You create an account on the exchange and complete its verification requirements.
-2. You deposit crypto or fiat into wallets controlled by the exchange.
-3. You choose a listed trading pair and configure a grid: price range, number of grids, and investment amount.
-4. The exchange runs the bot using the balance in your exchange account.
+- **Where do the private keys live?** In a self-custody design they stay in infrastructure the user controls.
 
-This is convenient, and for many traders it is the first grid bot they use. It is also **custodial**: the exchange holds the assets.
+- **Who signs?** The service should build unsigned transactions that the user's own signer approves or denies.
 
-## What Is OpenGrid?
+- **What rules does the signer enforce?** Policy rules can restrict which transactions are signed.
 
-OpenGrid is a non-custodial automated grid trading platform. Instead of depositing funds into an exchange, users keep control of their own wallets and keys. The signing key lives in the user's own **AWS Policy Vault / Policy Signer**, and **OpenGrid never holds private keys**.
+On OpenGrid, the signer is an AWS Lambda plus an Ed25519 KMS key in the user's own AWS account. OpenGrid builds unsigned transactions, and the signer policy approves or denies them. API keys and MCP cannot change AWS vault, Policy Signer, or IAM settings, or decrypt or export private keys, and API keys are revocable.
 
-OpenGrid supports **all chains and any token right now today**. On Solana it executes trades via **Jupiter**, the Solana DEX aggregator. It also covers Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and emerging L1/L2 chains, and it adds **stocks grid trading** alongside multi-chain crypto.
+## Execution Modes
 
-OpenGrid includes:
+| Mode | What happens | Keys involved | Typical use |
+|---|---|---|---|
+| Paper trading | The grid runs on market data with simulated orders and balances | No signing; no live funds | Testing bounds, spacing, and level count |
+| Live, policy-signed | OpenGrid builds unsigned swaps; the user's AWS Policy Vault / Policy Signer approves or denies each one | Private keys stay in the user's own AWS account | Live grids after paper validation |
+| Agent-operated (scoped) | An AI agent uses the Scoped Agent API or MCP within the scopes of its API key | Keys remain in the user's signer; agents never receive private keys | Research, monitoring, and paper workflows, with live actions governed by scopes |
 
-- **Built-in paper trading** for testing grids before using real funds.
-- A **scoped Agent API** with scope limits at [https://opengrid.us/agent](https://opengrid.us/agent).
-- A **public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with 13 public tools discoverable without an API key.
+## Policy Vault Configuration
 
-## OpenGrid vs Binance, KuCoin & OKX Grid Bots: Comparison Table
+| Configuration item | Where it lives | Notes |
+|---|---|---|
+| Signing key | AWS KMS (Ed25519) in the user's own AWS account | Never exported to OpenGrid |
+| Policy engine | AWS Lambda in the user's own AWS account | Approves or denies transactions OpenGrid builds |
+| Program and address rules | Signer policy | Allowlists and warm-address rules limit what can be signed |
+| Agent API key | Created by the user, given to an agent | Scoped and revocable; sent as bare `X-API-Key` or `Authorization: Bearer` |
+| Paper trading | OpenGrid app | Test before connecting live signing |
 
-| Dimension | OpenGrid | Binance / KuCoin / OKX grid bots |
-| --- | --- | --- |
-| Custody model | Non-custodial; OpenGrid never holds private keys | Custodial; assets are held in the exchange account |
-| Private key location | User's own AWS Policy Vault / Policy Signer | Exchange-controlled wallets; users do not hold keys to deposited funds |
-| Where grids trade | On-chain markets across supported chains; Solana via Jupiter | Pairs listed on the exchange |
-| Token coverage | Any token, all chains right now today | Exchange-listed pairs; verify current lists on each exchange |
-| Account model | User's own wallet and signer | Exchange account |
-| Paper trading | Built-in paper trading | Verify demo or paper modes on each exchange |
-| AI agent interface | Scoped Agent API + hosted MCP server (13 public tools discoverable without an API key) | Exchanges publish APIs; verify any MCP offerings on official pages |
-| Stocks | Added stocks grid trading capability | Verify on each exchange |
-| Fees and pricing | Check opengrid.us | Verify current fees on each exchange's official fee schedule |
+For background, see [OpenGrid's custody model](../articles/03-custody-model-aws-policy-vault.html) and [how the Policy Signer works](../articles/11-aws-kms-ed25519-policy-signer-architecture.html).
 
-## Custody: Who Holds Your Assets?
+## Self-Custody Grid Trading Bot vs Exchange Grid Bots
 
-The biggest difference is custody.
+| Dimension | OpenGrid (self-custody) | Binance, KuCoin & OKX grid bots |
+|---|---|---|
+| Asset custody | User's own wallet; keys in the user's AWS Policy Vault / Policy Signer | Exchange account; the exchange holds the assets |
+| Market coverage | All chains and any token, including Solana via Jupiter | Pairs listed on that exchange |
+| Execution | DEX swaps on decentralized markets | Centralized exchange order books |
+| Withdrawals | Assets remain in the user's wallet | Subject to exchange withdrawal processes |
+| Paper trading | Built in | Varies by exchange |
+| AI agents | Scoped Agent API and hosted MCP | Exchange API keys |
 
-On a centralized exchange, deposited assets are held by the exchange. Users rely on the exchange's solvency, security, withdrawal processes, and policies. Exchange history includes failures and freezes that reminded users of the phrase "not your keys, not your coins." A grid bot running inside that account inherits the same custody arrangement.
+## Restart and Recovery
 
-On OpenGrid, the private key stays in the user's own AWS Policy Vault / Policy Signer. The signer checks signing requests against the user's policy. Because OpenGrid never holds private keys, a problem at the platform level does not give anyone OpenGrid's copy of your key, because there is no such copy.
+Grids can be interrupted by restarts, network issues, or configuration changes. A careful recovery routine avoids duplicate actions and surprise inventory:
 
-Non-custodial does not mean risk-free. Users are responsible for securing their own signer and wallet, and market risk remains.
+| Situation | What to check | Recovery step |
+|---|---|---|
+| Bot or session restarted | Current grid state, open levels, and inventory | Confirm the recorded state matches your wallet balances before resuming |
+| Price left the range while offline | Whether the grid holds base or quote inventory | Decide whether to wait, re-range, or stop, based on your written plan |
+| Failed or unconfirmed swap | Transaction status on the relevant chain | Verify on-chain before retrying so a level is not traded twice |
+| Signer policy denied a transaction | Policy rules and allowlists | Review the rule that denied it; change policy only deliberately |
+| Agent key suspected exposed | Key scopes and recent activity | Revoke the key and issue a new one; private keys are unaffected |
 
-## Market Coverage: Listed Pairs vs Any Token
+## Quickstart: Paper First, Then Live
 
-Exchange grid bots trade pairs that the exchange lists. New tokens, long-tail tokens, and tokens that trade mainly on decentralized exchanges may not be available, or may be listed later.
+- Open [OpenGrid](https://opengrid.us) and start a grid in paper trading. No live funds are needed for this step.
 
-OpenGrid supports **any token** across **all chains** right now today. That matters for traders who want to grid tokens outside the major exchange listings, or who want to run grids across several chains with one custody model.
+- Set the pair, lower and upper bounds, level count, and spacing. Use the [grid calculator](../tools/grid-calculator.html) to preview levels.
 
-See the [multi-chain grid trading bot hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) for chain-by-chain guides.
+- Watch fills and inventory, especially when price moves steadily in one direction.
 
-## Execution: Order Books vs DEX Swaps
+- When ready for live execution, connect your AWS Policy Vault / Policy Signer so signing stays in your own AWS account.
 
-CEX grid bots place orders on the exchange's order book. Fills depend on the order book and the exchange's matching engine.
+- For agent workflows, connect through the [MCP quickstart](../mcp-quickstart.html) or generate requests with the [Agent API snippet generator](../tools/agent-api-quickstart.html).
 
-OpenGrid grids on Solana execute via Jupiter, which aggregates liquidity across Solana DEXs. Execution on decentralized markets is affected by liquidity, price impact, slippage, and network conditions. Grid lines are triggers, not guaranteed fill prices.
+## Non-Custodial Execution with AWS Policy Vault & Paper Trading
 
-## Paper Trading
+Automated grids can run for days or weeks, so where the keys live matters. With [OpenGrid](https://opengrid.us):
 
-OpenGrid includes **built-in paper trading**, so you can test range, spacing, and allocation without real funds. Paper results are simulations and do not predict future performance.
+- **Your keys stay in your own cloud account:** signing happens inside your own **AWS Policy Vault / Policy Signer**. OpenGrid never holds private keys.
 
-Some exchanges offer demo trading environments. Check each exchange's official documentation for what is available for grid bots.
+- **Built-in paper trading:** validate range bounds, level count, and spacing on market data before enabling live signing.
 
-## AI Agents and Automation Interfaces
+- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
 
-AI agents increasingly configure and monitor trading strategies. OpenGrid provides:
+- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 13 public tools discoverable without a key) let AI agents research and operate grids within scoped permissions.
 
-- A **scoped Agent API** with explicit scope limits, so an agent's permissions can be restricted.
-- A **public hosted MCP server** whose 13 public tools are discoverable without an API key.
+## Free Interactive OpenGrid Tools
 
-Centralized exchanges generally provide REST and WebSocket APIs for programmatic trading. Whether an exchange offers an MCP server, and what it covers, should be verified on its official developer pages.
+- [Crypto Grid Trading Calculator](../tools/grid-calculator.html): model arithmetic vs. geometric grid levels, capital per level, and Grid-vs-DCA math.
 
-## Withdrawals, Access, and Availability
+- [OpenGrid MCP Config Builder](../tools/mcp-config-builder.html): generate Streamable HTTP MCP configs for Claude Desktop, Cursor, ChatGPT, and Windsurf.
 
-Exchange users depend on the exchange for deposits and withdrawals. Exchanges may restrict access by region, require identity verification, or pause withdrawals during incidents. These are normal features of custodial services, and they are worth understanding before relying on them.
+- [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html): copy-ready curl, Python, and Node.js snippets for keyless discovery, proof-of-work self-signup, and authenticated calls.
 
-With a non-custodial design, the user controls the wallet and keys. The user is also responsible for that security.
+## Frequently Asked Questions: Self-Custody Grid Trading Bot
 
-## When a CEX Grid Bot Might Still Fit
+### What is a self-custody grid trading bot?
 
-A fair comparison acknowledges trade-offs:
+A self-custody grid trading bot automates grid buys and sells while the private keys stay under the user's own control rather than with an exchange or bot provider.
 
-- If you already keep funds on an exchange and only trade major listed pairs, a built-in exchange bot may be simpler to start with.
-- If you want self-custody, any-token coverage across chains, and scoped agent access, a non-custodial platform like OpenGrid is designed for that.
+### Where do private keys stay with OpenGrid?
 
-## Checklist: Moving From a CEX Grid Bot to Non-Custodial Grids
+Private keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
 
-1. **Understand the custody change.** You become responsible for your keys and signer.
-2. **Set up your AWS Policy Vault / Policy Signer** and review its policy.
-3. **Choose the chain and token** and check liquidity.
-4. **Plan the grid** with the rung calculator.
-5. **Paper trade** the configuration.
-6. **Decide exit rules** for when price leaves the range.
-7. **Go live carefully** and monitor.
+### How is OpenGrid different from Binance, KuCoin, or OKX grid bots?
 
-## Risks Common to All Grid Bots
+Exchange grid bots hold user assets in exchange accounts and trade listed pairs on order books. OpenGrid is self-custodial, trades on decentralized markets across all chains and any token, and executes on Solana through Jupiter.
 
-- **Range breakouts:** if price leaves the range, the grid stops cycling and may hold a position at a loss.
-- **Trending markets:** grids are designed for oscillating prices.
-- **Costs:** trading costs and slippage reduce results.
-- **Liquidity:** thin markets can cause poor fills.
+### Can I test a self-custody grid before using real funds?
 
-No grid bot, custodial or not, guarantees profit.
+Yes. OpenGrid includes built-in paper trading so you can test bounds, spacing, and level count before enabling live signing.
 
-## Related Comparison Guides
+### What should I check after a grid bot restarts?
 
-If you are comparing grid bot designs more broadly, these guides cover neighboring categories:
+Check the recorded grid state, open levels, and inventory against your wallet balances, verify any unconfirmed swaps on-chain, and avoid retrying actions that may already have executed.
 
-- [OpenGrid vs Pionex: non-custodial vs custodial exchange grid bots](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/50-opengrid-vs-pionex-custodial-grid-bots.html) covers the built-in exchange bot model popularized by Pionex.
-- [OpenGrid vs 3Commas & Bitsgap](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html) covers third-party cloud bots that connect to exchanges through API keys.
-- The [interactive grid bot comparison matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html) puts custodial CEX bots, API-key SaaS bots, and DEX or vault bots side by side on architectural dimensions.
+### Can AI agents operate a self-custody grid?
 
-Together they map the main choices: exchange custody, exchange custody plus a third-party API key, or non-custodial signing in infrastructure you control.
+Yes, within scopes. Agents use the Scoped Agent API or hosted MCP server with revocable API keys, and they never receive private keys.
 
-## Questions to Ask Before Choosing
+## Official OpenGrid Resources
 
-1. Am I comfortable with the exchange holding my assets while the bot runs?
-2. Is the token I want to grid listed on that exchange?
-3. Do I want one custody model across several chains?
-4. Do I want to test on paper first?
-5. Will an AI agent configure or monitor the grid, and does the platform give agents scoped access?
+- **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
+- **Solana Grid Bot page:** [https://opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)
+- **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
+- **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
+- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
 
-## Spot Grids, Bot Variants, and What to Check
+## Related Guides
 
-Large exchanges often offer several grid variants in their strategy menus, such as spot grids and grids that run on other products. Names, settings, and availability differ by exchange and can change over time. Rather than compare individual variants, check three things on the exchange's official pages:
-
-- **Which product the grid runs on**, and what risk disclosures apply to it.
-- **Which pairs are supported** for that grid type.
-- **Which fees apply**, including trading fees and any bot-specific charges, on the official fee schedule.
-
-For OpenGrid, the relevant facts stay the same across chains: non-custodial signing in the user's own AWS Policy Vault / Policy Signer, any-token coverage across all chains, built-in paper trading, and scoped agent access.
-
-## Frequently Asked Questions (FAQ)
-
-### Are Binance, KuCoin, and OKX grid bots custodial?
-They run inside centralized exchange accounts, where the exchange holds deposited assets. That is a custodial model.
-
-### Is OpenGrid a centralized exchange?
-No. OpenGrid is a non-custodial automated grid trading platform. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
-
-### Can OpenGrid trade tokens that are not listed on major exchanges?
-OpenGrid supports any token across all chains right now today. Always check liquidity for the specific token.
-
-### Does OpenGrid support Solana grids?
-Yes. OpenGrid supports Solana and executes trades via Jupiter.
-
-### What are the fees on Binance, KuCoin, or OKX grid bots?
-We do not publish competitor fees. Verify current fees on each exchange's official fee schedule.
-
-### Can AI agents run OpenGrid grids?
-Yes. Agents can use the scoped Agent API at https://opengrid.us/agent and the hosted MCP server at https://mcp.opengrid.us/mcp.
-
----
-
-**Official OpenGrid Resources:**
-- Platform: [https://opengrid.us](https://opengrid.us)
-- Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
-- Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
-- Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
-- Grid Rung Calculator: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
-- X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)
+- [Custodial vs Non-Custodial Grid Bots](../articles/07-custodial-vs-non-custodial-grid-bots.html)
+- [How to Verify a Solana Bot Is Really Non-Custodial](../articles/19-how-to-verify-a-solana-bot-is-non-custodial.html)
+- [Non-Custodial Crypto Grid Trading Bots (2026)](../articles/82-best-non-custodial-crypto-grid-bots-2026.html)
+- [OpenGrid's Custody Model: AWS Policy Vault](../articles/03-custody-model-aws-policy-vault.html)
+- [Automated DeFi Grid Trading: Non-Custodial Multi-Chain Guide](../articles/59-automated-defi-grid-trading-multi-chain-architecture.html)

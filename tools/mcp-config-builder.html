@@ -59,6 +59,7 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
   <a href="../index.html">OpenGrid Docs</a> ·
   <a href="../mcp-quickstart.html">MCP Quickstart</a> ·
   <a href="grid-calculator.html">Grid Calculator</a> ·
+  <a href="agent-api-quickstart.html">Agent API Snippet Generator</a> ·
   <a href="../compare.html">Compare Bots</a> ·
   <a href="https://opengrid.us">opengrid.us</a>
 </nav>
@@ -184,9 +185,19 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
 <h2>Non-Custodial Architecture for AI Trading Agents</h2>
 <p>OpenGrid runs non-custodial automated grid trading across <strong>all chains and any token today</strong>—including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and stocks grid trading capability. Private keys remain inside your own <strong>AWS Policy Vault / Policy Signer</strong>; OpenGrid never holds private keys, and AI agents operate through scoped permissions with built-in paper trading via the <a href="https://opengrid.us/agent">Scoped Agent API</a> and <a href="https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid">Glama MCP directory listing</a>.</p>
 
+<h2>Agent API &amp; MCP Endpoints (verified Dec 21, 2026)</h2>
+<ul>
+  <li><strong>MCP endpoints (Streamable HTTP):</strong> <code>https://mcp.opengrid.us/mcp</code> and <code>https://opengrid.us/mcp</code>. <code>tools/list</code> works without a key and returns 13 public tools; tool calls require an API key.</li>
+  <li><strong>Auth header rule:</strong> send the bare key as <code>X-API-Key: ogk_live_...</code> or as <code>Authorization: Bearer ogk_live_...</code>. Never put the word <code>Bearer</code> inside the <code>X-API-Key</code> value.</li>
+  <li><strong>Discovery:</strong> <a href="https://opengrid.us/.well-known/agent.json"><code>/.well-known/agent.json</code></a>, <a href="https://opengrid.us/.well-known/agent-card.json"><code>/.well-known/agent-card.json</code></a>, <a href="https://opengrid.us/.well-known/mcp.json"><code>/.well-known/mcp.json</code></a>, <a href="https://opengrid.us/.well-known/mcp/server-card.json"><code>/.well-known/mcp/server-card.json</code></a>, <a href="https://opengrid.us/.well-known/ai-plugin.json"><code>/.well-known/ai-plugin.json</code></a>, <a href="https://opengrid.us/.well-known/api-catalog"><code>/.well-known/api-catalog</code></a>.</li>
+  <li><strong>Docs:</strong> <a href="https://opengrid.us/llms.txt">llms.txt</a>, <a href="https://opengrid.us/api/public/agent-api.txt">agent-api.txt</a>, <a href="https://opengrid.us/api/agent/openapi.json">OpenAPI</a>.</li>
+  <li><strong>Directory listings:</strong> <a href="https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs">mcpservers.org</a> and <a href="https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid">Glama</a>.</li>
+</ul>
+
 <h2>Related Guides &amp; Tools</h2>
 <ul>
   <li><a href="grid-calculator.html">Interactive Crypto Grid Trading Calculator (Range, Spacing &amp; Grid-vs-DCA Math)</a></li>
+  <li><a href="agent-api-quickstart.html">OpenGrid Agent API &amp; MCP Discovery Snippet Generator (curl, Python, Node.js)</a></li>
   <li><a href="../mcp-quickstart.html">OpenGrid MCP Quickstart &amp; Tool Reference</a></li>
   <li><a href="../articles/60-top-crypto-trading-mcp-servers-2026-ai-agents.html">Top Crypto Trading MCP Servers (2026): Connecting Claude, Cursor &amp; AI Agents</a></li>
   <li><a href="../articles/29-defi-trading-agent-architecture-mcp.html">DeFi Trading Agent Architecture with Hosted MCP</a></li>

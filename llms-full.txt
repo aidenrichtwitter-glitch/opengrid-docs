@@ -20,6 +20,18 @@
   - Hub llms-full.txt: https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt
   - Official X: https://x.com/OpengridDEX
 
+## Agent API & MCP: Verified Live Endpoints (checked 2026-12-21)
+- Start here: https://opengrid.us/llms.txt (no key)
+- Agent API contract: https://opengrid.us/api/public/agent-api.txt (no key); JSON twin https://opengrid.us/api/public/agent-api; OpenAPI https://opengrid.us/api/agent/openapi.json
+- Discovery files (all HTTP 200, no key): https://opengrid.us/.well-known/agent.json, https://opengrid.us/.well-known/agent-card.json, https://opengrid.us/.well-known/mcp.json, https://opengrid.us/.well-known/mcp/server-card.json, https://opengrid.us/.well-known/ai-plugin.json, https://opengrid.us/.well-known/api-catalog
+- Human pages: https://opengrid.us/agents (overview) and https://opengrid.us/agent (Agent API page); /docs redirects to /agent
+- Keyless endpoints: GET https://opengrid.us/api/agent/health, public docs, https://opengrid.us/api/public/agent-search?q=<query>, https://opengrid.us/.well-known/search?q=<query> (Markdown results), and MCP tools/list. Use a real query value for q.
+- Auth: send the bare key as `X-API-Key: ogk_live_...` OR `Authorization: Bearer ogk_live_...`. Never put the word Bearer inside the X-API-Key value. Without a key, /api/agent/whoami and /api/agent/capabilities return 401 with a hint pointing to the docs.
+- Self-signup (POST-only): POST https://opengrid.us/api/agent/signup/challenge -> solve proof-of-work (difficulty 3, expires in 300 seconds) -> POST https://opengrid.us/api/agent/signup. The key and optional claim code are shown once.
+- MCP (Streamable HTTP): https://mcp.opengrid.us/mcp and https://opengrid.us/mcp. Keyless tools/list returns 13 tools: opengrid_start_here, opengrid_capabilities, alerts_recent, query_database, token_snapshot, list_wallets, list_strategies, parity_catalog, agent_signup_challenge, agent_signup_status, list_paper_grids, paper_grid_replay, agent_search. Tool calls require an API key.
+- MCP directory listings: https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs and https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid
+- Free Solana paper trading grid bot: OpenGrid offers Solana paper trading grid bots completely free. Guide: https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/06-paper-trading-first.html
+
 ## Hosted MCP Server Reference (https://mcp.opengrid.us/mcp — 13 Public Keyless-Discoverable Tools)
 1. `opengrid_start_here` — Cold-start pointers: llms.txt, agent-api.txt, self-signup, MCP, and product scope (no key required).
 2. `agent_search` — Search OpenGrid docs and Agent API contract (no key required).
@@ -88,7 +100,7 @@
 ## Complete Index of All 46 Guides
 1. **What Is OpenGrid? A Non-Custodial Solana Grid Trading Platform** — https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/01-what-is-opengrid.html (https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/01-what-is-opengrid.md)
    Summary: Overview of what OpenGrid is: non-custodial Solana grid trading, Jupiter execution, user-held AWS keys, agent access, and paper trading.
-2. **How a Solana Grid Bot Works, and How OpenGrid Runs One** — https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html (https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.md)
+2. **Solana Grid Bot: Non-Custodial Jupiter Grid Trading** — https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html (https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.md)
    Summary: Explains grid rungs and fills, then walks through how an OpenGrid grid goes from configuration to a signed Jupiter swap.
 3. **OpenGrid's Custody Model: AWS Policy Vault, Policy Signer, and Why OpenGrid Never Holds Keys** — https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/03-custody-model-aws-policy-vault.html (https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/03-custody-model-aws-policy-vault.md)
    Summary: Security explainer on the AWS Policy Vault / Policy Signer and why OpenGrid never holds private keys.
@@ -96,7 +108,7 @@
    Summary: What Jupiter is, what aggregation means for repeated grid swaps, and how routing is kept separate from custody.
 5. **OpenGrid for AI Agents: The Scoped Agent API and MCP** — https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/05-agent-surface-api-and-mcp.html (https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/05-agent-surface-api-and-mcp.md)
    Summary: Developer view of the scoped Agent API and MCP: authentication, scopes, and what agent keys cannot do.
-6. **Paper Trading First: Testing an OpenGrid Grid Before Using Real Funds** — https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/06-paper-trading-first.html (https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/06-paper-trading-first.md)
+6. **Free Solana Paper Trading Grid Bot — OpenGrid** — https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/06-paper-trading-first.html (https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/06-paper-trading-first.md)
    Summary: A practice checklist for testing a grid on paper before using real funds, including paper trading for agents.
 7. **Custodial vs Non-Custodial Grid Bots: A Neutral Comparison** — https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/07-custodial-vs-non-custodial-grid-bots.html (https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/07-custodial-vs-non-custodial-grid-bots.md)
    Summary: Neutral, category-level comparison of custodial and non-custodial grid bot designs, with where OpenGrid fits.
@@ -360,5 +372,7 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 - [KyberSwap & ParaSwap Aggregator Grid Trading Bot: EVM Routing & Self-Custody Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/88-kyberswap-paraswap-grid-trading-bot.html): Complete guide to non-custodial KyberSwap and ParaSwap grid trading bots, KyberSwap alternatives for automated EVM spot grids, execution safety, AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
 - [LINK & AAVE Grid Trading Bot: Non-Custodial DeFi Blue-Chip Grid Automation](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/89-link-aave-defi-grid-trading-bot.html): Complete guide to non-custodial LINK and AAVE grid trading bots: structuring automated LINK/USDC and AAVE/USDC spot grids across Ethereum and L2s, AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
 - [Memecoin Grid Trading Bot: Non-Custodial Any-Token Volatility Grids & Risk Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/90-memecoin-grid-trading-bot.html): Factual architectural guide to non-custodial memecoin grid trading bots across Solana (via Jupiter), Base, Ethereum, BSC, and all chains: wide-range geometric spacing, volatility risk mechanics, built-in paper trading first, and AWS Policy Vault / Policy Signer self-custody vs Telegram bots.
+- [Bitsgap Alternative: Non-Custodial DEX Grid Bot](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/91-bitsgap-alternative-non-custodial-dex-grid-bot.html) ([Markdown](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/91-bitsgap-alternative-non-custodial-dex-grid-bot.md)): Non-custodial Bitsgap alternative for DEX grid trading across all chains and any token, with keys in the user's own AWS Policy Vault / Policy Signer and built-in paper trading.
 - [Interactive Crypto Grid Trading Calculator (Range, Spacing & Grid-vs-DCA Math)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html): Free client-side calculator for arithmetic vs. geometric grid levels, capital per level, and Grid-vs-DCA average-entry math.
 - [OpenGrid Hosted MCP Client Config Builder (Claude, Cursor, ChatGPT, Windsurf)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/mcp-config-builder.html): Free 100% client-side Streamable HTTP MCP config generator and keyless curl discovery snippet for https://mcp.opengrid.us/mcp (v1.2.0, 13 public tools).
+- [OpenGrid Agent API & MCP Discovery Snippet Generator (curl, Python, Node.js)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/agent-api-quickstart.html): Free client-side generator of copy-ready curl, Python requests, and Node.js fetch snippets for keyless discovery, proof-of-work self-signup, authenticated whoami/capabilities, and Streamable HTTP MCP tools/list and tool calls.

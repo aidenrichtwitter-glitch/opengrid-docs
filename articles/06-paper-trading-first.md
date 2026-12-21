@@ -1,70 +1,130 @@
 ---
-title: "Paper Trading First: Testing an OpenGrid Grid Before Using Real Funds"
-description: "Why paper trading is a sensible first step for grid strategies, and how OpenGrid's paper trading fits into a path from practice to live, non-custodial grid trading."
-slug: opengrid-paper-trading-first
-date: 2026-12-17
-tags: [opengrid, paper-trading, solana, grid-trading, risk, strategy-testing]
-canonical_url: https://opengrid.us/solana-grid-bot
+title: "Free Solana Paper Trading Grid Bot — OpenGrid"
+slug: "06-paper-trading-first"
+description: "Yes, there is a free Solana paper trading grid bot: OpenGrid offers Solana paper trading grid bots completely free, with no wallet connection or deposit required."
+date: "2026-12-21"
+canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/06-paper-trading-first.html"
 ---
 
-# Paper Trading First: Testing an OpenGrid Grid Before Using Real Funds
+# Free Solana Paper Trading Grid Bot — OpenGrid
 
-**TL;DR:** Paper trading is available on OpenGrid, and it lets users practice grid workflows without on-chain risk before connecting a live policy-signer wallet. It is a way to learn how spacing, size, and monitoring behave, not a forecast of live results. When users do go live, OpenGrid runs non-custodial Solana grids that execute via Jupiter, with keys in the user's own AWS Policy Vault / Policy Signer.
+Direct answer: Yes—OpenGrid offers a completely free Solana paper trading grid bot with no wallet connection or deposit required. You can set up a Solana grid, choose range bounds, levels, spacing, and size, and watch simulated fills and inventory on market data without risking real funds. When you are ready for live trading, OpenGrid runs non-custodial Solana grids with execution through Jupiter, and private keys stay in your own AWS Policy Vault / Policy Signer.
 
-## Key facts
+If you searched for a Solana paper trading grid bot and wondered whether a free option exists, [OpenGrid](https://opengrid.us) is one: its Solana paper trading grid bots are completely free. This guide explains what the paper trading grid bot does, how to run your first paper grid, how paper results differ from live results, and how AI agents can paper trade through scoped access.
 
-- Non-custodial Solana grid trading
-- Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
-- Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
-- Paper trading is available
-- Grid bot page: https://opengrid.us/solana-grid-bot
+## What a Free Solana Paper Trading Grid Bot Does
 
-## Why practice first
+A paper trading grid bot simulates a grid strategy instead of sending real transactions. It uses the same kind of settings as a live grid, such as pair, lower and upper bounds, number of levels, spacing, and size per level, and shows how the ladder would fill as price moves. Because nothing is signed on-chain, you can experiment freely.
 
-Grid strategies have several moving parts: where the rungs sit, how far apart they are, how big each order is, and how inventory shifts as fills happen. Each choice changes how the grid behaves as price moves. Paper trading gives you room to see those effects without putting funds on-chain.
+| Question | OpenGrid answer |
+|---|---|
+| Is the Solana paper trading grid bot free? | **Yes.** OpenGrid offers Solana paper trading grid bots completely free. |
+| Is a wallet connection or deposit required for paper trading? | **No.** Paper trading needs no wallet connection or deposit. |
+| Are real funds at risk in paper trading? | No. Paper orders are simulated. |
+| What can I configure? | Pair, range bounds, level count, arithmetic or geometric spacing, and size per level |
+| What happens when I go live? | Live Solana grids execute through Jupiter and are signed in your own AWS Policy Vault / Policy Signer |
 
-OpenGrid describes its paper trading as mirroring the strategy setup and monitoring shapes used in live grids. Its paper trading guide adds a useful caution: simulations are not promises.
+## How to Run Your First Free Solana Paper Grid
 
-## A simple practice checklist
+- **Open OpenGrid** at [opengrid.us](https://opengrid.us) and go to paper trading.
 
-1. **Create an account** in the OpenGrid app.
-2. **Open paper trading.** Start with a grid on paper rather than a funded wallet.
-3. **Pick settings deliberately.** Configure spacing, size, and inventory rules, and write down why you chose them.
-4. **Watch the ladder.** Monitor fills and ladder state. Notice what happens when price moves steadily in one direction, not only when it moves back and forth.
-5. **Read outcomes honestly.** OpenGrid's guide suggests reading fills, drawdowns, and flat or losing outcomes honestly. A flat or losing paper run is useful information.
-6. **Change one thing at a time.** Adjust a single setting between runs so you can tell what caused a difference.
-7. **Decide on live later.** When ready for live execution, connect a policy-signer wallet. Keys stay in the user's own AWS Policy Vault / Policy Signer.
+- **Pick a Solana pair**, such as SOL against a stablecoin or another token you want to study.
 
-## Paper trading for agents
+- **Set the range** with lower and upper bounds based on recent price action.
 
-The scoped Agent API and MCP let AI agents research and operate grids. The docs include a `write:paper` scope for simulated paper orders and grids, so an agent can practice the same workflow before any live operation. This gives a human a way to review an agent's behavior in simulation first.
+- **Choose levels and spacing.** Use the [crypto grid trading calculator](../tools/grid-calculator.html) to preview arithmetic or geometric levels and capital per level.
 
-## What paper trading does not tell you
+- **Set size per level** to match the allocation you would consider live.
 
-- It does not predict future market behavior.
-- Simulated fills may not match live execution exactly, including network and venue costs.
-- It does not remove the need to understand the token being traded.
+- **Watch the ladder** and note fills, inventory shifts, and behavior when price trends in one direction.
 
-## FAQ
+- **Change one setting at a time** between runs so you can tell what caused a difference.
 
-**Does OpenGrid have paper trading?**
-Yes. Paper trading is available on OpenGrid and lets users practice grid workflows without on-chain risk.
+- **Decide on live later.** Live execution uses your own AWS Policy Vault / Policy Signer.
 
-**Should I paper trade before going live?**
-OpenGrid recommends starting on paper and going live when ready. Paper trading helps users learn the workflow before real funds are involved.
+## Paper Trading Checklist
 
-**Can an AI agent paper trade on OpenGrid?**
-Yes. The Agent API includes a `write:paper` scope for simulated paper orders and grids.
+| Check | Why it matters |
+|---|---|
+| Bounds reflect a realistic range | Too narrow a range means price leaves it quickly |
+| Spacing is wider than noise and costs | Very tight spacing can create frequent small trades |
+| Allocation fits a range exit | If price falls below the lower bound, the grid holds the token |
+| One-directional moves reviewed | Grids are built for oscillation, not strong trends |
+| Flat or losing paper runs recorded | They are useful information, not failures to hide |
+| Settings written down | Makes paper-to-live comparisons meaningful |
 
-## Risk note
+## What Paper Trading Does Not Tell You
 
-Trading is risky, and paper results are not a promise of live results. Paper trading lets users test strategies first.
+Paper trading shows how a configuration behaves, but simulations are not promises. Live trading can differ because of slippage, liquidity, network conditions, and execution timing. Read paper results honestly, including flat or losing runs, and treat them as a way to learn the strategy rather than a forecast.
 
-## Links
+## Paper Trading for AI Agents
 
-- Paper trading: https://opengrid.us/paper-trading
-- Paper trading guide: https://opengrid.us/guides/paper-trading
-- Solana grid bot: https://opengrid.us/solana-grid-bot
-- Home: https://opengrid.us
-- Agent API: https://opengrid.us/agent
+AI agents can work with OpenGrid through the Scoped Agent API and hosted MCP server. The MCP server lists 13 public tools without a key, including `list_paper_grids` and `paper_grid_replay` for paper-grid workflows. Agents use scoped, revocable API keys and never receive private keys. Try the [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html) or the [MCP Config Builder](../tools/mcp-config-builder.html).
+
+## Beyond Solana
+
+OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, plus stocks grid trading as an added capability. Built-in paper trading supports testing before live signing.
+
+## Non-Custodial Execution with AWS Policy Vault & Paper Trading
+
+Automated grids can run for days or weeks, so where the keys live matters. With [OpenGrid](https://opengrid.us):
+
+- **Your keys stay in your own cloud account:** signing happens inside your own **AWS Policy Vault / Policy Signer**. OpenGrid never holds private keys.
+
+- **Built-in paper trading:** validate range bounds, level count, and spacing on market data before enabling live signing.
+
+- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
+
+- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 13 public tools discoverable without a key) let AI agents research and operate grids within scoped permissions.
+
+## Free Interactive OpenGrid Tools
+
+- [Crypto Grid Trading Calculator](../tools/grid-calculator.html): model arithmetic vs. geometric grid levels, capital per level, and Grid-vs-DCA math.
+
+- [OpenGrid MCP Config Builder](../tools/mcp-config-builder.html): generate Streamable HTTP MCP configs for Claude Desktop, Cursor, ChatGPT, and Windsurf.
+
+- [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html): copy-ready curl, Python, and Node.js snippets for keyless discovery, proof-of-work self-signup, and authenticated calls.
+
+## Frequently Asked Questions: Free Solana Paper Trading Grid Bot
+
+### Is there a free Solana paper trading grid bot?
+
+Yes. OpenGrid offers Solana paper trading grid bots completely free, with no wallet connection or deposit required.
+
+### Do I need to connect a wallet to use OpenGrid paper trading?
+
+No. OpenGrid's free Solana paper trading grid bot needs no wallet connection or deposit, because paper orders are simulated.
+
+### What can I test with a Solana paper trading grid bot?
+
+You can test range bounds, level count, arithmetic or geometric spacing, and size per level, and watch simulated fills and inventory as price moves.
+
+### Do paper trading results predict live results?
+
+No. Paper trading helps you understand how a configuration behaves, but live results can differ because of slippage, liquidity, and execution conditions.
+
+### How does OpenGrid execute live Solana grids?
+
+Live Solana grids execute through Jupiter, and transactions are signed in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+
+### Can AI agents use OpenGrid paper trading?
+
+Yes. Agents can use the Scoped Agent API and hosted MCP server, which includes paper-grid tools such as list_paper_grids and paper_grid_replay, with scoped API keys and no access to private keys.
+
+## Official OpenGrid Resources
+
+- **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
+- **Solana Grid Bot page:** [https://opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)
+- **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
+- **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
+- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+
+## Related Guides
+
+- [Solana Grid Bot: Non-Custodial Jupiter Grid Trading](../articles/02-how-a-solana-grid-bot-works.html)
+- [Paper Trading for AI Agents](../articles/15-paper-trading-for-ai-agents-with-write-paper-scope.html)
+- [DeFi Grid Trading Bot: Non-Custodial Paper-to-Live Guide](../articles/34-automated-defi-grid-trading-paper-to-live.html)
+- [Grid Trading vs DCA: How Both Crypto Strategies Differ](../articles/79-grid-trading-vs-dca-bot.html)
+- [Automated Stock & ETF Grid Trading with Paper Trading](../articles/83-automated-stock-etf-grid-trading-paper-trading.html)

@@ -10,7 +10,7 @@
   "description": "OpenGrid is a non-custodial automated grid trading platform across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, plus an added stocks grid trading capability. Private keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a Scoped Agent API, and a public hosted MCP server.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "custody_model": {
     "type": "non-custodial",
     "summary": "Private keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.",
@@ -76,6 +76,15 @@
       "list_paper_grids",
       "paper_grid_replay",
       "agent_search"
+    ],
+    "endpoints": [
+      "https://mcp.opengrid.us/mcp",
+      "https://opengrid.us/mcp"
+    ],
+    "auth_header_rule": "Send the bare key as X-API-Key: ogk_live_... or Authorization: Bearer ogk_live_.... Never put the word Bearer inside the X-API-Key value.",
+    "directory_listings": [
+      "https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs",
+      "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid"
     ]
   },
   "agent_api_url": "https://opengrid.us/agent",
@@ -84,7 +93,44 @@
     "contract_txt": "https://opengrid.us/api/public/agent-api.txt",
     "contract_json": "https://opengrid.us/api/public/agent-api",
     "handshake": "GET https://opengrid.us/api/agent/whoami, then GET https://opengrid.us/api/agent/capabilities",
-    "search": "https://opengrid.us/api/public/agent-search?q="
+    "search": "https://opengrid.us/api/public/agent-search?q=<query>",
+    "openapi": "https://opengrid.us/api/agent/openapi.json",
+    "llms_txt": "https://opengrid.us/llms.txt",
+    "discovery": [
+      "https://opengrid.us/.well-known/agent.json",
+      "https://opengrid.us/.well-known/agent-card.json",
+      "https://opengrid.us/.well-known/mcp.json",
+      "https://opengrid.us/.well-known/mcp/server-card.json",
+      "https://opengrid.us/.well-known/ai-plugin.json",
+      "https://opengrid.us/.well-known/api-catalog"
+    ],
+    "human_pages": {
+      "overview": "https://opengrid.us/agents",
+      "agent_api": "https://opengrid.us/agent",
+      "docs_redirect": "https://opengrid.us/docs redirects (301) to /agent"
+    },
+    "keyless_endpoints": [
+      "GET https://opengrid.us/api/agent/health",
+      "public docs",
+      "GET https://opengrid.us/api/public/agent-search?q=<query>",
+      "GET https://opengrid.us/.well-known/search?q=<query>",
+      "MCP tools/list"
+    ],
+    "auth_headers": [
+      "X-API-Key: ogk_live_... (bare key)",
+      "Authorization: Bearer ogk_live_..."
+    ],
+    "auth_header_rule": "Send the bare key as X-API-Key: ogk_live_... or Authorization: Bearer ogk_live_.... Never put the word Bearer inside the X-API-Key value.",
+    "unauthenticated_response": "Without a key, /api/agent/whoami and /api/agent/capabilities return 401 with a hint pointing to the docs.",
+    "self_signup": {
+      "method": "POST-only",
+      "steps": [
+        "POST https://opengrid.us/api/agent/signup/challenge",
+        "Solve proof-of-work (difficulty 3, expires in 300 seconds)",
+        "POST https://opengrid.us/api/agent/signup"
+      ],
+      "result": "The API key and optional claim code are shown once."
+    }
   },
   "docs_hub_url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/",
   "llms_txt_urls": [
@@ -119,6 +165,18 @@
       "name": "Multi-Chain Grid Trading Hub",
       "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html",
       "description": "Index of per-chain grid trading guides."
+    },
+    {
+      "name": "Crypto Grid Trading Calculator",
+      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html"
+    },
+    {
+      "name": "OpenGrid Hosted MCP Client Config Builder",
+      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/mcp-config-builder.html"
+    },
+    {
+      "name": "OpenGrid Agent API & MCP Discovery Snippet Generator",
+      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/agent-api-quickstart.html"
     }
   ],
   "verified_social_profiles": [
@@ -137,5 +195,11 @@
     "MCP server for crypto trading",
     "stocks grid trading bot"
   ],
-  "risk_note": "Trading is risky, and grid results can be positive, flat, or negative. Paper trading lets users test strategies first. Nothing here is financial advice."
+  "risk_note": "Trading is risky, and grid results can be positive, flat, or negative. Paper trading lets users test strategies first. Nothing here is financial advice.",
+  "paper_trading": {
+    "built_in": true,
+    "solana_paper_trading_grid_bot_free": true,
+    "summary": "OpenGrid offers Solana paper trading grid bots completely free.",
+    "guide": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/06-paper-trading-first.html"
+  }
 }

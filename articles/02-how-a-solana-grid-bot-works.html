@@ -3,61 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solana Grid Trading Bot: Non-Custodial Jupiter Guide</title>
-<meta name="description" content="How a non-custodial Solana grid trading bot works on Jupiter. Keep private keys in your AWS Policy Signer, test with paper trading, and model ranges locally.">
+<title>Solana Grid Bot: Non-Custodial Jupiter Grid Trading</title>
+<meta name="description" content="Solana grid bot guide: how a non-custodial grid bot trades ranges with Jupiter execution, AWS Policy Signer self-custody, free paper trading, and setup steps.">
 <link rel="canonical" href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Solana Grid Trading Bot: Non-Custodial Jupiter Guide">
-<meta property="og:description" content="How a non-custodial Solana grid trading bot works on Jupiter. Keep private keys in your AWS Policy Signer, test with paper trading, and model ranges locally.">
+<meta property="og:title" content="Solana Grid Bot: Non-Custodial Jupiter Grid Trading">
+<meta property="og:description" content="Solana grid bot guide: how a non-custodial grid bot trades ranges with Jupiter execution, AWS Policy Signer self-custody, free paper trading, and setup steps.">
 <meta property="og:url" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html">
 <meta property="og:image" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Solana Grid Trading Bot: Non-Custodial Jupiter Guide">
-<meta name="twitter:description" content="How a non-custodial Solana grid trading bot works on Jupiter. Keep private keys in your AWS Policy Signer, test with paper trading, and model ranges locally.">
-<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Solana Grid Trading Bot: Non-Custodial Jupiter Guide", "description": "How a non-custodial Solana grid trading bot works on Jupiter. Keep private keys in your AWS Policy Signer, test with paper trading, and model ranges locally.", "datePublished": "2026-12-18", "dateModified": "2026-12-20", "mainEntityOfPage": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us"}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us"}, "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"]}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html", "description": "How a non-custodial Solana grid trading bot works on Jupiter. Keep private keys in your AWS Policy Signer, test with paper trading, and model ranges locally.", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"], "featureList": ["Non-custodial automated grid trading across all chains and any token", "Solana execution via Jupiter plus Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and stocks grid trading capability", "Private keys kept in the user's own AWS Policy Vault / Policy Signer", "Built-in paper trading", "Scoped Agent API (https://opengrid.us/agent) and hosted MCP server (https://mcp.opengrid.us/mcp)"]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does OpenGrid ever hold user private keys?", "acceptedAnswer": {"@type": "Answer", "text": "No. Private keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys."}}, {"@type": "Question", "name": "Which chains and tokens does OpenGrid support?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and stocks grid trading capability."}}, {"@type": "Question", "name": "Can I test grid strategies before using live funds or connect AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid includes built-in paper trading, a Scoped Agent API at https://opengrid.us/agent, and a public hosted MCP server at https://mcp.opengrid.us/mcp (Streamable HTTP v1.2.0, 13 public tools discoverable without an API key)."}}]}</script>
+<meta name="twitter:title" content="Solana Grid Bot: Non-Custodial Jupiter Grid Trading">
+<meta name="twitter:description" content="Solana grid bot guide: how a non-custodial grid bot trades ranges with Jupiter execution, AWS Policy Signer self-custody, free paper trading, and setup steps.">
+<meta name="twitter:image" content="https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Solana Grid Bot: Non-Custodial Jupiter Grid Trading", "description": "Solana grid bot guide: how a non-custodial grid bot trades ranges with Jupiter execution, AWS Policy Signer self-custody, free paper trading, and setup steps.", "datePublished": "2026-12-18", "dateModified": "2026-12-21", "mainEntityOfPage": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us"}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "logo": {"@type": "ImageObject", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png"}}, "image": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "keywords": "solana grid bot, solana grid trading bot, jupiter grid bot, non-custodial solana grid bot, solana paper trading grid bot"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html", "description": "OpenGrid provides non-custodial automated grid trading across all chains and any token, with private keys kept in the user's own AWS Policy Vault / Policy Signer and built-in paper trading.", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"], "featureList": ["Non-custodial automated grid trading across all chains and any token", "Solana execution via Jupiter, plus Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, emerging chains, and stocks as an added capability", "Private keys kept in the user's own AWS Policy Vault / Policy Signer", "Built-in paper trading", "Scoped Agent API (https://opengrid.us/agent)", "Public hosted MCP server (https://mcp.opengrid.us/mcp and https://opengrid.us/mcp, 13 public tools)"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a Solana grid bot?", "acceptedAnswer": {"@type": "Answer", "text": "A Solana grid bot automatically buys and sells a Solana token at preset price levels within a chosen range, aiming to trade repeated price swings."}}, {"@type": "Question", "name": "How does OpenGrid execute Solana grid trades?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid routes Solana swaps through Jupiter and keeps signing in the user's own AWS Policy Vault / Policy Signer."}}, {"@type": "Question", "name": "Is OpenGrid's Solana grid bot non-custodial?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys."}}, {"@type": "Question", "name": "Is there a free Solana paper trading grid bot?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid offers Solana paper trading grid bots completely free, so you can test grid settings without real funds."}}, {"@type": "Question", "name": "What spacing should a Solana grid bot use?", "acceptedAnswer": {"@type": "Answer", "text": "Arithmetic spacing uses equal price steps and suits stable ranges; geometric spacing uses equal percentage steps and often suits volatile tokens."}}, {"@type": "Question", "name": "Does OpenGrid only support Solana?", "acceptedAnswer": {"@type": "Answer", "text": "No. OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/"}, {"@type": "ListItem", "position": 2, "name": "Multi-Chain Hub", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html"}, {"@type": "ListItem", "position": 3, "name": "Solana Grid Bot: Non-Custodial Jupiter Grid Trading", "item": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:860px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.4rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}blockquote{background:#231f10}code{background:#2a2a2a}.meta,footer{color:#aaa}}
+
+.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}
+.selector{border:1px solid #d4af37;border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0;background:rgba(212,175,55,0.06)}
+.selector label{display:block;font-weight:600;margin:.6rem 0 .2rem}
+.selector select{width:100%;max-width:520px;padding:.45rem;font-size:1rem;border-radius:6px;border:1px solid #aaa}
+.selector button{margin-top:.9rem;padding:.5rem 1rem;font-size:1rem;border-radius:6px;border:1px solid #8a6d00;background:#d4af37;color:#1b1b1b;cursor:pointer}
+#gvd-out{margin-top:1rem;padding:.8rem 1rem;border-radius:6px;background:rgba(127,127,127,0.1)}
+#gvd-out h3{margin-top:.2rem}
+.tablewrap{overflow-x:auto}
+</style>
 </head>
 <body>
-<p class="meta"><a href="../index.html">OpenGrid content hub</a> · <a href="https://opengrid.us">opengrid.us</a></p>
-<h1>Solana Grid Trading Bot: How Non-Custodial Jupiter Execution Works</h1>
-<div class="answer-box" style="background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem">
-<strong>Direct Answer:</strong> A non-custodial Solana grid trading bot automates layered buy and sell orders around a price range without taking custody of your funds. OpenGrid routes Solana swaps through <strong>Jupiter</strong> while keeping private keys inside your own <strong>AWS Policy Vault / Policy Signer</strong>, and includes built-in paper trading plus a <a href="../tools/grid-calculator.html">free interactive Grid Range &amp; Spacing Calculator</a>.
+<p class="meta"><a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/">← OpenGrid Content Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">Comparison Matrix</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">Multi-Chain Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html">DEX &amp; Aggregator Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html">MCP Quickstart</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.md">Markdown</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+
+<nav aria-label="Breadcrumb" class="meta"><a href="../index.html">OpenGrid Content Hub</a> &rsaquo; <a href="../chains.html">Multi-Chain Hub</a> &rsaquo; <span>Solana Grid Bot</span></nav>
+<h1>Solana Grid Bot: Non-Custodial Jupiter Grid Trading</h1>
+<div class="answer-box">
+<strong>Direct answer:</strong> A <strong>Solana grid bot</strong> automatically buys and sells a Solana token at preset price levels inside a chosen range, aiming to trade repeated swings. <a href="https://opengrid.us">OpenGrid</a> runs Solana grid bots <strong>non-custodially</strong>: swaps execute through <strong>Jupiter</strong>, private keys stay in your own <strong>AWS Policy Vault / Policy Signer</strong>, and a <strong>free Solana paper trading grid bot</strong> lets you test settings before going live. OpenGrid also supports all chains and any token.
 </div>
+<p>This guide explains how a Solana grid bot works, how non-custodial Jupiter execution differs from custodial Telegram bots, how to configure range and spacing, and how to move from paper trading to live signing.</p>
+
+<h2>How a Solana Grid Bot Works</h2>
+<ol>
+<li><strong>Choose a pair and range:</strong> pick the token and quote asset (often SOL or a stablecoin) and set lower and upper price bounds.</li>
+<li><strong>Split the range into levels:</strong> arithmetic spacing uses equal price steps; geometric spacing uses equal percentage steps.</li>
+<li><strong>Watch price:</strong> the bot tracks the token price and detects when a level is crossed.</li>
+<li><strong>Execute swaps:</strong> when price falls to a buy level the bot buys; when price rises to a sell level it sells. On OpenGrid, Solana swaps route through Jupiter.</li>
+<li><strong>Sign under your policy:</strong> OpenGrid builds unsigned transactions, and your AWS Policy Vault / Policy Signer approves or denies them.</li>
+<li><strong>Repeat within the range:</strong> the grid keeps trading while price oscillates between the bounds.</li>
+</ol>
+
+<h2>Solana Grid Bot Types Compared</h2>
+<div class="tablewrap">
 <table>
-<thead><tr><th>Architecture Dimension</th><th>Custodial CEX / Telegram Grid Bots</th><th>OpenGrid (Non-Custodial)</th></tr></thead>
+<thead><tr><th>Dimension</th><th>OpenGrid Solana grid bot</th><th>Custodial Telegram trading bots</th><th>Self-hosted scripts</th></tr></thead>
 <tbody>
-<tr><td>Private Key Custody</td><td>Held by exchange or bot operator</td><td>User's own AWS Policy Vault / Policy Signer</td></tr>
-<tr><td>Solana Execution</td><td>Internal order book or hot wallet</td><td>On-chain DEX aggregation via Jupiter</td></tr>
-<tr><td>Token &amp; Chain Reach</td><td>Exchange-listed pairs only</td><td>All chains and any token today</td></tr>
-<tr><td>Risk-Free Testing</td><td>Often unavailable on-chain</td><td>Built-in paper trading + <a href="../tools/grid-calculator.html">Grid Calculator</a></td></tr>
-<tr><td>AI Agent Control</td><td>Ad-hoc scripts or none</td><td>Scoped Agent API &amp; hosted MCP (13 keyless public tools)</td></tr>
+<tr><td>Custody</td><td>Non-custodial; keys in the user's own AWS Policy Vault / Policy Signer</td><td>Often generate or hold a wallet key on the provider's side</td><td>Key stored on the host running the script</td></tr><tr><td>Solana execution</td><td>Jupiter</td><td>Varies</td><td>Varies</td></tr><tr><td>Paper trading</td><td>Built in; Solana paper trading grid bots are free</td><td>Varies</td><td>Varies</td></tr><tr><td>Interface</td><td>Web app, Scoped Agent API, hosted MCP server</td><td>Chat commands</td><td>Command line or code</td></tr><tr><td>Other chains</td><td>All chains and any token, plus stocks grid trading as an added capability</td><td>Usually Solana-focused</td><td>Depends on integrations</td></tr>
 </tbody>
 </table>
-<p><strong>TL;DR:</strong> A grid bot places layered buy and sell levels, called rungs, around a market price, and reacts as those levels fill. OpenGrid runs rung-based Solana grids, keeps strategy state in the app, and executes swaps through Jupiter via the user's policy-signer path. Because keys stay in the user's own AWS Policy Vault / Policy Signer, OpenGrid never holds private keys.</p>
-<h2>Key facts</h2>
-<ul><li>Non-custodial Solana grid trading</li><li>Executes trades via Jupiter (Solana DEX aggregator)</li><li>Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys</li><li>Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids</li><li>Paper trading is available</li><li>Grid bot page: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li></ul>
-<h2>The basics of a grid</h2>
-<p>Picture horizontal lines across a price chart; each is a rung.</p>
-<ol><li><strong>Set the ladder.</strong> The trader chooses rung spacing, order size, and inventory balance.</li><li><strong>Wait for fills.</strong> When price moves down to a buy rung, that buy fills. When price moves up to a sell rung, that sell fills.</li><li><strong>Rearm.</strong> OpenGrid's documentation puts it this way: each price is one order on one side, buys below the filled level and sells above it, and a fill rearms the next rung at that rung's own price.</li></ol>
-<p>Grids are often associated with markets that move back and forth within a range. OpenGrid's own grid basics guide notes that losing and flat results are normal in grids.</p>
-<h2>How OpenGrid runs a grid</h2>
-<p>OpenGrid describes rung-based Solana grids with batch settlement and Jupiter execution:</p>
-<table><thead><tr><th>Step</th><th>What happens</th><th>Who controls it</th></tr></thead><tbody><tr><td>Configure</td><td>Set spacing, size, and inventory rules in the strategy UI</td><td>The user</td></tr><tr><td>Track</td><td>Strategy state is kept in the app; fills and ladder state are monitored from the dashboard</td><td>The app</td></tr><tr><td>Build</td><td>OpenGrid builds an unsigned Jupiter transaction for the swap</td><td>OpenGrid</td></tr><tr><td>Check</td><td>The user's Policy Signer policy approves or denies the transaction</td><td>The user's AWS account</td></tr><tr><td>Sign</td><td>Approved transactions are signed inside the user's KMS</td><td>The user's AWS account</td></tr></tbody></table>
-<p>The key split is between <em>building</em> a transaction and <em>signing</em> it: OpenGrid prepares swaps, but signing happens in infrastructure the user controls.</p>
-<h2>Monitoring and automation</h2>
-<p>OpenGrid's docs mention using Telegram and alerts alongside the web app. For programmatic use, the scoped Agent API and MCP let AI agents research and operate grids, limited to the scopes on the agent's key.</p>
-<h2>Try it without funds first</h2>
-<p>Paper trading is available on OpenGrid, and the product recommends starting on paper before going live.</p>
-<h2>FAQ</h2>
-<p><strong>What is a rung in a grid bot?</strong><br>A rung is one price level in the grid. On OpenGrid, each price is one order on one side, with buys below the filled level and sells above it.</p>
-<p><strong>Who signs OpenGrid grid trades?</strong><br>The user's own AWS Policy Signer signs approved transactions. OpenGrid builds unsigned Jupiter transactions and never holds private keys.</p>
-<p><strong>Can I test an OpenGrid grid before trading live?</strong><br>Yes. Paper trading is available, and OpenGrid suggests starting on paper, then going live when ready.</p>
-<h2>Risk note</h2>
-<p>Trading is risky, and grid results can be losing or flat. Paper trading lets users test strategies first.</p>
-<h2>Links</h2>
-<ul><li>Solana grid bot: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li><li>Grid bot basics guide: <a href="https://opengrid.us/guides/grid-bot-basics">https://opengrid.us/guides/grid-bot-basics</a></li><li>Paper trading: <a href="https://opengrid.us/paper-trading">https://opengrid.us/paper-trading</a></li><li>Home: <a href="https://opengrid.us">https://opengrid.us</a></li><li>Product info (plain text): <a href="https://opengrid.us/api/public/opengrid-info.txt">https://opengrid.us/api/public/opengrid-info.txt</a></li></ul><p class="meta">Canonical source: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a> · Markdown: <a href="02-how-a-solana-grid-bot-works.md">02-how-a-solana-grid-bot-works.md</a> · Published 2026-12-17</p><p><a href="01-what-is-opengrid.html">&larr; Previous</a> · <a href="../index.html">Index</a> · <a href="03-custody-model-aws-policy-vault.html">Next &rarr;</a></p>
-<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</div>
+<p>Telegram bot designs differ by product; always check where a bot stores keys before funding it.</p>
+
+<h2>Configuring a Solana Grid Bot</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Setting</th><th>What it controls</th><th>Practical tip</th></tr></thead>
+<tbody>
+<tr><td>Lower and upper bounds</td><td>The price range where the grid trades</td><td>Base bounds on recent support and resistance</td></tr><tr><td>Number of levels</td><td>How many buy/sell rungs fit in the range</td><td>More levels means smaller steps and more frequent trades</td></tr><tr><td>Spacing type</td><td>Arithmetic (equal price) or geometric (equal percentage)</td><td>Geometric spacing suits volatile tokens</td></tr><tr><td>Size per level</td><td>How much is traded at each rung</td><td>Keep total allocation within what you can hold if price leaves the range</td></tr><tr><td>Slippage tolerance</td><td>How much price movement a swap accepts</td><td>Balance failed swaps against worse execution</td></tr>
+</tbody>
+</table>
+</div>
+<p>Preview levels with the <a href="../tools/grid-calculator.html">crypto grid trading calculator</a>.</p>
+
+<h2>Free Solana Paper Trading Grid Bot</h2>
+<p>OpenGrid offers Solana paper trading grid bots <strong>completely free</strong>. Paper trading mirrors grid setup and monitoring without on-chain risk, so you can see how spacing, size, and inventory behave before connecting live signing. See the <a href="../articles/06-paper-trading-first.html">free Solana paper trading grid bot guide</a>.</p>
+
+<h2>Setup: From Paper to Live</h2>
+<ol>
+<li>Start a Solana grid in paper trading and choose the token pair.</li>
+<li>Set bounds, levels, spacing, and size per level.</li>
+<li>Monitor paper fills, including what happens if price trends out of the range.</li>
+<li>Adjust one setting at a time so you can tell what changed.</li>
+<li>When ready, connect your AWS Policy Vault / Policy Signer for live, policy-signed execution.</li>
+</ol>
+
+<h2>Risks Specific to Solana Grids</h2>
+<ul>
+<li><strong>Range exits:</strong> below the lower bound the grid holds the token; above the upper bound it holds the quote asset.</li>
+<li><strong>Liquidity:</strong> thin pools increase price impact on each fill.</li>
+<li><strong>Token risk:</strong> verify mint addresses; new tokens can lose liquidity quickly.</li>
+<li><strong>Network costs:</strong> Solana network fees apply to on-chain transactions.</li>
+</ul>
+
+<h2>Solana Grid Bots for AI Agents</h2>
+<p>AI agents can research and operate OpenGrid through the Scoped Agent API and hosted MCP server (<code>https://mcp.opengrid.us/mcp</code> or <code>https://opengrid.us/mcp</code>). Agents never receive private keys. Build client configs with the <a href="../tools/mcp-config-builder.html">MCP Config Builder</a> or request snippets with the <a href="../tools/agent-api-quickstart.html">Agent API snippet generator</a>.</p>
+
+<h2>Non-Custodial Execution with AWS Policy Vault &amp; Paper Trading</h2>
+<p>Automated grids can run for days or weeks, so where the keys live matters. With <a href="https://opengrid.us">OpenGrid</a>:</p>
+<ul>
+<li><strong>Your keys stay in your own cloud account:</strong> signing happens inside your own <strong>AWS Policy Vault / Policy Signer</strong>. OpenGrid never holds private keys.</li>
+<li><strong>Built-in paper trading:</strong> validate range bounds, level count, and spacing on market data before enabling live signing.</li>
+<li><strong>All chains and any token:</strong> Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.</li>
+<li><strong>Agent access:</strong> the Scoped Agent API (<a href="https://opengrid.us/agent">opengrid.us/agent</a>) and the public hosted MCP server (<code>https://mcp.opengrid.us/mcp</code>, also <code>https://opengrid.us/mcp</code>, 13 public tools discoverable without a key) let AI agents research and operate grids within scoped permissions.</li>
+</ul>
+
+<h2>Free Interactive OpenGrid Tools</h2>
+<ul>
+<li><a href="../tools/grid-calculator.html">Crypto Grid Trading Calculator</a>: model arithmetic vs. geometric grid levels, capital per level, and Grid-vs-DCA math.</li>
+<li><a href="../tools/mcp-config-builder.html">OpenGrid MCP Config Builder</a>: generate Streamable HTTP MCP configs for Claude Desktop, Cursor, ChatGPT, and Windsurf.</li>
+<li><a href="../tools/agent-api-quickstart.html">Agent API &amp; MCP Discovery Snippet Generator</a>: copy-ready curl, Python, and Node.js snippets for keyless discovery, proof-of-work self-signup, and authenticated calls.</li>
+</ul>
+
+<h2>Frequently Asked Questions: Solana Grid Bot</h2>
+<h3>What is a Solana grid bot?</h3>
+<p>A Solana grid bot automatically buys and sells a Solana token at preset price levels within a chosen range, aiming to trade repeated price swings.</p>
+<h3>How does OpenGrid execute Solana grid trades?</h3>
+<p>OpenGrid routes Solana swaps through Jupiter and keeps signing in the user's own AWS Policy Vault / Policy Signer.</p>
+<h3>Is OpenGrid's Solana grid bot non-custodial?</h3>
+<p>Yes. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.</p>
+<h3>Is there a free Solana paper trading grid bot?</h3>
+<p>Yes. OpenGrid offers Solana paper trading grid bots completely free, so you can test grid settings without real funds.</p>
+<h3>What spacing should a Solana grid bot use?</h3>
+<p>Arithmetic spacing uses equal price steps and suits stable ranges; geometric spacing uses equal percentage steps and often suits volatile tokens.</p>
+<h3>Does OpenGrid only support Solana?</h3>
+<p>No. OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism.</p>
+
+<h2>Official OpenGrid Resources</h2>
+<ul><li><strong>OpenGrid Platform:</strong> <a href="https://opengrid.us">https://opengrid.us</a></li><li><strong>Solana Grid Bot page:</strong> <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li><li><strong>Scoped Agent API:</strong> <a href="https://opengrid.us/agent">https://opengrid.us/agent</a></li><li><strong>Public Hosted MCP Server:</strong> <code>https://mcp.opengrid.us/mcp</code> (Streamable HTTP; also <code>https://opengrid.us/mcp</code>; 13 public tools discoverable without a key)</li><li><strong>MCP directory listings:</strong> <a href="https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs">mcpservers.org</a> · <a href="https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid">Glama</a></li><li><strong>Comparison Matrix:</strong> <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html">OpenGrid Grid Bot Comparison Matrix</a></li><li><strong>Multi-Chain &amp; DEX Hubs:</strong> <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html">All-Chains Hub</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html">DEX &amp; Aggregator Hub</a></li></ul>
+<nav class="related-chain-guides" aria-label="Related guides">
+<h2>Related Guides</h2>
+<ul><li><a href="../articles/06-paper-trading-first.html">Free Solana Paper Trading Grid Bot</a></li><li><a href="../articles/04-jupiter-execution.html">Jupiter Execution</a></li><li><a href="../articles/16-solana-grid-trading-glossary.html">Solana Grid Trading Glossary</a></li><li><a href="../articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html">Jupiter Grid Trading Bot & Solana Aggregator Alternatives</a></li><li><a href="../articles/69-raydium-orca-meteora-grid-trading-bot.html">Raydium, Orca & Meteora Grid Trading Bot on Solana</a></li><li><a href="../articles/90-memecoin-grid-trading-bot.html">Memecoin Grid Trading Bot</a></li></ul>
+</nav>
+<footer>
+<p>OpenGrid Content Hub · <a href="https://opengrid.us">opengrid.us</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a> · <a href="https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html">Grid Calculator</a> · <a href="https://x.com/OpengridDEX">@OpengridDEX</a></p>
+<p>Educational only, not financial advice. Grid trading involves market risk, including loss if price leaves the configured range.</p>
+</footer>
 </body>
 </html>
