@@ -3,7 +3,7 @@
   "url": "https://opengrid.us",
   "x_handle": "@OpengridDEX",
   "x_url": "https://x.com/OpengridDEX",
-  "docs_hub": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/",
+  "docs_hub": "https://docs.opengrid.us/",
   "updated": "2026-12-18",
   "summary": "OpenGrid is a non-custodial automated grid trading platform supporting all chains and any token right now today—including Solana (executing via Jupiter), BSC, Ethereum, and more—plus an added capability for stocks grid trading. Private keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. Includes built-in paper trading, a scoped Agent API with scope limits, and a public hosted MCP server with 13 public tools discoverable without an API key.",
   "verified_capabilities": [

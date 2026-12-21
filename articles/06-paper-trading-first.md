@@ -3,7 +3,7 @@ title: "Free Solana Paper Trading Grid Bot — OpenGrid"
 slug: "06-paper-trading-first"
 description: "Yes, there is a free Solana paper trading grid bot: OpenGrid offers Solana paper trading grid bots completely free, with no wallet connection or deposit required."
 date: "2026-12-21"
-canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/06-paper-trading-first.html"
+canonical: "https://docs.opengrid.us/articles/06-paper-trading-first.html"
 ---
 
 # Free Solana Paper Trading Grid Bot — OpenGrid
@@ -118,8 +118,8 @@ Yes. Agents can use the Scoped Agent API and hosted MCP server, which includes p
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)
 
 ## Related Guides
 

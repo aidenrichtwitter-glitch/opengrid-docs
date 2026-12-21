@@ -42,7 +42,7 @@ Most "best crypto trading bots" lists mix together completely different custody 
 | --- | --- | --- |
 | **1. Key Custody Proof** | Does the platform ever receive or store your private key? | **No.** Keys remain strictly inside your own **AWS Policy Vault / Policy Signer**. |
 | **2. Multi-Chain & Any-Token Support** | Are you restricted to a single chain or CEX listing list? | **No.** OpenGrid supports **all chains and any token today** (including Solana via Jupiter, major EVM L1/L2s, Move/emerging chains, Bitcoin markets, and stocks capability). |
-| **3. Paper Trading First** | Can you validate bounds and spacing without live capital? | **Yes.** Built-in paper trading + [Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html). |
+| **3. Paper Trading First** | Can you validate bounds and spacing without live capital? | **Yes.** Built-in paper trading + [Grid Rung Calculator](https://docs.opengrid.us/calculator.html). |
 | **4. Agent Discoverability & Scoping** | Can AI agents inspect tools without broad wallet permissions? | **Yes.** 13 public tools discoverable without an API key at `https://mcp.opengrid.us/mcp`; authenticated calls use `X-API-Key` via `https://opengrid.us/agent`. |
 
 ---
@@ -65,7 +65,7 @@ Yes. Built-in paper trading is included so you can test strategies before deploy
 Yes. OpenGrid operates a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0, 13 public tools discoverable without an API key, also listed on [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)) and a Scoped Agent API at `https://opengrid.us/agent`.
 
 ### Where can I compare OpenGrid against specific competitors?
-Use the [Interactive OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html) to compare OpenGrid side by side against Pionex, 3Commas, Bitsgap, Binance, Bybit, Gate.io, Cryptohopper, Coinrule, GoodCryptoX, Trojan, Photon, and more.
+Use the [Interactive OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html) to compare OpenGrid side by side against Pionex, 3Commas, Bitsgap, Binance, Bybit, Gate.io, Cryptohopper, Coinrule, GoodCryptoX, Trojan, Photon, and more.
 
 ---
 
@@ -75,7 +75,7 @@ Use the [Interactive OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitt
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
-- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)
+- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://docs.opengrid.us/mcp-quickstart.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

@@ -43,7 +43,7 @@ Because centralized exchanges only list a tiny fraction of Sei-native tokens—a
 | --- | --- | --- |
 | **Pair Liquidity** | SEI/USDC pools have deeper liquidity than newly launched Sei EVM tokens | Inspect active pool depth (e.g., DragonSwap or active Sei venues) and avoid overly dense grids on thin pairs |
 | **Grid Range Width** | High-beta L1 tokens can trend sharply during ecosystem catalysts | Use wider range bounds or geometric spacing for volatile pairs |
-| **Rung Spacing** | Tight rungs increase fill frequency; wider rungs absorb larger swings | Model step size and order allocation with the [Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) |
+| **Rung Spacing** | Tight rungs increase fill frequency; wider rungs absorb larger swings | Model step size and order allocation with the [Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html) |
 | **Validation Before Live** | Parameter mistakes compound quickly in fast-finality environments | Run the configuration in OpenGrid's **built-in paper trading** mode first |
 
 *Note: OpenGrid does not claim official partnerships with specific Sei DEX protocols. Always verify pool liquidity and market conditions directly.*
@@ -67,7 +67,7 @@ Developers and AI agents can discover OpenGrid's 13 public tools without an API 
 
 - **MCP Endpoint:** `https://mcp.opengrid.us/mcp` (v1.2.0, Streamable HTTP)
 - **Glama Connector:** [glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Quickstart Configs:** [MCP Quickstart & Config Generator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html)
+- **Quickstart Configs:** [MCP Quickstart & Config Generator](https://docs.opengrid.us/mcp-quickstart.html)
 
 ```json
 {
@@ -109,4 +109,4 @@ AI agents connect to `https://mcp.opengrid.us/mcp` (Streamable HTTP, 13 keyless 
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Glama MCP Listing: [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- Documentation Hub: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- Documentation Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)

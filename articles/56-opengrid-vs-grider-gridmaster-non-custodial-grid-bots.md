@@ -102,7 +102,7 @@ A sensible workflow on any of these tools:
 4. Decide in advance what you will do if price leaves the range.
 5. Start small if you go live, and monitor.
 
-Our [grid rung and spacing calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) helps plan arithmetic or geometric ladders.
+Our [grid rung and spacing calculator](https://docs.opengrid.us/calculator.html) helps plan arithmetic or geometric ladders.
 
 ## AI Agents and MCP
 
@@ -151,5 +151,5 @@ We do not publish competitor pricing. Verify current fees and pricing on each pr
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
-- Grid Rung Calculator: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
+- Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)

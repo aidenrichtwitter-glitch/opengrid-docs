@@ -44,7 +44,7 @@ When moving an existing spot grid concept from a centralized exchange to a non-c
 | Grid Parameter | CEX Exchange Bot Assumption | Non-Custodial OpenGrid Design Consideration |
 | --- | --- | --- |
 | **Price Range (Lower / Upper)** | Often copied from short-window CEX leaderboard templates | Set explicit bounds based on realized spot range; test how the grid behaves at range edges in built-in paper trading |
-| **Rung Count & Spacing** | Dense micro-rungs assume zero on-chain settlement overhead | Size arithmetic or geometric rung spacing to match on-chain liquidity depth using the [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) |
+| **Rung Count & Spacing** | Dense micro-rungs assume zero on-chain settlement overhead | Size arithmetic or geometric rung spacing to match on-chain liquidity depth using the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) |
 | **Execution Venue** | Single centralized order book (Bybit or Gate.io) | Multi-chain execution (including Jupiter routing on Solana) across any token without waiting for a CEX listing |
 | **Automation & Agent Control** | Manual web UI or broad exchange API keys | Scoped Agent API keys (`X-API-Key`) + user-owned AWS Policy Signer enforcing strict policy guardrails |
 
@@ -88,7 +88,7 @@ Yes. OpenGrid includes built-in paper trading so you can validate lower/upper bo
 Yes. OpenGrid provides a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0 with 13 public tools discoverable without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
 
 ### How does OpenGrid compare to other CEX grid bots like Binance, KuCoin, and OKX?
-Like Bybit and Gate.io, Binance, KuCoin, and OKX run custodial exchange-locked bots. You can review the full architectural breakdown in the [OpenGrid vs. Binance, KuCoin & OKX guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html) or the [Interactive Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html).
+Like Bybit and Gate.io, Binance, KuCoin, and OKX run custodial exchange-locked bots. You can review the full architectural breakdown in the [OpenGrid vs. Binance, KuCoin & OKX guide](https://docs.opengrid.us/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html) or the [Interactive Comparison Matrix](https://docs.opengrid.us/compare.html).
 
 ---
 
@@ -98,7 +98,7 @@ Like Bybit and Gate.io, Binance, KuCoin, and OKX run custodial exchange-locked b
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
-- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)
+- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://docs.opengrid.us/mcp-quickstart.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

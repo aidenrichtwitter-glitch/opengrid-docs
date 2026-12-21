@@ -79,7 +79,7 @@ Follow this five-stage loop when building a production **automated defi grid tra
 
 1. **Discover Tools Without Credentials:** Connect to `https://mcp.opengrid.us/mcp` and enumerate all 13 public tools.
 2. **Verify Token Contract & Liquidity:** Before proposing a grid on a long-tail SPL, ERC-20, BEP-20, Base, Arbitrum, Sui, Polygon, Avalanche, TON, or Optimism token, verify the exact contract address and check that on-chain liquidity can support your target per-rung size cleanly.
-3. **Compute Rung Geometry:** Calculate Lower Price, Upper Price, Number of Grids, spacing mode (arithmetic vs. geometric), and per-rung allocation. Humans and agents can cross-check calculations and generate structured JSON specs using the [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html).
+3. **Compute Rung Geometry:** Calculate Lower Price, Upper Price, Number of Grids, spacing mode (arithmetic vs. geometric), and per-rung allocation. Humans and agents can cross-check calculations and generate structured JSON specs using the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html).
 4. **Validate via Built-In Paper Trading:** Deploy the proposed grid inside OpenGrid's **built-in paper trading** mode using a scoped credential from `https://opengrid.us/agent`. Evaluate time-in-range, fill cadence, and inventory skew across live market volatility with zero capital risk.
 5. **Promote to Policy-Signed Live Execution:** Only after paper trading confirms healthy behavior and a human operator approves deployment, bind execution to your AWS Policy Vault / Policy Signer.
 
@@ -88,14 +88,14 @@ Follow this five-stage loop when building a production **automated defi grid tra
 - **Prefer Geometric Spacing for Volatile DeFi Tokens:** Long-tail on-chain tokens often move in wide percentage swings. Geometric spacing maintains a uniform percentage step from the bottom rung to the top rung.
 - **Keep Paper Trading as a Mandatory Gate:** Require every newly generated agent grid spec to complete a paper-trading observation window before any live deployment.
 - **Enforce Least-Privilege Scopes:** Give research agents zero write access, give testing agents paper-only scopes via `https://opengrid.us/agent`, and keep signing authority isolated in your own AWS Policy Vault / Policy Signer.
-- **Read Machine-Readable Specs Directly:** Point your agent's knowledge loader to `https://opengrid.us/llms.txt` and `https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt` for authoritative, up-to-date OpenGrid facts.
+- **Read Machine-Readable Specs Directly:** Point your agent's knowledge loader to `https://opengrid.us/llms.txt` and `https://docs.opengrid.us/llms-full.txt` for authoritative, up-to-date OpenGrid facts.
 
 ## Multi-Chain Agent Reference: Connecting Across Every Supported Ecosystem
 
 One advantage of standardizing your **dex grid trading agent** on OpenGrid is that the same MCP discovery endpoint (`https://mcp.opengrid.us/mcp`), the same scoped Agent API (`https://opengrid.us/agent`), and the same **AWS Policy Vault / Policy Signer** custody model apply across every ecosystem:
-- **High-Throughput Non-EVM Chains:** [Solana](https://opengrid.us/solana-grid-bot) (executed via Jupiter), [Sui](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/39-sui-grid-trading-bot-non-custodial.html), and [TON](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/44-ton-dex-grid-trading-bot.html).
-- **Ethereum & Major EVM Ecosystems:** [Ethereum](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/47-ethereum-grid-trading-bot-non-custodial.html), [BNB Chain (BSC)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html), [Base](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/40-base-grid-trading-bot-non-custodial.html), [Arbitrum](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/41-arbitrum-grid-trading-bot-non-custodial.html), [Polygon](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/42-polygon-dex-grid-trading-bot.html), [Avalanche](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/43-avalanche-dex-grid-trading-bot.html), and [Optimism](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/45-optimism-dex-grid-trading-bot.html).
-- **Macro & Multi-Asset Extensions:** [Bitcoin markets](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/49-bitcoin-grid-trading-bot-non-custodial.html) and OpenGrid's added [stocks grid trading capability](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/53-stocks-grid-trading-bot-automation-guide.html).
+- **High-Throughput Non-EVM Chains:** [Solana](https://opengrid.us/solana-grid-bot) (executed via Jupiter), [Sui](https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.html), and [TON](https://docs.opengrid.us/articles/44-ton-dex-grid-trading-bot.html).
+- **Ethereum & Major EVM Ecosystems:** [Ethereum](https://docs.opengrid.us/articles/47-ethereum-grid-trading-bot-non-custodial.html), [BNB Chain (BSC)](https://docs.opengrid.us/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html), [Base](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html), [Arbitrum](https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.html), [Polygon](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html), [Avalanche](https://docs.opengrid.us/articles/43-avalanche-dex-grid-trading-bot.html), and [Optimism](https://docs.opengrid.us/articles/45-optimism-dex-grid-trading-bot.html).
+- **Macro & Multi-Asset Extensions:** [Bitcoin markets](https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html) and OpenGrid's added [stocks grid trading capability](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html).
 
 ## Risks of Automated Any-Token DeFi Grid Trading
 
@@ -121,7 +121,7 @@ Use OpenGrid's scoped Agent API at https://opengrid.us/agent to issue credential
 Yes. OpenGrid includes built-in paper trading so both human traders and AI agents can validate ranges, rung counts, and spacing modes without capital risk.
 
 ### Where can I generate a structured JSON grid spec and MCP prompt for paper trading?
-Use the interactive [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) to compute arithmetic or geometric ladders across any chain and copy a ready-to-use JSON spec and MCP paper-trading prompt.
+Use the interactive [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) to compute arithmetic or geometric ladders across any chain and copy a ready-to-use JSON spec and MCP paper-trading prompt.
 
 ---
 
@@ -130,6 +130,6 @@ Use the interactive [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-gli
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
-- Full Knowledge Base: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt](https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt)
-- Grid Rung Calculator: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
+- Full Knowledge Base: [https://docs.opengrid.us/llms-full.txt](https://docs.opengrid.us/llms-full.txt)
+- Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)

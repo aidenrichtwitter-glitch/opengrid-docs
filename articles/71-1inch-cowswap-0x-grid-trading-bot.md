@@ -33,7 +33,7 @@ Automated on-chain grid bots execute repeatedly without human clicks, which make
 | Execution Risk | Why It Matters for Grid Bots | Defensive Best Practice |
 | --- | --- | --- |
 | **Sandwich Attacks & MEV** | Public mempool swaps with loose slippage tolerances can be front-run and back-run, eroding rung spread | Avoid wide slippage tolerances; size rungs appropriately for pool depth and network conditions |
-| **Thin-Pool Price Impact** | Dense grids on low-liquidity pairs suffer disproportionate price impact per fill | Inspect pool depth and widen rung spacing on thinner pairs using the [Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) |
+| **Thin-Pool Price Impact** | Dense grids on low-liquidity pairs suffer disproportionate price impact per fill | Inspect pool depth and widen rung spacing on thinner pairs using the [Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html) |
 | **Unbounded Wallet Signing** | A compromised script holding a raw private key can drain the entire wallet in one transaction | Isolate keys inside your own **AWS Policy Vault / Policy Signer** so signing rules enforce explicit boundaries |
 | **Untested Strategy Parameters** | Misconfigured bounds or rung sizes can trigger unintended rapid churn | Validate every configuration in OpenGrid's **built-in paper trading** mode first |
 
@@ -99,4 +99,4 @@ Yes. AI agents can discover 13 public tools without an API key at `https://mcp.o
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Glama MCP Listing: [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- Documentation Hub: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- Documentation Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)

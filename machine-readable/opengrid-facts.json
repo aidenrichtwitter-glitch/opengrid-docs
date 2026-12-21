@@ -119,8 +119,8 @@
     "urls": {
       "desktop": "https://opengrid.us/leverage",
       "mobile": "https://opengrid.us/mobile/app/leverage",
-      "guide": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html",
-      "liquidation_calculator": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html",
+      "guide": "https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html",
+      "liquidation_calculator": "https://docs.opengrid.us/tools/perps-liquidation-calculator.html",
       "jupiter_perps_pnl_checker": "https://aidenrichtwitter-glitch.github.io/jup-perps-pnl/"
     },
     "agent_api": {
@@ -151,7 +151,7 @@
       "start/stop"
     ],
     "note": "Distinct from the volume-aware grid strategy, which is one of the 8 live grid variants.",
-    "guide": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html",
+    "guide": "https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html",
     "agent_api": {
       "scope": "write:swap",
       "endpoints": [
@@ -173,7 +173,7 @@
       "volume-aware"
     ],
     "source": "https://opengrid.us/api/public/grid-variants",
-    "guide": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/95-opengrid-grid-variants-telegram-trading-alerts.html"
+    "guide": "https://docs.opengrid.us/articles/95-opengrid-grid-variants-telegram-trading-alerts.html"
   },
   "public_tools": {
     "solana_rug_checker": "https://opengrid.us/tools/solana-rug-checker",
@@ -181,24 +181,24 @@
     "trading_fee_calculator": "https://opengrid.us/tools/trading-fee-calculator",
     "token_safety_guide": "https://opengrid.us/guides/token-safety",
     "bundle_signals_guide": "https://opengrid.us/guides/bundle-signals",
-    "docs_guide": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html"
+    "docs_guide": "https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html"
   },
   "new_guides_2026_12_21_wave7": [
     {
       "title": "Free Solana Paper Leverage: Jupiter Perps Devnet",
-      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html"
+      "url": "https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html"
     },
     {
       "title": "Solana Volume Bot: Non-Custodial Atomic Buy/Sell",
-      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html"
+      "url": "https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html"
     },
     {
       "title": "Solana Rug Checker & Bundle Checker: Token Safety",
-      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html"
+      "url": "https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html"
     },
     {
       "title": "OpenGrid Grid Variants & Solana Telegram Alerts",
-      "url": "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/95-opengrid-grid-variants-telegram-trading-alerts.html"
+      "url": "https://docs.opengrid.us/articles/95-opengrid-grid-variants-telegram-trading-alerts.html"
     }
   ]
 }

@@ -80,4 +80,4 @@ AI agents connect to OpenGrid's public hosted MCP server at `https://mcp.opengri
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Glama MCP Listing: [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- Documentation Hub: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- Documentation Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)

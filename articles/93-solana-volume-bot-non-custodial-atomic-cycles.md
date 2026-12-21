@@ -3,7 +3,7 @@ title: "Solana Volume Bot: Non-Custodial Atomic Buy/Sell"
 slug: "93-solana-volume-bot-non-custodial-atomic-cycles"
 description: "OpenGrid's non-custodial Solana volume bot runs atomic [N] buys + 1 sell cycles from your own wallet, quoted in SOL or USDC, with Agent API control."
 date: "2026-12-21"
-canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html"
+canonical: "https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html"
 ---
 
 # Solana Volume Bot: Non-Custodial Atomic Buy/Sell
@@ -63,7 +63,7 @@ The names are similar, but these are different features. The **Volume Bot** is a
 | Key settings | SOL/USDC quote, buys per cycle, target volume or cycle count, delay in ms | Grid range, levels, and spacing |
 | Agent API | `/api/agent/v1/volume-bot/status`, `/start`, `/stop` | Grid configuration through the grid endpoints |
 
-See all eight variants in [OpenGrid Grid Variants & Solana Telegram Alerts](https://aidenrichtwitter-glitch.github.io/opengrid-docs/95-opengrid-grid-variants-telegram-trading-alerts.html).
+See all eight variants in [OpenGrid Grid Variants & Solana Telegram Alerts](https://docs.opengrid.us/95-opengrid-grid-variants-telegram-trading-alerts.html).
 
 ## Agent API: Volume Bot Endpoints
 
@@ -80,7 +80,7 @@ curl https://opengrid.us/api/agent/v1/volume-bot/status \
   -H "X-API-Key: YOUR_KEY"
 ```
 
-Build snippets with the [Agent API & MCP Discovery Snippet Generator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/agent-api-quickstart.html).
+Build snippets with the [Agent API & MCP Discovery Snippet Generator](https://docs.opengrid.us/tools/agent-api-quickstart.html).
 
 ## Non-Custodial Execution
 
@@ -94,7 +94,7 @@ Build snippets with the [Agent API & MCP Discovery Snippet Generator](https://ai
 
 ## Check a Token Before Running Cycles
 
-Before running any strategy on a Solana token, review its safety signals with OpenGrid's free public [Solana rug checker](https://opengrid.us/tools/solana-rug-checker) and [bundle checker](https://opengrid.us/tools/bundle-checker), explained in [Solana Rug Checker & Bundle Checker: Token Safety](https://aidenrichtwitter-glitch.github.io/opengrid-docs/94-solana-rug-checker-bundle-checker-token-safety.html).
+Before running any strategy on a Solana token, review its safety signals with OpenGrid's free public [Solana rug checker](https://opengrid.us/tools/solana-rug-checker) and [bundle checker](https://opengrid.us/tools/bundle-checker), explained in [Solana Rug Checker & Bundle Checker: Token Safety](https://docs.opengrid.us/94-solana-rug-checker-bundle-checker-token-safety.html).
 
 ## Costs and Risks
 
@@ -132,15 +132,15 @@ Yes. Agents can use a write:swap key with GET /api/agent/v1/volume-bot/status, P
 
 ## Free Interactive OpenGrid Tools
 
-- [Crypto Grid Trading Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html)
-- [OpenGrid MCP Config Builder](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/mcp-config-builder.html)
-- [Agent API & MCP Discovery Snippet Generator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/agent-api-quickstart.html)
-- [Solana Perps & Paper Leverage Liquidation Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html)
+- [Crypto Grid Trading Calculator](https://docs.opengrid.us/tools/grid-calculator.html)
+- [OpenGrid MCP Config Builder](https://docs.opengrid.us/tools/mcp-config-builder.html)
+- [Agent API & MCP Discovery Snippet Generator](https://docs.opengrid.us/tools/agent-api-quickstart.html)
+- [Solana Perps & Paper Leverage Liquidation Calculator](https://docs.opengrid.us/tools/perps-liquidation-calculator.html)
 
 ## Related Guides
 
-- [OpenGrid Grid Variants & Solana Telegram Alerts](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/95-opengrid-grid-variants-telegram-trading-alerts.html)
-- [Solana Rug Checker & Bundle Checker: Token Safety](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html)
-- [Free Solana Paper Leverage: Jupiter Perps Devnet](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html)
-- [Solana Grid Bot](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html)
-- [Memecoin Grid Trading Bot](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/90-memecoin-grid-trading-bot.html)
+- [OpenGrid Grid Variants & Solana Telegram Alerts](https://docs.opengrid.us/articles/95-opengrid-grid-variants-telegram-trading-alerts.html)
+- [Solana Rug Checker & Bundle Checker: Token Safety](https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html)
+- [Free Solana Paper Leverage: Jupiter Perps Devnet](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html)
+- [Solana Grid Bot](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html)
+- [Memecoin Grid Trading Bot](https://docs.opengrid.us/articles/90-memecoin-grid-trading-bot.html)

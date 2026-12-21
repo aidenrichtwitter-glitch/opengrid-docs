@@ -51,7 +51,7 @@ Yes. OpenGrid includes built-in paper trading so you can validate strategies bef
 - Website: [https://opengrid.us](https://opengrid.us)
 - Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: `https://mcp.opengrid.us/mcp`
-- Docs Hub: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- Docs Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)
 - Official X: [@OpengridDEX](https://x.com/OpengridDEX)
 
 *Trading involves risk. Paper trading lets users test strategies first. Nothing here is financial advice.*

@@ -3,7 +3,7 @@ title: "3Commas Alternative: Non-Custodial Grid Trading Bot"
 slug: "51-opengrid-vs-3commas-bitsgap-api-key-bots"
 description: "Looking for a 3Commas alternative? OpenGrid is a non-custodial grid trading bot across all chains and any token, with keys in your own AWS Policy Vault."
 date: "2026-12-21"
-canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html"
+canonical: "https://docs.opengrid.us/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html"
 ---
 
 # 3Commas Alternative: Non-Custodial Grid Trading Bot
@@ -141,8 +141,8 @@ Through the Scoped Agent API at https://opengrid.us/agent or the hosted MCP serv
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)
 
 ## Related Guides
 

@@ -3,7 +3,7 @@ title: "Automated DeFi Grid Trading: Non-Custodial Multi-Chain Guide"
 slug: "59-automated-defi-grid-trading-multi-chain-architecture"
 description: "Automated DeFi grid trading explained: how on-chain grid bots place buy and sell levels on DEXs, non-custodial signing, multi-chain coverage, and paper trading."
 date: "2026-12-21"
-canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/59-automated-defi-grid-trading-multi-chain-architecture.html"
+canonical: "https://docs.opengrid.us/articles/59-automated-defi-grid-trading-multi-chain-architecture.html"
 ---
 
 # Automated DeFi Grid Trading: Non-Custodial Multi-Chain Guide
@@ -139,8 +139,8 @@ No outcome is guaranteed. Grid results depend on market movement and the chosen 
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)
 
 ## Related Guides
 

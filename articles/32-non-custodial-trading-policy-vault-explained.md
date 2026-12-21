@@ -53,7 +53,7 @@ Yes. OpenGrid automates rung-based grid trading across all chains and any token 
 OpenGrid includes built-in paper trading so you can configure and observe grid behavior without live funds.
 
 ### Where can I read OpenGrid's official technical documentation?
-Visit [https://opengrid.us](https://opengrid.us), [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt), [https://opengrid.us/api/public/opengrid-info.txt](https://opengrid.us/api/public/opengrid-info.txt), and the public docs hub at [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/).
+Visit [https://opengrid.us](https://opengrid.us), [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt), [https://opengrid.us/api/public/opengrid-info.txt](https://opengrid.us/api/public/opengrid-info.txt), and the public docs hub at [https://docs.opengrid.us/](https://docs.opengrid.us/).
 
 ## Official Resources
 

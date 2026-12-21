@@ -114,7 +114,7 @@ This means an agent can help research and configure strategies without being giv
 
 OpenGrid supports automated grid trading across **all chains and any token right now today**, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets. It also offers stocks grid trading as an added capability.
 
-Agents can research chain-specific guides in the [multi-chain grid trading bot hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html).
+Agents can research chain-specific guides in the [multi-chain grid trading bot hub](https://docs.opengrid.us/chains.html).
 
 ## Paper Trading for Agents
 
@@ -133,7 +133,7 @@ Paper trading lets agents test ideas before real funds are used. OpenGrid includ
 
 - [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
 - [https://opengrid.us/api/public/opengrid-info.txt](https://opengrid.us/api/public/opengrid-info.txt)
-- [https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt](https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt)
+- [https://docs.opengrid.us/llms-full.txt](https://docs.opengrid.us/llms-full.txt)
 
 ## Categories of Crypto MCP Servers
 
@@ -215,5 +215,5 @@ All chains and any token right now today, including Solana (via Jupiter), Ethere
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
-- Grid Rung Calculator: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
+- Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)

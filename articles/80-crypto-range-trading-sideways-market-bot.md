@@ -31,7 +31,7 @@ Manual range trading—buying near support and trimming near resistance—is str
 | **Geometric Spacing** | Equal percentage step between every rung (e.g., every 2%) | Scales cleanly across wide percentage swings on volatile tokens |
 | **Rung Count** | Total number of discrete price levels between lower and upper bounds | More rungs mean smaller order sizes per rung; fewer rungs mean larger capital per rung and wider price steps |
 
-Use the [OpenGrid Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) to model exact rung prices and per-rung allocations before deploying.
+Use the [OpenGrid Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html) to model exact rung prices and per-rung allocations before deploying.
 
 ---
 
@@ -61,7 +61,7 @@ OpenGrid is not restricted to a single chain or centralized exchange catalog:
 Range trading with a grid bot means setting a lower and upper price bound around a sideways trading channel and placing automated buy and sell rungs across that channel so the bot systematically buys dips and sells rebounds without manual intervention.
 
 ### Should I use arithmetic or geometric spacing for a sideways market?
-Arithmetic spacing uses equal dollar increments and fits narrow, tightly bounded ranges. Geometric spacing uses equal percentage increments and generally fits wider or more volatile ranges. You can compare both directly in the [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html).
+Arithmetic spacing uses equal dollar increments and fits narrow, tightly bounded ranges. Geometric spacing uses equal percentage increments and generally fits wider or more volatile ranges. You can compare both directly in the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html).
 
 ### Can I backtest or paper-trade a grid strategy on OpenGrid before going live?
 Yes. OpenGrid includes built-in paper trading so you can test your range bounds, rung count, and spacing on live market movements before enabling live execution with your AWS Policy Signer.
@@ -83,7 +83,7 @@ OpenGrid supports non-custodial automated grid trading across all chains and any
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
-- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)
+- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://docs.opengrid.us/mcp-quickstart.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

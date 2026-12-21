@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aidenrichtwitter-glitch.github.io/opengrid-docs/sitemap.xml
+Sitemap: https://docs.opengrid.us/sitemap.xml

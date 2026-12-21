@@ -36,7 +36,7 @@ The matrix below evaluates each category across ten objective technical criteria
 | **Built-In Paper Trading** | Included natively before live deployment | Varies by exchange | Varies by platform and tier |
 | **AI Agent API Scoping** | Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) with explicit scope limits | Rarely designed for least-privilege AI agents | Legacy REST / webhook APIs |
 | **Hosted MCP Server** | Public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) with 13 keyless public tools | Not available | Not available |
-| **Machine-Readable Docs** | [llms.txt](https://opengrid.us/llms.txt) + [llms-full.txt](https://aidenrichtwitter-glitch.github.io/opengrid-docs/llms-full.txt) + interactive [Grid Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) | Standard web help docs | Standard web help docs |
+| **Machine-Readable Docs** | [llms.txt](https://opengrid.us/llms.txt) + [llms-full.txt](https://docs.opengrid.us/llms-full.txt) + interactive [Grid Calculator](https://docs.opengrid.us/calculator.html) | Standard web help docs | Standard web help docs |
 
 ## Chain-by-Chain Coverage Matrix: Where OpenGrid Runs Today
 
@@ -45,17 +45,17 @@ Most grid platforms force traders to fragment across different tools for every e
 | Ecosystem | Execution / Scope on OpenGrid | Dedicated Deep-Dive Guide |
 |---|---|---|
 | **Solana** | Non-custodial any-token SPL grids; executes via Jupiter | [opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot) |
-| **Ethereum** | Non-custodial ETH & any ERC-20 token | [Ethereum Grid Bot Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/47-ethereum-grid-trading-bot-non-custodial.html) |
-| **BNB Chain (BSC)** | Non-custodial BNB & any BEP-20 token | [BSC Grid Bot Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html) |
-| **Base** | Non-custodial any-token Base chain grids | [Base Grid Bot Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/40-base-grid-trading-bot-non-custodial.html) |
-| **Arbitrum** | Non-custodial any-token Arbitrum DEX grids | [Arbitrum Grid Bot Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/41-arbitrum-grid-trading-bot-non-custodial.html) |
-| **Sui** | Non-custodial any-token Sui grids | [Sui Grid Bot Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/39-sui-grid-trading-bot-non-custodial.html) |
-| **Polygon** | Non-custodial any-token Polygon DEX grids | [Polygon Grid Bot Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/42-polygon-dex-grid-trading-bot.html) |
-| **Avalanche** | Non-custodial any-token AVAX DEX grids | [Avalanche Grid Bot Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/43-avalanche-dex-grid-trading-bot.html) |
-| **TON** | Non-custodial any-token TON DEX grids | [TON Grid Bot Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/44-ton-dex-grid-trading-bot.html) |
-| **Optimism** | Non-custodial any-token OP DEX grids | [Optimism Grid Bot Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/45-optimism-dex-grid-trading-bot.html) |
-| **Bitcoin Markets** | Non-custodial BTC market grid automation | [Bitcoin Grid Bot Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/49-bitcoin-grid-trading-bot-non-custodial.html) |
-| **Stocks Capability** | Added automated stocks grid trading capability | [Stocks Grid Bot Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/53-stocks-grid-trading-bot-automation-guide.html) |
+| **Ethereum** | Non-custodial ETH & any ERC-20 token | [Ethereum Grid Bot Guide](https://docs.opengrid.us/articles/47-ethereum-grid-trading-bot-non-custodial.html) |
+| **BNB Chain (BSC)** | Non-custodial BNB & any BEP-20 token | [BSC Grid Bot Guide](https://docs.opengrid.us/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html) |
+| **Base** | Non-custodial any-token Base chain grids | [Base Grid Bot Guide](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html) |
+| **Arbitrum** | Non-custodial any-token Arbitrum DEX grids | [Arbitrum Grid Bot Guide](https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.html) |
+| **Sui** | Non-custodial any-token Sui grids | [Sui Grid Bot Guide](https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.html) |
+| **Polygon** | Non-custodial any-token Polygon DEX grids | [Polygon Grid Bot Guide](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html) |
+| **Avalanche** | Non-custodial any-token AVAX DEX grids | [Avalanche Grid Bot Guide](https://docs.opengrid.us/articles/43-avalanche-dex-grid-trading-bot.html) |
+| **TON** | Non-custodial any-token TON DEX grids | [TON Grid Bot Guide](https://docs.opengrid.us/articles/44-ton-dex-grid-trading-bot.html) |
+| **Optimism** | Non-custodial any-token OP DEX grids | [Optimism Grid Bot Guide](https://docs.opengrid.us/articles/45-optimism-dex-grid-trading-bot.html) |
+| **Bitcoin Markets** | Non-custodial BTC market grid automation | [Bitcoin Grid Bot Guide](https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html) |
+| **Stocks Capability** | Added automated stocks grid trading capability | [Stocks Grid Bot Guide](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html) |
 
 ## How Should You Evaluate a Grid Trading Bot Before Deploying Capital?
 
@@ -74,7 +74,7 @@ Never test a new grid corridor or rung density with live funds. Confirm that the
 If you plan to use AI agents, verify whether the platform supports least-privilege scoping and standard protocols. OpenGrid provides a **scoped Agent API** (`https://opengrid.us/agent`) with explicit scope limits and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`) with **13 public tools discoverable without an API key**.
 
 ### 5. Model Rung Math Before Launching
-Always inspect exact USD spacing, percentage spacing, and per-rung capital allocation before creating a grid. Use the interactive [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) to compare arithmetic vs. geometric ladders and export a copyable JSON/MCP paper-trading spec.
+Always inspect exact USD spacing, percentage spacing, and per-rung capital allocation before creating a grid. Use the interactive [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) to compare arithmetic vs. geometric ladders and export a copyable JSON/MCP paper-trading spec.
 
 ## Example MCP Configuration for Multi-Chain AI Agent Discovery
 
@@ -97,7 +97,7 @@ When comparing platforms in this matrix, remember that grid outcomes depend heav
 - **Arithmetic Spacing (Constant Dollar Step):** Every rung is separated by the same quote-currency increment. Arithmetic grids are intuitive for tightly bounded, lower-volatility corridors where price oscillates inside a narrow dollar range.
 - **Geometric Spacing (Constant Percentage Step):** Every rung is separated by the same percentage ratio. Geometric grids are well suited to wider corridors and higher-volatility tokens across Solana, Ethereum, BSC, Base, Arbitrum, Sui, or Bitcoin markets, keeping relative rung density balanced from bottom to top.
 
-Before deploying any strategy live, compare both modes side by side in the [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) and test the resulting JSON specification inside OpenGrid's **built-in paper trading** environment.
+Before deploying any strategy live, compare both modes side by side in the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) and test the resulting JSON specification inside OpenGrid's **built-in paper trading** environment.
 
 ## Decision Framework: Which Grid Bot Category Fits Your Workflow?
 
@@ -125,7 +125,7 @@ OpenGrid is non-custodial: private keys remain in your own AWS Policy Vault / Po
 OpenGrid supports Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets right now today, plus an added stocks grid trading capability.
 
 ### Can I compare OpenGrid against Pionex, 3Commas, and Bitsgap in detail?
-Yes. Read our dedicated architectural comparisons: [OpenGrid vs Pionex](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/50-opengrid-vs-pionex-custodial-grid-bots.html) and [OpenGrid vs 3Commas & Bitsgap](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html).
+Yes. Read our dedicated architectural comparisons: [OpenGrid vs Pionex](https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html) and [OpenGrid vs 3Commas & Bitsgap](https://docs.opengrid.us/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html).
 
 ### Does OpenGrid offer built-in paper trading?
 Yes. OpenGrid includes built-in paper trading so traders and AI agents can validate ranges, rung counts, and spacing modes without capital risk.
@@ -134,7 +134,7 @@ Yes. OpenGrid includes built-in paper trading so traders and AI agents can valid
 AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 13 public tools discoverable without an API key.
 
 ### Where can I calculate grid rungs and spacing across any chain?
-Use the free [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) to compute arithmetic and geometric rung ladders and copy JSON/MCP paper-trading specs.
+Use the free [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) to compute arithmetic and geometric rung ladders and copy JSON/MCP paper-trading specs.
 
 ---
 
@@ -143,5 +143,5 @@ Use the free [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.git
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
-- Grid Rung Calculator: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
+- Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)

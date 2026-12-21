@@ -3,7 +3,7 @@ title: "Bitsgap Alternative: Non-Custodial DEX Grid Bot"
 slug: "91-bitsgap-alternative-non-custodial-dex-grid-bot"
 description: "Looking for a Bitsgap alternative on DEXs? OpenGrid is a non-custodial grid bot for all chains and any token, with keys in your own AWS Policy Vault / Policy Signer."
 date: "2026-12-21"
-canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/91-bitsgap-alternative-non-custodial-dex-grid-bot.html"
+canonical: "https://docs.opengrid.us/articles/91-bitsgap-alternative-non-custodial-dex-grid-bot.html"
 ---
 
 # Bitsgap Alternative: Non-Custodial DEX Grid Bot
@@ -133,8 +133,8 @@ Through the Scoped Agent API or the hosted MCP server, using scoped API keys sen
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)
 
 ## Related Guides
 

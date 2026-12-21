@@ -84,7 +84,7 @@ Neither model removes market risk. A policy can stop unauthorized signing; it ca
 
 ## Chain and Token Coverage
 
-OpenGrid supports automated grid trading across **all chains and any token right now today**. That includes Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and emerging L1/L2 chains. Our [multi-chain grid trading bot hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) links the individual chain guides.
+OpenGrid supports automated grid trading across **all chains and any token right now today**. That includes Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and emerging L1/L2 chains. Our [multi-chain grid trading bot hub](https://docs.opengrid.us/chains.html) links the individual chain guides.
 
 GoodCryptoX describes itself as offering DEX trading bots. Which chains and DEXs it supports at any moment is a product decision that can change, so check its official site for the current list rather than relying on third-party summaries.
 
@@ -152,5 +152,5 @@ No. Non-custodial design reduces custody risk, but grid trading still carries ma
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
-- Grid Rung Calculator: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
+- Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)

@@ -53,7 +53,7 @@ OpenGrid is engineered from the ground up for **self-custodial, multi-chain, any
 Both Cryptohopper and Coinrule users rely heavily on simulation modes before risking live capital. OpenGrid provides **built-in paper trading** directly alongside its live non-custodial execution engine:
 
 1. Configure your target pair, price range bounds, and arithmetic or geometric rung spacing.
-2. Preview grid density and capital allocation per rung using the [OpenGrid Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html).
+2. Preview grid density and capital allocation per rung using the [OpenGrid Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html).
 3. Run the grid in **built-in paper trading** mode to verify order placement behavior across real market movements before enabling your AWS Policy Signer for live execution.
 
 ---
@@ -76,7 +76,7 @@ Yes. Built-in paper trading is included so you can test range bounds and rung sp
 Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0, 13 public tools discoverable without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
 
 ### How does OpenGrid compare to 3Commas and Bitsgap as well?
-3Commas and Bitsgap share the same CEX API-key SaaS architecture as Cryptohopper and Coinrule. See the dedicated [OpenGrid vs. 3Commas & Bitsgap guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html) for a side-by-side breakdown.
+3Commas and Bitsgap share the same CEX API-key SaaS architecture as Cryptohopper and Coinrule. See the dedicated [OpenGrid vs. 3Commas & Bitsgap guide](https://docs.opengrid.us/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html) for a side-by-side breakdown.
 
 ---
 
@@ -86,7 +86,7 @@ Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
-- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)
+- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://docs.opengrid.us/mcp-quickstart.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

@@ -51,7 +51,7 @@ Traders on Orca Whirlpools, Raydium CLMM, and Meteora DLMM often compare active 
 ## Solana Grid Setup Checklist
 
 1. **Choose your pair & range:** Start with liquid pairs (e.g., SOL/USDC) or inspect SPL token liquidity depth before setting tight rungs.
-2. **Calculate rung spacing:** Use the [OpenGrid Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) to compare arithmetic vs geometric rung steps.
+2. **Calculate rung spacing:** Use the [OpenGrid Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html) to compare arithmetic vs geometric rung steps.
 3. **Run built-in paper trading first:** Validate fill cadence and range behavior in OpenGrid's paper trading mode before activating live policy signing.
 4. **Enforce policy guardrails:** Keep your Solana signing key inside your own **AWS Policy Vault / Policy Signer** and connect AI agents via `https://mcp.opengrid.us/mcp` and scoped `X-API-Key` credentials (`https://opengrid.us/agent`).
 
@@ -95,4 +95,4 @@ AI agents can discover 13 public tools without an API key via OpenGrid's hosted 
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Glama MCP Listing: [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- Documentation Hub: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- Documentation Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)

@@ -3,7 +3,7 @@ title: "Self-Custody Grid Trading Bot: AWS Policy Vault &amp; Recovery"
 slug: "57-opengrid-vs-binance-kucoin-okx-cex-grid-bots"
 description: "Self-custody grid trading bot guide: execution modes, AWS Policy Vault / Policy Signer configuration, restart and recovery, and paper-to-live steps on OpenGrid."
 date: "2026-12-21"
-canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html"
+canonical: "https://docs.opengrid.us/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html"
 ---
 
 # Self-Custody Grid Trading Bot: AWS Policy Vault & Recovery
@@ -132,8 +132,8 @@ Yes, within scopes. Agents use the Scoped Agent API or hosted MCP server with re
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)
 
 ## Related Guides
 

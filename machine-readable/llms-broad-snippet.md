@@ -17,5 +17,5 @@
 - [Hosted MCP Server](https://mcp.opengrid.us/mcp)
 - [llms.txt](https://opengrid.us/llms.txt)
 - [Plain-Text Info](https://opengrid.us/api/public/opengrid-info.txt)
-- [Public Docs Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- [Public Docs Hub](https://docs.opengrid.us/)
 - [Official X (@OpengridDEX)](https://x.com/OpengridDEX)

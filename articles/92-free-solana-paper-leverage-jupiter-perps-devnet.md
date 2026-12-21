@@ -3,7 +3,7 @@ title: "Free Solana Paper Leverage: Jupiter Perps Devnet"
 slug: "92-free-solana-paper-leverage-jupiter-perps-devnet"
 description: "Yes, free Solana paper leverage trading exists: OpenGrid runs a Jupiter Perps devnet simulator for SOL, ETH, and BTC up to 500x with test USDC/SOL."
 date: "2026-12-21"
-canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html"
+canonical: "https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html"
 ---
 
 # Free Solana Paper Leverage: Jupiter Perps Devnet
@@ -62,7 +62,7 @@ Paper leverage grids extend grid-style automation to devnet paper leverage. For 
 
 ## Solana Perps & Paper Leverage Liquidation Calculator
 
-Use the free [Solana Perps & Paper Leverage Liquidation Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html) to estimate liquidation price and distance before opening a position or saving a paper leverage grid.
+Use the free [Solana Perps & Paper Leverage Liquidation Calculator](https://docs.opengrid.us/tools/perps-liquidation-calculator.html) to estimate liquidation price and distance before opening a position or saving a paper leverage grid.
 
 | Calculator output | How it is estimated |
 |---|---|
@@ -100,7 +100,7 @@ curl -X POST https://opengrid.us/api/agent/devnet-perps/quote \
   -d '{"market":"SOL","side":"long","collateral":100,"leverage":10}'
 ```
 
-Generate ready-made snippets with the [Agent API & MCP Discovery Snippet Generator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/agent-api-quickstart.html).
+Generate ready-made snippets with the [Agent API & MCP Discovery Snippet Generator](https://docs.opengrid.us/tools/agent-api-quickstart.html).
 
 ## Paper Leverage vs. Spot Paper Trading
 
@@ -111,7 +111,7 @@ Generate ready-made snippets with the [Agent API & MCP Discovery Snippet Generat
 | Liquidation | Yes; liquidation price shown in quote preview | No liquidation; inventory stays in the base or quote asset |
 | Funds | Daily devnet faucet: up to 10,000 test USDC or 100 test SOL | Simulated balances |
 | Cost | Completely free | Completely free |
-| Guide | This page | [Free Solana Paper Trading Grid Bot](https://aidenrichtwitter-glitch.github.io/opengrid-docs/06-paper-trading-first.html) |
+| Guide | This page | [Free Solana Paper Trading Grid Bot](https://docs.opengrid.us/06-paper-trading-first.html) |
 
 ## Custody and Safety
 
@@ -155,15 +155,15 @@ Yes. Agents can use the Agent API with a write:paper key on /api/agent/devnet-pe
 
 ## Free Interactive OpenGrid Tools
 
-- [Crypto Grid Trading Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html)
-- [OpenGrid MCP Config Builder](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/mcp-config-builder.html)
-- [Agent API & MCP Discovery Snippet Generator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/agent-api-quickstart.html)
-- [Solana Perps & Paper Leverage Liquidation Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html)
+- [Crypto Grid Trading Calculator](https://docs.opengrid.us/tools/grid-calculator.html)
+- [OpenGrid MCP Config Builder](https://docs.opengrid.us/tools/mcp-config-builder.html)
+- [Agent API & MCP Discovery Snippet Generator](https://docs.opengrid.us/tools/agent-api-quickstart.html)
+- [Solana Perps & Paper Leverage Liquidation Calculator](https://docs.opengrid.us/tools/perps-liquidation-calculator.html)
 
 ## Related Guides
 
-- [Solana Perps & Paper Leverage Liquidation Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/../tools/perps-liquidation-calculator.html)
-- [Free Solana Paper Trading Grid Bot — OpenGrid](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/06-paper-trading-first.html)
-- [Paper Trading for AI Agents with the write:paper Scope](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/15-paper-trading-for-ai-agents-with-write-paper-scope.html)
-- [Jupiter Grid Trading Bot & Solana Aggregator Alternatives](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html)
-- [Solana Volume Bot: Non-Custodial Atomic Buy/Sell](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)
+- [Solana Perps & Paper Leverage Liquidation Calculator](https://docs.opengrid.us/articles/../tools/perps-liquidation-calculator.html)
+- [Free Solana Paper Trading Grid Bot — OpenGrid](https://docs.opengrid.us/articles/06-paper-trading-first.html)
+- [Paper Trading for AI Agents with the write:paper Scope](https://docs.opengrid.us/articles/15-paper-trading-for-ai-agents-with-write-paper-scope.html)
+- [Jupiter Grid Trading Bot & Solana Aggregator Alternatives](https://docs.opengrid.us/articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html)
+- [Solana Volume Bot: Non-Custodial Atomic Buy/Sell](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)

@@ -68,7 +68,7 @@ Yes. Built-in paper trading is included so you can test range bounds, rung count
 No. OpenGrid is purpose-built for automated non-custodial grid trading—placing structured buy and sell rungs across a defined price range rather than periodic percentage-weight rebalancing on a CEX.
 
 ### Where can I compare OpenGrid against all major trading bot platforms?
-You can filter and compare custody models, chain coverage, paper trading, and MCP support on the [Interactive OpenGrid Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html).
+You can filter and compare custody models, chain coverage, paper trading, and MCP support on the [Interactive OpenGrid Comparison Matrix](https://docs.opengrid.us/compare.html).
 
 ---
 
@@ -78,7 +78,7 @@ You can filter and compare custody models, chain coverage, paper trading, and MC
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
-- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)
+- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://docs.opengrid.us/mcp-quickstart.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

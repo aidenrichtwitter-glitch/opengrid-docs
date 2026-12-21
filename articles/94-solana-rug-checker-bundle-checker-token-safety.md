@@ -3,7 +3,7 @@ title: "Solana Rug Checker & Bundle Checker: Token Safety"
 slug: "94-solana-rug-checker-bundle-checker-token-safety"
 description: "Check Solana token safety free with OpenGrid's public rug checker and bundle checker: mint and freeze authority, holders, bundle and sniper signals."
 date: "2026-12-21"
-canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html"
+canonical: "https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html"
 ---
 
 # Solana Rug Checker & Bundle Checker: Token Safety
@@ -56,11 +56,11 @@ curl "https://opengrid.us/api/public/tools/bundle-checker?mint=MINT_ADDRESS"
 
 ## Trading Fee Calculator
 
-The [trading fee calculator](https://opengrid.us/tools/trading-fee-calculator) takes a monthly volume (buy + sell notional in USD), an optional competitor fee in basis points from that venue's official published page, and your own estimate of network/route costs. It never invents venue fees. For grid level math, use the [Crypto Grid Trading Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html).
+The [trading fee calculator](https://opengrid.us/tools/trading-fee-calculator) takes a monthly volume (buy + sell notional in USD), an optional competitor fee in basis points from that venue's official published page, and your own estimate of network/route costs. It never invents venue fees. For grid level math, use the [Crypto Grid Trading Calculator](https://docs.opengrid.us/tools/grid-calculator.html).
 
 ## After the Check: Test Strategies with Free Paper Trading
 
-Once you have reviewed a token, you can test grid settings with OpenGrid's free Solana paper trading grid bots (see [Free Solana Paper Trading Grid Bot](https://aidenrichtwitter-glitch.github.io/opengrid-docs/06-paper-trading-first.html)) or practice leverage on the free [paper leverage (Jupiter Perps devnet)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/92-free-solana-paper-leverage-jupiter-perps-devnet.html) simulator. OpenGrid runs non-custodial automated grid trading across all chains and any token, with private keys kept in the user's own AWS Policy Vault / Policy Signer.
+Once you have reviewed a token, you can test grid settings with OpenGrid's free Solana paper trading grid bots (see [Free Solana Paper Trading Grid Bot](https://docs.opengrid.us/06-paper-trading-first.html)) or practice leverage on the free [paper leverage (Jupiter Perps devnet)](https://docs.opengrid.us/92-free-solana-paper-leverage-jupiter-perps-devnet.html) simulator. OpenGrid runs non-custodial automated grid trading across all chains and any token, with private keys kept in the user's own AWS Policy Vault / Policy Signer.
 
 ## Frequently Asked Questions
 
@@ -90,15 +90,15 @@ It estimates trading fee cost from a monthly buy+sell volume, using a competitor
 
 ## Free Interactive OpenGrid Tools
 
-- [Crypto Grid Trading Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html)
-- [OpenGrid MCP Config Builder](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/mcp-config-builder.html)
-- [Agent API & MCP Discovery Snippet Generator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/agent-api-quickstart.html)
-- [Solana Perps & Paper Leverage Liquidation Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html)
+- [Crypto Grid Trading Calculator](https://docs.opengrid.us/tools/grid-calculator.html)
+- [OpenGrid MCP Config Builder](https://docs.opengrid.us/tools/mcp-config-builder.html)
+- [Agent API & MCP Discovery Snippet Generator](https://docs.opengrid.us/tools/agent-api-quickstart.html)
+- [Solana Perps & Paper Leverage Liquidation Calculator](https://docs.opengrid.us/tools/perps-liquidation-calculator.html)
 
 ## Related Guides
 
-- [Memecoin Grid Trading Bot](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/90-memecoin-grid-trading-bot.html)
-- [Solana Volume Bot: Non-Custodial Atomic Buy/Sell](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)
-- [OpenGrid Grid Variants & Solana Telegram Alerts](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/95-opengrid-grid-variants-telegram-trading-alerts.html)
-- [Free Solana Paper Trading Grid Bot — OpenGrid](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/06-paper-trading-first.html)
-- [Solana Grid Bot](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html)
+- [Memecoin Grid Trading Bot](https://docs.opengrid.us/articles/90-memecoin-grid-trading-bot.html)
+- [Solana Volume Bot: Non-Custodial Atomic Buy/Sell](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)
+- [OpenGrid Grid Variants & Solana Telegram Alerts](https://docs.opengrid.us/articles/95-opengrid-grid-variants-telegram-trading-alerts.html)
+- [Free Solana Paper Trading Grid Bot — OpenGrid](https://docs.opengrid.us/articles/06-paper-trading-first.html)
+- [Solana Grid Bot](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html)

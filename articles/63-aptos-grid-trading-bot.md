@@ -45,7 +45,7 @@ Before deploying an automated grid strategy on Aptos markets, evaluate four stru
 | --- | --- | --- |
 | **Liquidity Depth** | Compare depth on major pairs (e.g., APT/USDC) vs emerging Move ecosystem tokens on venues like Thala or Liquidswap | Wider rung spacing helps avoid excessive slippage on thinner pools |
 | **Range Bounds** | Define explicit lower and upper bounds based on recent realized range | Avoid setting ranges so tight that normal daily swings immediately exit the grid |
-| **Rung Count & Spacing** | Choose arithmetic (equal dollar step) vs geometric (equal percentage step) spacing | Use the [OpenGrid Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) before going live |
+| **Rung Count & Spacing** | Choose arithmetic (equal dollar step) vs geometric (equal percentage step) spacing | Use the [OpenGrid Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html) before going live |
 | **Execution & Custody Policy** | Verify signing policies, spend limits, and paper-trade behavior first | Validate every parameter in OpenGrid's built-in paper trading mode before enabling live policy signing |
 
 *Note: OpenGrid does not claim official partnerships with specific Aptos DEX protocols. Always verify current pair liquidity, pool mechanics, and execution conditions directly before running live strategies.*
@@ -83,7 +83,7 @@ AI agents and automated research pipelines can inspect OpenGrid capabilities wit
 }
 ```
 
-Generate ready-to-paste client configs for Claude Desktop, Cursor, and Windsurf on the [MCP Quickstart & Config Generator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html).
+Generate ready-to-paste client configs for Claude Desktop, Cursor, and Windsurf on the [MCP Quickstart & Config Generator](https://docs.opengrid.us/mcp-quickstart.html).
 
 ---
 
@@ -114,4 +114,4 @@ Yes. AI agents can connect to OpenGrid's public hosted MCP server at `https://mc
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Glama MCP Listing: [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- Documentation Hub: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- Documentation Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)

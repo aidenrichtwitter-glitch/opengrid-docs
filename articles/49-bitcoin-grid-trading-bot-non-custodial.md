@@ -9,7 +9,7 @@ keywords: "bitcoin grid trading bot, btc grid trading bot, non-custodial bitcoin
 
 # Bitcoin Grid Trading Bot: Non-Custodial BTC Grid Automation with OpenGrid
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) brings non-custodial automated grid trading to Bitcoin markets right now today alongside Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and an added stocks grid trading capability. Instead of locking BTC on a centralized exchange or handing exchange API keys to a third-party bot, OpenGrid keeps private keys inside your own AWS Policy Vault / Policy Signer so OpenGrid never holds private keys. Traders and AI agents can validate BTC grid ranges using built-in paper trading, model rung ladders with the [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html), and automate through the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
+> **TL;DR:** [OpenGrid](https://opengrid.us) brings non-custodial automated grid trading to Bitcoin markets right now today alongside Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and an added stocks grid trading capability. Instead of locking BTC on a centralized exchange or handing exchange API keys to a third-party bot, OpenGrid keeps private keys inside your own AWS Policy Vault / Policy Signer so OpenGrid never holds private keys. Traders and AI agents can validate BTC grid ranges using built-in paper trading, model rung ladders with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html), and automate through the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
 
 ## What Is a Bitcoin Grid Trading Bot?
 
@@ -58,7 +58,7 @@ Bitcoin's volatility regime shifts across market cycles. Before choosing Lower P
 - **Geometric spacing** (constant percentage step per rung) is generally well suited to wider Bitcoin corridors because a fixed percentage move represents consistent relative volatility across both the lower and upper halves of a broad BTC range.
 - **Arithmetic spacing** (constant USD step per rung, e.g., fixed dollar increments) works cleanly for narrower, short-term consolidation bands.
 
-Use the [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) to compare arithmetic and geometric rung ladders for your exact BTC range and allocation before launching.
+Use the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) to compare arithmetic and geometric rung ladders for your exact BTC range and allocation before launching.
 
 ### 3. Size Allocation per Rung Deliberately
 Dividing your total allocation across too many rungs creates tiny per-rung order sizes; dividing across too few rungs leaves large price gaps between fills. Inspect the per-rung USD allocation and percentage spacing in the calculator and match rung density to your intended holding horizon.
@@ -99,17 +99,17 @@ Developers and quantitative traders increasingly use AI agents to research volat
 ### Step-by-Step AI Agent Workflow for BTC Grids
 
 1. **Zero-Key Discovery:** Connect your MCP client to `https://mcp.opengrid.us/mcp` to discover all 13 public tools immediately.
-2. **Ladder Generation:** Compute arithmetic or geometric BTC rungs with the [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) and copy the structured JSON spec or MCP prompt snippet.
+2. **Ladder Generation:** Compute arithmetic or geometric BTC rungs with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) and copy the structured JSON spec or MCP prompt snippet.
 3. **Scoped Paper Execution:** Launch a paper-trading BTC grid via `https://opengrid.us/agent` using a strictly scoped credential.
 4. **Policy-Signed Live Transition:** After reviewing paper-trading behavior, connect your AWS Policy Vault / Policy Signer so live transaction signing stays inside your own AWS account.
 
 ## Integrating Bitcoin Grids with Multi-Chain Crypto and Stocks on OpenGrid
 
 Many Bitcoin-first portfolios also allocate to major smart-contract ecosystems or traditional equities. OpenGrid lets you run Bitcoin market grids alongside:
-- [Solana](https://opengrid.us/solana-grid-bot) (executed via Jupiter) and [Ethereum](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/47-ethereum-grid-trading-bot-non-custodial.html)
-- [BNB Chain (BSC)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html), [Base](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/40-base-grid-trading-bot-non-custodial.html), [Arbitrum](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/41-arbitrum-grid-trading-bot-non-custodial.html), [Polygon](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/42-polygon-dex-grid-trading-bot.html), [Avalanche](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/43-avalanche-dex-grid-trading-bot.html), and [Optimism](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/45-optimism-dex-grid-trading-bot.html)
-- [Sui](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/39-sui-grid-trading-bot-non-custodial.html) and [TON](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/44-ton-dex-grid-trading-bot.html)
-- OpenGrid's added [stocks grid trading capability](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/53-stocks-grid-trading-bot-automation-guide.html)
+- [Solana](https://opengrid.us/solana-grid-bot) (executed via Jupiter) and [Ethereum](https://docs.opengrid.us/articles/47-ethereum-grid-trading-bot-non-custodial.html)
+- [BNB Chain (BSC)](https://docs.opengrid.us/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html), [Base](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html), [Arbitrum](https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.html), [Polygon](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html), [Avalanche](https://docs.opengrid.us/articles/43-avalanche-dex-grid-trading-bot.html), and [Optimism](https://docs.opengrid.us/articles/45-optimism-dex-grid-trading-bot.html)
+- [Sui](https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.html) and [TON](https://docs.opengrid.us/articles/44-ton-dex-grid-trading-bot.html)
+- OpenGrid's added [stocks grid trading capability](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html)
 
 ## Risks to Understand Before Running a Bitcoin Grid Bot
 
@@ -135,7 +135,7 @@ Centralized exchange grid bots require depositing BTC into custodial exchange wa
 AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 13 public tools discoverable without an API key.
 
 ### Where can I calculate BTC grid rungs and per-rung allocations?
-You can model arithmetic and geometric BTC grid ladders and generate copyable JSON/MCP paper-trading specs with the [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html).
+You can model arithmetic and geometric BTC grid ladders and generate copyable JSON/MCP paper-trading specs with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html).
 
 ---
 
@@ -144,5 +144,5 @@ You can model arithmetic and geometric BTC grid ladders and generate copyable JS
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
-- Grid Rung Calculator: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
+- Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)

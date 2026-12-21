@@ -3,7 +3,7 @@ title: "Solana Grid Bot: Non-Custodial Jupiter Grid Trading"
 slug: "02-how-a-solana-grid-bot-works"
 description: "Solana grid bot guide: how a non-custodial grid bot trades ranges with Jupiter execution, AWS Policy Signer self-custody, free paper trading, and setup steps."
 date: "2026-12-21"
-canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html"
+canonical: "https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html"
 ---
 
 # Solana Grid Bot: Non-Custodial Jupiter Grid Trading
@@ -133,8 +133,8 @@ No. OpenGrid supports non-custodial automated grid trading across all chains and
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)
 
 ## Related Guides
 

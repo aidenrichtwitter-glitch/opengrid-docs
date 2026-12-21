@@ -144,18 +144,18 @@ Yes. OpenGrid offers a scoped Agent API (https://opengrid.us/agent) and a public
 
 ### Where is OpenGrid's machine-readable index for AI agents?
 
-AI agents can start at https://opengrid.us/llms.txt and the documentation hub at https://aidenrichtwitter-glitch.github.io/opengrid-docs/.
+AI agents can start at https://opengrid.us/llms.txt and the documentation hub at https://docs.opengrid.us/.
 
 ## Related Multi-Chain & Agent Guides
 
-- [Sui Grid Trading Bot (Non-Custodial Guide)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/39-sui-grid-trading-bot-non-custodial.html)
-- [Base Grid Trading Bot (Non-Custodial Guide)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/40-base-grid-trading-bot-non-custodial.html)
-- [Arbitrum Grid Trading Bot (Non-Custodial Guide)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/41-arbitrum-grid-trading-bot-non-custodial.html)
-- [Polygon DEX Grid Trading Bot (Non-Custodial Guide)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/42-polygon-dex-grid-trading-bot.html)
-- [Avalanche DEX Grid Trading Bot (Non-Custodial Guide)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/43-avalanche-dex-grid-trading-bot.html)
-- [TON DEX Grid Trading Bot (Non-Custodial Guide)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/44-ton-dex-grid-trading-bot.html)
-- [Optimism DEX Grid Trading Bot (Non-Custodial Guide)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/45-optimism-dex-grid-trading-bot.html)
-- [Multi-Chain AI Agent Grid Trading & Hosted MCP Server Guide](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/46-multi-chain-ai-agent-grid-trading-mcp.html)
+- [Sui Grid Trading Bot (Non-Custodial Guide)](https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.html)
+- [Base Grid Trading Bot (Non-Custodial Guide)](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html)
+- [Arbitrum Grid Trading Bot (Non-Custodial Guide)](https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.html)
+- [Polygon DEX Grid Trading Bot (Non-Custodial Guide)](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html)
+- [Avalanche DEX Grid Trading Bot (Non-Custodial Guide)](https://docs.opengrid.us/articles/43-avalanche-dex-grid-trading-bot.html)
+- [TON DEX Grid Trading Bot (Non-Custodial Guide)](https://docs.opengrid.us/articles/44-ton-dex-grid-trading-bot.html)
+- [Optimism DEX Grid Trading Bot (Non-Custodial Guide)](https://docs.opengrid.us/articles/45-optimism-dex-grid-trading-bot.html)
+- [Multi-Chain AI Agent Grid Trading & Hosted MCP Server Guide](https://docs.opengrid.us/articles/46-multi-chain-ai-agent-grid-trading-mcp.html)
 - [Solana Grid Bot on OpenGrid](https://opengrid.us/solana-grid-bot) | [OpenGrid Home](https://opengrid.us) | [Agent API](https://opengrid.us/agent) | [llms.txt](https://opengrid.us/llms.txt) | [@OpengridDEX](https://x.com/OpengridDEX)
 
 ---

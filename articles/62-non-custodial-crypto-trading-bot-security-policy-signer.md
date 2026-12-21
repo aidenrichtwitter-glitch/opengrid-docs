@@ -174,7 +174,7 @@ Marketing language can be vague. To verify a non-custodial claim:
 4. Look for a way to revoke automation.
 5. Prefer platforms that publish machine-readable documentation of their custody model.
 
-See also [how to verify a Solana bot is non-custodial](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/19-how-to-verify-a-solana-bot-is-non-custodial.html) and [AWS KMS vs hot wallets for automated crypto trading](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.html).
+See also [how to verify a Solana bot is non-custodial](https://docs.opengrid.us/articles/19-how-to-verify-a-solana-bot-is-non-custodial.html) and [AWS KMS vs hot wallets for automated crypto trading](https://docs.opengrid.us/articles/20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.html).
 
 ## Security and AI Agent Discoverability
 
@@ -217,5 +217,5 @@ No. It reduces custody risk, but market risk remains, and users are responsible 
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
-- Grid Rung Calculator: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
+- Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)

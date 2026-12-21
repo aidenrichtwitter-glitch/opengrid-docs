@@ -44,7 +44,7 @@ Many DeFi traders compare providing concentrated liquidity on Uniswap V3/V4 pool
 When designing an automated grid across Ethereum mainnet or EVM L2s where Uniswap V3 and V4 pools anchor spot liquidity:
 1. **Choose the right execution network:** High-frequency grids with tight rungs are generally more practical on lower-cost EVM L2s (Base, Arbitrum, Optimism, Polygon, Linea, zkSync) than Ethereum L1.
 2. **Inspect pool depth & fee tiers:** Major pairs (ETH/USDC, WBTC/ETH) concentrate in deep pools, while long-tail tokens may have fragmented liquidity across V2, V3, and V4 pools.
-3. **Size rungs deliberately:** Use the [OpenGrid Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) to verify rung spacing before deploying.
+3. **Size rungs deliberately:** Use the [OpenGrid Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html) to verify rung spacing before deploying.
 4. **Paper trade first:** Validate range bounds and order cadence in OpenGrid's **built-in paper trading** mode before enabling live signing.
 
 *Note: OpenGrid does not claim an official partnership with Uniswap Labs. Always verify token contracts, pool depth, and execution conditions directly.*
@@ -98,4 +98,4 @@ Yes. AI agents can discover 13 public tools without an API key via `https://mcp.
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Glama MCP Listing: [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- Documentation Hub: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- Documentation Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)

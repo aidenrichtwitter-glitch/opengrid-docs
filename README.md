@@ -60,7 +60,7 @@ Trading is risky, and paper trading lets users test strategies first.
 
 ## Hosting
 
-This repo is laid out as a static site that GitHub Pages can serve from the repository root (branch main, folder / root). Live site: https://aidenrichtwitter-glitch.github.io/opengrid-docs/
+This repo is laid out as a static site that GitHub Pages can serve from the repository root (branch main, folder / root). Live site: https://docs.opengrid.us/
 
 The .nojekyll file makes Pages serve the files as-is.
 

@@ -41,8 +41,8 @@ Understanding the structural differences between on-chain perpetuals venues and 
 ## Planning Your Grid Strategy & Connecting AI Agents
 
 Before running live grids:
-- Model rung count and spacing with the [Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html).
-- Compare OpenGrid against CEX, SaaS, and DEX/vault bots on the [Interactive Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html).
+- Model rung count and spacing with the [Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html).
+- Compare OpenGrid against CEX, SaaS, and DEX/vault bots on the [Interactive Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html).
 - Validate in OpenGrid's **built-in paper trading** mode.
 - Connect AI agents via `https://mcp.opengrid.us/mcp` (13 keyless public tools; Glama listing at [glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)) and scoped `X-API-Key` credentials from `https://opengrid.us/agent`.
 
@@ -86,4 +86,4 @@ AI agents can connect to OpenGrid's public hosted MCP server at `https://mcp.ope
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Glama MCP Listing: [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- Documentation Hub: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- Documentation Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)

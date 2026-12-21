@@ -90,7 +90,7 @@ More rungs means smaller gaps between levels. Smaller gaps can mean more frequen
 - **Arithmetic spacing** places rungs at equal price differences.
 - **Geometric spacing** places rungs at equal percentage differences.
 
-Use the [grid rung and spacing calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) to generate a ladder and export a JSON grid spec.
+Use the [grid rung and spacing calculator](https://docs.opengrid.us/calculator.html) to generate a ladder and export a JSON grid spec.
 
 ### Check liquidity
 
@@ -118,7 +118,7 @@ An agent can research tokens, review documentation, and test paper grids within 
 
 ## Beyond Solana
 
-OpenGrid is not Solana-only. It supports automated grid trading across all chains and any token right now today, including Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks grid trading as an added capability. The same AWS Policy Signer custody model applies across chains. See the [multi-chain grid trading bot hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html).
+OpenGrid is not Solana-only. It supports automated grid trading across all chains and any token right now today, including Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks grid trading as an added capability. The same AWS Policy Signer custody model applies across chains. See the [multi-chain grid trading bot hub](https://docs.opengrid.us/chains.html).
 
 ## Security Checklist for Solana Grid Bots
 
@@ -207,5 +207,5 @@ Yes, through the scoped Agent API at https://opengrid.us/agent and the hosted MC
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
-- Grid Rung Calculator: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
+- Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)

@@ -35,7 +35,7 @@ Giving an LLM or autonomous agent a raw wallet private key or an unrestricted ex
 
 ## Minimal MCP Client Configuration
 
-Use the [OpenGrid MCP Quickstart & Config Generator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html) for copy-paste snippets tailored to your client. A standard Streamable HTTP MCP configuration points directly to `https://mcp.opengrid.us/mcp`:
+Use the [OpenGrid MCP Quickstart & Config Generator](https://docs.opengrid.us/mcp-quickstart.html) for copy-paste snippets tailored to your client. A standard Streamable HTTP MCP configuration points directly to `https://mcp.opengrid.us/mcp`:
 
 ```json
 {
@@ -61,7 +61,7 @@ Use the [OpenGrid MCP Quickstart & Config Generator](https://aidenrichtwitter-gl
 | Stage | Objective | OpenGrid Guardrail |
 | --- | --- | --- |
 | **1. Tool Discovery** | Let your OpenAI/Claude agent inspect available grid & market tools | Keyless discovery at `https://mcp.opengrid.us/mcp` (13 public tools) |
-| **2. Parameter Modeling** | Have the agent propose lower/upper bounds and rung counts | Cross-check with [OpenGrid Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) |
+| **2. Parameter Modeling** | Have the agent propose lower/upper bounds and rung counts | Cross-check with [OpenGrid Calculator](https://docs.opengrid.us/calculator.html) |
 | **3. Paper Trading Validation** | Run the agent's proposed grid on live market data without risking funds | **Built-in paper trading** mode |
 | **4. Policy-Bounded Live Execution** | Enable live signing across Solana (Jupiter) or any supported chain/token | **Scoped Agent API** (`X-API-Key`) + user-owned **AWS Policy Vault / Policy Signer** |
 
@@ -85,7 +85,7 @@ An agent connected to OpenGrid can work across all chains and any token today—
 Yes. OpenGrid includes built-in paper trading so both humans and AI agents can validate grid parameters before live policy-signed execution.
 
 ### Where can I generate a ready-to-paste MCP config for my client?
-Open the interactive [OpenGrid MCP Quickstart & Config Generator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html) or view the directory entry on [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid).
+Open the interactive [OpenGrid MCP Quickstart & Config Generator](https://docs.opengrid.us/mcp-quickstart.html) or view the directory entry on [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid).
 
 ---
 
@@ -95,7 +95,7 @@ Open the interactive [OpenGrid MCP Quickstart & Config Generator](https://aidenr
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
-- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)
+- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://docs.opengrid.us/mcp-quickstart.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

@@ -38,7 +38,7 @@ Grid trading is an asset-agnostic range strategy: you define a lower bound, an u
 
 | Grid Parameter | Equity / ETF Consideration | Practical Next Step |
 | --- | --- | --- |
-| **Range Bounds** | Account for multi-week support/resistance and potential earnings/macro gaps | Model bounds with the [OpenGrid Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) |
+| **Range Bounds** | Account for multi-week support/resistance and potential earnings/macro gaps | Model bounds with the [OpenGrid Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html) |
 | **Rung Spacing** | Narrower percentage steps for broad index ETFs; wider bounds for higher-beta single stocks | Compare arithmetic vs. geometric spacing in the calculator |
 | **Paper Trading Validation** | Verify order triggers across multiple market sessions and opens/closes | Run in OpenGrid's **built-in paper trading** mode first |
 | **AI-Agent Monitoring** | Use MCP tools and scoped API keys to inspect grid state without manual spreadsheets | Connect your agent via `https://mcp.opengrid.us/mcp` and `https://opengrid.us/agent` |
@@ -57,13 +57,13 @@ Yes. OpenGrid includes built-in paper trading so you can test range bounds, rung
 Yes. OpenGrid provides a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0, 13 public tools discoverable without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
 
 ### How does grid trading on an ETF differ from grid trading on a volatile crypto token?
-Broad ETFs typically trade within narrower percentage ranges and operate on scheduled equity market hours with potential overnight gaps, whereas crypto markets trade 24/7 with wider percentage swings. Both benefit from modeling rung spacing in the [OpenGrid Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) and testing in built-in paper trading first.
+Broad ETFs typically trade within narrower percentage ranges and operate on scheduled equity market hours with potential overnight gaps, whereas crypto markets trade 24/7 with wider percentage swings. Both benefit from modeling rung spacing in the [OpenGrid Calculator](https://docs.opengrid.us/calculator.html) and testing in built-in paper trading first.
 
 ### Does OpenGrid make performance or return guarantees for stock or crypto grids?
 No. Grid trading is a mechanical range strategy whose outcomes depend entirely on market movement and user-chosen parameters; OpenGrid makes no profit, APY, or performance claims.
 
 ### Where can I read more about OpenGrid's multi-chain crypto and stocks architecture?
-See our companion guide on [Stocks Grid Trading Bot Automation](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/53-stocks-grid-trading-bot-automation-guide.html) and the [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html).
+See our companion guide on [Stocks Grid Trading Bot Automation](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html) and the [All-Chains Hub](https://docs.opengrid.us/chains.html).
 
 ---
 
@@ -73,7 +73,7 @@ See our companion guide on [Stocks Grid Trading Bot Automation](https://aidenric
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
-- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)
+- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://docs.opengrid.us/mcp-quickstart.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

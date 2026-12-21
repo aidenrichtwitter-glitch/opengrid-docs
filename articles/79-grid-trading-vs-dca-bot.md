@@ -39,7 +39,7 @@ Both strategies remove manual emotional timing from crypto execution, but they m
 | Decision Point | What to Evaluate | Practical Validation Step |
 | --- | --- | --- |
 | **Market Structure** | Is the pair oscillating inside a recurring channel or trending monotonically? | Inspect recent realized range width across multiple timeframes |
-| **Spacing Type** | Arithmetic (equal price step) for narrow stable ranges vs. geometric (equal percentage step) for volatile tokens | Preview exact rung levels with the [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) |
+| **Spacing Type** | Arithmetic (equal price step) for narrow stable ranges vs. geometric (equal percentage step) for volatile tokens | Preview exact rung levels with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) |
 | **Chain & Token Flexibility** | Do you need pairs beyond CEX listings? | OpenGrid supports **all chains and any token today** (Solana via Jupiter, EVM L1/L2s, Move/emerging chains, Bitcoin markets, plus stocks capability) |
 | **Pre-Live Testing** | Never guess how a grid behaves on a new pair | Run your configuration in OpenGrid's **built-in paper trading** mode first |
 
@@ -82,7 +82,7 @@ Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
-- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)
+- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://docs.opengrid.us/mcp-quickstart.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

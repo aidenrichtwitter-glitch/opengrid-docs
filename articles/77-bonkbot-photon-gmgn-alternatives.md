@@ -43,7 +43,7 @@ Volatile Solana and multi-chain pairs often oscillate sharply within broad range
 | Parameter | What to Configure | How OpenGrid Helps |
 | --- | --- | --- |
 | **Range Width** | Set lower and upper bounds wide enough to absorb normal intraday swings | Test candidate bounds in **built-in paper trading** |
-| **Rung Spacing** | Use geometric (percentage) spacing for high-volatility tokens so every rung maintains consistent step ratios | Calculate exact rung prices with the [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) |
+| **Rung Spacing** | Use geometric (percentage) spacing for high-volatility tokens so every rung maintains consistent step ratios | Calculate exact rung prices with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) |
 | **Liquidity Routing** | Route Solana swaps through aggregated liquidity rather than a single thin pool | OpenGrid executes Solana trades via **Jupiter** |
 | **Key & Spend Guardrails** | Restrict signing to explicitly approved policies | Your **AWS Policy Vault / Policy Signer** enforces signing bounds in your own AWS account |
 
@@ -67,7 +67,7 @@ No. OpenGrid never holds user private keys. All signing occurs inside your own A
 Yes. OpenGrid operates a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0, 13 public tools discoverable without an API key) alongside a Scoped Agent API at `https://opengrid.us/agent`.
 
 ### How does OpenGrid compare to BullX and Axiom as well?
-See our companion comparison: [OpenGrid vs. BullX & Axiom Trading Bots](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/78-bullx-axiom-alternatives.html).
+See our companion comparison: [OpenGrid vs. BullX & Axiom Trading Bots](https://docs.opengrid.us/articles/78-bullx-axiom-alternatives.html).
 
 ---
 
@@ -77,7 +77,7 @@ See our companion comparison: [OpenGrid vs. BullX & Axiom Trading Bots](https://
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
 - **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://aidenrichtwitter-glitch.github.io/opengrid-docs/compare.html)
-- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
-- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html)
-- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html) · [DEX & Aggregator Hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/dex.html)
+- **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
+- **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)
+- **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://docs.opengrid.us/mcp-quickstart.html)
+- **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

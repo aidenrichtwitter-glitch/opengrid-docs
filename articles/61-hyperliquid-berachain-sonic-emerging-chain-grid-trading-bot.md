@@ -82,7 +82,7 @@ Set lower and upper bounds you are comfortable holding through.
 
 ### 3. Choose rung count and spacing
 
-Balance trade frequency against costs. Use the [grid rung and spacing calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html).
+Balance trade frequency against costs. Use the [grid rung and spacing calculator](https://docs.opengrid.us/calculator.html).
 
 ### 4. Paper trade
 
@@ -127,7 +127,7 @@ Trading on a new chain often requires moving assets there. Bridges introduce the
 
 Many emerging EVM chains are compatible with Ethereum tooling, which can make wallet and token handling familiar. Compatibility does not guarantee liquidity or security.
 
-For guides to established chains, see the [multi-chain grid trading bot hub](https://aidenrichtwitter-glitch.github.io/opengrid-docs/chains.html).
+For guides to established chains, see the [multi-chain grid trading bot hub](https://docs.opengrid.us/chains.html).
 
 ## Risk Summary
 
@@ -247,5 +247,5 @@ No. OpenGrid supports all chains and any token right now today, with Solana exec
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
-- Grid Rung Calculator: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
+- Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)

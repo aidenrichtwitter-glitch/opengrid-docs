@@ -9,7 +9,7 @@ keywords: "ethereum grid trading bot, eth grid trading bot, non-custodial eth gr
 
 # Ethereum Grid Trading Bot: Non-Custodial Any-Token ETH Grid Automation with OpenGrid
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) is a non-custodial automated grid trading platform that supports Ethereum and any ERC-20 token right now today alongside Solana (via Jupiter), BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Unlike centralized exchange grid bots that hold your ETH in omnibus accounts or request exchange API keys, OpenGrid keeps private keys inside your own AWS Policy Vault / Policy Signer so OpenGrid never holds private keys. Traders and AI agents can validate Ethereum grid ranges with built-in paper trading, model rungs with the [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html), and automate execution through the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
+> **TL;DR:** [OpenGrid](https://opengrid.us) is a non-custodial automated grid trading platform that supports Ethereum and any ERC-20 token right now today alongside Solana (via Jupiter), BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Unlike centralized exchange grid bots that hold your ETH in omnibus accounts or request exchange API keys, OpenGrid keeps private keys inside your own AWS Policy Vault / Policy Signer so OpenGrid never holds private keys. Traders and AI agents can validate Ethereum grid ranges with built-in paper trading, model rungs with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html), and automate execution through the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
 
 ## What Is an Ethereum Grid Trading Bot and How Does It Work?
 
@@ -54,7 +54,7 @@ OpenGrid resolves this tension with its **AWS Policy Vault / Policy Signer** arc
 - **Clean Separation of Strategy and Custody:** OpenGrid coordinates grid state, rung monitoring, and execution preparation, while your AWS Policy Signer retains final cryptographic authority over every signature.
 - **Revocable Control:** Because the signer runs in your own cloud account, you retain direct administrative control to pause, tighten, or revoke signing permissions at any moment without waiting on a support ticket or exchange withdrawal queue.
 
-For teams running multi-chain portfolios—such as pairing an Ethereum mainnet ETH grid with L2 grids on [Base](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/40-base-grid-trading-bot-non-custodial.html), [Arbitrum](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/41-arbitrum-grid-trading-bot-non-custodial.html), [Polygon](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/42-polygon-dex-grid-trading-bot.html), or [Optimism](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/45-optimism-dex-grid-trading-bot.html)—this custody model delivers consistent key isolation across every chain from one operational paradigm.
+For teams running multi-chain portfolios—such as pairing an Ethereum mainnet ETH grid with L2 grids on [Base](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html), [Arbitrum](https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.html), [Polygon](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html), or [Optimism](https://docs.opengrid.us/articles/45-optimism-dex-grid-trading-bot.html)—this custody model delivers consistent key isolation across every chain from one operational paradigm.
 
 ## How Should You Design Ethereum Grid Ranges and Spacing?
 
@@ -68,7 +68,7 @@ Inspect recent support and resistance zones rather than picking arbitrary round 
 - **Geometric grids** keep a constant percentage step between rungs (for example, a uniform percentage interval per rung). Geometric spacing is especially useful for wider Ethereum ranges or volatile ERC-20 tokens where a fixed dollar step would be too wide near the bottom of the range and too tight near the top.
 
 ### 3. Factor In Mainnet Execution Granularity
-Ethereum mainnet transactions carry on-chain network gas costs that vary with block demand. Setting overly dense, micro-spaced rungs on mainnet can erode trade efficiency if the step between rungs is too small relative to network execution overhead. Many Ethereum traders favor wider, deliberate rung spacing on mainnet while using tighter spacing on lower-cost rollups or Solana (where OpenGrid executes via Jupiter). You can model exact USD and percentage rung spacing before deploying with the interactive [OpenGrid Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html).
+Ethereum mainnet transactions carry on-chain network gas costs that vary with block demand. Setting overly dense, micro-spaced rungs on mainnet can erode trade efficiency if the step between rungs is too small relative to network execution overhead. Many Ethereum traders favor wider, deliberate rung spacing on mainnet while using tighter spacing on lower-cost rollups or Solana (where OpenGrid executes via Jupiter). You can model exact USD and percentage rung spacing before deploying with the interactive [OpenGrid Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html).
 
 ### 4. Account for Inventory Skew Across the Corridor
 When you launch a grid with current price near the midpoint of your range, approximately half your capital starts in base asset (ETH or your chosen ERC-20 token) to fund sell rungs above spot, and half starts in quote asset (such as USDC) to fund buy rungs below spot. As price drifts downward, the bot converts quote currency into base asset rung by rung. As price rallies upward, the bot converts base asset back into quote currency rung by rung. Understanding this inventory curve prevents surprises when Ethereum enters a strong directional move.
@@ -115,7 +115,7 @@ Add OpenGrid's hosted MCP endpoint to your MCP-compatible agent client configura
 ### Step-by-Step Agent Workflow for an Ethereum Grid
 
 1. **Discover Public Tools:** Connect to `https://mcp.opengrid.us/mcp` with no API key required to enumerate all 13 public tools.
-2. **Model Grid Parameters:** Calculate rung count, arithmetic vs. geometric spacing, and per-rung allocation using the [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) or agent tool calls.
+2. **Model Grid Parameters:** Calculate rung count, arithmetic vs. geometric spacing, and per-rung allocation using the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) or agent tool calls.
 3. **Run Paper Trading:** Deploy the proposed ETH or ERC-20 grid in OpenGrid's built-in paper trading mode using a scoped credential from `https://opengrid.us/agent`.
 4. **Review Paper Telemetry:** Have the agent summarize rung fill distribution, time spent in range, and inventory skew.
 5. **Transition to Policy-Signed Live Execution:** Once paper behavior matches your risk tolerance, connect your AWS Policy Vault / Policy Signer so every live signature stays inside your own AWS account.
@@ -124,8 +124,8 @@ Add OpenGrid's hosted MCP endpoint to your MCP-compatible agent client configura
 
 Many traders do not run Ethereum in isolation. With OpenGrid supporting **all chains and any token right now today**, you can manage a coordinated multi-chain grid book under one non-custodial security model:
 - Run macro ETH and blue-chip ERC-20 grids on **Ethereum** mainnet.
-- Run tighter-spaced EVM rollup grids on [Base](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/40-base-grid-trading-bot-non-custodial.html), [Arbitrum](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/41-arbitrum-grid-trading-bot-non-custodial.html), [Polygon](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/42-polygon-dex-grid-trading-bot.html), and [Optimism](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/45-optimism-dex-grid-trading-bot.html).
-- Pair EVM positions with high-throughput grids on [Solana](https://opengrid.us/solana-grid-bot) (executing via Jupiter), [Sui](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/39-sui-grid-trading-bot-non-custodial.html), [BNB Chain (BSC)](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html), [Avalanche](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/43-avalanche-dex-grid-trading-bot.html), [TON](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/44-ton-dex-grid-trading-bot.html), [Bitcoin markets](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/49-bitcoin-grid-trading-bot-non-custodial.html), and OpenGrid's added [stocks grid trading capability](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/53-stocks-grid-trading-bot-automation-guide.html).
+- Run tighter-spaced EVM rollup grids on [Base](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html), [Arbitrum](https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.html), [Polygon](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html), and [Optimism](https://docs.opengrid.us/articles/45-optimism-dex-grid-trading-bot.html).
+- Pair EVM positions with high-throughput grids on [Solana](https://opengrid.us/solana-grid-bot) (executing via Jupiter), [Sui](https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.html), [BNB Chain (BSC)](https://docs.opengrid.us/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html), [Avalanche](https://docs.opengrid.us/articles/43-avalanche-dex-grid-trading-bot.html), [TON](https://docs.opengrid.us/articles/44-ton-dex-grid-trading-bot.html), [Bitcoin markets](https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html), and OpenGrid's added [stocks grid trading capability](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html).
 
 ## What Risks Should You Understand Before Running an Ethereum Grid Bot?
 
@@ -154,7 +154,7 @@ Yes. OpenGrid includes built-in paper trading so you can test price bounds, rung
 AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 13 public tools discoverable without an API key.
 
 ### Where can I calculate Ethereum grid rung spacing before setting up a bot?
-You can model arithmetic and geometric rung ladders, per-rung allocations, and copyable JSON/MCP paper-trading specs using the free [OpenGrid Grid Rung Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html).
+You can model arithmetic and geometric rung ladders, per-rung allocations, and copyable JSON/MCP paper-trading specs using the free [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html).
 
 ---
 
@@ -163,5 +163,5 @@ You can model arithmetic and geometric rung ladders, per-rung allocations, and c
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
-- Grid Rung Calculator: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html)
+- Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)

@@ -38,7 +38,7 @@ Linea brings full EVM equivalence with zero-knowledge rollup settlement to Ether
 | Parameter | Linea Market Context | Practical Guideline |
 | --- | --- | --- |
 | **Active Venues & Depth** | Spot liquidity on Linea clusters around DEXs such as Lynex and SyncSwap | Verify pool depth on your chosen pair before tightening rung spacing |
-| **Arithmetic vs Geometric Spacing** | Major pairs (ETH/USDC) often use arithmetic or moderate geometric steps; smaller tokens benefit from percentage-based geometric grids | Model spacing with the [Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) |
+| **Arithmetic vs Geometric Spacing** | Major pairs (ETH/USDC) often use arithmetic or moderate geometric steps; smaller tokens benefit from percentage-based geometric grids | Model spacing with the [Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html) |
 | **Range Discipline** | Markets can trend out of tight corridors during L2 incentive cycles | Set realistic bounds and test scenarios in OpenGrid's **built-in paper trading** mode first |
 | **Key & Policy Controls** | Never paste a seed phrase into a hosted bot | Keep signing keys inside your own **AWS Policy Vault / Policy Signer** |
 
@@ -93,4 +93,4 @@ AI agents can discover OpenGrid's 13 public tools without an API key via the hos
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Glama MCP Listing: [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- Documentation Hub: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- Documentation Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)

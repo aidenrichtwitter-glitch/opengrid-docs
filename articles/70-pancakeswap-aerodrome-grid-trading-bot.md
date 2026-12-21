@@ -41,7 +41,7 @@ Instead of manually watching charts or locking assets on a CEX, an automated non
 | **Core Liquid Pairs** | BNB/USDT, BNB/USDC, CAKE/BNB, major BEP-20s | ETH/USDC, AERO/USDC, cbBTC/ETH, Base-native ERC-20s |
 | **Volatility & Spacing** | Use arithmetic spacing on tighter major ranges; geometric spacing on high-beta tokens | Use geometric spacing for Base ecosystem tokens with wider intraday swings |
 | **Contract Verification** | Always verify exact BEP-20 token contract addresses | Always verify exact Base ERC-20 contract addresses and active pool depth |
-| **Pre-Live Validation** | Model rungs on the [Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) and test in OpenGrid **built-in paper trading** | Model rungs and test in OpenGrid **built-in paper trading** before live policy signing |
+| **Pre-Live Validation** | Model rungs on the [Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html) and test in OpenGrid **built-in paper trading** | Model rungs and test in OpenGrid **built-in paper trading** before live policy signing |
 
 *Note: OpenGrid does not claim official partnerships with PancakeSwap or Aerodrome. Always verify pool liquidity, token contracts, and market conditions directly.*
 
@@ -94,4 +94,4 @@ Yes. AI agents can discover 13 public tools without an API key via `https://mcp.
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Glama MCP Listing: [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- Documentation Hub: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- Documentation Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)

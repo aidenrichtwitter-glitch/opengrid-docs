@@ -3,7 +3,7 @@ title: "OpenGrid Grid Variants & Solana Telegram Alerts"
 slug: "95-opengrid-grid-variants-telegram-trading-alerts"
 description: "Compare OpenGrid's 8 live grid variants: geometric, long-biased, spot, infinite, fixed-size, compounding, adaptive, volume-aware, plus Telegram alerts."
 date: "2026-12-21"
-canonical: "https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/95-opengrid-grid-variants-telegram-trading-alerts.html"
+canonical: "https://docs.opengrid.us/articles/95-opengrid-grid-variants-telegram-trading-alerts.html"
 ---
 
 # OpenGrid Grid Variants & Solana Telegram Alerts
@@ -50,11 +50,11 @@ OpenGrid's public list also marks some modes as partial presets, such as range-b
 
 - **Adaptive / volume-aware:** when you want spacing that responds to volatility or volume conditions.
 
-Model spacing and capital per level with the [Crypto Grid Trading Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html), and test any variant first with OpenGrid's free Solana paper trading grid bots.
+Model spacing and capital per level with the [Crypto Grid Trading Calculator](https://docs.opengrid.us/tools/grid-calculator.html), and test any variant first with OpenGrid's free Solana paper trading grid bots.
 
 ## Volume-Aware Grid vs. Volume Bot
 
-The **volume-aware grid** is a grid variant. The **Volume Bot** is a separate tool in the Volume tab of the Grid Command Center that runs live atomic `[N] buys + 1 sell` cycles. See [Solana Volume Bot: Non-Custodial Atomic Buy/Sell](https://aidenrichtwitter-glitch.github.io/opengrid-docs/93-solana-volume-bot-non-custodial-atomic-cycles.html).
+The **volume-aware grid** is a grid variant. The **Volume Bot** is a separate tool in the Volume tab of the Grid Command Center that runs live atomic `[N] buys + 1 sell` cycles. See [Solana Volume Bot: Non-Custodial Atomic Buy/Sell](https://docs.opengrid.us/93-solana-volume-bot-non-custodial-atomic-cycles.html).
 
 ## Solana Telegram Trading Bot & Alerts
 
@@ -123,15 +123,15 @@ Yes. OpenGrid provides a Telegram bot and alerts with trending alerts, /og scans
 
 ## Free Interactive OpenGrid Tools
 
-- [Crypto Grid Trading Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/grid-calculator.html)
-- [OpenGrid MCP Config Builder](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/mcp-config-builder.html)
-- [Agent API & MCP Discovery Snippet Generator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/agent-api-quickstart.html)
-- [Solana Perps & Paper Leverage Liquidation Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/tools/perps-liquidation-calculator.html)
+- [Crypto Grid Trading Calculator](https://docs.opengrid.us/tools/grid-calculator.html)
+- [OpenGrid MCP Config Builder](https://docs.opengrid.us/tools/mcp-config-builder.html)
+- [Agent API & MCP Discovery Snippet Generator](https://docs.opengrid.us/tools/agent-api-quickstart.html)
+- [Solana Perps & Paper Leverage Liquidation Calculator](https://docs.opengrid.us/tools/perps-liquidation-calculator.html)
 
 ## Related Guides
 
-- [Solana Volume Bot: Non-Custodial Atomic Buy/Sell](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)
-- [Solana Rug Checker & Bundle Checker: Token Safety](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/94-solana-rug-checker-bundle-checker-token-safety.html)
-- [Free Solana Paper Leverage: Jupiter Perps Devnet](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html)
-- [Grid Trading vs DCA](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/79-grid-trading-vs-dca-bot.html)
-- [Solana Grid Bot](https://aidenrichtwitter-glitch.github.io/opengrid-docs/articles/02-how-a-solana-grid-bot-works.html)
+- [Solana Volume Bot: Non-Custodial Atomic Buy/Sell](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)
+- [Solana Rug Checker & Bundle Checker: Token Safety](https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html)
+- [Free Solana Paper Leverage: Jupiter Perps Devnet](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html)
+- [Grid Trading vs DCA](https://docs.opengrid.us/articles/79-grid-trading-vs-dca-bot.html)
+- [Solana Grid Bot](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html)

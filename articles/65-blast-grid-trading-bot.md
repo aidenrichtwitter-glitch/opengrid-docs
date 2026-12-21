@@ -41,7 +41,7 @@ How a Blast grid bot operates:
 | --- | --- | --- |
 | **Quote Asset & Pairs** | Blast pairs commonly quote in ETH or USDB alongside ecosystem tokens on DEXs like Thruster | Match your grid quote asset to the deepest active pool for your target pair |
 | **Volatility Regime** | Ecosystem tokens on L2s can experience sharp range expansions | Use geometric (percentage) spacing for volatile tokens and test wider bounds |
-| **Rung Density** | Overly tight rungs can under-size orders relative to pool spread | Plan rung spacing with the [OpenGrid Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) |
+| **Rung Density** | Overly tight rungs can under-size orders relative to pool spread | Plan rung spacing with the [OpenGrid Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html) |
 | **Dry-Run Testing** | Avoid deploying untested ranges live | Validate behavior first using OpenGrid's **built-in paper trading** |
 
 *Note: OpenGrid does not claim official partnerships with specific Blast DEX protocols. Always verify pool liquidity and token contract addresses before trading.*
@@ -74,7 +74,7 @@ AI agents can inspect OpenGrid's 13 public tools without an API key at `https://
 }
 ```
 
-See the [MCP Quickstart & Config Generator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/mcp-quickstart.html) and [Glama listing](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid) for client setup details.
+See the [MCP Quickstart & Config Generator](https://docs.opengrid.us/mcp-quickstart.html) and [Glama listing](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid) for client setup details.
 
 ---
 
@@ -105,4 +105,4 @@ Yes. Agents can connect to OpenGrid's public hosted MCP server (`https://mcp.ope
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Glama MCP Listing: [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- Documentation Hub: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- Documentation Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)

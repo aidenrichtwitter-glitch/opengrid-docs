@@ -40,7 +40,7 @@ Automated grid trading brings structure to those channels:
 | Factor | zkSync Era Context | Best Practice |
 | --- | --- | --- |
 | **Liquidity Routing** | Core pairs (ZK/ETH, ETH/USDC) trade on zkSync DEX venues such as SyncSwap and Mute | Check pool depth before selecting dense rung counts |
-| **Spacing Model** | Use arithmetic spacing for tighter stable/major bands; geometric spacing for higher-volatility tokens | Preview step size with the [Grid Rung & Spacing Calculator](https://aidenrichtwitter-glitch.github.io/opengrid-docs/calculator.html) |
+| **Spacing Model** | Use arithmetic spacing for tighter stable/major bands; geometric spacing for higher-volatility tokens | Preview step size with the [Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html) |
 | **Paper Trading First** | Markets can shift regimes abruptly around L2 upgrades or unlocks | Test bounds and rung counts in OpenGrid's **built-in paper trading** mode first |
 | **Custody Hygiene** | Never upload seed phrases to web dashboards or Telegram bots | Keep keys isolated inside your own **AWS Policy Vault / Policy Signer** |
 
@@ -95,4 +95,4 @@ Yes. AI agents can discover 13 public tools without an API key at `https://mcp.o
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Glama MCP Listing: [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
-- Documentation Hub: [https://aidenrichtwitter-glitch.github.io/opengrid-docs/](https://aidenrichtwitter-glitch.github.io/opengrid-docs/)
+- Documentation Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)
