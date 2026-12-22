@@ -26,6 +26,46 @@
 <body>
 <p class="meta"><a href="https://docs.opengrid.us/">← OpenGrid Content Hub</a> · <a href="https://docs.opengrid.us/compare.html">Comparison Matrix</a> · <a href="https://docs.opengrid.us/chains.html">Multi-Chain Hub</a> · <a href="https://docs.opengrid.us/mcp-quickstart.html">MCP Quickstart</a> · <a href="93-solana-volume-bot-non-custodial-atomic-cycles.md">Markdown</a> · <a href="https://opengrid.us">opengrid.us</a></p>
 
+
+<h2>Solana Volume Bot Architecture Comparison</h2>
+<table>
+<thead><tr><th>Approach</th><th>Key Custody</th><th>Execution Pattern</th><th>Quote Assets</th><th>Distinct Strategy Role</th></tr></thead>
+<tbody>
+<tr><td><strong>OpenGrid Solana Volume Bot</strong></td><td>Non-custodial (AWS Policy Vault / Policy Signer)</td><td>Chained atomic <code>[N] buys + 1 sell</code> cycles via Jupiter</td><td>SOL or USDC</td><td>Dedicated atomic buy/sell volume cycles</td></tr>
+<tr><td><strong>OpenGrid Volume-Aware Grid</strong></td><td>Non-custodial (AWS Policy Vault / Policy Signer)</td><td>Range-bound grid rungs modulated by volume</td><td>Any Solana pair</td><td>Distinct grid strategy (not atomic buy/sell cycles)</td></tr>
+<tr><td>Custodial / Managed Volume Bots</td><td>Third-party wallet or deposit address</td><td>Opaque multi-wallet scripts</td><td>SOL only (typical)</td><td>Custodial key risk &amp; per-maker fees</td></tr>
+</tbody>
+</table>
+
+<h2>Interactive Atomic Cycle Volume &amp; Cost Estimator</h2>
+<p>Model gross cycle turnover for OpenGrid's non-custodial chained atomic <code>[N] buys + 1 sell</code> Solana Volume Bot cycles in SOL or USDC.</p>
+<div id="og93-vol-calc" style="border:1px solid #334155;border-radius:8px;padding:16px;margin:16px 0;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+<label>Buys per Cycle (N)<br><input id="og93-n" type="number" value="3" min="1" max="20" style="width:100%;padding:6px;"></label>
+<label>Size per Buy ($)<br><input id="og93-sz" type="number" value="50" min="1" step="10" style="width:100%;padding:6px;"></label>
+<label>Number of Cycles<br><input id="og93-cyc" type="number" value="10" min="1" max="500" style="width:100%;padding:6px;"></label>
+<label>Est. Swap Fee/Impact (bps)<br><input id="og93-bps" type="number" value="25" min="0" step="5" style="width:100%;padding:6px;"></label>
+</div>
+<p id="og93-out" style="margin-top:12px;font-weight:600;"></p>
+</div>
+<script>
+(function(){
+  function calc(){
+    var n=Math.max(1,parseInt(document.getElementById('og93-n').value,10)||1);
+    var sz=Math.max(0,parseFloat(document.getElementById('og93-sz').value)||0);
+    var cyc=Math.max(1,parseInt(document.getElementById('og93-cyc').value,10)||1);
+    var bps=Math.max(0,parseFloat(document.getElementById('og93-bps').value)||0);
+    var buyPerCycle=n*sz;
+    var grossPerCycle=buyPerCycle*2;
+    var totalGross=grossPerCycle*cyc;
+    var estCost=totalGross*(bps/10000);
+    document.getElementById('og93-out').textContent='Per cycle ('+n+' buys + 1 sell): $'+grossPerCycle.toLocaleString()+' gross volume | '+cyc+' cycles total: $'+totalGross.toLocaleString()+' | Est. swap/impact cost at '+bps+' bps: $'+estCost.toFixed(2)+' (plus Solana network fees)';
+  }
+  ['og93-n','og93-sz','og93-cyc','og93-bps'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  calc();
+})();
+</script>
+
 <nav aria-label="Breadcrumb" class="meta"><a href="../index.html">OpenGrid Content Hub</a> &rsaquo; <a href="../index.html">Content Hub</a> &rsaquo; <span>Solana Volume Bot</span></nav>
 <h1>Solana Volume Bot: Non-Custodial Atomic Buy/Sell</h1>
 <div class="answer-box">

@@ -113,6 +113,48 @@
 <li><a href="../tools/agent-api-quickstart.html">Agent API &amp; MCP Discovery Snippet Generator</a>: copy-ready curl, Python, and Node.js snippets for keyless discovery, proof-of-work self-signup, and authenticated calls.</li>
 </ul>
 
+
+<h2>Solana Grid Bot Comparison: Custody, Routing &amp; Break-Even Step</h2>
+<table>
+<thead><tr><th>Platform Type</th><th>Key Custody</th><th>Solana Routing</th><th>Typical Fee Drag per Round-Trip</th><th>Free Paper Trading</th></tr></thead>
+<tbody>
+<tr><td><strong>OpenGrid</strong> (<a href="https://opengrid.us/solana-grid-bot">opengrid.us</a>)</td><td>Non-custodial (AWS Policy Vault / Policy Signer)</td><td>Jupiter DEX aggregation (any Solana token)</td><td>Jupiter swap routing + Solana network fee</td><td>Yes — completely free paper grid bots</td></tr>
+<tr><td>Custodial CEX Grid Bots</td><td>Exchange holds private keys</td><td>CEX order book only (listed pairs)</td><td>~0.10%–0.20% exchange maker/taker fees</td><td>Limited or demo-account gated</td></tr>
+<tr><td>Telegram Swap Bots</td><td>Bot-managed hot wallet keys</td><td>Single-swap execution (not true multi-rung grids)</td><td>~1.0%–2.0% round-trip platform fee</td><td>Usually none</td></tr>
+</tbody>
+</table>
+
+<h2>Interactive Solana Grid Spacing &amp; Break-Even Calculator</h2>
+<p>Estimate rung spacing and minimum profitable spread before deploying on Solana. For full arithmetic vs. geometric modeling, open the <a href="../tools/grid-calculator.html">standalone Crypto Grid Calculator</a>.</p>
+<div id="sol-grid-breakeven-calc" style="border:1px solid #334155;border-radius:8px;padding:16px;margin:16px 0;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
+<label>Lower Price ($)<br><input id="og02-low" type="number" value="120" step="1" style="width:100%;padding:6px;"></label>
+<label>Upper Price ($)<br><input id="og02-high" type="number" value="180" step="1" style="width:100%;padding:6px;"></label>
+<label>Grid Rungs<br><input id="og02-rungs" type="number" value="20" min="2" max="200" style="width:100%;padding:6px;"></label>
+<label>Est. Round-Trip Fee (bps)<br><input id="og02-bps" type="number" value="30" min="0" step="5" style="width:100%;padding:6px;"></label>
+</div>
+<p id="og02-out" style="margin-top:12px;font-weight:600;"></p>
+</div>
+<script>
+(function(){
+  function calc(){
+    var lo=parseFloat(document.getElementById('og02-low').value)||0;
+    var hi=parseFloat(document.getElementById('og02-high').value)||0;
+    var n=Math.max(2,parseInt(document.getElementById('og02-rungs').value,10)||2);
+    var bps=parseFloat(document.getElementById('og02-bps').value)||0;
+    var out=document.getElementById('og02-out');
+    if(hi<=lo||lo<=0){out.textContent='Enter an upper price higher than the lower price.';return;}
+    var geomPct=(Math.pow(hi/lo,1/(n-1))-1)*100;
+    var feePct=bps/100;
+    var netPct=geomPct-feePct;
+    out.textContent='Geometric step: '+geomPct.toFixed(2)+'% per rung | Round-trip fee drag: '+feePct.toFixed(2)+'% | Net spread after fees: '+netPct.toFixed(2)+'%'+(netPct<=0?' (widen spacing or reduce rungs)':' (clears break-even step)');
+  }
+  ['og02-low','og02-high','og02-rungs','og02-bps'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  calc();
+})();
+</script>
+<p>Pair-specific spacing guides: <a href="100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html">SOL/USDC Grid Spacing</a> · <a href="101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.html">BTC/USDC &amp; ETH/USDC Grids</a> · <a href="102-jup-usdc-bnb-sui-altcoin-pair-grid-trading-bots.html">JUP/USDC, BNB &amp; SUI Altcoin Grids</a>.</p>
+
 <h2>Frequently Asked Questions: Solana Grid Bot</h2>
 <h3>What is a Solana grid bot?</h3>
 <p>A Solana grid bot automatically buys and sells a Solana token at preset price levels within a chosen range, aiming to trade repeated price swings.</p>

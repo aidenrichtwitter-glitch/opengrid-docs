@@ -26,6 +26,51 @@
 <body>
 <p class="meta"><a href="https://docs.opengrid.us/">← OpenGrid Content Hub</a> · <a href="https://docs.opengrid.us/compare.html">Comparison Matrix</a> · <a href="https://docs.opengrid.us/chains.html">Multi-Chain Hub</a> · <a href="https://docs.opengrid.us/mcp-quickstart.html">MCP Quickstart</a> · <a href="92-free-solana-paper-leverage-jupiter-perps-devnet.md">Markdown</a> · <a href="https://opengrid.us">opengrid.us</a></p>
 
+
+<h2>Solana Perps Leverage &amp; Liquidation Distance Reference (2x to 500x)</h2>
+<p>Higher leverage shrinks the adverse price move that liquidates a position. OpenGrid's free reverse-engineered Jupiter Perps paper trading simulator on Solana devnet lets you test SOL, ETH, and BTC positions up to 500x using the free daily faucet (10,000 test USDC or 100 test SOL) before risking mainnet capital.</p>
+<table>
+<thead><tr><th>Leverage</th><th>Notional per $1,000 Collateral</th><th>Approx. Unbuffered Move to 100% Margin Loss</th><th>Best Tested On</th></tr></thead>
+<tbody>
+<tr><td>2x</td><td>$2,000</td><td>~50.0%</td><td>Swing &amp; multi-day devnet paper tests</td></tr>
+<tr><td>10x</td><td>$10,000</td><td>~10.0%</td><td>Intraday volatility stress tests</td></tr>
+<tr><td>25x</td><td>$25,000</td><td>~4.0%</td><td>Stop-loss &amp; funding-rate drills</td></tr>
+<tr><td>50x</td><td>$50,000</td><td>~2.0%</td><td>Tight-invalidation paper setups</td></tr>
+<tr><td>100x</td><td>$100,000</td><td>~1.0%</td><td>High-leverage liquidation mechanics practice</td></tr>
+<tr><td>500x</td><td>$500,000</td><td>~0.20%</td><td>Extreme liquidation boundary simulation (devnet only)</td></tr>
+</tbody>
+</table>
+
+<h2>Interactive Paper Leverage Liquidation &amp; Position Size Calculator</h2>
+<p>Estimate notional size and approximate unbuffered liquidation price for a SOL, ETH, or BTC devnet paper trade. For full maintenance-margin modeling, open the <a href="../tools/perps-liquidation-calculator.html">Perps Liquidation Calculator</a> or read <a href="103-jupiter-perps-paper-trading-vs-live-perps-guide.html">Jupiter Perps Paper Trading vs. Live Perps</a>.</p>
+<div id="og92-lev-calc" style="border:1px solid #334155;border-radius:8px;padding:16px;margin:16px 0;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+<label>Side<br><select id="og92-side" style="width:100%;padding:6px;"><option value="long">Long</option><option value="short">Short</option></select></label>
+<label>Entry Price ($)<br><input id="og92-entry" type="number" value="150" step="0.5" style="width:100%;padding:6px;"></label>
+<label>Collateral (test USDC)<br><input id="og92-col" type="number" value="1000" step="100" style="width:100%;padding:6px;"></label>
+<label>Leverage (1x–500x)<br><input id="og92-lev" type="number" value="25" min="1" max="500" style="width:100%;padding:6px;"></label>
+</div>
+<p id="og92-out" style="margin-top:12px;font-weight:600;"></p>
+</div>
+<script>
+(function(){
+  function calc(){
+    var side=document.getElementById('og92-side').value;
+    var entry=parseFloat(document.getElementById('og92-entry').value)||0;
+    var col=parseFloat(document.getElementById('og92-col').value)||0;
+    var lev=Math.min(500,Math.max(1,parseFloat(document.getElementById('og92-lev').value)||1));
+    var out=document.getElementById('og92-out');
+    if(entry<=0||col<=0){out.textContent='Enter positive entry price and collateral.';return;}
+    var notional=col*lev;
+    var movePct=(100/lev);
+    var liq=side==='long'?entry*(1-1/lev):entry*(1+1/lev);
+    out.textContent='Notional: $'+notional.toLocaleString()+' | Est. unbuffered liquidation ('+side+'): $'+liq.toFixed(2)+' ('+movePct.toFixed(2)+'% adverse move before fees/maintenance margin)';
+  }
+  ['og92-side','og92-entry','og92-col','og92-lev'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);document.getElementById(id).addEventListener('change',calc);});
+  calc();
+})();
+</script>
+
 <nav aria-label="Breadcrumb" class="meta"><a href="../index.html">OpenGrid Content Hub</a> &rsaquo; <a href="../index.html">Content Hub</a> &rsaquo; <span>Free Solana Paper Leverage</span></nav>
 <h1>Free Solana Paper Leverage: Jupiter Perps Devnet</h1>
 <div class="answer-box">
