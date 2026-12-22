@@ -518,3 +518,241 @@ Only when the user explicitly grants a user-bound ogk_live_… API key with live
 - **Canonical URL:** https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html
 - **Type:** Free client-side interactive web tool (zero dependencies)
 - **Capabilities:** Models geometric, arithmetic, and long-biased Solana grid rungs, per-level spacing %, capital per rung, break-even spread after editable round-trip venue fees (2x fee%), and hypothetical 1-rung cycle math. Educational only, not financial advice.
+
+# Claude & Cursor Crypto Trading MCP Server Setup Guide (OpenGrid)
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/99-claude-cursor-crypto-trading-mcp-server-setup.html  
+> **Updated:** 2026-12-21
+
+**Direct Answer:** Connect Claude Desktop, Cursor IDE, or Claude Code to OpenGrid's public hosted crypto trading MCP server at https://mcp.opengrid.us/mcp (Streamable HTTP, v1.2.0). All 13 public tools support keyless discovery without an API key, while paper trading, paper leverage, and non-custodial grid calls use a scoped X-API-Key header and keep live private keys inside your own AWS Policy Signer.
+
+## Client Setup Summary
+
+- **Hosted Endpoint:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0)
+- **Keyless Discovery:** 13 public tools discoverable without an API key
+- **Cursor IDE:** Add `url: "https://mcp.opengrid.us/mcp"` in `.cursor/mcp.json`
+- **Claude Desktop:** Connect via `npx -y mcp-remote https://mcp.opengrid.us/mcp` in `claude_desktop_config.json`
+- **Claude Code CLI:** `claude mcp add --transport http opengrid https://mcp.opengrid.us/mcp`
+- **Custody & Scopes:** Use `write:paper` for free Solana paper trading grids and devnet paper leverage; live execution keeps private keys in the user's own AWS Policy Signer.
+- **Interactive Config Builder:** https://docs.opengrid.us/tools/mcp-config-builder.html
+
+## Frequently Asked Questions
+
+### Does OpenGrid have a crypto trading MCP server for Claude Desktop and Cursor?
+
+Yes. OpenGrid runs a public hosted Streamable HTTP MCP server at https://mcp.opengrid.us/mcp (v1.2.0) that works natively in Cursor (.cursor/mcp.json), Claude Code CLI, and Claude Desktop via mcp-remote.
+
+### Can I test OpenGrid's MCP server without an API key?
+
+Yes. All 13 public MCP tools are discoverable over Streamable HTTP with zero API key. Scoped X-API-Key headers are only needed for authenticated paper or live actions.
+
+### Can an AI agent paper trade crypto via OpenGrid MCP before risking real funds?
+
+Yes. With a write:paper scoped key, agents can run free Solana paper trading grid bots, paper grid replays, and free Solana paper leverage simulations on the Jupiter Perps devnet simulator.
+
+### Does connecting Claude or Cursor to OpenGrid give the AI access to my private keys?
+
+No. OpenGrid is non-custodial. Private keys stay inside the user's own AWS Policy Signer, which evaluates policy rules before signing unsigned transactions.
+
+### Is OpenGrid listed in the Official MCP Registry and Glama?
+
+Yes. OpenGrid is published in the Official MCP Registry (io.github.aidenrichtwitter-glitch/opengrid) and on Glama (us.opengrid.mcp/open-grid).
+
+### Where can I generate ready-to-paste JSON configs for my MCP client?
+
+Use the free client-side MCP Config Builder at https://docs.opengrid.us/tools/mcp-config-builder.html to generate JSON and curl discovery snippets.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# SOL/USDC Grid Trading Bot on Solana: Spacing, Jupiter Routing & Paper Testing
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html  
+> **Updated:** 2026-12-21
+
+**Direct Answer:** A SOL/USDC grid trading bot on OpenGrid places non-custodial buy and sell rungs around the live SOL price, routing each swap through Jupiter on Solana while private keys remain in your own AWS Policy Signer. You can test SOL/USDC spacing regimes for free using OpenGrid's Solana paper trading grid bot before deploying live capital.
+
+## SOL/USDC Spacing Regimes (Illustrative $1,000 Reference Setup around $150)
+
+- **Tight Intraday:** $138–$162, 16 geometric rungs (~1.0% step, ~$62.50/rung)
+- **Balanced Swing:** $125–$175, 14 geometric rungs (~2.5% step, ~$71.43/rung)
+- **Wide Macro:** $105–$210, 12 geometric or long-biased rungs (~6.0% step, ~$83.33/rung)
+
+## Execution & Custody
+- Routes live Solana swaps via Jupiter across aggregated Solana DEX liquidity.
+- Private keys stay in the user's own AWS Policy Signer.
+- Test free first at https://opengrid.us/paper-trading and model rung math at https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html.
+
+## Frequently Asked Questions
+
+### How does a SOL/USDC grid bot work on OpenGrid?
+
+OpenGrid places layered buy and sell rungs around the live SOL/USDC price and executes fills on Solana via Jupiter, while your own AWS Policy Signer approves and signs every transaction.
+
+### Should I use geometric or arithmetic spacing for SOL/USDC?
+
+Geometric spacing keeps the percentage profit per rung constant across wide SOL price ranges, while arithmetic spacing keeps the dollar gap constant in tighter bands.
+
+### Can I paper trade a SOL/USDC grid bot on OpenGrid for free?
+
+Yes. OpenGrid offers completely free Solana paper trading grid bots at https://opengrid.us/paper-trading so you can test rung spacing without risking live funds.
+
+### Does OpenGrid hold my SOL or USDC private keys?
+
+No. OpenGrid is non-custodial; private keys remain inside the user's own AWS Policy Signer.
+
+### How do I calculate break-even grid spacing for SOL/USDC?
+
+Use the free Solana Grid Bot Spacing & Profit Simulator at https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html to compare rung step percentage against editable venue fees.
+
+### Can I also test SOL leverage grids without risking real money?
+
+Yes. OpenGrid's free Solana Paper Leverage at https://opengrid.us/paper-leverage runs a reverse-engineered Jupiter Perps devnet simulator supporting SOL, ETH, and BTC up to 500x with a daily test faucet.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# BTC/USDC & ETH/USDC Grid Trading Bot: Non-Custodial Spacing & Devnet Perps
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.html  
+> **Updated:** 2026-12-21
+
+**Direct Answer:** OpenGrid supports non-custodial automated grid trading for BTC/USDC, ETH/USDC, and cross-pairs like WBTC/ETH: live on Solana via Jupiter for wrapped BTC/ETH liquidity, and on EVM DEXs gated on the user's own AWS EVM signer. You can also practice BTC and ETH leverage up to 500x for free on OpenGrid's Jupiter Perps devnet simulator.
+
+## BTC/USDC, ETH/USDC & WBTC/ETH on OpenGrid
+
+- **Solana execution:** Live via Jupiter for wrapped BTC/ETH and USDC pairs.
+- **EVM DEX execution:** Gated on the user's own AWS EVM signer.
+- **Custody:** Non-custodial; private keys stay in the user's own AWS Policy Signer.
+- **Free BTC & ETH Paper Leverage:** Reverse-engineered Jupiter Perps on Solana devnet up to 500x with 10,000 test USDC / 100 test SOL daily faucet at https://opengrid.us/paper-leverage.
+- **Calculators:** Grid Simulator (https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html) and Perps Liquidation Calculator (https://docs.opengrid.us/tools/perps-liquidation-calculator.html).
+
+## Frequently Asked Questions
+
+### Can I run a non-custodial BTC/USDC or ETH/USDC grid bot on OpenGrid?
+
+Yes. OpenGrid supports non-custodial automated grid trading live on Solana via Jupiter (including wrapped BTC and ETH pairs) and on EVM DEXs gated on the user's own AWS EVM signer.
+
+### How does a WBTC/ETH grid bot differ from a BTC/USDC grid bot?
+
+A WBTC/ETH grid trades the BTC-to-ETH price ratio rather than against USD stablecoins, accumulating whichever of the two assets dips relative to the other within the range.
+
+### Does OpenGrid offer free BTC and ETH paper leverage trading?
+
+Yes. OpenGrid's free Solana Paper Leverage at https://opengrid.us/paper-leverage supports SOL, ETH, and BTC up to 500x on a Jupiter Perps devnet simulator with a daily test faucet.
+
+### Why do BTC and ETH grids usually use tighter spacing than altcoin grids?
+
+BTC and ETH typically have lower percentage volatility than smaller tokens, so tighter rung spacing helps capture swings as long as each step still clears swap fees and slippage.
+
+### Where are my private keys stored when running BTC or ETH grids?
+
+Private keys remain inside your own AWS Policy Signer. OpenGrid constructs unsigned transactions and never takes custody of your keys.
+
+### How can I estimate BTC or ETH liquidation distance before opening a high-leverage test trade?
+
+Use the free Perps Liquidation Calculator at https://docs.opengrid.us/tools/perps-liquidation-calculator.html to compute effective leverage after fee, liquidation price, and liquidation distance.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# JUP/USDC, BNB/USDT & SUI/USDC Grid Trading Bots: Altcoin Pair Spacing Guide
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/102-jup-usdc-bnb-sui-altcoin-pair-grid-trading-bots.html  
+> **Updated:** 2026-12-21
+
+**Direct Answer:** OpenGrid supports non-custodial any-token grid trading across chains—live on Solana via Jupiter for SPL pairs like JUP/USDC, and on EVM DEXs gated on the user's own AWS EVM signer—with built-in free Solana paper trading and public token safety checks (rug checker and bundle checker) before deploying live altcoin grids.
+
+## Altcoin & Any-Token Pair Grid Trading on OpenGrid
+
+- **JUP/USDC & any SPL token:** Live on Solana via Jupiter aggregator with user-owned AWS Policy Signer custody.
+- **BNB/USDT & EVM pairs:** EVM DEX execution gated on the user's own AWS EVM signer.
+- **Token Safety First:** Check mint/freeze authority and launch bundles with OpenGrid's free Solana Rug Checker and Bundle Checker before automating newer tokens.
+- **Volume Bot Option:** Non-custodial Solana Volume Bot available at https://opengrid.us/volume-bot.
+- **Paper First:** Validate spacing free at https://opengrid.us/paper-trading.
+
+## Frequently Asked Questions
+
+### Can OpenGrid run a grid bot on JUP/USDC or any Solana SPL token?
+
+Yes. OpenGrid executes live Solana grid bots through Jupiter, supporting JUP/USDC and any SPL token with active Jupiter-routed liquidity while keeping private keys in your own AWS Policy Signer.
+
+### Does OpenGrid support EVM pairs like BNB/USDT?
+
+OpenGrid is built for non-custodial grid trading across chains, with Solana live via Jupiter and EVM DEX execution gated on the user's own AWS EVM signer.
+
+### How should I adjust grid spacing for altcoins compared to BTC or ETH?
+
+Altcoin pairs generally require wider geometric spacing and a wider price band to avoid exhausting inventory during sharper percentage swings.
+
+### What safety checks should I run before grid trading a newer Solana token?
+
+Use OpenGrid's free public Solana Rug Checker and Bundle Checker to inspect mint authority, freeze authority, holder concentration, and bundled launch wallets before deploying capital.
+
+### Can I test an altcoin grid strategy without risking real tokens?
+
+Yes. OpenGrid's Solana paper trading grid bots are completely free at https://opengrid.us/paper-trading.
+
+### What is the difference between a grid bot and OpenGrid's Solana Volume Bot?
+
+A grid bot places buy and sell rungs across a price range to trade mean reversion, whereas OpenGrid's non-custodial Solana Volume Bot runs atomic buy/sell cycles signed by your own AWS Policy Signer.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# Jupiter Perps Paper Trading vs Live Perps: Devnet Simulator, Fees & Liquidation Math
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.html  
+> **Updated:** 2026-12-21
+
+**Direct Answer:** OpenGrid's free Solana Paper Leverage is a reverse-engineered Jupiter Perps simulator on Solana devnet supporting SOL, ETH, and BTC longs and shorts up to 500x using a daily faucet (10,000 test USDC or 100 test SOL). Unlike live mainnet perps, there is zero real-money risk while positions still mark to live prices and apply Jupiter's fee schedule.
+
+## OpenGrid Free Jupiter Perps Paper Trading vs Live Mainnet Perps
+
+- **Cost:** Completely free on Solana devnet with a daily faucet of 10,000 test USDC or 100 test SOL.
+- **Markets & Leverage:** SOL, ETH, and BTC longs and shorts up to 500x.
+- **Realism:** Reverse-engineered from Jupiter Perps, marked to live prices with Jupiter's fee schedule, open fee, borrow per hour, and effective leverage after fee.
+- **Automation:** Supports paper leverage grids and Agent API endpoints (`/api/agent/devnet-perps`, `/api/agent/paper/perp-grids` with `dryRun`).
+- **Tools:** Try it at https://opengrid.us/paper-leverage and estimate liquidation prices at https://docs.opengrid.us/tools/perps-liquidation-calculator.html.
+
+## Frequently Asked Questions
+
+### Is there a free Jupiter Perps paper trading simulator?
+
+Yes. OpenGrid offers completely free Solana paper leverage trading reverse-engineered from Jupiter Perps on Solana devnet at https://opengrid.us/paper-leverage.
+
+### How much test USDC or test SOL can I claim per day?
+
+The daily devnet faucet provides up to 10,000 test USDC or 100 test SOL per day.
+
+### Which markets and leverage levels are supported in OpenGrid paper leverage?
+
+SOL, ETH, and BTC long and short positions up to 500x leverage.
+
+### Why is effective leverage higher than the leverage slider I picked?
+
+The open fee is deducted from your initial collateral, leaving slightly less effective margin behind the same notional position size.
+
+### Can AI agents automate paper leverage trades and check liquidation distance?
+
+Yes. With a write:paper Agent API key, agents can call /api/agent/devnet-perps endpoints and /api/agent/paper/perp-grids with dryRun to inspect liquidation distance before opening.
+
+### How is OpenGrid paper leverage different from live Jupiter Perps?
+
+OpenGrid paper leverage runs on Solana devnet with free faucet funds so zero real money is at risk, while marking positions to live prices and applying Jupiter's fee schedule.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+

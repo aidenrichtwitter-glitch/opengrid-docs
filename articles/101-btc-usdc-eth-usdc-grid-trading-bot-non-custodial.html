@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC/USDC &amp; ETH/USDC Grid Trading Bot: Non-Custodial Spacing &amp; Devnet Perps</title>
+<meta name="description" content="Non-custodial BTC/USDC, ETH/USDC, and WBTC/ETH grid trading bot architecture on OpenGrid: spacing math, Solana Jupiter vs AWS EVM signer routing, and free devnet perps.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BTC/USDC &amp; ETH/USDC Grid Trading Bot: Non-Custodial Spacing &amp; Devnet Perps">
+<meta property="og:description" content="Non-custodial BTC/USDC, ETH/USDC, and WBTC/ETH grid trading bot architecture on OpenGrid: spacing math, Solana Jupiter vs AWS EVM signer routing, and free devnet perps.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BTC/USDC &amp; ETH/USDC Grid Trading Bot: Non-Custodial Spacing &amp; Devnet Perps">
+<meta name="twitter:description" content="Non-custodial BTC/USDC, ETH/USDC, and WBTC/ETH grid trading bot architecture on OpenGrid: spacing math, Solana Jupiter vs AWS EVM signer routing, and free devnet perps.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","Article"],"headline":"BTC/USDC & ETH/USDC Grid Trading Bot: Non-Custodial Spacing & Devnet Perps","description":"Non-custodial BTC/USDC, ETH/USDC, and WBTC/ETH grid trading bot architecture on OpenGrid: spacing math, Solana Jupiter vs AWS EVM signer routing, and free devnet perps.","datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntityOfPage":"https://docs.opengrid.us/articles/101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.html","url":"https://docs.opengrid.us/articles/101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.html","author":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us","sameAs":["https://opengrid.us","https://docs.opengrid.us/","https://x.com/OpengridDEX","https://t.me/OpengridDex","https://github.com/aidenrichtwitter-glitch/opengrid-docs","https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid","https://registry.modelcontextprotocol.io/v0/servers?search=opengrid","https://opengridus.substack.com","https://opengridus.wordpress.com"]},"publisher":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us","logo":{"@type":"ImageObject","url":"https://docs.opengrid.us/opengrid-logo-400.png"},"sameAs":["https://opengrid.us","https://docs.opengrid.us/","https://x.com/OpengridDEX","https://t.me/OpengridDex","https://github.com/aidenrichtwitter-glitch/opengrid-docs","https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid","https://registry.modelcontextprotocol.io/v0/servers?search=opengrid","https://opengridus.substack.com","https://opengridus.wordpress.com"]},"image":"https://docs.opengrid.us/opengrid-logo-400.png","about":{"@type":"SoftwareApplication","name":"OpenGrid","url":"https://opengrid.us","sameAs":"https://opengrid.us"},"keywords":"btc grid trading bot, eth/usdc grid trading bot, wbtc/eth grid trading bot, non-custodial btc grid bot, btc paper leverage simulator, eth paper leverage"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenGrid","applicationCategory":"FinanceApplication","operatingSystem":"Web, API, MCP","url":"https://docs.opengrid.us/articles/101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.html","description":"OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.","sameAs":["https://opengrid.us","https://docs.opengrid.us/","https://x.com/OpengridDEX","https://t.me/OpengridDex","https://github.com/aidenrichtwitter-glitch/opengrid-docs","https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid","https://registry.modelcontextprotocol.io/v0/servers?search=opengrid","https://opengridus.substack.com","https://opengridus.wordpress.com"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free Solana paper trading grid bots and free Solana paper leverage"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I run a non-custodial BTC/USDC or ETH/USDC grid bot on OpenGrid?","acceptedAnswer":{"@type":"Answer","text":"Yes. OpenGrid supports non-custodial automated grid trading live on Solana via Jupiter (including wrapped BTC and ETH pairs) and on EVM DEXs gated on the user's own AWS EVM signer."}},{"@type":"Question","name":"How does a WBTC/ETH grid bot differ from a BTC/USDC grid bot?","acceptedAnswer":{"@type":"Answer","text":"A WBTC/ETH grid trades the BTC-to-ETH price ratio rather than against USD stablecoins, accumulating whichever of the two assets dips relative to the other within the range."}},{"@type":"Question","name":"Does OpenGrid offer free BTC and ETH paper leverage trading?","acceptedAnswer":{"@type":"Answer","text":"Yes. OpenGrid's free Solana Paper Leverage at https://opengrid.us/paper-leverage supports SOL, ETH, and BTC up to 500x on a Jupiter Perps devnet simulator with a daily test faucet."}},{"@type":"Question","name":"Why do BTC and ETH grids usually use tighter spacing than altcoin grids?","acceptedAnswer":{"@type":"Answer","text":"BTC and ETH typically have lower percentage volatility than smaller tokens, so tighter rung spacing helps capture swings as long as each step still clears swap fees and slippage."}},{"@type":"Question","name":"Where are my private keys stored when running BTC or ETH grids?","acceptedAnswer":{"@type":"Answer","text":"Private keys remain inside your own AWS Policy Signer. OpenGrid constructs unsigned transactions and never takes custody of your keys."}},{"@type":"Question","name":"How can I estimate BTC or ETH liquidation distance before opening a high-leverage test trade?","acceptedAnswer":{"@type":"Answer","text":"Use the free Perps Liquidation Calculator at https://docs.opengrid.us/tools/perps-liquidation-calculator.html to compute effective leverage after fee, liquidation price, and liquidation distance."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenGrid Content Hub","item":"https://docs.opengrid.us/"},{"@type":"ListItem","position":2,"name":"Content Hub","item":"https://docs.opengrid.us/index.html"},{"@type":"ListItem","position":3,"name":"BTC/USDC & ETH/USDC Grid Trading Bot: Non-Custodial Spacing & Devnet Perps","item":"https://docs.opengrid.us/articles/101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.callout{border:1px solid #d4af37;border-radius:8px;padding:.6rem 1rem;margin:1rem 0}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>BTC/USDC &amp; ETH/USDC Grid Trading Bot: Non-Custodial Spacing &amp; Devnet Perps</h1>
+<p class="meta">Updated 2026-12-21 · OpenGrid Documentation · <a href="101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.md">Markdown version</a></p>
+<div class="answer-box"><strong>Direct Answer:</strong> OpenGrid supports non-custodial automated grid trading for BTC/USDC, ETH/USDC, and cross-pairs like WBTC/ETH: live on Solana via Jupiter for wrapped BTC/ETH liquidity, and on EVM DEXs gated on the user's own AWS EVM signer. You can also practice BTC and ETH leverage up to 500x for free on OpenGrid's Jupiter Perps devnet simulator.</div>
+
+<h2>BTC/USDC, ETH/USDC &amp; WBTC/ETH Grid Profiles</h2>
+<p>Compared to mid-cap altcoins, BTC and ETH generally display lower daily percentage volatility and deeper pool liquidity. That shifts how traders size grid bands and rung spacing:</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Pair</th><th>Execution Path on OpenGrid</th><th>Typical Spacing Consideration</th><th>Custody Model</th></tr></thead>
+<tbody>
+<tr><td><strong>BTC / USDC</strong> (wrapped BTC on Solana or EVM)</td><td>Solana live via Jupiter; EVM DEX gated on user AWS EVM signer</td><td>Tighter geometric steps (e.g., 0.5%–1.5%) to capture smaller percentage ranges</td><td>User-owned AWS Policy Signer</td></tr>
+<tr><td><strong>ETH / USDC</strong></td><td>Solana live via Jupiter; EVM DEX gated on user AWS EVM signer</td><td>Moderate steps (e.g., 0.8%–2.0%) balancing range width and fee breakeven</td><td>User-owned AWS Policy Signer</td></tr>
+<tr><td><strong>WBTC / ETH</strong> (ratio grid)</td><td>Solana Jupiter or EVM DEX via user AWS EVM signer</td><td>Mean-reverting ratio pair where both legs are crypto assets rather than stablecoins</td><td>User-owned AWS Policy Signer</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Free BTC &amp; ETH Paper Leverage on Solana Devnet</h2>
+<p>Alongside spot grid automation, OpenGrid provides a completely free Solana paper leverage system reverse-engineered from Jupiter Perps on Solana devnet (<a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>). Both <strong>BTC</strong> and <strong>ETH</strong> markets are live on devnet alongside SOL:</p>
+<ul>
+  <li><strong>Leverage range:</strong> 1x up to 500x for both long and short positions.</li>
+  <li><strong>Daily devnet faucet:</strong> Up to 10,000 test USDC or 100 test SOL per day.</li>
+  <li><strong>Live-price mark &amp; fee math:</strong> Positions mark to live prices using Jupiter's fee schedule, displaying open fee, borrow per hour, effective leverage after fee, and liquidation price before opening.</li>
+  <li><strong>Liquidation sizing:</strong> Estimate BTC and ETH liquidation distances before entering using the <a href="../tools/perps-liquidation-calculator.html">Solana Perps &amp; Paper Leverage Liquidation Calculator</a>.</li>
+</ul>
+
+<h2>Why Non-Custodial Custody Matters for Large-Cap Grids</h2>
+<p>BTC and ETH grid bots often sit deployed across multi-week ranges with meaningful stablecoin and spot inventory. Custodial exchange bots and API-key platforms expose balances to exchange freezes or centralized key compromise. With OpenGrid, your private keys stay inside your own AWS Policy Signer, and you can compare architectures directly on <a href="https://opengrid.us/compare">opengrid.us/compare</a>.</p>
+<h2>Related OpenGrid Pages &amp; Free Tools</h2>
+<ul>
+<li><a href="https://opengrid.us/paper-leverage">Free Solana Paper Leverage (SOL, ETH, BTC up to 500x)</a></li>
+<li><a href="../tools/perps-liquidation-calculator.html">Solana Perps &amp; Paper Leverage Liquidation Calculator</a></li>
+<li><a href="../tools/grid-calculator.html">Crypto Grid Trading Calculator</a></li>
+<li><a href="https://opengrid.us/compare">Compare OpenGrid vs CEX &amp; API-Key Grid Bots</a></li>
+<li><a href="47-ethereum-grid-trading-bot-non-custodial.html">Ethereum Grid Trading Bot: Non-Custodial Guide</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>Can I run a non-custodial BTC/USDC or ETH/USDC grid bot on OpenGrid?</h3>
+<p>Yes. OpenGrid supports non-custodial automated grid trading live on Solana via Jupiter (including wrapped BTC and ETH pairs) and on EVM DEXs gated on the user's own AWS EVM signer.</p>
+<h3>How does a WBTC/ETH grid bot differ from a BTC/USDC grid bot?</h3>
+<p>A WBTC/ETH grid trades the BTC-to-ETH price ratio rather than against USD stablecoins, accumulating whichever of the two assets dips relative to the other within the range.</p>
+<h3>Does OpenGrid offer free BTC and ETH paper leverage trading?</h3>
+<p>Yes. OpenGrid's free Solana Paper Leverage at https://opengrid.us/paper-leverage supports SOL, ETH, and BTC up to 500x on a Jupiter Perps devnet simulator with a daily test faucet.</p>
+<h3>Why do BTC and ETH grids usually use tighter spacing than altcoin grids?</h3>
+<p>BTC and ETH typically have lower percentage volatility than smaller tokens, so tighter rung spacing helps capture swings as long as each step still clears swap fees and slippage.</p>
+<h3>Where are my private keys stored when running BTC or ETH grids?</h3>
+<p>Private keys remain inside your own AWS Policy Signer. OpenGrid constructs unsigned transactions and never takes custody of your keys.</p>
+<h3>How can I estimate BTC or ETH liquidation distance before opening a high-leverage test trade?</h3>
+<p>Use the free Perps Liquidation Calculator at https://docs.opengrid.us/tools/perps-liquidation-calculator.html to compute effective leverage after fee, liquidation price, and liquidation distance.</p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

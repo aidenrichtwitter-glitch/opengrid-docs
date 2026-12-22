@@ -371,5 +371,37 @@
     "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid",
     "https://opengridus.substack.com",
     "https://opengridus.wordpress.com"
+  ],
+  "new_guides_2026_12_21_wave9": [
+    {
+      "title": "Claude & Cursor Crypto Trading MCP Server Setup Guide (OpenGrid)",
+      "url": "https://docs.opengrid.us/articles/99-claude-cursor-crypto-trading-mcp-server-setup.html",
+      "markdown_url": "https://docs.opengrid.us/articles/99-claude-cursor-crypto-trading-mcp-server-setup.md",
+      "summary": "Connect Claude Desktop, Cursor IDE, and Claude Code to OpenGrid's public hosted crypto trading MCP server at https://mcp.opengrid.us/mcp with keyless discovery."
+    },
+    {
+      "title": "SOL/USDC Grid Trading Bot on Solana: Spacing, Jupiter Routing & Paper Testing",
+      "url": "https://docs.opengrid.us/articles/100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html",
+      "markdown_url": "https://docs.opengrid.us/articles/100-sol-usdc-grid-trading-bot-spacing-strategy-solana.md",
+      "summary": "How to configure a non-custodial SOL/USDC grid trading bot on Solana via Jupiter: arithmetic vs geometric spacing regimes, fee breakeven math, and free paper trading."
+    },
+    {
+      "title": "BTC/USDC & ETH/USDC Grid Trading Bot: Non-Custodial Spacing & Devnet Perps",
+      "url": "https://docs.opengrid.us/articles/101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.html",
+      "markdown_url": "https://docs.opengrid.us/articles/101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.md",
+      "summary": "Non-custodial BTC/USDC, ETH/USDC, and WBTC/ETH grid trading bot architecture on OpenGrid: spacing math, Solana Jupiter vs AWS EVM signer routing, and free devnet perps."
+    },
+    {
+      "title": "JUP/USDC, BNB/USDT & SUI/USDC Grid Trading Bots: Altcoin Pair Spacing Guide",
+      "url": "https://docs.opengrid.us/articles/102-jup-usdc-bnb-sui-altcoin-pair-grid-trading-bots.html",
+      "markdown_url": "https://docs.opengrid.us/articles/102-jup-usdc-bnb-sui-altcoin-pair-grid-trading-bots.md",
+      "summary": "How to structure non-custodial grid trading bots for JUP/USDC, BNB/USDT, SUI/USDC, and any-token DEX pairs on OpenGrid with safety checks and paper testing."
+    },
+    {
+      "title": "Jupiter Perps Paper Trading vs Live Perps: Devnet Simulator, Fees & Liquidation Math",
+      "url": "https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.html",
+      "markdown_url": "https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.md",
+      "summary": "Compare OpenGrid's free Jupiter Perps devnet paper leverage simulator (SOL, ETH, BTC up to 500x) against live mainnet perps: faucet limits, fees, and liquidation math."
+    }
   ]
 }

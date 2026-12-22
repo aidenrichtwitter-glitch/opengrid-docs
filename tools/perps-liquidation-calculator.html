@@ -56,6 +56,14 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
 <strong>Direct answer:</strong> This free <strong>Solana perps and paper leverage liquidation calculator</strong> estimates position size (collateral &times; leverage), open fee, effective leverage after fee, liquidation price, liquidation distance, take-profit and stop-loss PnL, risk/reward, and a multi-rung paper leverage grid preview for SOL, ETH, and BTC longs and shorts from 1x to 500x. Try the same setups for free with <a href="https://opengrid.us/paper-leverage">OpenGrid paper leverage</a>, a completely free Jupiter Perps devnet simulator.
 </div>
 
+<div id="preset-bar" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0 1.1rem;align-items:center;">
+  <span style="font-size:.88rem;font-weight:600;">Quick Presets:</span>
+  <button type="button" class="preset-btn" data-m="SOL" data-s="long" data-c="1000" data-l="10" data-e="150" data-tp="165" data-sl="142.5" data-r="6" data-gl="138" data-gh="162">SOL 10x Long</button>
+  <button type="button" class="preset-btn" data-m="SOL" data-s="long" data-c="500" data-l="50" data-e="150" data-tp="156" data-sl="147.8" data-r="6" data-gl="148" data-gh="156">SOL 50x Swing</button>
+  <button type="button" class="preset-btn" data-m="SOL" data-s="long" data-c="200" data-l="250" data-e="150" data-tp="151.5" data-sl="149.6" data-r="4" data-gl="149.5" data-gh="151.5">SOL 250x Devnet</button>
+  <button type="button" class="preset-btn" data-m="BTC" data-s="short" data-c="500" data-l="50" data-e="90000" data-tp="87500" data-sl="91200" data-r="6" data-gl="87500" data-gh="91200">BTC 50x Short</button>
+  <button type="button" class="preset-btn" data-m="ETH" data-s="long" data-c="1000" data-l="20" data-e="3200" data-tp="3400" data-sl="3100" data-r="6" data-gl="3080" data-gh="3400">ETH 20x Long</button>
+</div>
 <form class="grid-ui" id="calc-form" onsubmit="return false">
   <label>Market<select id="market"><option>SOL</option><option>ETH</option><option>BTC</option></select></label>
   <label>Side<select id="side"><option value="long">Long</option><option value="short">Short</option></select></label>
@@ -298,6 +306,20 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
   $("calc-btn").addEventListener("click", calc);
   calc();
   window.__perpsCalcReady = true;
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('#preset-bar .preset-btn').forEach(function(btn){
+    btn.style.cssText = 'padding:.35rem .65rem;border:1px solid #d4af37;border-radius:6px;background:transparent;color:inherit;cursor:pointer;font-size:.85rem;';
+    btn.addEventListener('click', function(){
+      var map = {market:btn.dataset.m, side:btn.dataset.s, collateral:btn.dataset.c, leverage:btn.dataset.l, entry:btn.dataset.e, tp:btn.dataset.tp, sl:btn.dataset.sl, rungs:btn.dataset.r, glow:btn.dataset.gl, ghigh:btn.dataset.gh};
+      Object.keys(map).forEach(function(id){
+        var el = document.getElementById(id);
+        if (el && map[id] !== undefined) { el.value = map[id]; el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); }
+      });
+    });
+  });
 })();
 </script>
 </body>

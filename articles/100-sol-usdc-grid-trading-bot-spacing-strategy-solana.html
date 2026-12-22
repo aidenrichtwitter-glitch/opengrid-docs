@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOL/USDC Grid Trading Bot on Solana: Spacing, Jupiter Routing &amp; Paper Testing</title>
+<meta name="description" content="How to configure a non-custodial SOL/USDC grid trading bot on Solana via Jupiter: arithmetic vs geometric spacing regimes, fee breakeven math, and free paper trading.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SOL/USDC Grid Trading Bot on Solana: Spacing, Jupiter Routing &amp; Paper Testing">
+<meta property="og:description" content="How to configure a non-custodial SOL/USDC grid trading bot on Solana via Jupiter: arithmetic vs geometric spacing regimes, fee breakeven math, and free paper trading.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SOL/USDC Grid Trading Bot on Solana: Spacing, Jupiter Routing &amp; Paper Testing">
+<meta name="twitter:description" content="How to configure a non-custodial SOL/USDC grid trading bot on Solana via Jupiter: arithmetic vs geometric spacing regimes, fee breakeven math, and free paper trading.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","Article"],"headline":"SOL/USDC Grid Trading Bot on Solana: Spacing, Jupiter Routing & Paper Testing","description":"How to configure a non-custodial SOL/USDC grid trading bot on Solana via Jupiter: arithmetic vs geometric spacing regimes, fee breakeven math, and free paper trading.","datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntityOfPage":"https://docs.opengrid.us/articles/100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html","url":"https://docs.opengrid.us/articles/100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html","author":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us","sameAs":["https://opengrid.us","https://docs.opengrid.us/","https://x.com/OpengridDEX","https://t.me/OpengridDex","https://github.com/aidenrichtwitter-glitch/opengrid-docs","https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid","https://registry.modelcontextprotocol.io/v0/servers?search=opengrid","https://opengridus.substack.com","https://opengridus.wordpress.com"]},"publisher":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us","logo":{"@type":"ImageObject","url":"https://docs.opengrid.us/opengrid-logo-400.png"},"sameAs":["https://opengrid.us","https://docs.opengrid.us/","https://x.com/OpengridDEX","https://t.me/OpengridDex","https://github.com/aidenrichtwitter-glitch/opengrid-docs","https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid","https://registry.modelcontextprotocol.io/v0/servers?search=opengrid","https://opengridus.substack.com","https://opengridus.wordpress.com"]},"image":"https://docs.opengrid.us/opengrid-logo-400.png","about":{"@type":"SoftwareApplication","name":"OpenGrid","url":"https://opengrid.us","sameAs":"https://opengrid.us"},"keywords":"sol/usdc grid trading bot, solana grid bot spacing, sol usdc grid bot strategy, jupiter sol usdc grid bot, solana grid trading calculator, free solana paper trading"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenGrid","applicationCategory":"FinanceApplication","operatingSystem":"Web, API, MCP","url":"https://docs.opengrid.us/articles/100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html","description":"OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.","sameAs":["https://opengrid.us","https://docs.opengrid.us/","https://x.com/OpengridDEX","https://t.me/OpengridDex","https://github.com/aidenrichtwitter-glitch/opengrid-docs","https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid","https://registry.modelcontextprotocol.io/v0/servers?search=opengrid","https://opengridus.substack.com","https://opengridus.wordpress.com"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free Solana paper trading grid bots and free Solana paper leverage"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does a SOL/USDC grid bot work on OpenGrid?","acceptedAnswer":{"@type":"Answer","text":"OpenGrid places layered buy and sell rungs around the live SOL/USDC price and executes fills on Solana via Jupiter, while your own AWS Policy Signer approves and signs every transaction."}},{"@type":"Question","name":"Should I use geometric or arithmetic spacing for SOL/USDC?","acceptedAnswer":{"@type":"Answer","text":"Geometric spacing keeps the percentage profit per rung constant across wide SOL price ranges, while arithmetic spacing keeps the dollar gap constant in tighter bands."}},{"@type":"Question","name":"Can I paper trade a SOL/USDC grid bot on OpenGrid for free?","acceptedAnswer":{"@type":"Answer","text":"Yes. OpenGrid offers completely free Solana paper trading grid bots at https://opengrid.us/paper-trading so you can test rung spacing without risking live funds."}},{"@type":"Question","name":"Does OpenGrid hold my SOL or USDC private keys?","acceptedAnswer":{"@type":"Answer","text":"No. OpenGrid is non-custodial; private keys remain inside the user's own AWS Policy Signer."}},{"@type":"Question","name":"How do I calculate break-even grid spacing for SOL/USDC?","acceptedAnswer":{"@type":"Answer","text":"Use the free Solana Grid Bot Spacing & Profit Simulator at https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html to compare rung step percentage against editable venue fees."}},{"@type":"Question","name":"Can I also test SOL leverage grids without risking real money?","acceptedAnswer":{"@type":"Answer","text":"Yes. OpenGrid's free Solana Paper Leverage at https://opengrid.us/paper-leverage runs a reverse-engineered Jupiter Perps devnet simulator supporting SOL, ETH, and BTC up to 500x with a daily test faucet."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenGrid Content Hub","item":"https://docs.opengrid.us/"},{"@type":"ListItem","position":2,"name":"Content Hub","item":"https://docs.opengrid.us/index.html"},{"@type":"ListItem","position":3,"name":"SOL/USDC Grid Trading Bot on Solana: Spacing, Jupiter Routing & Paper Testing","item":"https://docs.opengrid.us/articles/100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.callout{border:1px solid #d4af37;border-radius:8px;padding:.6rem 1rem;margin:1rem 0}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>SOL/USDC Grid Trading Bot on Solana: Spacing, Jupiter Routing &amp; Paper Testing</h1>
+<p class="meta">Updated 2026-12-21 · OpenGrid Documentation · <a href="100-sol-usdc-grid-trading-bot-spacing-strategy-solana.md">Markdown version</a></p>
+<div class="answer-box"><strong>Direct Answer:</strong> A SOL/USDC grid trading bot on OpenGrid places non-custodial buy and sell rungs around the live SOL price, routing each swap through Jupiter on Solana while private keys remain in your own AWS Policy Signer. You can test SOL/USDC spacing regimes for free using OpenGrid's Solana paper trading grid bot before deploying live capital.</div>
+
+<h2>SOL/USDC Spacing Regimes &amp; Worked Examples</h2>
+<p>Because SOL typically exhibits higher intraday realized volatility than BTC or ETH, grid spacing on SOL/USDC must clear total round-trip swap costs (DEX pool fee + slippage + Solana priority fee) while remaining narrow enough to capture mean-reverting swings. The table below illustrates three common structural setups for a $1,000 paper test budget around a $150 reference price:</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Regime</th><th>Price Band</th><th>Rungs</th><th>Spacing Style</th><th>Approx. Step %</th><th>Capital / Rung</th><th>Typical Use Case</th></tr></thead>
+<tbody>
+<tr><td><strong>Tight Intraday</strong></td><td>$138 – $162</td><td>16</td><td>Geometric</td><td>~1.0%</td><td>~$62.50</td><td>Active sideways sessions with deep Jupiter liquidity</td></tr>
+<tr><td><strong>Balanced Swing</strong></td><td>$125 – $175</td><td>14</td><td>Geometric</td><td>~2.5%</td><td>~$71.43</td><td>Multi-day SOL range trading with lower fee drag</td></tr>
+<tr><td><strong>Wide Macro</strong></td><td>$105 – $210</td><td>12</td><td>Geometric / Long-Biased</td><td>~6.0%</td><td>~$83.33</td><td>High-volatility regimes or long-biased SOL accumulation</td></tr>
+</tbody>
+</table>
+</div>
+<p><em>Note: Numbers above are structural spacing examples, not performance forecasts. Grid bots can lose money or underperform buy-and-hold in strong directional trends.</em></p>
+
+<h2>Why Jupiter Aggregation Matters for SOL/USDC Rungs</h2>
+<p>On Solana, SOL/USDC liquidity is split across Raydium, Orca Whirlpools, Meteora DLMM, and Phoenix. Instead of locking your grid to one venue's pool depth, OpenGrid builds unsigned Jupiter swap transactions per rung so each fill routes across aggregated Solana liquidity. Your AWS Policy Signer verifies program allowlists and policy constraints before signing.</p>
+
+<h2>Step-by-Step: Validate SOL/USDC Free Before Going Live</h2>
+<ol>
+  <li><strong>Model the rung math:</strong> Open the <a href="../tools/grid-spacing-profit-calculator.html">Solana Grid Bot Spacing &amp; Profit Simulator</a> to verify your step percentage clears your editable venue fee assumption.</li>
+  <li><strong>Run a free paper grid:</strong> Launch a free SOL/USDC paper trading grid at <a href="https://opengrid.us/paper-trading">opengrid.us/paper-trading</a> (or automate replays via the Agent API).</li>
+  <li><strong>Optional leverage testing:</strong> If you also trade SOL perpetuals, test SOL longs, shorts, and paper leverage grids up to 500x for free on <a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a> (Jupiter Perps devnet simulator with 10,000 test USDC / 100 test SOL daily faucet).</li>
+  <li><strong>Deploy non-custodially:</strong> Connect your own AWS Policy Signer on <a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a> so OpenGrid never holds your private keys.</li>
+</ol>
+<h2>Related OpenGrid Pages &amp; Free Tools</h2>
+<ul>
+<li><a href="https://opengrid.us/solana-grid-bot">OpenGrid Solana Grid Bot (opengrid.us/solana-grid-bot)</a></li>
+<li><a href="https://opengrid.us/paper-trading">Free Solana Paper Trading Grid Bots</a></li>
+<li><a href="../tools/grid-spacing-profit-calculator.html">Solana Grid Bot Spacing &amp; Profit Simulator</a></li>
+<li><a href="https://opengrid.us/volume-bot">Non-Custodial Solana Volume Bot</a></li>
+<li><a href="95-opengrid-grid-variants-telegram-trading-alerts.html">OpenGrid Grid Variants &amp; Telegram Alerts</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>How does a SOL/USDC grid bot work on OpenGrid?</h3>
+<p>OpenGrid places layered buy and sell rungs around the live SOL/USDC price and executes fills on Solana via Jupiter, while your own AWS Policy Signer approves and signs every transaction.</p>
+<h3>Should I use geometric or arithmetic spacing for SOL/USDC?</h3>
+<p>Geometric spacing keeps the percentage profit per rung constant across wide SOL price ranges, while arithmetic spacing keeps the dollar gap constant in tighter bands.</p>
+<h3>Can I paper trade a SOL/USDC grid bot on OpenGrid for free?</h3>
+<p>Yes. OpenGrid offers completely free Solana paper trading grid bots at https://opengrid.us/paper-trading so you can test rung spacing without risking live funds.</p>
+<h3>Does OpenGrid hold my SOL or USDC private keys?</h3>
+<p>No. OpenGrid is non-custodial; private keys remain inside the user's own AWS Policy Signer.</p>
+<h3>How do I calculate break-even grid spacing for SOL/USDC?</h3>
+<p>Use the free Solana Grid Bot Spacing &amp; Profit Simulator at https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html to compare rung step percentage against editable venue fees.</p>
+<h3>Can I also test SOL leverage grids without risking real money?</h3>
+<p>Yes. OpenGrid's free Solana Paper Leverage at https://opengrid.us/paper-leverage runs a reverse-engineered Jupiter Perps devnet simulator supporting SOL, ETH, and BTC up to 500x with a daily test faucet.</p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

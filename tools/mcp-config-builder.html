@@ -77,6 +77,14 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
   <div class="kpi"><div class="lbl">Auth Header (Tool Calls)</div><div class="val">X-API-Key (optional here)</div></div>
 </div>
 
+<div id="mcp-preset-bar" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0 1rem;align-items:center;">
+  <span style="font-size:.88rem;font-weight:600;">Quick Presets:</span>
+  <button type="button" class="mcp-preset" data-client="cursor" data-auth="none">Cursor (Keyless Discovery)</button>
+  <button type="button" class="mcp-preset" data-client="claude" data-auth="none">Claude Desktop (Keyless)</button>
+  <button type="button" class="mcp-preset" data-client="cursor" data-auth="apikey" data-key="ogk_live_YOUR_WRITE_PAPER_KEY">Paper Trading Agent (write:paper)</button>
+  <button type="button" class="mcp-preset" data-client="openai" data-auth="none">OpenAI Agents (Responses API)</button>
+  <a href="../articles/99-claude-cursor-crypto-trading-mcp-server-setup.html" style="font-size:.85rem;margin-left:.3rem;">Full Claude &amp; Cursor Setup Guide →</a>
+</div>
 <div class="tabs" role="tablist" aria-label="MCP Client Selector">
   <button class="tab active" type="button" data-client="cursor">Cursor</button>
   <button class="tab" type="button" data-client="claude">Claude Desktop</button>
@@ -445,6 +453,24 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
   });
 
   render();
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('#mcp-preset-bar .mcp-preset').forEach(function(btn){
+    btn.style.cssText = 'padding:.35rem .65rem;border:1px solid #d4af37;border-radius:6px;background:transparent;color:inherit;cursor:pointer;font-size:.85rem;';
+    btn.addEventListener('click', function(){
+      var cs = document.getElementById('clientSelect');
+      var am = document.getElementById('authMode') || document.getElementById('authSelect');
+      var ak = document.getElementById('apiKey') || document.getElementById('apiKeyInput');
+      if (cs) { cs.value = btn.dataset.client; cs.dispatchEvent(new Event('change', {bubbles:true})); }
+      if (am && btn.dataset.auth) {
+        var opt = Array.from(am.options).find(function(o){ return o.value === btn.dataset.auth; });
+        if (opt) { am.value = btn.dataset.auth; am.dispatchEvent(new Event('change', {bubbles:true})); }
+      }
+      if (ak && btn.dataset.key) { ak.value = btn.dataset.key; ak.dispatchEvent(new Event('input', {bubbles:true})); }
+    });
+  });
 })();
 </script>
 </body>

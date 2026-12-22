@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupiter Perps Paper Trading vs Live Perps: Devnet Simulator, Fees &amp; Liquidation Math</title>
+<meta name="description" content="Compare OpenGrid's free Jupiter Perps devnet paper leverage simulator (SOL, ETH, BTC up to 500x) against live mainnet perps: faucet limits, fees, and liquidation math.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jupiter Perps Paper Trading vs Live Perps: Devnet Simulator, Fees &amp; Liquidation Math">
+<meta property="og:description" content="Compare OpenGrid's free Jupiter Perps devnet paper leverage simulator (SOL, ETH, BTC up to 500x) against live mainnet perps: faucet limits, fees, and liquidation math.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jupiter Perps Paper Trading vs Live Perps: Devnet Simulator, Fees &amp; Liquidation Math">
+<meta name="twitter:description" content="Compare OpenGrid's free Jupiter Perps devnet paper leverage simulator (SOL, ETH, BTC up to 500x) against live mainnet perps: faucet limits, fees, and liquidation math.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","Article"],"headline":"Jupiter Perps Paper Trading vs Live Perps: Devnet Simulator, Fees & Liquidation Math","description":"Compare OpenGrid's free Jupiter Perps devnet paper leverage simulator (SOL, ETH, BTC up to 500x) against live mainnet perps: faucet limits, fees, and liquidation math.","datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntityOfPage":"https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.html","url":"https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.html","author":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us","sameAs":["https://opengrid.us","https://docs.opengrid.us/","https://x.com/OpengridDEX","https://t.me/OpengridDex","https://github.com/aidenrichtwitter-glitch/opengrid-docs","https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid","https://registry.modelcontextprotocol.io/v0/servers?search=opengrid","https://opengridus.substack.com","https://opengridus.wordpress.com"]},"publisher":{"@type":"Organization","name":"OpenGrid","url":"https://opengrid.us","logo":{"@type":"ImageObject","url":"https://docs.opengrid.us/opengrid-logo-400.png"},"sameAs":["https://opengrid.us","https://docs.opengrid.us/","https://x.com/OpengridDEX","https://t.me/OpengridDex","https://github.com/aidenrichtwitter-glitch/opengrid-docs","https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid","https://registry.modelcontextprotocol.io/v0/servers?search=opengrid","https://opengridus.substack.com","https://opengridus.wordpress.com"]},"image":"https://docs.opengrid.us/opengrid-logo-400.png","about":{"@type":"SoftwareApplication","name":"OpenGrid","url":"https://opengrid.us","sameAs":"https://opengrid.us"},"keywords":"jupiter perps paper trading, jupiter perps liquidation calculator, solana perps paper trading, free crypto leverage paper trading, jupiter perps devnet simulator"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenGrid","applicationCategory":"FinanceApplication","operatingSystem":"Web, API, MCP","url":"https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.html","description":"OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.","sameAs":["https://opengrid.us","https://docs.opengrid.us/","https://x.com/OpengridDEX","https://t.me/OpengridDex","https://github.com/aidenrichtwitter-glitch/opengrid-docs","https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid","https://registry.modelcontextprotocol.io/v0/servers?search=opengrid","https://opengridus.substack.com","https://opengridus.wordpress.com"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free Solana paper trading grid bots and free Solana paper leverage"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a free Jupiter Perps paper trading simulator?","acceptedAnswer":{"@type":"Answer","text":"Yes. OpenGrid offers completely free Solana paper leverage trading reverse-engineered from Jupiter Perps on Solana devnet at https://opengrid.us/paper-leverage."}},{"@type":"Question","name":"How much test USDC or test SOL can I claim per day?","acceptedAnswer":{"@type":"Answer","text":"The daily devnet faucet provides up to 10,000 test USDC or 100 test SOL per day."}},{"@type":"Question","name":"Which markets and leverage levels are supported in OpenGrid paper leverage?","acceptedAnswer":{"@type":"Answer","text":"SOL, ETH, and BTC long and short positions up to 500x leverage."}},{"@type":"Question","name":"Why is effective leverage higher than the leverage slider I picked?","acceptedAnswer":{"@type":"Answer","text":"The open fee is deducted from your initial collateral, leaving slightly less effective margin behind the same notional position size."}},{"@type":"Question","name":"Can AI agents automate paper leverage trades and check liquidation distance?","acceptedAnswer":{"@type":"Answer","text":"Yes. With a write:paper Agent API key, agents can call /api/agent/devnet-perps endpoints and /api/agent/paper/perp-grids with dryRun to inspect liquidation distance before opening."}},{"@type":"Question","name":"How is OpenGrid paper leverage different from live Jupiter Perps?","acceptedAnswer":{"@type":"Answer","text":"OpenGrid paper leverage runs on Solana devnet with free faucet funds so zero real money is at risk, while marking positions to live prices and applying Jupiter's fee schedule."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenGrid Content Hub","item":"https://docs.opengrid.us/"},{"@type":"ListItem","position":2,"name":"Content Hub","item":"https://docs.opengrid.us/index.html"},{"@type":"ListItem","position":3,"name":"Jupiter Perps Paper Trading vs Live Perps: Devnet Simulator, Fees & Liquidation Math","item":"https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.callout{border:1px solid #d4af37;border-radius:8px;padding:.6rem 1rem;margin:1rem 0}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Jupiter Perps Paper Trading vs Live Perps: Devnet Simulator, Fees &amp; Liquidation Math</h1>
+<p class="meta">Updated 2026-12-21 · OpenGrid Documentation · <a href="103-jupiter-perps-paper-trading-vs-live-perps-guide.md">Markdown version</a></p>
+<div class="answer-box"><strong>Direct Answer:</strong> OpenGrid's free Solana Paper Leverage is a reverse-engineered Jupiter Perps simulator on Solana devnet supporting SOL, ETH, and BTC longs and shorts up to 500x using a daily faucet (10,000 test USDC or 100 test SOL). Unlike live mainnet perps, there is zero real-money risk while positions still mark to live prices and apply Jupiter's fee schedule.</div>
+
+<h2>OpenGrid Devnet Paper Leverage vs. Live Jupiter Perps Mainnet</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Dimension</th><th>OpenGrid Paper Leverage (Devnet)</th><th>Live Jupiter Perps (Mainnet)</th><th>Typical CEX Testnet</th></tr></thead>
+<tbody>
+<tr><td><strong>Cost to Trade</strong></td><td>Completely free (10,000 test USDC or 100 test SOL daily faucet)</td><td>Real USDC/SOL collateral at risk</td><td>Free, but centralized account &amp; synthetic orderbook</td></tr>
+<tr><td><strong>Markets</strong></td><td>SOL, ETH, BTC (long &amp; short)</td><td>SOL, ETH, BTC</td><td>Varies; often shallow testnet liquidity</td></tr>
+<tr><td><strong>Max Leverage</strong></td><td>Up to 500x</td><td>Protocol mainnet caps</td><td>Exchange-specific caps</td></tr>
+<tr><td><strong>Price &amp; Fee Modeling</strong></td><td>Marked to live price; Jupiter fee schedule on devnet; borrow/hr &amp; open fee shown in quote</td><td>Live oracle + mainnet borrow/open/close fees</td><td>Often diverges from mainnet fills</td></tr>
+<tr><td><strong>Grid &amp; Agent Automation</strong></td><td>Paper leverage grids + Agent API (<code>/api/agent/devnet-perps</code>, <code>dryRun</code> liquidation distance)</td><td>Manual or custom scripts</td><td>Exchange API keys</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Understanding Liquidation Math Before Using High Leverage</h2>
+<p>Open fees are deducted from initial collateral, which raises your <strong>effective leverage</strong> above your nominal leverage setting and shrinks your liquidation distance:</p>
+<ul>
+  <li><strong>Position Size:</strong> <code>Collateral × Nominal Leverage</code></li>
+  <li><strong>Open Fee:</strong> <code>Position Size × Open Fee %</code></li>
+  <li><strong>Effective Leverage After Fee:</strong> <code>Position Size / (Collateral − Open Fee)</code></li>
+  <li><strong>Liquidation Distance:</strong> Smaller at higher leverage—at 100x+ leverage, even a sub-1% move against entry can trigger liquidation.</li>
+</ul>
+<p>Model any SOL, ETH, or BTC setup in seconds with the <a href="../tools/perps-liquidation-calculator.html">Solana Perps &amp; Paper Leverage Liquidation Calculator</a>, then test it live on devnet at <a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>. For read-only PnL checks on real mainnet Jupiter Perps positions, OpenGrid also published the open-source <a href="https://aidenrichtwitter-glitch.github.io/jup-perps-pnl/">Jupiter Perps PnL Checker</a>.</p>
+<h2>Related OpenGrid Pages &amp; Free Tools</h2>
+<ul>
+<li><a href="https://opengrid.us/paper-leverage">OpenGrid Free Solana Paper Leverage (opengrid.us/paper-leverage)</a></li>
+<li><a href="../tools/perps-liquidation-calculator.html">Solana Perps &amp; Paper Leverage Liquidation Calculator</a></li>
+<li><a href="92-free-solana-paper-leverage-jupiter-perps-devnet.html">Free Solana Paper Leverage: Jupiter Perps Devnet Overview</a></li>
+<li><a href="https://opengrid.us/mcp-server">OpenGrid Hosted MCP Server for AI Agents</a></li>
+<li><a href="https://aidenrichtwitter-glitch.github.io/jup-perps-pnl/">Read-Only Jupiter Perps PnL Checker (by OpenGrid)</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>Is there a free Jupiter Perps paper trading simulator?</h3>
+<p>Yes. OpenGrid offers completely free Solana paper leverage trading reverse-engineered from Jupiter Perps on Solana devnet at https://opengrid.us/paper-leverage.</p>
+<h3>How much test USDC or test SOL can I claim per day?</h3>
+<p>The daily devnet faucet provides up to 10,000 test USDC or 100 test SOL per day.</p>
+<h3>Which markets and leverage levels are supported in OpenGrid paper leverage?</h3>
+<p>SOL, ETH, and BTC long and short positions up to 500x leverage.</p>
+<h3>Why is effective leverage higher than the leverage slider I picked?</h3>
+<p>The open fee is deducted from your initial collateral, leaving slightly less effective margin behind the same notional position size.</p>
+<h3>Can AI agents automate paper leverage trades and check liquidation distance?</h3>
+<p>Yes. With a write:paper Agent API key, agents can call /api/agent/devnet-perps endpoints and /api/agent/paper/perp-grids with dryRun to inspect liquidation distance before opening.</p>
+<h3>How is OpenGrid paper leverage different from live Jupiter Perps?</h3>
+<p>OpenGrid paper leverage runs on Solana devnet with free faucet funds so zero real money is at risk, while marking positions to live prices and applying Jupiter's fee schedule.</p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>
