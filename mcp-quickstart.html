@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenGrid MCP Quickstart &amp; AI Agent Config — OpenGrid</title>
-<meta name="description" content="Connect Claude, Cursor, and AI trading agents to OpenGrid&#x27;s hosted MCP server (https://mcp.opengrid.us/mcp, 13 keyless public tools) and Scoped Agent API.">
+<meta name="description" content="Connect Claude, Cursor, and AI trading agents to OpenGrid&#x27;s hosted MCP server (https://mcp.opengrid.us/mcp, 40 tools listed without a key) and Scoped Agent API.">
 <link rel="canonical" href="https://docs.opengrid.us/mcp-quickstart.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="OpenGrid MCP Quickstart &amp; AI Agent Config — OpenGrid">
-<meta property="og:description" content="Connect Claude, Cursor, and AI trading agents to OpenGrid&#x27;s hosted MCP server (https://mcp.opengrid.us/mcp, 13 keyless public tools) and Scoped Agent API.">
+<meta property="og:description" content="Connect Claude, Cursor, and AI trading agents to OpenGrid&#x27;s hosted MCP server (https://mcp.opengrid.us/mcp, 40 tools listed without a key) and Scoped Agent API.">
 <meta property="og:url" content="https://docs.opengrid.us/mcp-quickstart.html">
 <meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="OpenGrid MCP Quickstart &amp; AI Agent Config — OpenGrid">
-<meta name="twitter:description" content="Connect Claude, Cursor, and AI trading agents to OpenGrid&#x27;s hosted MCP server (https://mcp.opengrid.us/mcp, 13 keyless public tools) and Scoped Agent API.">
+<meta name="twitter:description" content="Connect Claude, Cursor, and AI trading agents to OpenGrid&#x27;s hosted MCP server (https://mcp.opengrid.us/mcp, 40 tools listed without a key) and Scoped Agent API.">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid MCP Quickstart & Config Generator", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "url": "https://docs.opengrid.us/mcp-quickstart.html", "description": "Interactive config generator that produces copy-paste Model Context Protocol (MCP) client configurations for OpenGrid's public hosted MCP server at https://mcp.opengrid.us/mcp, for Claude Desktop, Cursor, Windsurf, VS Code, Cline, the TypeScript MCP SDK, and the Python MCP SDK.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us", "applicationCategory": "FinanceApplication", "description": "OpenGrid is a non-custodial automated grid trading platform across all chains and any token, executing via Jupiter on Solana. Private keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. Built-in paper trading, a Scoped Agent API, and a public hosted MCP server."}, "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}</script>
 <script type="application/ld+json">
@@ -137,23 +137,50 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
 
 <section aria-labelledby="tools-title">
 <h2 id="tools-title">Public tools on the OpenGrid MCP server</h2>
-<p>These tools are listed by <code>https://mcp.opengrid.us/mcp</code> without an API key (verified by a keyless <code>tools/list</code> request). Tool descriptions below are shortened.</p>
+<p>These 40 tools were listed by <code>https://mcp.opengrid.us/mcp</code> (server version 1.3.0) in a keyless <code>tools/list</code> request on 2026-12-22. The "Keyless call" column shows whether a <code>tools/call</code> without an API key returned a normal result. Descriptions are as listed by the server.</p>
 <table>
-  <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+  <thead><tr><th>Tool</th><th>Keyless call</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td><code>opengrid_start_here</code></td><td>Cold-start pointers: llms.txt, agent-api.txt, self-signup, MCP, and product limits.</td></tr>
-    <tr><td><code>agent_search</code></td><td>Search OpenGrid docs and the Agent API contract.</td></tr>
-    <tr><td><code>opengrid_capabilities</code></td><td>List what an API key can do (scopes, allowed and blocked routes).</td></tr>
-    <tr><td><code>agent_signup_challenge</code></td><td>Request a proof-of-work challenge for agent self-signup.</td></tr>
-    <tr><td><code>agent_signup_status</code></td><td>Check signup tier and scopes for an API key.</td></tr>
-    <tr><td><code>alerts_recent</code></td><td>Recent curated token alerts.</td></tr>
-    <tr><td><code>query_database</code></td><td>Query the historical alert database.</td></tr>
-    <tr><td><code>token_snapshot</code></td><td>Token snapshot for a chain and address.</td></tr>
-    <tr><td><code>list_wallets</code></td><td>List strategy wallets (needs a wallet read scope).</td></tr>
-    <tr><td><code>list_strategies</code></td><td>List live grid strategies (needs a grids scope).</td></tr>
-    <tr><td><code>parity_catalog</code></td><td>List agent product-parity endpoints.</td></tr>
-    <tr><td><code>list_paper_grids</code></td><td>List simulated paper grid strategies for an API key.</td></tr>
-    <tr><td><code>paper_grid_replay</code></td><td>Run a historical or custom-price paper grid replay.</td></tr>
+    <tr><td><code>opengrid_start_here</code></td><td>Yes</td><td>Cold-start pointers: llms.txt, agent-api.txt, self-signup, MCP, and honest product limits (no key).</td></tr>
+    <tr><td><code>opengrid_capabilities</code></td><td>Needs key</td><td>List what this API key can do (scopes, allowed/blocked routes).</td></tr>
+    <tr><td><code>alerts_recent</code></td><td>Needs key</td><td>Recent curated alerts.</td></tr>
+    <tr><td><code>query_database</code></td><td>Needs key</td><td>Historical alert database (GET /api/database/tokens).</td></tr>
+    <tr><td><code>token_snapshot</code></td><td>Needs key</td><td>Full token snapshot for a chain + address.</td></tr>
+    <tr><td><code>tokens_batch</code></td><td>Needs key</td><td>Batch token lookup (POST /api/agent/tokens/batch).</td></tr>
+    <tr><td><code>list_wallets</code></td><td>Needs key</td><td>List strategy wallets for the key owner (needs read:wallets).</td></tr>
+    <tr><td><code>register_wallet</code></td><td>Needs key</td><td>Register a non-custodial strategy wallet. Body: publicKey, signerType, optional name. Never send a private key.</td></tr>
+    <tr><td><code>signer_lite_register</code></td><td>Needs key</td><td>Register an OG Signer Lite worker. Body: publicKey + https workerUrl. Never send a private key.</td></tr>
+    <tr><td><code>list_strategies</code></td><td>Needs key</td><td>List live grid strategies (needs write:grids). Optional status=active|stopped|all.</td></tr>
+    <tr><td><code>get_strategy</code></td><td>Needs key</td><td>Get one strategy + orders by id.</td></tr>
+    <tr><td><code>create_grid</code></td><td>Needs key</td><td>Create and start a live grid. Body: selectedSecureWalletId, tokenId or mint, investmentAmount, gridLevels, priceRangeLower, priceRangeUpper.</td></tr>
+    <tr><td><code>start_strategy</code></td><td>Needs key</td><td>Start (activate) a strategy.</td></tr>
+    <tr><td><code>pause_strategy</code></td><td>Needs key</td><td>Pause a strategy.</td></tr>
+    <tr><td><code>stop_strategy</code></td><td>Needs key</td><td>Stop a strategy and halt execution.</td></tr>
+    <tr><td><code>set_stop_loss</code></td><td>Needs key</td><td>Enable/disable stop loss on a strategy.</td></tr>
+    <tr><td><code>set_grid_mode</code></td><td>Needs key</td><td>Switch grid mode (standard|adaptive|infinite|growing|volaware).</td></tr>
+    <tr><td><code>resize_grid</code></td><td>Needs key</td><td>Resize per-level USDC notional.</td></tr>
+    <tr><td><code>dry_run_strategy</code></td><td>Needs key</td><td>Batch settlement dry-run at a price (no on-chain fills).</td></tr>
+    <tr><td><code>jupiter_quote</code></td><td>Needs key</td><td>Jupiter quote (inputMint, outputMint, amount raw units).</td></tr>
+    <tr><td><code>execute_swap</code></td><td>Needs key</td><td>Policy-signer secure swap. Provide walletId + quoteResponse, or walletId + inputMint + outputMint + amount. Use dryRun true to preview.</td></tr>
+    <tr><td><code>secure_send</code></td><td>Needs key</td><td>Policy-signer Solana send (walletId, toAddress, amount). Requires Idempotency-Key.</td></tr>
+    <tr><td><code>evm_swap</code></td><td>Needs key</td><td>EVM DEX swap via policy signer. Body: chain, walletPublicKey, from, to, amount.</td></tr>
+    <tr><td><code>parity_catalog</code></td><td>Needs key</td><td>List agent product-parity endpoints.</td></tr>
+    <tr><td><code>agent_signup_challenge</code></td><td>Yes</td><td>Request a PoW challenge for agent self-signup (no key required).</td></tr>
+    <tr><td><code>agent_signup_status</code></td><td>Needs key</td><td>Check signup tier, scopes, and limits for this API key.</td></tr>
+    <tr><td><code>paper_contract</code></td><td>Needs key</td><td>Paper trading contract (GET /api/agent/paper).</td></tr>
+    <tr><td><code>list_paper_positions</code></td><td>Needs key</td><td>List paper spot positions for this API key.</td></tr>
+    <tr><td><code>paper_portfolio</code></td><td>Needs key</td><td>Paper portfolio summary for this API key.</td></tr>
+    <tr><td><code>paper_order</code></td><td>Needs key</td><td>Place a paper spot order. Use sizeUsd (amountUsd/usdAmount aliases accepted) and tokenAddress or symbol SOL.</td></tr>
+    <tr><td><code>close_paper_position</code></td><td>Needs key</td><td>Close a paper position. Optional percent 1-100.</td></tr>
+    <tr><td><code>list_paper_grids</code></td><td>Needs key</td><td>List simulated paper grid strategies for this API key.</td></tr>
+    <tr><td><code>paper_grid_replay</code></td><td>Needs key</td><td>Run a historical/custom-price paper grid replay (supports trendGuard).</td></tr>
+    <tr><td><code>paper_perp_positions</code></td><td>Needs key</td><td>Paper leverage desk: wallet, balances, open positions, and prices.</td></tr>
+    <tr><td><code>paper_perp_claim</code></td><td>Needs key</td><td>Claim paper USDC or SOL faucet for leverage desk (write:paper). Claim before opening a long.</td></tr>
+    <tr><td><code>paper_perp_open</code></td><td>Needs key</td><td>Open paper leverage long/short after claiming (write:paper).</td></tr>
+    <tr><td><code>paper_perp_close</code></td><td>Needs key</td><td>Close paper leverage. Body: symbol and side, or positionId. Optional percent.</td></tr>
+    <tr><td><code>alert_strategy_config</code></td><td>Needs key</td><td>GET or POST alert trading config including matrixMode and all TP/filter fields (write:grids).</td></tr>
+    <tr><td><code>volume_bot_control</code></td><td>Needs key</td><td>start|stop|status volume bot on an owned vault wallet (write:swap).</td></tr>
+    <tr><td><code>agent_search</code></td><td>Yes</td><td>Search OpenGrid docs and Agent API contract (no key required).</td></tr>
   </tbody>
 </table>
 <p class="note">Discovery files: <a href="https://opengrid.us/.well-known/mcp.json">/.well-known/mcp.json</a> · <a href="https://opengrid.us/.well-known/mcp/server-card.json">MCP server card</a> · <a href="https://opengrid.us/api/public/agent-api.txt">Agent API contract</a> · <a href="https://opengrid.us/llms.txt">llms.txt</a></p>
@@ -267,13 +294,30 @@ if __name__ == "__main__":
 <tr><td>Keyless endpoints</td><td><code>/api/agent/health</code>, <code>/api/public/agent-search?q=&lt;query&gt;</code>, <code>/.well-known/search?q=&lt;query&gt;</code>, MCP <code>tools/list</code></td><td>Use a real query value in <code>q</code></td></tr>
 <tr><td>Self-signup (POST-only)</td><td><code>POST /api/agent/signup/challenge</code> → solve proof-of-work → <code>POST /api/agent/signup</code></td><td>Difficulty 3, challenge expires in 300 seconds; key and optional claim code shown once</td></tr>
 <tr><td>Authenticated handshake</td><td><code>GET /api/agent/whoami</code>, <code>GET /api/agent/capabilities</code></td><td>Return 401 without a key, with a hint pointing to the docs</td></tr>
-<tr><td>MCP endpoints</td><td><code>https://mcp.opengrid.us/mcp</code> and <code>https://opengrid.us/mcp</code></td><td>Streamable HTTP; <code>tools/list</code> is keyless (13 tools); tool calls need a key</td></tr>
+<tr><td>MCP endpoints</td><td><code>https://mcp.opengrid.us/mcp</code> and <code>https://opengrid.us/mcp</code></td><td>Streamable HTTP v1.3.0; <code>tools/list</code> is keyless (40 tools on 2026-12-22); 3 tools answer keyless calls, others need a key</td></tr>
 <tr><td>Directory listings</td><td><a href="https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs">mcpservers.org</a>, <a href="https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid">Glama</a></td><td>Public MCP directory listings</td></tr>
 </tbody>
 </table>
 </div>
 <p><strong>Auth header rule:</strong> send the bare key as <code>X-API-Key: ogk_live_...</code> or as <code>Authorization: Bearer ogk_live_...</code>. Never put the word <code>Bearer</code> inside the <code>X-API-Key</code> value.</p>
 <p>Generate copy-ready curl, Python, and Node.js snippets with the <a href="tools/agent-api-quickstart.html">Agent API &amp; MCP Discovery Snippet Generator</a>.</p>
+</section>
+
+<section aria-labelledby="trouble-title">
+<h2 id="trouble-title">Connection checks and troubleshooting</h2>
+<p>Responses recorded with read-only requests on 2026-12-22:</p>
+<table>
+  <thead><tr><th>Check</th><th>Recorded result</th></tr></thead>
+  <tbody>
+    <tr><td>Trailing slash: POST <code>https://mcp.opengrid.us/mcp/</code></td><td>HTTP 404 <code>Not found</code>. Use <code>https://mcp.opengrid.us/mcp</code> without the trailing slash.</td></tr>
+    <tr><td>Body is not valid JSON</td><td>HTTP 400 with a <code>message</code> field, not a JSON-RPC error.</td></tr>
+    <tr><td>Keyed tool called without a key</td><td>HTTP 200 with <code>isError: true</code> and <code>X-API-Key (ogk_live_…) required for this tool</code>.</td></tr>
+    <tr><td>Invalid key</td><td>HTTP 200 with <code>isError: true</code> and <code>Invalid or revoked API key</code>.</td></tr>
+    <tr><td><code>resources/list</code> or <code>prompts/list</code></td><td>JSON-RPC error <code>-32601 Method not found</code>; only the <code>tools</code> capability is advertised.</td></tr>
+    <tr><td>Python urllib default user agent</td><td>HTTP 403 (Cloudflare error 1010). Set a descriptive <code>User-Agent</code>.</td></tr>
+  </tbody>
+</table>
+<p>Full walkthrough: <a href="articles/104-mcp-and-aws-signer-troubleshooting-guide.html">MCP and AWS Policy Signer troubleshooting guide</a>. Tool-by-tool snapshot: <a href="articles/105-jupiter-grid-variants-and-mcp-tool-surface-teardown.html">grid variants and MCP tool surface teardown</a>. Setup walkthrough: <a href="articles/99-claude-cursor-crypto-trading-mcp-server-setup.html">Claude and Cursor MCP setup guide</a>.</p>
 </section>
 
 <section aria-labelledby="faq-title">

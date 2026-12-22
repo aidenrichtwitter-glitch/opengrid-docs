@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Grid &amp; Perps Math Notebook (Jupyter, Colab)</title>
+<meta name="description" content="Run a Jupyter notebook that computes grid spacing, break-even step, inventory skew, liquidation distance, and volume-cycle cost, plus read-only public API calls">
+<link rel="canonical" href="https://docs.opengrid.us/tools/solana-grid-notebook.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solana Grid &amp; Perps Math Notebook (Jupyter, Colab)">
+<meta property="og:description" content="Run a Jupyter notebook that computes grid spacing, break-even step, inventory skew, liquidation distance, and volume-cycle cost, plus read-only public API calls">
+<meta property="og:url" content="https://docs.opengrid.us/tools/solana-grid-notebook.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Grid &amp; Perps Math Notebook (Jupyter, Colab)">
+<meta name="twitter:description" content="Run a Jupyter notebook that computes grid spacing, break-even step, inventory skew, liquidation distance, and volume-cycle cost, plus read-only public API calls">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Solana Grid & Perps Math Notebook (Jupyter, Colab)", "description": "Run a Jupyter notebook that computes grid spacing, break-even step, inventory skew, liquidation distance, and volume-cycle cost, plus read-only public API calls", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/tools/solana-grid-notebook.html", "url": "https://docs.opengrid.us/tools/solana-grid-notebook.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "solana grid trading notebook, jupyter grid bot math, liquidation distance python, colab grid calculator"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/tools/solana-grid-notebook.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Solana Grid and Perps Math Notebook", "description": "Jupyter notebook with formula-based grid spacing, break-even step, inventory skew, liquidation distance, and volume-cycle cost calculations, plus read-only public endpoint examples.", "codeRepository": "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "url": "https://docs.opengrid.us/tools/solana-grid-and-perps-math.ipynb", "programmingLanguage": {"@type": "ComputerLanguage", "name": "Python"}, "runtimePlatform": "Jupyter, Google Colab", "dateModified": "2026-12-22", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the notebook need an API key or wallet?", "acceptedAnswer": {"@type": "Answer", "text": "No. The math cells are pure formulas, and the endpoint cells make read-only requests to public URLs without an API key. The notebook contains no secrets."}}, {"@type": "Question", "name": "Does the notebook show backtest or profit results?", "acceptedAnswer": {"@type": "Answer", "text": "No. It computes formulas on example inputs that you can change. It does not load historical prices or report returns."}}, {"@type": "Question", "name": "Why does the notebook set a User-Agent header?", "acceptedAnswer": {"@type": "Answer", "text": "When checked on 2026-12-22, requests from Python urllib with its default user agent received HTTP 403 (Cloudflare error 1010), while requests with a descriptive User-Agent succeeded."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Solana Grid & Perps Math Notebook (Jupyter, Colab)", "item": "https://docs.opengrid.us/tools/solana-grid-notebook.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Solana Grid and Perps Math Notebook: Run Locally or in Colab</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="solana-grid-notebook.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> <a href="solana-grid-and-perps-math.ipynb">solana-grid-and-perps-math.ipynb</a> is a small Jupyter notebook that computes grid spacing (geometric and arithmetic), break-even grid step after fees, inventory skew, perpetual liquidation price and distance, and volume-cycle cost, then makes two read-only calls to public endpoints. It uses only the Python standard library, contains no keys, and reports no backtest or return figures.</div>
+
+<p><a href="solana-grid-and-perps-math.ipynb" download>Download the notebook (.ipynb)</a> · <a href="https://colab.research.google.com/github/aidenrichtwitter-glitch/opengrid-docs/blob/main/tools/solana-grid-and-perps-math.ipynb">Open in Google Colab</a> · <a href="https://raw.githubusercontent.com/aidenrichtwitter-glitch/opengrid-docs/main/tools/solana-grid-and-perps-math.ipynb">Raw file on GitHub</a></p>
+
+<h2>What the notebook contains</h2>
+<div class="tablewrap"><table><thead><tr><th>Section</th><th>What it computes</th><th>Network</th></tr></thead><tbody>
+<tr><td>1. Geometric vs arithmetic spacing</td><td>Level prices for a range, with the percentage step of each arithmetic interval</td><td>None</td></tr>
+<tr><td>2. Break-even grid step</td><td>Round-trip swap fee, slippage, and network fee as a percentage, by value per fill</td><td>None</td></tr>
+<tr><td>3. Inventory skew</td><td>Base and quote held after a price move, grid value vs hold value</td><td>None</td></tr>
+<tr><td>4. Liquidation price and distance</td><td>Long and short estimates from 2x to 500x, with effective leverage after open fee</td><td>None</td></tr>
+<tr><td>5. Volume-cycle cost</td><td>Gross volume and estimated swap, impact, and network cost per cycle</td><td>None</td></tr>
+<tr><td>6. Public endpoint examples</td><td>GET <code>/api/public/grid-variants</code>; MCP <code>initialize</code>, <code>tools/list</code>, and two keyless/keyed <code>tools/call</code> checks</td><td>Read-only</td></tr>
+</tbody></table></div>
+<p>The formulas are listed with worked examples in the <a href="grid-and-perps-formula-cheat-sheet.html">grid and perps formula cheat sheet</a>.</p>
+
+<h2>Run it locally</h2>
+<pre><code># 1. Download
+curl -sSLO https://docs.opengrid.us/tools/solana-grid-and-perps-math.ipynb
+
+# 2. Option A: open in Jupyter
+pip install jupyterlab
+jupyter lab solana-grid-and-perps-math.ipynb
+
+# 3. Option B: execute headless and save outputs
+pip install nbclient nbformat ipykernel
+python -m nbclient --inplace solana-grid-and-perps-math.ipynb</code></pre>
+<p>Without Jupyter, you can also run the code cells in order with plain Python. The notebook was checked on 2026-12-22 by executing every code cell in sequence with Python 3; all cells completed without errors.</p>
+
+<h2>Run it in Google Colab</h2>
+<ol>
+<li>Open <a href="https://colab.research.google.com/github/aidenrichtwitter-glitch/opengrid-docs/blob/main/tools/solana-grid-and-perps-math.ipynb">the notebook in Colab</a>.</li>
+<li>Choose <em>Runtime → Run all</em>.</li>
+<li>Edit the example inputs (range, levels, fees, leverage) and re-run the cells.</li>
+</ol>
+<p>If the Colab GitHub link does not load, download the <code>.ipynb</code> file and upload it with <em>File → Upload notebook</em>.</p>
+
+<h2>Expected output from the endpoint cells (checked 2026-12-22)</h2>
+<pre><code>GET /api/public/grid-variants -> 200 | variants: 21 | profiles: 6
+initialize -> 200 {'name': 'OpenGrid-MCP', 'version': '1.3.0'} protocol 2025-03-26
+tools/list -> 200 | tools listed: 40
+opengrid_start_here -> 200 | isError: False
+list_wallets (no key) -> 200 | isError: True | X-API-Key (ogk_live_…) required for this tool</code></pre>
+<p>These are live values and can change. The endpoint examples are there so you can see how keyless discovery differs from keyed tool calls; connection issues are covered in the <a href="../articles/104-mcp-and-aws-signer-troubleshooting-guide.html">MCP and AWS Policy Signer troubleshooting guide</a>.</p>
+
+<h2>Where to test a configuration</h2>
+<p>After computing levels and break-even step, you can test a configuration without real funds using free Solana paper trading grid bots at <a href="https://opengrid.us/paper-trading">opengrid.us/paper-trading</a>, or model levels in the <a href="grid-spacing-profit-calculator.html">grid spacing and profit simulator</a>.</p>
+
+<h2>Related</h2>
+<ul>
+<li><a href="grid-and-perps-formula-cheat-sheet.html">Grid and perps formula cheat sheet</a></li>
+<li><a href="../articles/105-jupiter-grid-variants-and-mcp-tool-surface-teardown.html">Grid variants and MCP tool surface teardown</a></li>
+<li><a href="perps-liquidation-calculator.html">Perps liquidation calculator</a></li>
+<li><a href="../changelog.html">Docs changelog</a></li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Does the notebook need an API key or wallet?</h3>
+<p>No. The math cells are pure formulas, and the endpoint cells make read-only requests to public URLs without an API key. The notebook contains no secrets.</p>
+<h3>Does the notebook show backtest or profit results?</h3>
+<p>No. It computes formulas on example inputs that you can change. It does not load historical prices or report returns.</p>
+<h3>Why does the notebook set a User-Agent header?</h3>
+<p>When checked on 2026-12-22, requests from Python urllib with its default user agent received HTTP 403 (Cloudflare error 1010), while requests with a descriptive User-Agent succeeded.</p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

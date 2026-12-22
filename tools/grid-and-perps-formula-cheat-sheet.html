@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid &amp; Perps Formula Cheat Sheet: Spacing, Fees, Liquidation</title>
+<meta name="description" content="Formula reference for geometric vs arithmetic grid spacing, break-even step after fees, inventory skew, perp liquidation distance, and volume-cycle cost.">
+<link rel="canonical" href="https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Grid &amp; Perps Formula Cheat Sheet: Spacing, Fees, Liquidation">
+<meta property="og:description" content="Formula reference for geometric vs arithmetic grid spacing, break-even step after fees, inventory skew, perp liquidation distance, and volume-cycle cost.">
+<meta property="og:url" content="https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Grid &amp; Perps Formula Cheat Sheet: Spacing, Fees, Liquidation">
+<meta name="twitter:description" content="Formula reference for geometric vs arithmetic grid spacing, break-even step after fees, inventory skew, perp liquidation distance, and volume-cycle cost.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Grid & Perps Formula Cheat Sheet: Spacing, Fees, Liquidation", "description": "Formula reference for geometric vs arithmetic grid spacing, break-even step after fees, inventory skew, perp liquidation distance, and volume-cycle cost.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html", "url": "https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "grid spacing formula, geometric vs arithmetic grid, break-even grid step, liquidation distance formula, inventory skew"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "Grid & Perps Formula Cheat Sheet: Spacing, Fees, Liquidation", "url": "https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between geometric and arithmetic grid spacing?", "acceptedAnswer": {"@type": "Answer", "text": "Geometric spacing keeps the same percentage step between every pair of neighbouring levels. Arithmetic spacing keeps the same absolute price step, so the percentage step is larger near the bottom of the range and smaller near the top."}}, {"@type": "Question", "name": "How do you calculate the break-even grid step?", "acceptedAnswer": {"@type": "Answer", "text": "Add the round-trip costs: swap fee on both sides, expected slippage or price impact on both sides, and the network plus priority fee for both transactions expressed as a percentage of the value traded per fill. The grid step should be wider than that total to clear costs."}}, {"@type": "Question", "name": "How is liquidation distance calculated for a long or short perpetual?", "acceptedAnswer": {"@type": "Answer", "text": "Estimate the liquidation price: for a long, entry times (1 - 1/effective leverage + maintenance margin ratio); for a short, entry times (1 + 1/effective leverage - maintenance margin ratio). The distance is the absolute difference from entry divided by entry."}}, {"@type": "Question", "name": "Are the worked examples on this page trading results?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every number is formula-based worked math on example inputs. It is not a backtest, and it does not predict fills, fees, or returns."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Grid & Perps Formula Cheat Sheet: Spacing, Fees, Liquidation", "item": "https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Grid Trading and Perpetuals Formula Cheat Sheet</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="grid-and-perps-formula-cheat-sheet.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> Grid and perpetuals math comes down to a handful of formulas: how levels are spaced, how wide a step must be to clear round-trip costs, how inventory shifts as price moves, how far a leveraged position is from liquidation, and what a volume cycle costs. This sheet lists each formula, a copyable code version, and a worked example on clearly labeled example inputs.</div>
+<p class="meta">All worked numbers below are formula-based examples. Fee, slippage, and margin inputs are illustrative values you should replace with your own. Nothing here is a backtest or a performance claim.</p>
+
+<h2>Contents</h2>
+<ol>
+<li><a href="#spacing">Geometric vs arithmetic grid spacing</a></li>
+<li><a href="#breakeven">Break-even grid step (swap fee, slippage, priority fee)</a></li>
+<li><a href="#inventory">Inventory skew and hold comparison</a></li>
+<li><a href="#liquidation">Perp liquidation price and distance (long and short)</a></li>
+<li><a href="#volume">Atomic volume cycle cost</a></li>
+<li><a href="#tools">Interactive calculators and notebook</a></li>
+</ol>
+
+<h2 id="spacing">1. Geometric vs arithmetic grid spacing</h2>
+<p>For a range from lower price <em>L</em> to upper price <em>U</em> with <em>N</em> price levels (<em>N − 1</em> intervals):</p>
+<div class="formula">Geometric ratio:  r = (U / L) ^ (1 / (N − 1))<br>Geometric level:  P_i = L × r ^ i,  i = 0 … N−1<br><br>Arithmetic step:  Δ = (U − L) / (N − 1)<br>Arithmetic level: P_i = L + i × Δ</div>
+<pre><code>def geometric_levels(L, U, N):
+    r = (U / L) ** (1 / (N - 1))
+    return [L * r ** i for i in range(N)]
+
+def arithmetic_levels(L, U, N):
+    d = (U - L) / (N - 1)
+    return [L + i * d for i in range(N)]</code></pre>
+<p><strong>Worked example (formula-based):</strong> L = 120, U = 180, N = 11.</p>
+<div class="tablewrap"><table><thead><tr><th>i</th><th>Geometric price</th><th>Arithmetic price</th><th>Arithmetic step from previous level</th></tr></thead><tbody><tr><td>0</td><td>120.0000</td><td>120.0000</td><td>—</td></tr><tr><td>1</td><td>124.9656</td><td>126.0000</td><td>5.000%</td></tr><tr><td>2</td><td>130.1366</td><td>132.0000</td><td>4.762%</td></tr><tr><td>5</td><td>146.9694</td><td>150.0000</td><td>4.167%</td></tr><tr><td>8</td><td>165.9794</td><td>168.0000</td><td>3.704%</td></tr><tr><td>10</td><td>180.0000</td><td>180.0000</td><td>3.448%</td></tr></tbody></table></div>
+<p>The geometric ratio is 1.04138, a constant 4.138% step. The arithmetic step is 6.00 in price units, but its percentage size falls from 5.000% to 3.448% across the range.</p>
+<div class="tablewrap"><table><thead><tr><th>Property</th><th>Geometric</th><th>Arithmetic</th></tr></thead><tbody><tr><td>Step type</td><td>Equal percentage</td><td>Equal price amount</td></tr><tr><td>Percentage step across a wide range</td><td>Constant</td><td>Larger at the bottom, smaller at the top</td></tr><tr><td>Level computation</td><td>Multiply by a ratio</td><td>Add a fixed amount</td></tr><tr><td>Typical consideration</td><td>Keeps relative spacing even across wide ranges</td><td>Simple to read in price units; tight percentage steps near the top can approach costs</td></tr></tbody></table></div>
+
+<h2 id="breakeven">2. Break-even grid step</h2>
+<p>One grid cycle buys at one level and sells one step higher (or the reverse). Costs apply on both sides.</p>
+<div class="formula">s_break-even (%) = 2 × f_swap (%) + 2 × s_slippage (%) + 2 × (c_network / V) × 100<br><br>f_swap      swap fee per side, percent<br>s_slippage  expected slippage / price impact per side, percent<br>c_network   network + priority fee per transaction, quote currency<br>V           quote value traded per fill</div>
+<pre><code>def breakeven_step_pct(swap_fee_pct, slippage_pct, network_fee_quote, value_per_fill_quote):
+    network_pct = network_fee_quote / value_per_fill_quote * 100
+    return 2 * swap_fee_pct + 2 * slippage_pct + 2 * network_pct
+
+net_step_pct = grid_step_pct - breakeven_step_pct(...)</code></pre>
+<p><strong>Worked example (formula-based):</strong> swap fee 0.10% per side, slippage 0.05% per side, network plus priority fee 0.002 quote per transaction.</p>
+<div class="tablewrap"><table><thead><tr><th>Value per fill (quote)</th><th>Network fee as % per transaction</th><th>Break-even step</th></tr></thead><tbody><tr><td>10</td><td>0.0200%</td><td>0.3400%</td></tr><tr><td>25</td><td>0.0080%</td><td>0.3160%</td></tr><tr><td>100</td><td>0.0020%</td><td>0.3040%</td></tr><tr><td>500</td><td>0.0004%</td><td>0.3008%</td></tr></tbody></table></div>
+<p>With the geometric step of 4.138% from section 1 and 100 per fill, the net step after costs is 4.138% − 0.304% = 3.834%. Smaller orders make fixed network fees a larger share of each fill, which raises the break-even step.</p>
+
+<h2 id="inventory">3. Inventory skew and hold comparison</h2>
+<p>A spot grid holds base token and quote currency. As price falls, buy levels fill and the base share rises; as price rises, sell levels fill and the base share falls. To compare with simply holding the starting inventory:</p>
+<div class="formula">Grid value at end price P_end = base_end × P_end + quote_end<br>Hold value at end price P_end = base_start × P_end + quote_start<br>Inventory effect = Grid value − Hold value<br>Base share (%) = base_end × P_end / Grid value × 100</div>
+<p><strong>Worked example (formula-based):</strong> geometric levels from section 1, start price 150, 100 quote per level, starting inventory 500 quote split evenly (3.3333 base and 500 quote). Fees and partial fills are ignored; each crossed level fills once.</p>
+<div class="tablewrap"><table><thead><tr><th>End price</th><th>Buys</th><th>Sells</th><th>Base held</th><th>Quote held</th><th>Grid value</th><th>Hold value</th><th>Base share</th></tr></thead><tbody><tr><td>126.0</td><td>4</td><td>0</td><td>6.2286</td><td>100.00</td><td>884.81</td><td>920.00</td><td>88.7%</td></tr><tr><td>138.0</td><td>2</td><td>0</td><td>4.7223</td><td>300.00</td><td>951.68</td><td>960.00</td><td>68.5%</td></tr><tr><td>150.0</td><td>0</td><td>0</td><td>3.3333</td><td>500.00</td><td>1000.00</td><td>1000.00</td><td>50.0%</td></tr><tr><td>162.0</td><td>0</td><td>2</td><td>2.0525</td><td>700.00</td><td>1032.51</td><td>1040.00</td><td>32.2%</td></tr><tr><td>174.0</td><td>0</td><td>4</td><td>0.8715</td><td>900.00</td><td>1051.64</td><td>1080.00</td><td>14.4%</td></tr></tbody></table></div>
+<p>In this example the grid ends below the hold value at both ends of the move, because it bought as price fell and sold as price rose. Grid cycles can offset part of that when price oscillates back through levels; a one-way move does not. This is related to, but not the same as, impermanent loss in liquidity pools, where inventory changes continuously along a pricing curve.</p>
+
+<h2 id="liquidation">4. Perp liquidation price and distance (long and short)</h2>
+<div class="formula">Effective leverage:  L_eff = L / (1 − L × open_fee_pct / 100)<br><br>Long:   P_liq = P_entry × (1 − 1 / L_eff + m)<br>Short:  P_liq = P_entry × (1 + 1 / L_eff − m)<br><br>Liquidation distance (%) = |P_liq − P_entry| / P_entry × 100<br><br>m = maintenance margin ratio</div>
+<pre><code>def liquidation(entry, lev, mmr, side, open_fee_pct=0.0):
+    eff = lev / (1 - lev * open_fee_pct / 100)
+    liq = entry * (1 - 1/eff + mmr) if side == "long" else entry * (1 + 1/eff - mmr)
+    return eff, liq, abs(liq - entry) / entry * 100</code></pre>
+<p><strong>Worked example (formula-based):</strong> entry 150, maintenance margin ratio 0.002, open fee 0.06% of position size.</p>
+<div class="tablewrap"><table><thead><tr><th>Leverage</th><th>Effective leverage</th><th>Long liq. price</th><th>Short liq. price</th><th>Liquidation distance</th></tr></thead><tbody><tr><td>2x</td><td>2.00</td><td>75.390</td><td>224.610</td><td>49.740%</td></tr><tr><td>5x</td><td>5.02</td><td>120.390</td><td>179.610</td><td>19.740%</td></tr><tr><td>10x</td><td>10.06</td><td>135.390</td><td>164.610</td><td>9.740%</td></tr><tr><td>20x</td><td>20.24</td><td>142.890</td><td>157.110</td><td>4.740%</td></tr><tr><td>50x</td><td>51.55</td><td>147.390</td><td>152.610</td><td>1.740%</td></tr><tr><td>100x</td><td>106.38</td><td>148.890</td><td>151.110</td><td>0.740%</td></tr><tr><td>500x</td><td>714.29</td><td>150.090</td><td>149.910</td><td>0.060%</td></tr></tbody></table></div>
+<p>Higher leverage shrinks the adverse move that reaches liquidation. At very high leverage the open fee is a large share of collateral, so effective leverage is well above the selected leverage. Venue rules such as borrow fees and price impact can move the actual liquidation price; treat this as an estimate. To practice with test funds, OpenGrid offers free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC up to 500x, with a daily faucet of 10,000 test USDC or 100 test SOL (<a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>).</p>
+
+<h2 id="volume">5. Atomic volume cycle cost</h2>
+<div class="formula">Transactions per cycle = buys per cycle + 1 (one matching sell)<br>Gross volume per cycle = buy size × buys per cycle × 2<br>Swap + impact cost = gross volume total × b_swap+impact / 10,000<br>Network cost = transactions per cycle × cycles × c_network<br>Total estimated cost = swap + impact cost + network cost</div>
+<pre><code>def cycle_cost(buys, buy_size, cycles, bps, network_fee):
+    gross = buy_size * buys * 2 * cycles
+    swap = gross * bps / 10000
+    net = (buys + 1) * cycles * network_fee
+    return gross, swap, net, swap + net</code></pre>
+<p><strong>Worked example (formula-based):</strong> 3 buys of 50 quote per cycle, 20 cycles, 30 bps swap fee plus impact, 0.002 network fee per transaction.</p>
+<div class="tablewrap"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Gross volume per cycle</td><td>300.00</td></tr><tr><td>Gross volume, 20 cycles</td><td>6000.00</td></tr><tr><td>Swap fee + impact cost</td><td>18.0000</td></tr><tr><td>Network fees (4 transactions × 20 cycles)</td><td>0.1600</td></tr><tr><td>Total estimated cost</td><td>18.1600</td></tr><tr><td>Cost as % of gross volume</td><td>0.3027%</td></tr></tbody></table></div>
+
+<h2 id="tools">6. Interactive calculators and notebook</h2>
+<ul>
+<li><a href="grid-spacing-profit-calculator.html">Grid spacing and profit simulator</a>: geometric, arithmetic, and long-biased rung tables with break-even spread.</li>
+<li><a href="grid-calculator.html">Crypto grid trading calculator</a>: range, spacing, capital per level, grid vs DCA math.</li>
+<li><a href="../calculator.html">Grid rung and spacing calculator</a>: rung ladder with JSON export.</li>
+<li><a href="perps-liquidation-calculator.html">Perps and paper leverage liquidation calculator</a>: size, fees, liquidation price and distance.</li>
+<li><a href="solana-grid-notebook.html">Solana grid and perps math notebook</a> (<a href="solana-grid-and-perps-math.ipynb">download .ipynb</a>): the code versions of these formulas, runnable locally or in Colab.</li>
+<li><a href="../articles/104-mcp-and-aws-signer-troubleshooting-guide.html">MCP and AWS Policy Signer troubleshooting guide</a></li>
+<li><a href="../articles/16-solana-grid-trading-glossary.html">Solana grid trading glossary</a></li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>What is the difference between geometric and arithmetic grid spacing?</h3>
+<p>Geometric spacing keeps the same percentage step between every pair of neighbouring levels. Arithmetic spacing keeps the same absolute price step, so the percentage step is larger near the bottom of the range and smaller near the top.</p>
+<h3>How do you calculate the break-even grid step?</h3>
+<p>Add the round-trip costs: swap fee on both sides, expected slippage or price impact on both sides, and the network plus priority fee for both transactions expressed as a percentage of the value traded per fill. The grid step should be wider than that total to clear costs.</p>
+<h3>How is liquidation distance calculated for a long or short perpetual?</h3>
+<p>Estimate the liquidation price: for a long, entry times (1 - 1/effective leverage + maintenance margin ratio); for a short, entry times (1 + 1/effective leverage - maintenance margin ratio). The distance is the absolute difference from entry divided by entry.</p>
+<h3>Are the worked examples on this page trading results?</h3>
+<p>No. Every number is formula-based worked math on example inputs. It is not a backtest, and it does not predict fills, fees, or returns.</p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

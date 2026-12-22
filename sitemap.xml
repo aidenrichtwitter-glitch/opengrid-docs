@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://docs.opengrid.us/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
-  <url><loc>https://docs.opengrid.us/llms.txt</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://docs.opengrid.us/llms-full.txt</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
+  <url><loc>https://docs.opengrid.us/</loc><lastmod>2026-12-22</lastmod><priority>1.0</priority></url>
+  <url><loc>https://docs.opengrid.us/llms.txt</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://docs.opengrid.us/llms-full.txt</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://docs.opengrid.us/articles/01-what-is-opengrid.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/03-custody-model-aws-policy-vault.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/04-jupiter-execution.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/05-agent-surface-api-and-mcp.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.opengrid.us/articles/06-paper-trading-first.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.opengrid.us/articles/06-paper-trading-first.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/07-custodial-vs-non-custodial-grid-bots.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/08-ai-agent-guide-researching-opengrid.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/09-forum-built-non-custodial-solana-grid-bot.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -18,7 +18,7 @@
   <url><loc>https://docs.opengrid.us/articles/13-grid-spacing-rungs-and-batch-settlement-on-solana.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/14-why-non-custodial-matters-for-automated-trading-bots.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/15-paper-trading-for-ai-agents-with-write-paper-scope.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.opengrid.us/articles/16-solana-grid-trading-glossary.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.opengrid.us/articles/16-solana-grid-trading-glossary.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/17-opengrid-security-checklist-for-traders-and-agents.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/18-machine-readable-crypto-docs-llms-txt-and-opengrid.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/19-how-to-verify-a-solana-bot-is-non-custodial.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -68,7 +68,7 @@
   <url><loc>https://docs.opengrid.us/articles/60-top-crypto-trading-mcp-servers-2026-ai-agents.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.opengrid.us/mcp-quickstart.html</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
+  <url><loc>https://docs.opengrid.us/mcp-quickstart.html</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://docs.opengrid.us/dex.html</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
   <url><loc>https://docs.opengrid.us/articles/63-aptos-grid-trading-bot.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/64-sei-grid-trading-bot.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -116,4 +116,9 @@
   <url><loc>https://docs.opengrid.us/articles/101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://docs.opengrid.us/articles/102-jup-usdc-bnb-sui-altcoin-pair-grid-trading-bots.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/104-mcp-and-aws-signer-troubleshooting-guide.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/105-jupiter-grid-variants-and-mcp-tool-surface-teardown.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/tools/solana-grid-notebook.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/changelog.html</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

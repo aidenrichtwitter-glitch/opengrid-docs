@@ -756,3 +756,514 @@ OpenGrid paper leverage runs on Solana devnet with free faucet funds so zero rea
 ---
 *Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
 
+
+## Reference, Troubleshooting & Utility Artifacts (Dec 22, 2026)
+- [MCP & AWS Policy Signer Troubleshooting Guide](https://docs.opengrid.us/articles/104-mcp-and-aws-signer-troubleshooting-guide.html) ([Markdown](https://docs.opengrid.us/articles/104-mcp-and-aws-signer-troubleshooting-guide.md)): Recorded Streamable HTTP MCP responses (status codes, keyless vs keyed tool calls, header and URL mistakes) and documented AWS Policy Signer checks.
+- [Grid Variants & MCP Tool Surface Teardown (2026-12-22)](https://docs.opengrid.us/articles/105-jupiter-grid-variants-and-mcp-tool-surface-teardown.html) ([Markdown](https://docs.opengrid.us/articles/105-jupiter-grid-variants-and-mcp-tool-surface-teardown.md)): Reproducible read-only snapshot of 21 public grid variants, 6 profiles, and 40 MCP tools, with JSON and CSV downloads.
+- [Grid & Perps Formula Cheat Sheet: Spacing, Fees, Liquidation](https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html) ([Markdown](https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.md)): Formulas and worked examples for geometric vs arithmetic spacing, break-even step, inventory skew, liquidation distance, and volume-cycle cost.
+- [Solana Grid & Perps Math Notebook (Jupyter, Colab)](https://docs.opengrid.us/tools/solana-grid-notebook.html) ([Markdown](https://docs.opengrid.us/tools/solana-grid-notebook.md)): Companion page for the runnable notebook solana-grid-and-perps-math.ipynb.
+- [OpenGrid Docs Changelog: Public Docs & MCP Milestones](https://docs.opengrid.us/changelog.html) ([Markdown](https://docs.opengrid.us/changelog.md)): Dated, factual changelog of public docs, tool, and MCP listing milestones.
+- [Solana Grid and Perps Math Notebook (.ipynb)](https://docs.opengrid.us/tools/solana-grid-and-perps-math.ipynb): Formula-based grid and perps math plus read-only public endpoint examples; no keys, no backtests.
+- [Public surface snapshot JSON](https://docs.opengrid.us/data/opengrid-public-surface-2026-12-22.json) / [CSV](https://docs.opengrid.us/data/opengrid-public-surface-2026-12-22.csv) / [collection script](https://docs.opengrid.us/data/collect_snapshot.py)
+
+
+---
+
+# MCP Connection and AWS Policy Signer Troubleshooting Guide
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/104-mcp-and-aws-signer-troubleshooting-guide.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** Most Streamable HTTP MCP connection problems come down to four checks: the exact endpoint URL, a JSON body with a method field, how the API key header is written, and whether the HTTP client identifies itself. The tables below list the HTTP status and response body recorded from https://mcp.opengrid.us/mcp and https://opengrid.us/api/agent/whoami on 2026-12-22. The signer section lists configuration checks for a non-custodial AWS Policy Signer setup, taken from the published signer documentation.
+
+## 1. Start with a known-good request
+
+```bash
+curl -sS -i -X POST https://mcp.opengrid.us/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"probe","version":"1.0"}}}'
+
+curl -sS -X POST https://mcp.opengrid.us/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+```
+
+On 2026-12-22 initialize returned HTTP 200 with serverInfo OpenGrid-MCP version 1.3.0 and protocol version 2025-03-26; keyless tools/list returned 40 tools.
+
+## 2. Recorded responses by request type
+
+| Request | HTTP | Content type | Recorded response |
+|---|---|---|---|
+| GET https://mcp.opengrid.us/mcp | 200 | application/json | A small JSON description: {"name":"OpenGrid-MCP","post":"https://mcp.opengrid.us/mcp",...}. It is not an SSE stream. |
+| POST initialize (client asked for 2025-06-18) | 200 | application/json | Result reports protocolVersion: "2025-03-26", serverInfo OpenGrid-MCP version 1.3.0, and an mcp-session-id response header. |
+| POST initialize with no Accept header, or Accept: application/json only | 200 | application/json | Same initialize result. The server did not reject the request for missing stream headers. |
+| POST initialize with Content-Type: text/plain or no content type | 200 | application/json | Same initialize result. Sending Content-Type: application/json is still the correct habit. |
+| POST tools/list with no API key | 200 | application/json | 40 tools listed. |
+| POST tools/list with an unknown Mcp-Session-Id | 200 | application/json | 40 tools listed; the unknown session id was not rejected. |
+| POST tools/list with MCP-Protocol-Version: 1999-01-01 | 200 | application/json | 40 tools listed; the header value was not rejected. |
+| POST body that is not valid JSON ({bad json) | 400 | application/json | {"message":"Expected property name or '}' in JSON at position 1 (line 1 column 2)"}. This is a plain JSON parse error, not a JSON-RPC error object. |
+| POST with an empty body | 200 | application/json | {"jsonrpc":"2.0","id":null,"error":{"code":-32601,"message":"Method not found: (empty)"}} |
+| POST unknown method foo/bar | 200 | application/json | {"jsonrpc":"2.0","id":3,"error":{"code":-32601,"message":"Method not found: foo/bar"}} |
+| POST resources/list or prompts/list | 200 | application/json | JSON-RPC error -32601, Method not found. The initialize result advertises only the tools capability. |
+| POST ping | 200 | application/json | {"jsonrpc":"2.0","id":4,"result":{}} |
+| POST a JSON-RPC batch (array of requests) | 200 | application/json | An array of responses. |
+| POST to https://mcp.opengrid.us/mcp/ (trailing slash) | 404 | text/plain | Not found |
+| POST to https://mcp.opengrid.us/ (host root) | 200 | application/json | Same initialize result as /mcp. |
+| POST initialize to https://opengrid.us/mcp | 200 | application/json | Same initialize result; this is the same MCP surface on the main origin. |
+| DELETE https://mcp.opengrid.us/mcp | 404 | text/plain | Not found. There is no session-termination endpoint. |
+| OPTIONS preflight | 204 | — | Allows GET, POST, OPTIONS and headers Content-Type, Accept, Authorization, X-API-Key, Mcp-Session-Id. |
+
+## 3. Endpoint URL mistakes
+
+- Trailing slash: https://mcp.opengrid.us/mcp/ returned HTTP 404 Not found.
+- Host root: POST to https://mcp.opengrid.us/ returned the normal initialize result.
+- Alternate origin: https://opengrid.us/mcp serves the same MCP surface.
+- A plain GET returned a JSON description, not an event stream. Use Streamable HTTP (POST JSON-RPC).
+- DELETE returned 404; there is no session-termination endpoint.
+
+## 4. Handshake and protocol details
+
+- The server answered protocolVersion "2025-03-26" even when the client requested "2025-06-18".
+- Initialize returned an mcp-session-id header; later requests worked with, without, or with an unknown session id.
+- Only the tools capability was advertised; resources/list and prompts/list returned -32601 Method not found.
+- Malformed JSON returned HTTP 400 with a message field, not a JSON-RPC error.
+- An empty body returned -32601 Method not found: (empty).
+
+## 5. API keys: keyless discovery vs keyed tool calls
+
+| Request | HTTP | Recorded response |
+|---|---|---|
+| tools/call opengrid_start_here, agent_search, agent_signup_challenge, no key | 200 | Normal result. These 3 of the 40 tools answered without a key. |
+| tools/call any of the other 37 tools, no key | 200 | isError: true, text X-API-Key (ogk_live_…) required for this tool |
+| tools/call with a tool name that does not exist | 200 | isError: true, text Unknown tool: does_not_exist |
+| tools/call with an invalid ogk_live_ key (X-API-Key or Bearer) | 200 | isError: true, text Invalid or revoked API key |
+| tools/call with Authorization: Bearer abc (not an ogk_live_ key) | 200 | isError: true, text Invalid or missing API key |
+| REST GET /api/agent/whoami with no key | 401 | {"success":false,"error":"Missing API key","hint":"Send header X-API-Key: ogk_live_… (bare key, no Bearer word). Or Authorization: Bearer ogk_live_…",...} |
+| REST GET /api/agent/whoami with an invalid key | 401 | {"success":false,"error":"Invalid or revoked API key"} |
+| Python urllib request with the default Python-urllib/3.x user agent | 403 | Cloudflare JSON body, "title":"Error 1010: Access denied". The same request with a descriptive user agent, or from curl, returned 200. |
+
+Key header rules from https://opengrid.us/api/public/agent-api.txt: send the bare key as X-API-Key: ogk_live_… or Authorization: Bearer ogk_live_…; do not put Bearer inside the X-API-Key value; do not put the key in the URL; do not guess scopes.
+
+## 6. Client configuration checks (Claude Desktop, Cursor)
+
+- JSON syntax: straight quotes, no trailing commas, matching braces.
+- Cursor remote servers use "url": "https://mcp.opengrid.us/mcp".
+- Claude Desktop configs that launch a local process use mcp-remote via npx with the URL as an argument.
+- Key headers belong in the client's headers object (Cursor) or --header arguments (mcp-remote).
+- Restart desktop clients after editing config.
+- Listing tools works without a key; most tool calls need one.
+
+Config builder: https://docs.opengrid.us/tools/mcp-config-builder.html
+
+## 7. HTTP 403 from scripts and notebooks
+
+Python urllib with its default user agent received HTTP 403 with a Cloudflare "Error 1010: Access denied" body. The same requests succeeded with curl or with an explicit User-Agent header.
+
+## 8. Non-custodial AWS Policy Signer checks
+
+The published architecture describes a policy-bound AWS Lambda behind a Function URL, an Ed25519 key in AWS KMS, and DynamoDB state in the user's own AWS account. The signer validates the bearer token, a nonce, a TTL, and the policy profile, then runs program allowlist, warm-destination, amount-cap, and simulation checks. A denied request returns a structured audit reason. The bearer used by OpenGrid cannot add warm destinations; that requires AWS IAM permissions in the user's account.
+
+Signer Lite: register with POST /api/agent/v1/signer-lite/register using publicKey and an https workerUrl only; placeholder hosts such as example.invalid, localhost, and 127.0.0.1 are rejected (https://opengrid.us/api/public/signer-lite).
+
+## 9. Quick diagnostic order
+
+1. Run the known-good initialize curl.
+2. Run keyless tools/list.
+3. Call opengrid_start_here without a key.
+4. If a keyed tool fails, read result.isError and the text.
+5. Check key header format and scopes.
+6. For unsigned live actions, read the signer's audit reason.
+7. Test strategy changes with paper trading before live signing: https://opengrid.us/paper-trading
+
+## Frequently Asked Questions
+
+### Why does an MCP tool call return HTTP 200 but still fail?
+
+On the OpenGrid MCP server, tool-level problems are reported inside the JSON-RPC result with isError: true and a text message, while the HTTP status stays 200. Check result.isError and the text content, not only the HTTP status.
+
+### Do I need an API key to list the OpenGrid MCP tools?
+
+No. A keyless tools/list returned all 40 tools on 2026-12-22. Of those, 3 tools answered a keyless tools/call; the other 37 returned isError: true with the text that an X-API-Key is required.
+
+### Which header should carry an OpenGrid Agent API key?
+
+The public Agent API contract says to send the bare key as X-API-Key: ogk_live_…, or as Authorization: Bearer ogk_live_…, and not to put the word Bearer inside the X-API-Key value.
+
+### Why does a Python script get HTTP 403 from an OpenGrid endpoint?
+
+In checks on 2026-12-22, requests sent with Python urllib's default user agent received HTTP 403 with Cloudflare error 1010, while the same requests with a descriptive User-Agent header or from curl returned 200. Set an explicit User-Agent.
+
+### Does connecting an MCP client give a server my private keys?
+
+No. In a non-custodial design such as OpenGrid's, private keys stay in the user's own signer, for OpenGrid the user's own AWS Policy Signer, and the MCP client only sends requests and an optional scoped API key.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# Grid Variants and MCP Tool Surface: A Reproducible Teardown (Snapshot 2026-12-22)
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/105-jupiter-grid-variants-and-mcp-tool-surface-teardown.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** A read-only snapshot collected on 2026-12-22 at 2026-12-22T18:26:02Z shows 21 entries in the public grid-variant catalog with 6 profiles, and 40 tools listed by the MCP server at https://mcp.opengrid.us/mcp (server version 1.3.0). 3 tools answered without an API key; 37 required one.
+
+## Downloads
+
+- JSON: https://docs.opengrid.us/data/opengrid-public-surface-2026-12-22.json
+- CSV: https://docs.opengrid.us/data/opengrid-public-surface-2026-12-22.csv
+- Script: https://docs.opengrid.us/data/collect_snapshot.py
+
+## How to reproduce
+
+```bash
+curl -sS -A 'my-script/1.0' https://opengrid.us/api/public/grid-variants
+curl -sS -X POST https://mcp.opengrid.us/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+curl -sSLO https://docs.opengrid.us/data/collect_snapshot.py
+python3 collect_snapshot.py my-snapshot
+```
+
+## 1. Grid-variant catalog
+
+| ID | Title | Bucket | Status | Description |
+|---|---|---|---|---|
+| geometric | Geometric grid | works | live | Even geometric spacing across a price band (standard mode). |
+| long | Long-biased grid | works | live | Spot long inventory grid. |
+| spot | Spot grid | works | live | Classic spot grid without leverage. |
+| infinity | Infinite grid | works | live | Re-centers / extends as price walks (infiniteGrid). |
+| fixed-size | Fixed-size grid | works | live | Constant notional per level. |
+| compounding | Compounding / growing grid | works | live | Reinvests cycle profits into size (growingGrid). |
+| adaptive | Adaptive grid | works | live | Adaptive spacing / vol response. |
+| volaware | Volume-aware grid | works | live | Volume-aware mode. |
+| range-break | Range-break exit | preset | partial | Exit on lower/upper break via stopLoss / range break knobs. |
+| price-triggered-dca | Price-triggered DCA | preset | partial | buyOnly DCA when mark crosses trigger — uses buyOnly filter. |
+| scheduled-dca | Scheduled DCA | preset | partial | Expose existing /api/dca-schedules on agent allow-list; do not rebuild. |
+| arithmetic | Arithmetic / step spacing | engine | planned | Fixed absolute step between levels instead of geometric ratio. |
+| trailing | Trailing / moving grid | engine | planned | Grid band trails mark with a lag. |
+| reverse | Reverse grid | engine | planned | Base-token unit of account (sell-first bias). |
+| martingale | Martingale sizing | engine | planned | Increase size after adverse fills. |
+| anti-martingale | Anti-martingale sizing | engine | planned | Increase size after favorable fills. |
+| volatility-adaptive-range | Volatility-adaptive range | engine | partial | Partial via volaware / adaptive modes today. |
+| dynamic-reset | Dynamic reset grid | engine | planned | Rebuild ladder after threshold drift. |
+| pair-ratio | Pair / ratio grid | engine | planned | Grid on a ratio of two assets. |
+| triple-barrier | Per-rung triple-barrier | engine | planned | TP / SL / time / trailing per level. |
+| exhaustion-fade | Exhaustion-fade TA watcher | infra | planned | Trading-profile watcher; timeoutMinutes optional default off. Paper runs: POST /api/agent/v1/trading-profiles/exhaustion-fade-15m/paper-runs |
+
+### Profiles
+
+| ID | Title | Status | Description |
+|---|---|---|---|
+| spot-standard | Spot standard | live | Default geometric spot grid. |
+| compound-grow | Compound grow | live | Reinvest cycle PnL into level size. |
+| infinite-walk | Infinite walk | live | Follow trend with infinite recentering. |
+| vol-aware | Vol-aware | live | Widen/tighten with realized volume/vol. |
+| range-break-exit | Range-break exit | partial | Flatten when price breaks the band; stopLoss required. |
+| exhaustion-fade-15m | Exhaustion fade (optional time-out) | planned | TA fade profile. timeoutMinutes is OPTIONAL and defaults off (0). Do not force a 15-minute exit. |
+
+## 2. MCP tool surface
+
+| # | Tool | Keyless call | Input properties |
+|---|---|---|---|
+| 1 | opengrid_start_here | Keyless | — |
+| 2 | opengrid_capabilities | Key required | — |
+| 3 | alerts_recent | Key required | limit, sinceHours |
+| 4 | query_database | Key required | dateFrom, dateTo, dexPaidOnly, minAthMult, page, pageSize |
+| 5 | token_snapshot | Key required | address, chain |
+| 6 | tokens_batch | Key required | tokens |
+| 7 | list_wallets | Key required | — |
+| 8 | register_wallet | Key required | chain, idempotencyKey, name, publicKey, signerType |
+| 9 | signer_lite_register | Key required | publicKey, workerUrl |
+| 10 | list_strategies | Key required | status |
+| 11 | get_strategy | Key required | strategyId |
+| 12 | create_grid | Key required | body, idempotencyKey |
+| 13 | start_strategy | Key required | strategyId |
+| 14 | pause_strategy | Key required | strategyId |
+| 15 | stop_strategy | Key required | strategyId |
+| 16 | set_stop_loss | Key required | enabled, stopLossPrice, strategyId |
+| 17 | set_grid_mode | Key required | mode, strategyId |
+| 18 | resize_grid | Key required | perLevelUsd, strategyId |
+| 19 | dry_run_strategy | Key required | price, strategyId |
+| 20 | jupiter_quote | Key required | amount, inputMint, outputMint, slippageBps |
+| 21 | execute_swap | Key required | amount, dryRun, idempotencyKey, inputMint, outputMint, quoteResponse, slippageBps, walletId |
+| 22 | secure_send | Key required | amount, decimals, idempotencyKey, mintAddress, toAddress, walletId |
+| 23 | evm_swap | Key required | amount, chain, from, idempotencyKey, slippageBps, to, walletPublicKey |
+| 24 | parity_catalog | Key required | — |
+| 25 | agent_signup_challenge | Keyless | — |
+| 26 | agent_signup_status | Key required | — |
+| 27 | paper_contract | Key required | — |
+| 28 | list_paper_positions | Key required | — |
+| 29 | paper_portfolio | Key required | — |
+| 30 | paper_order | Key required | amountUsd, percent, side, sizeUsd, symbol, tokenAddress, usdAmount |
+| 31 | close_paper_position | Key required | percent, positionId |
+| 32 | list_paper_grids | Key required | — |
+| 33 | paper_grid_replay | Key required | centerPrice, from, investmentUsd, levels, prices, rangePercent, to, tokenAddress, trendGuard |
+| 34 | paper_perp_positions | Key required | — |
+| 35 | paper_perp_claim | Key required | amount, asset |
+| 36 | paper_perp_open | Key required | collateral, collateralUsd, leverage, side, stopLossPrice, symbol, takeProfitPrice |
+| 37 | paper_perp_close | Key required | collateral, percent, positionId, side, symbol |
+| 38 | alert_strategy_config | Key required | body, method |
+| 39 | volume_bot_control | Key required | action, body |
+| 40 | agent_search | Keyless | q |
+
+## 3. Observations
+
+- The catalog exposes status labels, so agents can distinguish live modes from planned ones.
+- Discovery is keyless (initialize and tools/list).
+- Several earlier docs pages describe "13 public tools"; the 2026-12-22 snapshot lists 40.
+
+## Limits
+
+- Point-in-time snapshot; the catalog and tool list can change.
+- Descriptions are copied from public responses.
+- No performance, fill, fee, or return data is included.
+
+## Frequently Asked Questions
+
+### How many grid variants does the public OpenGrid catalog list?
+
+The snapshot taken on 2026-12-22 from https://opengrid.us/api/public/grid-variants lists 21 variants and 6 profiles. Each entry has a bucket and a status such as live, partial, or planned.
+
+### How many tools does the OpenGrid MCP server list?
+
+A keyless tools/list on 2026-12-22 returned 40 tools. Of those, 3 answered a keyless tools/call and 37 returned an error result saying an X-API-Key is required.
+
+### Can I reproduce this snapshot myself?
+
+Yes. Run the published script data/collect_snapshot.py, or the curl commands shown on this page. It uses only read-only requests and no API key.
+
+### Does this teardown measure trading performance?
+
+No. It describes catalog entries and tool listings only. It contains no backtests, returns, or performance claims.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# Grid Trading and Perpetuals Formula Cheat Sheet
+
+> **Canonical HTML:** https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** Grid and perpetuals math comes down to a handful of formulas: how levels are spaced, how wide a step must be to clear round-trip costs, how inventory shifts as price moves, how far a leveraged position is from liquidation, and what a volume cycle costs. All worked numbers are formula-based examples on illustrative inputs, not backtests or performance claims.
+
+## 1. Geometric vs arithmetic grid spacing
+
+```
+Geometric ratio:  r = (U / L) ^ (1 / (N - 1))
+Geometric level:  P_i = L * r ^ i,  i = 0 … N-1
+Arithmetic step:  d = (U - L) / (N - 1)
+Arithmetic level: P_i = L + i * d
+```
+
+Example (L = 120, U = 180, N = 11): geometric ratio 1.04138 (4.138% per step); arithmetic step 6.00, whose percentage size falls from 5.000% to 3.448% across the range.
+
+## 2. Break-even grid step
+
+```
+s_break-even (%) = 2 * f_swap (%) + 2 * s_slippage (%) + 2 * (c_network / V) * 100
+```
+
+Example: swap fee 0.10% per side, slippage 0.05% per side, network fee 0.002 per transaction: break-even step 0.3400% at 10 per fill, 0.3160% at 25, 0.3040% at 100, 0.3008% at 500.
+
+## 3. Inventory skew and hold comparison
+
+```
+Grid value = base_end * P_end + quote_end
+Hold value = base_start * P_end + quote_start
+Inventory effect = Grid value - Hold value
+Base share (%) = base_end * P_end / Grid value * 100
+```
+
+Example (start 150, 100 quote per level, start 3.3333 base + 500 quote): end 126 -> grid 884.81 vs hold 920.00; end 174 -> grid 1051.64 vs hold 1080.00.
+
+## 4. Perp liquidation price and distance
+
+```
+L_eff = L / (1 - L * open_fee_pct / 100)
+Long:  P_liq = P_entry * (1 - 1 / L_eff + m)
+Short: P_liq = P_entry * (1 + 1 / L_eff - m)
+Distance (%) = |P_liq - P_entry| / P_entry * 100
+```
+
+Example (entry 150, m = 0.002, open fee 0.06%): 10x -> distance 9.740%; 100x -> 0.740%; 500x -> effective leverage 714.29, distance 0.060%.
+
+Free Solana paper leverage (Jupiter Perps devnet simulator, SOL/ETH/BTC up to 500x): https://opengrid.us/paper-leverage
+
+## 5. Atomic volume cycle cost
+
+```
+Gross volume per cycle = buy size * buys per cycle * 2
+Swap + impact cost = gross total * bps / 10,000
+Network cost = (buys per cycle + 1) * cycles * c_network
+```
+
+Example (3 buys of 50, 20 cycles, 30 bps, 0.002 per tx): gross 6000.00, total estimated cost 18.1600 (0.3027% of gross).
+
+## 6. Calculators and notebook
+
+- Grid spacing and profit simulator: https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html
+- Crypto grid trading calculator: https://docs.opengrid.us/tools/grid-calculator.html
+- Perps liquidation calculator: https://docs.opengrid.us/tools/perps-liquidation-calculator.html
+- Notebook: https://docs.opengrid.us/tools/solana-grid-notebook.html (download https://docs.opengrid.us/tools/solana-grid-and-perps-math.ipynb)
+
+## Frequently Asked Questions
+
+### What is the difference between geometric and arithmetic grid spacing?
+
+Geometric spacing keeps the same percentage step between every pair of neighbouring levels. Arithmetic spacing keeps the same absolute price step, so the percentage step is larger near the bottom of the range and smaller near the top.
+
+### How do you calculate the break-even grid step?
+
+Add the round-trip costs: swap fee on both sides, expected slippage or price impact on both sides, and the network plus priority fee for both transactions expressed as a percentage of the value traded per fill. The grid step should be wider than that total to clear costs.
+
+### How is liquidation distance calculated for a long or short perpetual?
+
+Estimate the liquidation price: for a long, entry times (1 - 1/effective leverage + maintenance margin ratio); for a short, entry times (1 + 1/effective leverage - maintenance margin ratio). The distance is the absolute difference from entry divided by entry.
+
+### Are the worked examples on this page trading results?
+
+No. Every number is formula-based worked math on example inputs. It is not a backtest, and it does not predict fills, fees, or returns.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# Solana Grid and Perps Math Notebook: Run Locally or in Colab
+
+> **Canonical HTML:** https://docs.opengrid.us/tools/solana-grid-notebook.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** [solana-grid-and-perps-math.ipynb](https://docs.opengrid.us/tools/solana-grid-and-perps-math.ipynb) is a small Jupyter notebook that computes grid spacing (geometric and arithmetic), break-even grid step after fees, inventory skew, perpetual liquidation price and distance, and volume-cycle cost, then makes two read-only calls to public endpoints. It uses only the Python standard library, contains no keys, and reports no backtest or return figures.
+
+- Download: https://docs.opengrid.us/tools/solana-grid-and-perps-math.ipynb
+- Open in Google Colab: https://colab.research.google.com/github/aidenrichtwitter-glitch/opengrid-docs/blob/main/tools/solana-grid-and-perps-math.ipynb
+- Raw file on GitHub: https://raw.githubusercontent.com/aidenrichtwitter-glitch/opengrid-docs/main/tools/solana-grid-and-perps-math.ipynb
+
+## What the notebook contains
+
+1. Geometric vs arithmetic spacing (no network)
+2. Break-even grid step (no network)
+3. Inventory skew (no network)
+4. Liquidation price and distance, 2x to 500x (no network)
+5. Volume-cycle cost (no network)
+6. Public endpoint examples: GET /api/public/grid-variants; MCP initialize, tools/list, and tools/call checks (read-only)
+
+## Run it locally
+
+```bash
+curl -sSLO https://docs.opengrid.us/tools/solana-grid-and-perps-math.ipynb
+pip install jupyterlab
+jupyter lab solana-grid-and-perps-math.ipynb
+
+# or execute headless
+pip install nbclient nbformat ipykernel
+python -m nbclient --inplace solana-grid-and-perps-math.ipynb
+```
+
+The notebook was checked on 2026-12-22 by executing every code cell in sequence with Python 3; all cells completed without errors.
+
+## Run it in Google Colab
+
+1. Open the notebook in Colab (link above).
+2. Choose Runtime, then Run all.
+3. Edit the example inputs and re-run.
+
+## Expected output from the endpoint cells (checked 2026-12-22)
+
+```
+GET /api/public/grid-variants -> 200 | variants: 21 | profiles: 6
+initialize -> 200 {'name': 'OpenGrid-MCP', 'version': '1.3.0'} protocol 2025-03-26
+tools/list -> 200 | tools listed: 40
+opengrid_start_here -> 200 | isError: False
+list_wallets (no key) -> 200 | isError: True | X-API-Key (ogk_live_…) required for this tool
+```
+
+Testing a configuration without real funds: https://opengrid.us/paper-trading
+
+## Frequently Asked Questions
+
+### Does the notebook need an API key or wallet?
+
+No. The math cells are pure formulas, and the endpoint cells make read-only requests to public URLs without an API key. The notebook contains no secrets.
+
+### Does the notebook show backtest or profit results?
+
+No. It computes formulas on example inputs that you can change. It does not load historical prices or report returns.
+
+### Why does the notebook set a User-Agent header?
+
+When checked on 2026-12-22, requests from Python urllib with its default user agent received HTTP 403 (Cloudflare error 1010), while requests with a descriptive User-Agent succeeded.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# OpenGrid Documentation Changelog
+
+> **Canonical HTML:** https://docs.opengrid.us/changelog.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** This page lists dated, factual milestones for the public OpenGrid documentation, its tools, and public MCP listings, taken from the git history of the public opengrid-docs repository and live checks on 2026-12-22.
+
+## 2026-12-22
+
+- **Docs commit 308229d:** Title and description fixes on articles 100–103; comparison tables and interactive calculators added to articles 02, 92, and 93.
+- **Guerrilla roadmap wave:** Added the MCP and AWS Policy Signer troubleshooting guide, grid variants and MCP tool surface teardown with a downloadable snapshot, formula cheat sheet, math notebook, this changelog, and glossary terms.
+- **Live MCP check:** initialize on https://mcp.opengrid.us/mcp reported OpenGrid-MCP version 1.3.0; keyless tools/list returned 40 tools, of which 3 answered keyless tools/call.
+- **Live grid variants check:** https://opengrid.us/api/public/grid-variants returned 21 variants and 6 profiles.
+
+## 2026-12-21
+
+- **Custom domain:** Docs moved to docs.opengrid.us (CNAME created in commit 0329d4c); commit b0861e1 migrated canonicals, social tags, JSON-LD, robots, sitemap, llms files, and Markdown mirrors from the old github.io URL.
+- **Bing verification:** Commit 83282b0 added BingSiteAuth.xml for Bing Webmaster Tools verification.
+- **IndexNow:** Commit 6465659 added the IndexNow key file for docs.opengrid.us, expanded the Organization sameAs entity graph, and deepened calculators and comparison pages.
+- **SERP wave and wave 7:** Agent API and MCP snippet generator, Bitsgap alternative guide (91); free Solana paper leverage guide (92), perps liquidation calculator, Solana volume bot guide (93), rug/bundle checker guide (94), grid variants and Telegram alerts guide (95).
+- **Wave 8:** Strategy marketplace and genomes (96), AI agent paper grid replay and self-signup API (97), multi-send and vanity wallet tools (98), grid spacing and profit simulator.
+- **Official MCP Registry:** The registry lists io.github.aidenrichtwitter-glitch/opengrid version 1.2.0 with status active, published 2026-12-21 16:45 UTC (10:45 AM CT), checked 2026-12-22.
+- **Wave 9:** Claude and Cursor MCP setup guide (99) and pair/perps guides (100–103), tool presets.
+- **opengrid.us:** The live site reported deployed commit 7096d02de in its x-opengrid-commit response header on 2026-12-22, including an IndexNow key file at the site root.
+
+## 2026-12-20
+
+- **SEO audit overhaul:** Commits 34cf5a0, b1ab1fc, and afa394d fixed 96 HTML pages, rescued unclosed scripts, and shipped tools/grid-calculator.html.
+- **MCP Config Builder:** Commit 3457345 shipped the interactive MCP Config Builder and upgraded flagship guides.
+- **Waves 4–6:** Emerging-chain and DEX/aggregator guides 63–72 with the DEX hub; competitor alternative, strategy, stocks, and OpenAI MCP guides 73–84; L2/Move/TON DEX, aggregator, DeFi blue-chip, and memecoin guides 85–90.
+- **MCP quickstart:** Commit b272aff added the MCP quickstart and config generator with the Glama connector link, plus opengrid-facts.json.
+
+## 2026-12-19
+
+- **Grid rung calculator:** Commit 5506048 added the interactive Grid Rung Calculator.
+- **Wave 2:** Commit 03cc132 added articles 47–54 (ETH, BSC, BTC, comparisons, stocks, DeFi agents).
+- **Cross-links:** Commit 8724019 added self-canonicals, robots.txt, the multi-chain hub, and related-guide cross-links.
+
+## 2026-12-18
+
+- **Batch 04:** Commit 90cec8b added articles 27–38 (broad crypto, multi-chain, stocks, AI-agent guides).
+- **Wave 1:** Commit fce64de added articles 39–46, JSON-LD, llms-full.txt, and sitemap.xml.
+
+## 2026-12-17
+
+- **Docs hub:** Commits a0afdcd and eb11f82 created the public OpenGrid docs hub.
+- **Batches 02 and 03:** Commits fcc2d59 and e559be3 added articles 11–26, including the glossary and Policy Signer architecture guide.
+
+## Frequently Asked Questions
+
+### Where does this changelog come from?
+
+Dates and items come from the git history of the public opengrid-docs repository and from live checks of public endpoints and listings made on 2026-12-22.
+
+### Does the changelog list product performance?
+
+No. It lists documentation, tool, and listing milestones only.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*

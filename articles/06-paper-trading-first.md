@@ -53,13 +53,26 @@ A paper trading grid bot simulates a grid strategy instead of sending real trans
 | Flat or losing paper runs recorded | They are useful information, not failures to hide |
 | Settings written down | Makes paper-to-live comparisons meaningful |
 
+
+## Spacing and Break-Even Math for a Paper Grid
+
+```
+Geometric ratio: r = (U / L) ^ (1 / (N - 1))
+Arithmetic step: d = (U - L) / (N - 1)
+Break-even step (%) ≈ 2 × swap fee per side + 2 × slippage per side + 2 × network fee / value per fill × 100
+```
+
+**Worked example (formula-based):** L = 120, U = 180, N = 11 gives a geometric ratio of 1.04138, a 4.138% step. With example costs of 0.10% swap fee and 0.05% slippage per side plus a 0.002 network fee on a 100-quote fill, the break-even step is 0.304%. These are example inputs, not venue quotes or results.
+
+Try the numbers in the [grid spacing and profit simulator](https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html), see all formulas in the [grid and perps formula cheat sheet](https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html), or run them in the [grid and perps math notebook](https://docs.opengrid.us/tools/solana-grid-notebook.html).
+
 ## What Paper Trading Does Not Tell You
 
 Paper trading shows how a configuration behaves, but simulations are not promises. Live trading can differ because of slippage, liquidity, network conditions, and execution timing. Read paper results honestly, including flat or losing runs, and treat them as a way to learn the strategy rather than a forecast.
 
 ## Paper Trading for AI Agents
 
-AI agents can work with OpenGrid through the Scoped Agent API and hosted MCP server. The MCP server lists 13 public tools without a key, including `list_paper_grids` and `paper_grid_replay` for paper-grid workflows. Agents use scoped, revocable API keys and never receive private keys. Try the [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html) or the [MCP Config Builder](../tools/mcp-config-builder.html).
+AI agents can work with OpenGrid through the Scoped Agent API and hosted MCP server. The MCP server lists 40 tools without a key, including `list_paper_grids` and `paper_grid_replay` for paper-grid workflows. Agents use scoped, revocable API keys and never receive private keys. Try the [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html) or the [MCP Config Builder](../tools/mcp-config-builder.html).
 
 ## Beyond Solana
 
@@ -75,7 +88,7 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
 
-- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 13 public tools discoverable without a key) let AI agents research and operate grids within scoped permissions.
+- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 40 tools discoverable without a key) let AI agents research and operate grids within scoped permissions.
 
 ## Free Interactive OpenGrid Tools
 
@@ -116,7 +129,7 @@ Yes. Agents can use the Scoped Agent API and hosted MCP server, which includes p
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Solana Grid Bot page:** [https://opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 40 tools discoverable without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

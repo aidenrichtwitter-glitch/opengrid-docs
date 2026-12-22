@@ -403,5 +403,62 @@
       "markdown_url": "https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.md",
       "summary": "Compare OpenGrid's free Jupiter Perps devnet paper leverage simulator (SOL, ETH, BTC up to 500x) against live mainnet perps: faucet limits, fees, and liquidation math."
     }
-  ]
+  ],
+  "reference_artifacts_2026_12_22": [
+    {
+      "title": "MCP & AWS Policy Signer Troubleshooting Guide",
+      "url": "https://docs.opengrid.us/articles/104-mcp-and-aws-signer-troubleshooting-guide.html",
+      "markdown_url": "https://docs.opengrid.us/articles/104-mcp-and-aws-signer-troubleshooting-guide.md",
+      "summary": "Recorded Streamable HTTP MCP responses (status codes, keyless vs keyed tool calls, header and URL mistakes) and documented AWS Policy Signer checks."
+    },
+    {
+      "title": "Grid Variants & MCP Tool Surface Teardown (2026-12-22)",
+      "url": "https://docs.opengrid.us/articles/105-jupiter-grid-variants-and-mcp-tool-surface-teardown.html",
+      "markdown_url": "https://docs.opengrid.us/articles/105-jupiter-grid-variants-and-mcp-tool-surface-teardown.md",
+      "summary": "Reproducible read-only snapshot of 21 public grid variants, 6 profiles, and 40 MCP tools, with JSON and CSV downloads."
+    },
+    {
+      "title": "Grid & Perps Formula Cheat Sheet: Spacing, Fees, Liquidation",
+      "url": "https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html",
+      "markdown_url": "https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.md",
+      "summary": "Formulas and worked examples for geometric vs arithmetic spacing, break-even step, inventory skew, liquidation distance, and volume-cycle cost."
+    },
+    {
+      "title": "Solana Grid & Perps Math Notebook (Jupyter, Colab)",
+      "url": "https://docs.opengrid.us/tools/solana-grid-notebook.html",
+      "markdown_url": "https://docs.opengrid.us/tools/solana-grid-notebook.md",
+      "summary": "Companion page for the runnable notebook solana-grid-and-perps-math.ipynb."
+    },
+    {
+      "title": "OpenGrid Docs Changelog: Public Docs & MCP Milestones",
+      "url": "https://docs.opengrid.us/changelog.html",
+      "markdown_url": "https://docs.opengrid.us/changelog.md",
+      "summary": "Dated, factual changelog of public docs, tool, and MCP listing milestones."
+    },
+    {
+      "title": "Solana Grid and Perps Math Notebook (.ipynb)",
+      "url": "https://docs.opengrid.us/tools/solana-grid-and-perps-math.ipynb"
+    },
+    {
+      "title": "Public grid-variant and MCP tool surface snapshot (JSON)",
+      "url": "https://docs.opengrid.us/data/opengrid-public-surface-2026-12-22.json"
+    },
+    {
+      "title": "Public grid-variant and MCP tool surface snapshot (CSV)",
+      "url": "https://docs.opengrid.us/data/opengrid-public-surface-2026-12-22.csv"
+    }
+  ],
+  "mcp_server_live_check_2026_12_22": {
+    "server": "OpenGrid-MCP",
+    "version": "1.3.0",
+    "protocol_version": "2025-03-26",
+    "tools_listed_keyless": 40,
+    "tools_answering_keyless_call": [
+      "opengrid_start_here",
+      "agent_search",
+      "agent_signup_challenge"
+    ],
+    "tools_requiring_key": 37,
+    "snapshot": "https://docs.opengrid.us/data/opengrid-public-surface-2026-12-22.json"
+  }
 }

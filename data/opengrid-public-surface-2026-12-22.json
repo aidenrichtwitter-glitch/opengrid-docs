@@ -1,0 +1,633 @@
+{
+  "snapshot_date": "2026-12-22",
+  "collected_at_utc": "2026-12-22T18:26:02Z",
+  "method": "Read-only HTTP GET/POST with no API key. Reproduce with: python3 collect_snapshot.py",
+  "sources": {
+    "grid_variants": {
+      "url": "https://opengrid.us/api/public/grid-variants",
+      "http_status": 200
+    },
+    "mcp_initialize": {
+      "url": "https://mcp.opengrid.us/mcp",
+      "http_status": 200
+    },
+    "mcp_tools_list": {
+      "url": "https://mcp.opengrid.us/mcp",
+      "http_status": 200
+    }
+  },
+  "mcp_initialize_result": {
+    "protocolVersion": "2025-03-26",
+    "capabilities": {
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "serverInfo": {
+      "name": "OpenGrid-MCP",
+      "version": "1.3.0"
+    },
+    "instructions": "Cold agents: read llms.txt → agent-api.txt → PoW self-signup (full user scopes: wallets, grids, swaps, paper, alerts) → whoami/capabilities. Claim is optional. Operator surfaces remain blocked (403)."
+  },
+  "grid_variants": [
+    {
+      "id": "geometric",
+      "title": "Geometric grid",
+      "bucket": "works",
+      "status": "live",
+      "description": "Even geometric spacing across a price band (standard mode)."
+    },
+    {
+      "id": "long",
+      "title": "Long-biased grid",
+      "bucket": "works",
+      "status": "live",
+      "description": "Spot long inventory grid."
+    },
+    {
+      "id": "spot",
+      "title": "Spot grid",
+      "bucket": "works",
+      "status": "live",
+      "description": "Classic spot grid without leverage."
+    },
+    {
+      "id": "infinity",
+      "title": "Infinite grid",
+      "bucket": "works",
+      "status": "live",
+      "description": "Re-centers / extends as price walks (infiniteGrid)."
+    },
+    {
+      "id": "fixed-size",
+      "title": "Fixed-size grid",
+      "bucket": "works",
+      "status": "live",
+      "description": "Constant notional per level."
+    },
+    {
+      "id": "compounding",
+      "title": "Compounding / growing grid",
+      "bucket": "works",
+      "status": "live",
+      "description": "Reinvests cycle profits into size (growingGrid)."
+    },
+    {
+      "id": "adaptive",
+      "title": "Adaptive grid",
+      "bucket": "works",
+      "status": "live",
+      "description": "Adaptive spacing / vol response."
+    },
+    {
+      "id": "volaware",
+      "title": "Volume-aware grid",
+      "bucket": "works",
+      "status": "live",
+      "description": "Volume-aware mode."
+    },
+    {
+      "id": "range-break",
+      "title": "Range-break exit",
+      "bucket": "preset",
+      "status": "partial",
+      "description": "Exit on lower/upper break via stopLoss / range break knobs."
+    },
+    {
+      "id": "price-triggered-dca",
+      "title": "Price-triggered DCA",
+      "bucket": "preset",
+      "status": "partial",
+      "description": "buyOnly DCA when mark crosses trigger — uses buyOnly filter."
+    },
+    {
+      "id": "scheduled-dca",
+      "title": "Scheduled DCA",
+      "bucket": "preset",
+      "status": "partial",
+      "description": "Expose existing /api/dca-schedules on agent allow-list; do not rebuild."
+    },
+    {
+      "id": "arithmetic",
+      "title": "Arithmetic / step spacing",
+      "bucket": "engine",
+      "status": "planned",
+      "description": "Fixed absolute step between levels instead of geometric ratio."
+    },
+    {
+      "id": "trailing",
+      "title": "Trailing / moving grid",
+      "bucket": "engine",
+      "status": "planned",
+      "description": "Grid band trails mark with a lag."
+    },
+    {
+      "id": "reverse",
+      "title": "Reverse grid",
+      "bucket": "engine",
+      "status": "planned",
+      "description": "Base-token unit of account (sell-first bias)."
+    },
+    {
+      "id": "martingale",
+      "title": "Martingale sizing",
+      "bucket": "engine",
+      "status": "planned",
+      "description": "Increase size after adverse fills."
+    },
+    {
+      "id": "anti-martingale",
+      "title": "Anti-martingale sizing",
+      "bucket": "engine",
+      "status": "planned",
+      "description": "Increase size after favorable fills."
+    },
+    {
+      "id": "volatility-adaptive-range",
+      "title": "Volatility-adaptive range",
+      "bucket": "engine",
+      "status": "partial",
+      "description": "Partial via volaware / adaptive modes today."
+    },
+    {
+      "id": "dynamic-reset",
+      "title": "Dynamic reset grid",
+      "bucket": "engine",
+      "status": "planned",
+      "description": "Rebuild ladder after threshold drift."
+    },
+    {
+      "id": "pair-ratio",
+      "title": "Pair / ratio grid",
+      "bucket": "engine",
+      "status": "planned",
+      "description": "Grid on a ratio of two assets."
+    },
+    {
+      "id": "triple-barrier",
+      "title": "Per-rung triple-barrier",
+      "bucket": "engine",
+      "status": "planned",
+      "description": "TP / SL / time / trailing per level."
+    },
+    {
+      "id": "exhaustion-fade",
+      "title": "Exhaustion-fade TA watcher",
+      "bucket": "infra",
+      "status": "planned",
+      "description": "Trading-profile watcher; timeoutMinutes optional default off. Paper runs: POST /api/agent/v1/trading-profiles/exhaustion-fade-15m/paper-runs"
+    }
+  ],
+  "grid_profiles": [
+    {
+      "id": "spot-standard",
+      "title": "Spot standard",
+      "status": "live",
+      "description": "Default geometric spot grid."
+    },
+    {
+      "id": "compound-grow",
+      "title": "Compound grow",
+      "status": "live",
+      "description": "Reinvest cycle PnL into level size."
+    },
+    {
+      "id": "infinite-walk",
+      "title": "Infinite walk",
+      "status": "live",
+      "description": "Follow trend with infinite recentering."
+    },
+    {
+      "id": "vol-aware",
+      "title": "Vol-aware",
+      "status": "live",
+      "description": "Widen/tighten with realized volume/vol."
+    },
+    {
+      "id": "range-break-exit",
+      "title": "Range-break exit",
+      "status": "partial",
+      "description": "Flatten when price breaks the band; stopLoss required."
+    },
+    {
+      "id": "exhaustion-fade-15m",
+      "title": "Exhaustion fade (optional time-out)",
+      "status": "planned",
+      "description": "TA fade profile. timeoutMinutes is OPTIONAL and defaults off (0). Do not force a 15-minute exit."
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "opengrid_start_here",
+      "description": "Cold-start pointers: llms.txt, agent-api.txt, self-signup, MCP, and honest product limits (no key).",
+      "input_properties": [],
+      "keyless_call": "keyless_ok",
+      "keyless_message": ""
+    },
+    {
+      "name": "opengrid_capabilities",
+      "description": "List what this API key can do (scopes, allowed/blocked routes).",
+      "input_properties": [],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "alerts_recent",
+      "description": "Recent curated alerts.",
+      "input_properties": [
+        "limit",
+        "sinceHours"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "query_database",
+      "description": "Historical alert database (GET /api/database/tokens).",
+      "input_properties": [
+        "dateFrom",
+        "dateTo",
+        "dexPaidOnly",
+        "minAthMult",
+        "page",
+        "pageSize"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "token_snapshot",
+      "description": "Full token snapshot for a chain + address.",
+      "input_properties": [
+        "address",
+        "chain"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "tokens_batch",
+      "description": "Batch token lookup (POST /api/agent/tokens/batch).",
+      "input_properties": [
+        "tokens"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "list_wallets",
+      "description": "List strategy wallets for the key owner (needs read:wallets).",
+      "input_properties": [],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "register_wallet",
+      "description": "Register a non-custodial strategy wallet. Body: publicKey, signerType, optional name. Never send a private key.",
+      "input_properties": [
+        "chain",
+        "idempotencyKey",
+        "name",
+        "publicKey",
+        "signerType"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "signer_lite_register",
+      "description": "Register an OG Signer Lite worker. Body: publicKey + https workerUrl. Never send a private key.",
+      "input_properties": [
+        "publicKey",
+        "workerUrl"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "list_strategies",
+      "description": "List live grid strategies (needs write:grids). Optional status=active|stopped|all.",
+      "input_properties": [
+        "status"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "get_strategy",
+      "description": "Get one strategy + orders by id.",
+      "input_properties": [
+        "strategyId"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "create_grid",
+      "description": "Create and start a live grid. Body: selectedSecureWalletId, tokenId or mint, investmentAmount, gridLevels, priceRangeLower, priceRangeUpper.",
+      "input_properties": [
+        "body",
+        "idempotencyKey"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "start_strategy",
+      "description": "Start (activate) a strategy.",
+      "input_properties": [
+        "strategyId"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "pause_strategy",
+      "description": "Pause a strategy.",
+      "input_properties": [
+        "strategyId"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "stop_strategy",
+      "description": "Stop a strategy and halt execution.",
+      "input_properties": [
+        "strategyId"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "set_stop_loss",
+      "description": "Enable/disable stop loss on a strategy.",
+      "input_properties": [
+        "enabled",
+        "stopLossPrice",
+        "strategyId"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "set_grid_mode",
+      "description": "Switch grid mode (standard|adaptive|infinite|growing|volaware).",
+      "input_properties": [
+        "mode",
+        "strategyId"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "resize_grid",
+      "description": "Resize per-level USDC notional.",
+      "input_properties": [
+        "perLevelUsd",
+        "strategyId"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "dry_run_strategy",
+      "description": "Batch settlement dry-run at a price (no on-chain fills).",
+      "input_properties": [
+        "price",
+        "strategyId"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "jupiter_quote",
+      "description": "Jupiter quote (inputMint, outputMint, amount raw units).",
+      "input_properties": [
+        "amount",
+        "inputMint",
+        "outputMint",
+        "slippageBps"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "execute_swap",
+      "description": "Policy-signer secure swap. Provide walletId + quoteResponse, or walletId + inputMint + outputMint + amount. Use dryRun true to preview.",
+      "input_properties": [
+        "amount",
+        "dryRun",
+        "idempotencyKey",
+        "inputMint",
+        "outputMint",
+        "quoteResponse",
+        "slippageBps",
+        "walletId"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "secure_send",
+      "description": "Policy-signer Solana send (walletId, toAddress, amount). Requires Idempotency-Key.",
+      "input_properties": [
+        "amount",
+        "decimals",
+        "idempotencyKey",
+        "mintAddress",
+        "toAddress",
+        "walletId"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "evm_swap",
+      "description": "EVM DEX swap via policy signer. Body: chain, walletPublicKey, from, to, amount.",
+      "input_properties": [
+        "amount",
+        "chain",
+        "from",
+        "idempotencyKey",
+        "slippageBps",
+        "to",
+        "walletPublicKey"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "parity_catalog",
+      "description": "List agent product-parity endpoints.",
+      "input_properties": [],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "agent_signup_challenge",
+      "description": "Request a PoW challenge for agent self-signup (no key required).",
+      "input_properties": [],
+      "keyless_call": "keyless_ok",
+      "keyless_message": ""
+    },
+    {
+      "name": "agent_signup_status",
+      "description": "Check signup tier, scopes, and limits for this API key.",
+      "input_properties": [],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "paper_contract",
+      "description": "Paper trading contract (GET /api/agent/paper).",
+      "input_properties": [],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "list_paper_positions",
+      "description": "List paper spot positions for this API key.",
+      "input_properties": [],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "paper_portfolio",
+      "description": "Paper portfolio summary for this API key.",
+      "input_properties": [],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "paper_order",
+      "description": "Place a paper spot order. Use sizeUsd (amountUsd/usdAmount aliases accepted) and tokenAddress or symbol SOL.",
+      "input_properties": [
+        "amountUsd",
+        "percent",
+        "side",
+        "sizeUsd",
+        "symbol",
+        "tokenAddress",
+        "usdAmount"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "close_paper_position",
+      "description": "Close a paper position. Optional percent 1-100.",
+      "input_properties": [
+        "percent",
+        "positionId"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "list_paper_grids",
+      "description": "List simulated paper grid strategies for this API key.",
+      "input_properties": [],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "paper_grid_replay",
+      "description": "Run a historical/custom-price paper grid replay (supports trendGuard).",
+      "input_properties": [
+        "centerPrice",
+        "from",
+        "investmentUsd",
+        "levels",
+        "prices",
+        "rangePercent",
+        "to",
+        "tokenAddress",
+        "trendGuard"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "paper_perp_positions",
+      "description": "Paper leverage desk: wallet, balances, open positions, and prices.",
+      "input_properties": [],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "paper_perp_claim",
+      "description": "Claim paper USDC or SOL faucet for leverage desk (write:paper). Claim before opening a long.",
+      "input_properties": [
+        "amount",
+        "asset"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "paper_perp_open",
+      "description": "Open paper leverage long/short after claiming (write:paper).",
+      "input_properties": [
+        "collateral",
+        "collateralUsd",
+        "leverage",
+        "side",
+        "stopLossPrice",
+        "symbol",
+        "takeProfitPrice"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "paper_perp_close",
+      "description": "Close paper leverage. Body: symbol and side, or positionId. Optional percent.",
+      "input_properties": [
+        "collateral",
+        "percent",
+        "positionId",
+        "side",
+        "symbol"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "alert_strategy_config",
+      "description": "GET or POST alert trading config including matrixMode and all TP/filter fields (write:grids).",
+      "input_properties": [
+        "body",
+        "method"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "volume_bot_control",
+      "description": "start|stop|status volume bot on an owned vault wallet (write:swap).",
+      "input_properties": [
+        "action",
+        "body"
+      ],
+      "keyless_call": "key_required",
+      "keyless_message": "X-API-Key (ogk_live_…) required for this tool"
+    },
+    {
+      "name": "agent_search",
+      "description": "Search OpenGrid docs and Agent API contract (no key required).",
+      "input_properties": [
+        "q"
+      ],
+      "keyless_call": "keyless_ok",
+      "keyless_message": ""
+    }
+  ],
+  "counts": {
+    "grid_variants": 21,
+    "grid_profiles": 6,
+    "mcp_tools": 40,
+    "mcp_tools_keyless_ok": 3,
+    "mcp_tools_key_required": 37
+  }
+}

@@ -1,0 +1,68 @@
+record_type,id,title,bucket,status,description,keyless_call,input_properties
+grid_variant,geometric,Geometric grid,works,live,Even geometric spacing across a price band (standard mode).,,
+grid_variant,long,Long-biased grid,works,live,Spot long inventory grid.,,
+grid_variant,spot,Spot grid,works,live,Classic spot grid without leverage.,,
+grid_variant,infinity,Infinite grid,works,live,Re-centers / extends as price walks (infiniteGrid).,,
+grid_variant,fixed-size,Fixed-size grid,works,live,Constant notional per level.,,
+grid_variant,compounding,Compounding / growing grid,works,live,Reinvests cycle profits into size (growingGrid).,,
+grid_variant,adaptive,Adaptive grid,works,live,Adaptive spacing / vol response.,,
+grid_variant,volaware,Volume-aware grid,works,live,Volume-aware mode.,,
+grid_variant,range-break,Range-break exit,preset,partial,Exit on lower/upper break via stopLoss / range break knobs.,,
+grid_variant,price-triggered-dca,Price-triggered DCA,preset,partial,buyOnly DCA when mark crosses trigger — uses buyOnly filter.,,
+grid_variant,scheduled-dca,Scheduled DCA,preset,partial,Expose existing /api/dca-schedules on agent allow-list; do not rebuild.,,
+grid_variant,arithmetic,Arithmetic / step spacing,engine,planned,Fixed absolute step between levels instead of geometric ratio.,,
+grid_variant,trailing,Trailing / moving grid,engine,planned,Grid band trails mark with a lag.,,
+grid_variant,reverse,Reverse grid,engine,planned,Base-token unit of account (sell-first bias).,,
+grid_variant,martingale,Martingale sizing,engine,planned,Increase size after adverse fills.,,
+grid_variant,anti-martingale,Anti-martingale sizing,engine,planned,Increase size after favorable fills.,,
+grid_variant,volatility-adaptive-range,Volatility-adaptive range,engine,partial,Partial via volaware / adaptive modes today.,,
+grid_variant,dynamic-reset,Dynamic reset grid,engine,planned,Rebuild ladder after threshold drift.,,
+grid_variant,pair-ratio,Pair / ratio grid,engine,planned,Grid on a ratio of two assets.,,
+grid_variant,triple-barrier,Per-rung triple-barrier,engine,planned,TP / SL / time / trailing per level.,,
+grid_variant,exhaustion-fade,Exhaustion-fade TA watcher,infra,planned,Trading-profile watcher; timeoutMinutes optional default off. Paper runs: POST /api/agent/v1/trading-profiles/exhaustion-fade-15m/paper-runs,,
+grid_profile,spot-standard,Spot standard,,live,Default geometric spot grid.,,
+grid_profile,compound-grow,Compound grow,,live,Reinvest cycle PnL into level size.,,
+grid_profile,infinite-walk,Infinite walk,,live,Follow trend with infinite recentering.,,
+grid_profile,vol-aware,Vol-aware,,live,Widen/tighten with realized volume/vol.,,
+grid_profile,range-break-exit,Range-break exit,,partial,Flatten when price breaks the band; stopLoss required.,,
+grid_profile,exhaustion-fade-15m,Exhaustion fade (optional time-out),,planned,TA fade profile. timeoutMinutes is OPTIONAL and defaults off (0). Do not force a 15-minute exit.,,
+mcp_tool,opengrid_start_here,,,,"Cold-start pointers: llms.txt, agent-api.txt, self-signup, MCP, and honest product limits (no key).",keyless_ok,
+mcp_tool,opengrid_capabilities,,,,"List what this API key can do (scopes, allowed/blocked routes).",key_required,
+mcp_tool,alerts_recent,,,,Recent curated alerts.,key_required,limit sinceHours
+mcp_tool,query_database,,,,Historical alert database (GET /api/database/tokens).,key_required,dateFrom dateTo dexPaidOnly minAthMult page pageSize
+mcp_tool,token_snapshot,,,,Full token snapshot for a chain + address.,key_required,address chain
+mcp_tool,tokens_batch,,,,Batch token lookup (POST /api/agent/tokens/batch).,key_required,tokens
+mcp_tool,list_wallets,,,,List strategy wallets for the key owner (needs read:wallets).,key_required,
+mcp_tool,register_wallet,,,,"Register a non-custodial strategy wallet. Body: publicKey, signerType, optional name. Never send a private key.",key_required,chain idempotencyKey name publicKey signerType
+mcp_tool,signer_lite_register,,,,Register an OG Signer Lite worker. Body: publicKey + https workerUrl. Never send a private key.,key_required,publicKey workerUrl
+mcp_tool,list_strategies,,,,List live grid strategies (needs write:grids). Optional status=active|stopped|all.,key_required,status
+mcp_tool,get_strategy,,,,Get one strategy + orders by id.,key_required,strategyId
+mcp_tool,create_grid,,,,"Create and start a live grid. Body: selectedSecureWalletId, tokenId or mint, investmentAmount, gridLevels, priceRangeLower, priceRangeUpper.",key_required,body idempotencyKey
+mcp_tool,start_strategy,,,,Start (activate) a strategy.,key_required,strategyId
+mcp_tool,pause_strategy,,,,Pause a strategy.,key_required,strategyId
+mcp_tool,stop_strategy,,,,Stop a strategy and halt execution.,key_required,strategyId
+mcp_tool,set_stop_loss,,,,Enable/disable stop loss on a strategy.,key_required,enabled stopLossPrice strategyId
+mcp_tool,set_grid_mode,,,,Switch grid mode (standard|adaptive|infinite|growing|volaware).,key_required,mode strategyId
+mcp_tool,resize_grid,,,,Resize per-level USDC notional.,key_required,perLevelUsd strategyId
+mcp_tool,dry_run_strategy,,,,Batch settlement dry-run at a price (no on-chain fills).,key_required,price strategyId
+mcp_tool,jupiter_quote,,,,"Jupiter quote (inputMint, outputMint, amount raw units).",key_required,amount inputMint outputMint slippageBps
+mcp_tool,execute_swap,,,,"Policy-signer secure swap. Provide walletId + quoteResponse, or walletId + inputMint + outputMint + amount. Use dryRun true to preview.",key_required,amount dryRun idempotencyKey inputMint outputMint quoteResponse slippageBps walletId
+mcp_tool,secure_send,,,,"Policy-signer Solana send (walletId, toAddress, amount). Requires Idempotency-Key.",key_required,amount decimals idempotencyKey mintAddress toAddress walletId
+mcp_tool,evm_swap,,,,"EVM DEX swap via policy signer. Body: chain, walletPublicKey, from, to, amount.",key_required,amount chain from idempotencyKey slippageBps to walletPublicKey
+mcp_tool,parity_catalog,,,,List agent product-parity endpoints.,key_required,
+mcp_tool,agent_signup_challenge,,,,Request a PoW challenge for agent self-signup (no key required).,keyless_ok,
+mcp_tool,agent_signup_status,,,,"Check signup tier, scopes, and limits for this API key.",key_required,
+mcp_tool,paper_contract,,,,Paper trading contract (GET /api/agent/paper).,key_required,
+mcp_tool,list_paper_positions,,,,List paper spot positions for this API key.,key_required,
+mcp_tool,paper_portfolio,,,,Paper portfolio summary for this API key.,key_required,
+mcp_tool,paper_order,,,,Place a paper spot order. Use sizeUsd (amountUsd/usdAmount aliases accepted) and tokenAddress or symbol SOL.,key_required,amountUsd percent side sizeUsd symbol tokenAddress usdAmount
+mcp_tool,close_paper_position,,,,Close a paper position. Optional percent 1-100.,key_required,percent positionId
+mcp_tool,list_paper_grids,,,,List simulated paper grid strategies for this API key.,key_required,
+mcp_tool,paper_grid_replay,,,,Run a historical/custom-price paper grid replay (supports trendGuard).,key_required,centerPrice from investmentUsd levels prices rangePercent to tokenAddress trendGuard
+mcp_tool,paper_perp_positions,,,,"Paper leverage desk: wallet, balances, open positions, and prices.",key_required,
+mcp_tool,paper_perp_claim,,,,Claim paper USDC or SOL faucet for leverage desk (write:paper). Claim before opening a long.,key_required,amount asset
+mcp_tool,paper_perp_open,,,,Open paper leverage long/short after claiming (write:paper).,key_required,collateral collateralUsd leverage side stopLossPrice symbol takeProfitPrice
+mcp_tool,paper_perp_close,,,,"Close paper leverage. Body: symbol and side, or positionId. Optional percent.",key_required,collateral percent positionId side symbol
+mcp_tool,alert_strategy_config,,,,GET or POST alert trading config including matrixMode and all TP/filter fields (write:grids).,key_required,body method
+mcp_tool,volume_bot_control,,,,start|stop|status volume bot on an owned vault wallet (write:swap).,key_required,action body
+mcp_tool,agent_search,,,,Search OpenGrid docs and Agent API contract (no key required).,keyless_ok,q
