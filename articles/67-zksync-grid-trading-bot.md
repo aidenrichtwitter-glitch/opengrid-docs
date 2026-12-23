@@ -31,7 +31,7 @@ Automated grid trading brings structure to those channels:
 | **Token Coverage on zkSync** | **Any token across all chains today** | Exchange-listed pairs only (e.g., ZK/USDT) | Connected CEX pairs only | Manual contract integration |
 | **Multi-Chain Coverage** | zkSync Era + Linea, Ethereum, Base, Arbitrum, Optimism, Blast, Polygon, Solana (via Jupiter), BNB Chain, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, BTC markets, plus stocks capability | Exchange-dependent | Exchange-dependent | Single-chain |
 | **Built-In Paper Trading** | Yes | Varies | Plan-dependent | Must build manually |
-| **AI Agent & MCP Support** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + Scoped Agent API (`https://opengrid.us/agent`) | None | None | Custom build |
+| **AI Agent & MCP Support** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None | Custom build |
 
 ---
 
@@ -53,7 +53,7 @@ Automated grid trading brings structure to those channels:
 OpenGrid decouples strategy execution from private key custody:
 - **AWS Policy Vault / Policy Signer:** Your signing key stays inside your own AWS account with policy-enforced guardrails. OpenGrid never sees or stores your private key.
 - **Scoped Agent API (`https://opengrid.us/agent`):** Issue scoped `X-API-Key` credentials for automated scripts or AI agents.
-- **Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Streamable HTTP (v1.2.0) with 13 public tools discoverable without an API key, also listed on [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid).
+- **Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Streamable HTTP (v1.3.0) with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key, also listed on [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid).
 
 ```json
 {
@@ -86,7 +86,7 @@ Yes. OpenGrid includes built-in paper trading so you can validate ranges, rung c
 Bitsgap and CryptoRobotics connect to centralized exchanges via API keys, meaning your funds sit on a custodial exchange and you can only trade CEX-listed pairs. OpenGrid is non-custodial (keys stay in your AWS Policy Signer), works on any token across all chains, and includes built-in paper trading plus MCP and Scoped Agent API access.
 
 ### Can AI agents use OpenGrid's MCP server?
-Yes. AI agents can discover 13 public tools without an API key at `https://mcp.opengrid.us/mcp` and authenticate scoped tool calls with an `X-API-Key` from `https://opengrid.us/agent`.
+Yes. AI agents can discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key at `https://mcp.opengrid.us/mcp` and authenticate scoped tool calls with an `X-API-Key` from `https://opengrid.us/agent`.
 
 ---
 

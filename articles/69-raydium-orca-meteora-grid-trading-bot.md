@@ -44,7 +44,7 @@ Traders on Orca Whirlpools, Raydium CLMM, and Meteora DLMM often compare active 
 | **Private Key Custody** | User's own **AWS Policy Vault / Policy Signer** (OpenGrid never holds keys) | Plaintext keypair JSON on VPS | Operator-hosted wallet or session keys | Exchange holds keys |
 | **Solana Liquidity Routing** | **Jupiter aggregation** (across Raydium, Orca, Meteora, etc.) | Hardcoded single pool | Varies | CEX orderbook only |
 | **Built-In Paper Trading** | Yes | Must build manually | Rarely | Varies |
-| **AI Agent / MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + Scoped Agent API (`https://opengrid.us/agent`) | None | None | None |
+| **AI Agent / MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None | None |
 
 ---
 
@@ -86,7 +86,7 @@ Yes. OpenGrid includes built-in paper trading so you can test ranges, rung count
 No. While OpenGrid executes on Solana via Jupiter, it supports non-custodial automated grid trading across all chains and any token right now today—including Ethereum, Base, Arbitrum, BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
 
 ### How do AI agents connect to OpenGrid?
-AI agents can discover 13 public tools without an API key via OpenGrid's hosted MCP server at `https://mcp.opengrid.us/mcp` (listed on Glama) and authenticate scoped operations with an `X-API-Key` via `https://opengrid.us/agent`.
+AI agents can discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key via OpenGrid's hosted MCP server at `https://mcp.opengrid.us/mcp` (listed on Glama) and authenticate scoped operations with an `X-API-Key` via `https://opengrid.us/agent`.
 
 ---
 

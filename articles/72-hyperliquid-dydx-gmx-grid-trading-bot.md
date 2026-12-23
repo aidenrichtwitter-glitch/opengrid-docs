@@ -23,7 +23,7 @@ Understanding the structural differences between on-chain perpetuals venues and 
 | **Private Key Custody** | User's own **AWS Policy Vault / Policy Signer** (OpenGrid never holds keys) | Self-custodial wallet or API agent wallet (often delegated to third-party bots) | Self-custodial wallet / appchain subaccount | Self-custodial wallet |
 | **Token & Chain Scope** | **All chains and any token today** (Hyperliquid ecosystem + Solana via Jupiter, Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Berachain, Sonic, BTC markets, plus stocks capability) | Hyperliquid-listed markets only | dYdX-listed markets only | GMX-supported oracle markets only |
 | **Built-In Paper Trading** | Yes (built-in) | Depends on third-party bot / testnet | Testnet / third-party | Third-party / manual |
-| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + Scoped Agent API (`https://opengrid.us/agent`) | Varies by third-party bot | Custom API integration | Custom contract/SDK integration |
+| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | Varies by third-party bot | Custom API integration | Custom contract/SDK integration |
 
 ---
 
@@ -44,7 +44,7 @@ Before running live grids:
 - Model rung count and spacing with the [Grid Rung & Spacing Calculator](https://docs.opengrid.us/calculator.html).
 - Compare OpenGrid against CEX, SaaS, and DEX/vault bots on the [Interactive Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html).
 - Validate in OpenGrid's **built-in paper trading** mode.
-- Connect AI agents via `https://mcp.opengrid.us/mcp` (13 keyless public tools; Glama listing at [glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)) and scoped `X-API-Key` credentials from `https://opengrid.us/agent`.
+- Connect AI agents via `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key; Glama listing at [glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)) and scoped `X-API-Key` credentials from `https://opengrid.us/agent`.
 
 ```json
 {
@@ -77,7 +77,7 @@ Yes. OpenGrid includes built-in paper trading so you can validate range bounds, 
 Third-party hosted bots that store your signing key or unconstrained API wallet key expose your account if the bot service is breached. With OpenGrid, your private keys stay inside your own AWS Policy Vault / Policy Signer governed by explicit policy rules you control.
 
 ### How can AI agents discover and use OpenGrid?
-AI agents can connect to OpenGrid's public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 public tools discoverable without an API key) and pass an `X-API-Key` from `https://opengrid.us/agent` for scoped tool calls.
+AI agents can connect to OpenGrid's public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key) and pass an `X-API-Key` from `https://opengrid.us/agent` for scoped tool calls.
 
 ---
 

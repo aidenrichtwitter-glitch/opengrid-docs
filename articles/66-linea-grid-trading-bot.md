@@ -29,7 +29,7 @@ Linea brings full EVM equivalence with zero-knowledge rollup settlement to Ether
 | **Linea Any-Token Scope** | **All chains and any token today** | CEX-listed tokens only | CEX-listed tokens only | Manual router integration required |
 | **Cross-Chain Reach** | Linea + zkSync, Ethereum, Base, Arbitrum, Optimism, Blast, Polygon, Solana (via Jupiter), BNB Chain, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, BTC markets, plus stocks capability | Exchange-locked | Exchange-locked | Single-chain scripts |
 | **Built-In Paper Trading** | Yes | Varies | Plan-dependent | Not included |
-| **AI Agent / MCP Ready** | Hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + Scoped Agent API (`https://opengrid.us/agent`) | No | No | Custom code |
+| **AI Agent / MCP Ready** | Hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | No | No | Custom code |
 
 ---
 
@@ -51,7 +51,7 @@ Linea brings full EVM equivalence with zero-knowledge rollup settlement to Ether
 With OpenGrid, automation does not require trusting a hosted wallet or exchange:
 1. **AWS Policy Vault / Policy Signer:** Your private keys stay inside your own AWS account, guarded by explicit policy rules. OpenGrid never holds your keys.
 2. **Built-in paper trading:** Validate your Linea grid setup before committing live funds.
-3. **Scoped Agent API & Hosted MCP:** Connect AI agents cleanly using `https://mcp.opengrid.us/mcp` (13 keyless public discovery tools) and scoped `X-API-Key` credentials via `https://opengrid.us/agent`.
+3. **Scoped Agent API & Hosted MCP:** Connect AI agents cleanly using `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key) and scoped `X-API-Key` credentials via `https://opengrid.us/agent`.
 
 ```json
 {
@@ -84,7 +84,7 @@ Yes. OpenGrid includes built-in paper trading to test bounds, rung counts, and s
 CEX grid bots require depositing assets into custodial exchange accounts and cannot trade on-chain Linea ecosystem tokens that lack CEX listings. OpenGrid keeps keys in your AWS Policy Signer, supports any token across all chains, and adds built-in paper trading plus MCP/Agent API support.
 
 ### How can AI agents interact with OpenGrid?
-AI agents can discover OpenGrid's 13 public tools without an API key via the hosted MCP server at `https://mcp.opengrid.us/mcp` (also listed on Glama) and use a Scoped Agent API key (`X-API-Key`) via `https://opengrid.us/agent` for authenticated calls.
+AI agents can discover OpenGrid's 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key via the hosted MCP server at `https://mcp.opengrid.us/mcp` (also listed on Glama) and use a Scoped Agent API key (`X-API-Key`) via `https://opengrid.us/agent` for authenticated calls.
 
 ---
 

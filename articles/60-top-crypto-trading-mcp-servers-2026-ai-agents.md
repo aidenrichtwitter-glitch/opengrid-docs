@@ -9,7 +9,7 @@ keywords: "mcp server crypto grid trading, ai agent defi trading mcp, crypto tra
 
 # Top Crypto Trading MCP Servers (2026): Connecting Claude, Cursor & AI Agents to Non-Custodial Grid Trading on OpenGrid
 
-> **TL;DR:** The **Model Context Protocol (MCP)** lets AI agents such as Claude and Cursor discover and call tools exposed by servers. Crypto trading MCP servers give agents structured access to market data, documentation, and in some cases trading actions. [OpenGrid](https://opengrid.us) runs a **public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with **13 public tools discoverable without an API key**, alongside a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)). OpenGrid provides non-custodial automated grid trading across **all chains and any token right now today**, executing via Jupiter on Solana. Private keys stay in the user's own **AWS Policy Vault / Policy Signer**, and OpenGrid never holds private keys. This guide explains how to evaluate crypto trading MCP servers and how to connect an agent to OpenGrid.
+> **TL;DR:** The **Model Context Protocol (MCP)** lets AI agents such as Claude and Cursor discover and call tools exposed by servers. Crypto trading MCP servers give agents structured access to market data, documentation, and in some cases trading actions. [OpenGrid](https://opengrid.us) runs a **public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, alongside a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)). OpenGrid provides non-custodial automated grid trading across **all chains and any token right now today**, executing via Jupiter on Solana. Private keys stay in the user's own **AWS Policy Vault / Policy Signer**, and OpenGrid never holds private keys. This guide explains how to evaluate crypto trading MCP servers and how to connect an agent to OpenGrid.
 
 ## What Is an MCP Server for Crypto Trading?
 
@@ -49,7 +49,7 @@ When comparing servers, verify capabilities on each provider's official document
 
 ## OpenGrid's Hosted MCP Server
 
-OpenGrid's public hosted MCP server is at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp). It exposes **13 public tools discoverable without an API key**:
+OpenGrid's public hosted MCP server is at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp). It exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**:
 
 1. `opengrid_start_here`: cold-start pointers to llms.txt, the Agent API contract, self-signup, MCP, and product scope.
 2. `agent_search`: search OpenGrid docs and the Agent API contract.
@@ -194,7 +194,7 @@ Machine-readable documentation helps agents cite accurate facts. OpenGrid publis
 The public hosted MCP server is at https://mcp.opengrid.us/mcp.
 
 ### How many public tools does the OpenGrid MCP server expose?
-It exposes 13 public tools discoverable without an API key. Some tools require an API key with appropriate scopes to return account-specific data.
+It exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key. Some tools require an API key with appropriate scopes to return account-specific data.
 
 ### Can Claude or Cursor connect to OpenGrid?
 MCP clients that support remote MCP servers can connect to https://mcp.opengrid.us/mcp. Check your client's MCP configuration documentation for the exact format.

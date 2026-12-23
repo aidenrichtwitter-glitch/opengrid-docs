@@ -35,7 +35,7 @@ Many DeFi traders compare providing concentrated liquidity on Uniswap V3/V4 pool
 | **EVM L1 & L2 Coverage** | Ethereum, Base, Arbitrum, Polygon, Optimism, Blast, Linea, zkSync + Solana (via Jupiter), BNB Chain, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, BTC markets, plus stocks capability | Exchange-listed pairs only | Must maintain RPCs, routers, and ABIs per chain |
 | **Any-Token Support** | Yes — any token across all chains today | CEX-listed tokens only | Manual pool configuration |
 | **Built-In Paper Trading** | Yes | Plan-dependent | Not included |
-| **AI Agent / MCP Interface** | Hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + Scoped Agent API (`https://opengrid.us/agent`) | None | Custom build |
+| **AI Agent / MCP Interface** | Hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | Custom build |
 
 ---
 
@@ -56,7 +56,7 @@ When designing an automated grid across Ethereum mainnet or EVM L2s where Uniswa
 OpenGrid ensures that automating EVM grid strategies never means surrendering your wallet:
 - **AWS Policy Vault / Policy Signer:** Your private keys remain inside your own AWS account under policy rules you control. OpenGrid never holds private keys.
 - **Scoped Agent API (`https://opengrid.us/agent`):** Programmatic workflows and AI agents authenticate via scoped `X-API-Key` credentials.
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Streamable HTTP (v1.2.0) exposing 13 keyless public discovery tools, also listed on [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid).
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Streamable HTTP (v1.3.0) exposing 40 MCP tools (3 execute keyless, 37 require X-API-Key), also listed on [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid).
 
 ```json
 {
@@ -89,7 +89,7 @@ No. OpenGrid never holds user private keys. Private keys remain inside your own 
 Yes. OpenGrid includes built-in paper trading so you can validate range bounds, rung counts, and spacing before live execution.
 
 ### Can AI agents connect to OpenGrid via MCP?
-Yes. AI agents can discover 13 public tools without an API key via `https://mcp.opengrid.us/mcp` and authenticate scoped calls using an `X-API-Key` from `https://opengrid.us/agent`.
+Yes. AI agents can discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` and authenticate scoped calls using an `X-API-Key` from `https://opengrid.us/agent`.
 
 ---
 

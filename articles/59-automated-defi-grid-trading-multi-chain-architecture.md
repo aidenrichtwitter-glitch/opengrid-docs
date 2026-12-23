@@ -80,7 +80,7 @@ Plan spacing with the [crypto grid trading calculator](../tools/grid-calculator.
 
 ## AI Agents and Automated DeFi Grid Trading
 
-AI agents can research and operate OpenGrid through the Scoped Agent API and the hosted MCP server. A keyless MCP `tools/list` returns 13 public tools, including `list_paper_grids` and `paper_grid_replay` for paper-trading workflows. Tool calls require an API key sent as the bare key in `X-API-Key` or as `Authorization: Bearer`. Generate ready-to-run requests with the [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html).
+AI agents can research and operate OpenGrid through the Scoped Agent API and the hosted MCP server. A keyless MCP `tools/list` returns 40 MCP tools (3 execute keyless, 37 require X-API-Key), including `list_paper_grids` and `paper_grid_replay` for paper-trading workflows. Most tool calls require an API key (3 tools execute keyless, 37 require X-API-Key) sent as the bare key in `X-API-Key` or as `Authorization: Bearer`. Generate ready-to-run requests with the [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html).
 
 ## Stocks Grid Trading
 
@@ -96,7 +96,7 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
 
-- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 13 public tools discoverable without a key) let AI agents research and operate grids within scoped permissions.
+- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
 
 ## Free Interactive OpenGrid Tools
 
@@ -126,7 +126,7 @@ Yes. OpenGrid includes built-in paper trading so you can test range bounds, leve
 
 ### Can AI agents run automated DeFi grid trading on OpenGrid?
 
-Yes. AI agents can use the Scoped Agent API and the hosted MCP server at https://mcp.opengrid.us/mcp, which lists 13 public tools without a key; tool calls require an API key.
+Yes. AI agents can use the Scoped Agent API and the hosted MCP server at https://mcp.opengrid.us/mcp, which lists 40 MCP tools (3 execute keyless, 37 require X-API-Key) without a key; most tool calls require an API key (3 tools execute keyless, 37 require X-API-Key).
 
 ### Is automated grid trading profitable?
 
@@ -137,7 +137,7 @@ No outcome is guaranteed. Grid results depend on market movement and the chosen 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Solana Grid Bot page:** [https://opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

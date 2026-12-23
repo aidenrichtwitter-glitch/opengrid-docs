@@ -61,7 +61,7 @@ With OpenGrid:
 
 ## AI Agent & MCP Discovery
 
-AI agents can inspect OpenGrid's 13 public tools without an API key at `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0):
+AI agents can inspect OpenGrid's 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key at `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0):
 
 ```json
 {
@@ -96,7 +96,7 @@ Yes. OpenGrid includes built-in paper trading so you can test ranges, rung count
 Custodial CEX bots hold your funds on an exchange and only cover CEX-listed pairs. OpenGrid keeps custody in your own AWS Policy Signer, supports any token across all chains, and exposes a Scoped Agent API and hosted MCP server.
 
 ### Can AI agents connect to OpenGrid to inspect or manage grid workflows?
-Yes. Agents can connect to OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) and authenticate scoped tool calls with an `X-API-Key` via `https://opengrid.us/agent`.
+Yes. Agents can connect to OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) and authenticate scoped tool calls with an `X-API-Key` via `https://opengrid.us/agent`.
 
 ---
 

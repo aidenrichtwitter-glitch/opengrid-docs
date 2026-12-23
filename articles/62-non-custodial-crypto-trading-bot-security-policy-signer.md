@@ -109,7 +109,7 @@ AI agents add new risks: prompt injection, leaked credentials, and mistaken acti
 - Use paper trading for agent experiments.
 - Log and review agent actions.
 
-OpenGrid provides a **scoped Agent API** with scope limits and a **hosted MCP server** with 13 public tools discoverable without an API key. Signing stays in the user's Policy Signer.
+OpenGrid provides a **scoped Agent API** with scope limits and a **hosted MCP server** with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key. Signing stays in the user's Policy Signer.
 
 ## Policy Design Principles
 

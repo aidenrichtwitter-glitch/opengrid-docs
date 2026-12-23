@@ -33,7 +33,7 @@ In the Aptos ecosystem, decentralized liquidity centers around Move-native AMMs 
 | **Signing Guardrails** | Policy-enforced signing bounds in user's AWS environment | Exchange account permissions | Exchange API permission toggles | None unless custom-engineered |
 | **Token & Chain Scope** | **All chains and any token today** (Aptos, Solana via Jupiter, EVM L1/L2s, Sui, TON, BTC markets, plus stocks capability) | Exchange-listed pairs only | Connected CEX-listed pairs only | Limited to manually integrated RPCs/DEXs |
 | **Built-In Paper Trading** | Yes (built-in) | Varies by exchange | Varies by plan | Must build simulator manually |
-| **AI Agent & MCP Interface** | Hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + Scoped Agent API (`https://opengrid.us/agent`) | No native MCP | Limited webhook/REST | Custom code required |
+| **AI Agent & MCP Interface** | Hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | No native MCP | Limited webhook/REST | Custom code required |
 
 ---
 
@@ -68,7 +68,7 @@ OpenGrid separates **strategy orchestration** from **key custody**:
 
 AI agents and automated research pipelines can inspect OpenGrid capabilities without an API key using the public hosted MCP server:
 
-- **MCP Endpoint:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 public tools discoverable without an API key)
+- **MCP Endpoint:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key)
 - **Glama Directory Listing:** [glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Scoped Agent API:** `https://opengrid.us/agent` (authenticated tool calls use `X-API-Key` / Scoped Agent API key)
 
@@ -105,7 +105,7 @@ Yes. OpenGrid includes built-in paper trading so you can test range bounds, rung
 CEX grid bots and API-key SaaS platforms require keeping funds on a centralized exchange and only support exchange-listed pairs. OpenGrid is non-custodial (keys stay in your own AWS Policy Signer), supports any token across all chains, includes built-in paper trading, and provides a Scoped Agent API and public hosted MCP server.
 
 ### Can an AI agent automate or inspect OpenGrid grid strategies?
-Yes. AI agents can connect to OpenGrid's public hosted MCP server at `https://mcp.opengrid.us/mcp` (13 public tools discoverable without an API key) and use a Scoped Agent API key (`X-API-Key`) via `https://opengrid.us/agent` for scoped operations.
+Yes. AI agents can connect to OpenGrid's public hosted MCP server at `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key) and use a Scoped Agent API key (`X-API-Key`) via `https://opengrid.us/agent` for scoped operations.
 
 ---
 

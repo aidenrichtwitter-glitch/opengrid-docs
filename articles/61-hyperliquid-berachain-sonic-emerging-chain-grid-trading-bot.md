@@ -115,7 +115,7 @@ Grid bots interact differently with each design. On AMM pools, trades are swaps;
 AI agents can help research tokens and monitor grids. OpenGrid provides:
 
 - A **scoped Agent API** with scope limits at [https://opengrid.us/agent](https://opengrid.us/agent).
-- A **public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with 13 public tools discoverable without an API key.
+- A **public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 Agents can use token snapshots and paper grid replay tools to research before any live action.
 

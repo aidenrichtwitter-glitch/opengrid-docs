@@ -112,7 +112,7 @@ Paper results are simulations and do not predict future performance. AI agents c
 OpenGrid provides two agent surfaces:
 
 - **Scoped Agent API** at [https://opengrid.us/agent](https://opengrid.us/agent), with explicit scope limits.
-- **Public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp), with 13 public tools discoverable without an API key.
+- **Public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp), with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 An agent can research tokens, review documentation, and test paper grids within its scopes, while signing for live trades stays in the user's Policy Signer.
 
