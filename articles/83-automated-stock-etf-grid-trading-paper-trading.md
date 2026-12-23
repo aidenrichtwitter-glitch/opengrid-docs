@@ -30,7 +30,7 @@ Grid trading is an asset-agnostic range strategy: you define a lower bound, an u
 | **Market Coverage** | Added **stocks grid trading capability** for equity/ETF range automation | **All chains and any token today** (Solana via Jupiter, Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets) |
 | **Crypto Key Custody** | N/A for traditional equity rails | **Non-custodial:** private keys remain strictly in your own **AWS Policy Vault / Policy Signer** |
 | **Built-In Paper Trading** | **Yes (built-in)** for testing range bounds & rung spacing | **Yes (built-in)** for testing range bounds & rung spacing |
-| **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + **Scoped Agent API** (`https://opengrid.us/agent`) | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + **Scoped Agent API** (`https://opengrid.us/agent`) |
+| **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + **Scoped Agent API** (`https://opengrid.us/agent`) | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + **Scoped Agent API** (`https://opengrid.us/agent`) |
 
 ---
 
@@ -54,7 +54,7 @@ Yes. OpenGrid is built for non-custodial automated grid trading across all crypt
 Yes. OpenGrid includes built-in paper trading so you can test range bounds, rung counts, and spacing before using live capital.
 
 ### Can AI agents interact with OpenGrid for stock and crypto grid workflows?
-Yes. OpenGrid provides a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0, 13 public tools discoverable without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
+Yes. OpenGrid provides a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
 
 ### How does grid trading on an ETF differ from grid trading on a volatile crypto token?
 Broad ETFs typically trade within narrower percentage ranges and operate on scheduled equity market hours with potential overnight gaps, whereas crypto markets trade 24/7 with wider percentage swings. Both benefit from modeling rung spacing in the [OpenGrid Calculator](https://docs.opengrid.us/calculator.html) and testing in built-in paper trading first.
@@ -71,7 +71,7 @@ See our companion guide on [Stocks Grid Trading Bot Automation](https://docs.ope
 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)

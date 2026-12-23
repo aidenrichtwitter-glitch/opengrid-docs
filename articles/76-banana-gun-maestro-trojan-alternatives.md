@@ -35,7 +35,7 @@ OpenGrid is designed for traders and agents who want **systematic non-custodial 
 | **Primary Trading Style** | **Automated non-custodial grid trading** across defined ranges | Token sniping, manual swaps & limit orders | Multi-chain sniping, copy-trade & manual swaps | Solana fast swaps, sniping & DCA/limit orders |
 | **Chain & Token Scope** | **All chains and any token today** (Solana via Jupiter, Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, plus stocks capability) | Ethereum, Solana & select EVM chains | Ethereum, BNB Chain, Arbitrum, Base, Solana & select chains | Solana-focused |
 | **Built-In Paper Trading** | **Yes (built-in)** | No built-in paper trading | No built-in paper trading | No built-in paper trading |
-| **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + **Scoped Agent API** (`https://opengrid.us/agent`) | Telegram UI only | Telegram UI only | Telegram UI only |
+| **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + **Scoped Agent API** (`https://opengrid.us/agent`) | Telegram UI only | Telegram UI only | Telegram UI only |
 
 ---
 
@@ -65,7 +65,7 @@ Yes. OpenGrid executes Solana grid trades via Jupiter and supports non-custodial
 Yes. You can test grid range bounds and rung spacing in OpenGrid's built-in paper trading mode before enabling live policy-signed execution.
 
 ### Can AI agents interact with OpenGrid instead of clicking Telegram buttons?
-Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0, 13 public tools discoverable without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
+Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
 
 ### When should a trader choose grid automation over a Telegram sniper bot?
 Telegram sniper bots are built for manual, event-driven entries at token launches. Automated grid trading is built for systematic, repeatable buy-low/sell-high execution across volatile ranges without needing to sit inside a Telegram chat.
@@ -76,7 +76,7 @@ Telegram sniper bots are built for manual, event-driven entries at token launche
 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)

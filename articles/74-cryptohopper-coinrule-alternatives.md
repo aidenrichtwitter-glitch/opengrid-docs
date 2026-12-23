@@ -35,7 +35,7 @@ OpenGrid is engineered from the ground up for **self-custodial, multi-chain, any
 | **Supported Chains & Tokens** | **All chains and any token today** (Solana via Jupiter, Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, plus stocks capability) | Exchange-listed pairs on supported CEXes | Exchange-listed pairs on supported CEXes |
 | **Core Automation Focus** | Dedicated non-custodial automated grid trading + systematic range execution | Broad CEX signal/marketplace bots & exchange automation | Rule-based conditional CEX automation ("if-this-then-that") |
 | **Built-In Paper Trading** | **Yes (built-in)** | Available (simulated exchange accounts) | Available (demo exchange mode) |
-| **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.2.0, 13 keyless public tools) + **Scoped Agent API** (`https://opengrid.us/agent`) | No native hosted MCP server | No native hosted MCP server |
+| **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + **Scoped Agent API** (`https://opengrid.us/agent`) | No native hosted MCP server | No native hosted MCP server |
 
 ---
 
@@ -75,7 +75,7 @@ OpenGrid supports non-custodial automated grid trading across all chains and any
 Yes. Built-in paper trading is included so you can test range bounds and rung spacing before running live grids.
 
 ### Can I connect AI agents like Claude or ChatGPT to OpenGrid?
-Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0, 13 public tools discoverable without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
+Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
 
 ### How does OpenGrid compare to 3Commas and Bitsgap as well?
 3Commas and Bitsgap share the same CEX API-key SaaS architecture as Cryptohopper and Coinrule. See the dedicated [OpenGrid vs. 3Commas & Bitsgap guide](https://docs.opengrid.us/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html) for a side-by-side breakdown.
@@ -86,7 +86,7 @@ Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp
 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)

@@ -32,7 +32,7 @@ A **non-custodial Trader Joe trading bot** or **non-custodial STON.fi trading bo
 | **Any-Token On-Chain Reach** | **All chains and any token right now today** (Avalanche, TON, and beyond) | Ecosystem-specific pools | CEXs miss on-chain Avalanche ERC-20s and TON Jettons |
 | **Multi-Chain Coverage** | Avalanche + TON + Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Optimism, Sui, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, plus stocks capability | Single-venue or limited chains | Fragmented per exchange or chain |
 | **Built-In Paper Trading** | Yes | None | Rarely offered on Telegram bots |
-| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
+| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
 
 ---
 
@@ -52,7 +52,7 @@ A **non-custodial Trader Joe trading bot** or **non-custodial STON.fi trading bo
 With OpenGrid, traders and AI agents do not have to maintain separate infrastructure for EVM chains like Avalanche and non-EVM chains like TON or Solana:
 1. **Self-custodial signing:** Private keys stay inside your own **AWS Policy Vault / Policy Signer**.
 2. **Built-in paper trading:** Validate grid parameters across market regimes before committing capital.
-3. **Agent-native interfaces:** Discover 13 public tools without an API key via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0) and authenticate scoped calls via `https://opengrid.us/agent`.
+3. **Agent-native interfaces:** Discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0) and authenticate scoped calls via `https://opengrid.us/agent`.
 
 ---
 
@@ -74,7 +74,7 @@ Yes. OpenGrid supports non-custodial automated grid trading across all chains an
 Yes. Built-in paper trading is included so you can test bounds, rung counts, and spacing before live execution.
 
 ### Can AI agents operate OpenGrid grids via MCP?
-Yes. AI agents can connect to `https://mcp.opengrid.us/mcp` to discover 13 public tools without an API key and use an `X-API-Key` from `https://opengrid.us/agent` for scoped tool calls.
+Yes. AI agents can connect to `https://mcp.opengrid.us/mcp` to discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key and use an `X-API-Key` from `https://opengrid.us/agent` for scoped tool calls.
 
 ---
 

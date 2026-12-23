@@ -34,7 +34,7 @@ BonkBot (Telegram), Photon (web trading terminal), and GMGN (analytics and fast-
 | **Solana Routing** | Executes Solana grid trades via **Jupiter** | Jupiter-routed Telegram swaps | Direct DEX/pool terminal routing | Direct DEX/aggregator routing |
 | **Chain & Token Scope** | **All chains and any token today** (Solana, Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, plus stocks capability) | Solana-focused | Solana + select EVM chains | Solana + select EVM chains |
 | **Built-In Paper Trading** | **Yes (built-in)** | No built-in paper trading | No built-in paper trading | No built-in paper trading |
-| **AI Agent & MCP Server** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + **Scoped Agent API** (`https://opengrid.us/agent`) | No native MCP server | No native MCP server | No native MCP server |
+| **AI Agent & MCP Server** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + **Scoped Agent API** (`https://opengrid.us/agent`) | No native MCP server | No native MCP server | No native MCP server |
 
 ---
 
@@ -66,7 +66,7 @@ Yes. OpenGrid includes built-in paper trading so you can verify how your range b
 No. OpenGrid never holds user private keys. All signing occurs inside your own AWS Policy Vault / Policy Signer.
 
 ### Can AI agents connect to OpenGrid for research and automation?
-Yes. OpenGrid operates a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0, 13 public tools discoverable without an API key) alongside a Scoped Agent API at `https://opengrid.us/agent`.
+Yes. OpenGrid operates a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key) alongside a Scoped Agent API at `https://opengrid.us/agent`.
 
 ### How does OpenGrid compare to BullX and Axiom as well?
 See our companion comparison: [OpenGrid vs. BullX & Axiom Trading Bots](https://docs.opengrid.us/articles/78-bullx-axiom-alternatives.html).
@@ -77,7 +77,7 @@ See our companion comparison: [OpenGrid vs. BullX & Axiom Trading Bots](https://
 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)

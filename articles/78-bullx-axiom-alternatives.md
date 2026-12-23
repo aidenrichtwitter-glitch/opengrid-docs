@@ -21,7 +21,7 @@ BullX (multi-chain web terminal with Telegram onboarding) and Axiom (fast web tr
 - **24/7 Systematic Grid Execution:** Instead of sitting in front of a terminal waiting for pullbacks, OpenGrid automates buy and sell rungs continuously across your configured price range.
 - **User-Owned Cloud Policy Signer:** OpenGrid never holds your private keys. Transaction signing runs inside your own **AWS Policy Vault / Policy Signer**, giving you deterministic policy enforcement over what can be signed.
 - **Built-In Paper Trading:** Test range bounds, rung counts, and spacing in OpenGrid's built-in paper trading mode before putting live funds on-chain.
-- **Native AI-Agent & MCP Surface:** Connect Claude, ChatGPT, Cursor, or custom agent pipelines directly to `https://mcp.opengrid.us/mcp` (13 keyless public tools) and `https://opengrid.us/agent`.
+- **Native AI-Agent & MCP Surface:** Connect Claude, ChatGPT, Cursor, or custom agent pipelines directly to `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key) and `https://opengrid.us/agent`.
 
 ---
 
@@ -33,7 +33,7 @@ BullX (multi-chain web terminal with Telegram onboarding) and Axiom (fast web tr
 | **Primary Use Case** | **Automated non-custodial grid trading** across any token & all chains | Active manual web terminal, live feeds & rapid swaps | Active manual web terminal, wallet tracking & fast orders |
 | **Chain & Token Coverage** | **All chains and any token today** (Solana via Jupiter, Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, plus stocks capability) | Solana + select EVM chains | Solana + select multi-chain integrations |
 | **Built-In Paper Trading** | **Yes (built-in)** | No built-in grid paper trading | No built-in grid paper trading |
-| **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.2.0, 13 keyless public tools) + **Scoped Agent API** (`https://opengrid.us/agent`) | Web/Telegram UI | Web UI |
+| **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + **Scoped Agent API** (`https://opengrid.us/agent`) | Web/Telegram UI | Web UI |
 | **Signing Policy Control** | Policy engine inside user's own AWS account | Terminal session signing | Terminal session signing |
 
 ---
@@ -64,7 +64,7 @@ Yes. OpenGrid executes Solana trades via Jupiter and supports automated non-cust
 Yes. Built-in paper trading is included so you can test range bounds and rung spacing before going live.
 
 ### Can AI agents connect to OpenGrid?
-Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0, 13 public tools discoverable without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
+Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
 
 ### Where can I compare OpenGrid to other trading terminals and bots?
 Visit the [Interactive OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html) to compare OpenGrid side by side with CEX bots, API-key SaaS bots, and Telegram/web terminals.
@@ -75,7 +75,7 @@ Visit the [Interactive OpenGrid Grid Bot Comparison Matrix](https://docs.opengri
 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)

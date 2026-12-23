@@ -30,7 +30,7 @@ Sui's object-centric Move architecture offers fast finality and high throughput,
 | **Sui Any-Token Coverage** | **All chains and any token right now today** (including Sui ecosystem tokens) | Sui-only pools listed on Cetus or Turbos | Major CEX-listed pairs (e.g., SUI/USDT) only |
 | **Multi-Chain Coverage** | Sui + Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Optimism, Avalanche, TON, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, plus stocks capability | Sui ecosystem only | Exchange-locked |
 | **Built-In Paper Trading** | Yes | None | Varies |
-| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
+| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
 
 ---
 
@@ -49,7 +49,7 @@ Sui's object-centric Move architecture offers fast finality and high throughput,
 
 1. **Validate first with built-in paper trading:** Before deploying live capital on volatile Sui pairs, run your exact price bounds and rung spacing in OpenGrid's built-in paper trading mode.
 2. **Enforce self-custody policies:** Your private keys remain inside your own **AWS Policy Vault / Policy Signer** so execution follows your explicit policy rules rather than an opaque third-party wallet.
-3. **Connect AI agents via MCP:** AI agents can inspect 13 public tools without an API key on `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0) and issue scoped calls with an `X-API-Key` from `https://opengrid.us/agent`.
+3. **Connect AI agents via MCP:** AI agents can inspect 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key on `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0) and issue scoped calls with an `X-API-Key` from `https://opengrid.us/agent`.
 
 ---
 
@@ -71,7 +71,7 @@ Yes. OpenGrid provides built-in paper trading so you can test range width, rung 
 Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today—including Sui, Solana (via Jupiter), Aptos, Ethereum, Base, Arbitrum, BNB Chain, Avalanche, TON, and more, plus stocks grid trading capability.
 
 ### How do AI agents interact with OpenGrid?
-AI agents connect to OpenGrid's public hosted MCP server at `https://mcp.opengrid.us/mcp` (13 keyless public tools) and authenticate scoped operations using an `X-API-Key` from the Scoped Agent API at `https://opengrid.us/agent`.
+AI agents connect to OpenGrid's public hosted MCP server at `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key) and authenticate scoped operations using an `X-API-Key` from the Scoped Agent API at `https://opengrid.us/agent`.
 
 ---
 

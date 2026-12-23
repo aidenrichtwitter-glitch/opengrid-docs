@@ -32,7 +32,7 @@ For traders evaluating **KyberSwap alternatives** or a **non-custodial KyberSwap
 | **Automated Multi-Rung Grids** | Yes — full automated spot grid ladders | Single swaps and discrete limit orders; no native multi-rung grid bot | Yes, on CEX-listed pairs only |
 | **Multi-Chain & Any-Token Scope** | **All chains and any token right now today** (EVM + Solana via Jupiter + Move + TON + BTC markets + stocks capability) | EVM chains supported by each aggregator | Restricted to exchange-listed tokens |
 | **Built-In Paper Trading** | Yes | None | Varies |
-| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + Scoped Agent API (`https://opengrid.us/agent`) | Developer REST/SDK swap APIs only (no hosted trading MCP) | None |
+| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | Developer REST/SDK swap APIs only (no hosted trading MCP) | None |
 
 ---
 
@@ -50,7 +50,7 @@ For traders evaluating **KyberSwap alternatives** or a **non-custodial KyberSwap
 ## Connecting AI Agents to Non-Custodial Multi-Chain Grids
 
 Instead of wiring custom LLM function-calling wrappers around raw EVM swap calldata, developers and traders can connect AI agents directly to OpenGrid:
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 public tools discoverable without an API key; listed on Glama at `https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid`).
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key; listed on Glama at `https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid`).
 - **Scoped Agent API:** `https://opengrid.us/agent` (explicitly scoped `X-API-Key` authentication, keeping live signing strictly inside your AWS Policy Signer).
 
 ---
@@ -73,7 +73,7 @@ DIY aggregator bots typically store raw private keys in plaintext environment fi
 Yes. Built-in paper trading is included so you can test price bounds, rung counts, and spacing prior to live execution.
 
 ### Can AI agents interact with OpenGrid without custom EVM calldata builders?
-Yes. AI agents can discover 13 public tools without an API key via `https://mcp.opengrid.us/mcp` and execute scoped operations using an `X-API-Key` from `https://opengrid.us/agent`.
+Yes. AI agents can discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` and execute scoped operations using an `X-API-Key` from `https://opengrid.us/agent`.
 
 ---
 

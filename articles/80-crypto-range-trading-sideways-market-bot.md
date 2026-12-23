@@ -51,7 +51,7 @@ Many traders search for a "grid bot backtest" tool, but static historical backte
 OpenGrid is not restricted to a single chain or centralized exchange catalog:
 
 - **All Chains & Any Token Today:** Automate sideways ranges across Solana (via Jupiter), Ethereum, Base, Arbitrum, BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
-- **Public Hosted MCP Server & Scoped Agent API:** AI agents can connect to `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0, 13 keyless public tools) and `https://opengrid.us/agent` (`X-API-Key`) to assist with range analysis and grid management while keys remain isolated in your AWS Policy Signer.
+- **Public Hosted MCP Server & Scoped Agent API:** AI agents can connect to `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) and `https://opengrid.us/agent` (`X-API-Key`) to assist with range analysis and grid management while keys remain isolated in your AWS Policy Signer.
 
 ---
 
@@ -81,7 +81,7 @@ OpenGrid supports non-custodial automated grid trading across all chains and any
 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)

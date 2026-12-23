@@ -50,7 +50,7 @@ Both strategies remove manual emotional timing from crypto execution, but they m
 Running an automated strategy for weeks or months amplifies custody risk when funds sit on a centralized exchange. With **OpenGrid**:
 
 - **Private Keys Stay in Your AWS Account:** Signing happens strictly inside your own **AWS Policy Vault / Policy Signer**; OpenGrid never holds private keys.
-- **Scoped Agent API & Hosted MCP Server:** Automate parameter research or monitoring with AI agents via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0, 13 keyless public tools) and `https://opengrid.us/agent` (`X-API-Key`).
+- **Scoped Agent API & Hosted MCP Server:** Automate parameter research or monitoring with AI agents via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) and `https://opengrid.us/agent` (`X-API-Key`).
 
 ---
 
@@ -72,7 +72,7 @@ Yes. OpenGrid includes built-in paper trading so you can observe how your lower 
 Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and supporting Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
 
 ### Can AI agents help configure or monitor OpenGrid strategies?
-Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (13 public tools discoverable without an API key) and a Scoped Agent API at `https://opengrid.us/agent`.
+Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key) and a Scoped Agent API at `https://opengrid.us/agent`.
 
 ---
 
@@ -80,7 +80,7 @@ Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp
 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)

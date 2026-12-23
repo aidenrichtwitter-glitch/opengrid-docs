@@ -34,7 +34,7 @@ All three share the same foundational constraint: **assets sit on centralized ex
 | **Chain & Token Coverage** | **All chains and any token today** (Solana via Jupiter, EVM L1/L2s, Move/emerging chains, Bitcoin markets, plus stocks capability) | Supported CEX-listed pairs | Supported CEX-listed pairs | Supported CEX-listed pairs |
 | **Primary Automation Model** | Automated non-custodial spot grid trading + systematic range execution | Custom HaasScript bots & CEX algos | Portfolio rebalancing & social indexing | TradingView webhooks, copy trading & CEX bots |
 | **Built-In Paper Trading** | **Yes (built-in)** | Backtesting / simulated modes | Backtesting tools | Paper trading / demo modes |
-| **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + **Scoped Agent API** (`https://opengrid.us/agent`) | No native hosted MCP server | No native hosted MCP server | No native hosted MCP server |
+| **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + **Scoped Agent API** (`https://opengrid.us/agent`) | No native hosted MCP server | No native hosted MCP server | No native hosted MCP server |
 | **Key Custody Isolation** | OpenGrid never holds private keys; policy enforced in user's AWS account | Exchange custody + API-key authorization | Exchange custody + API-key authorization | Exchange custody + API-key authorization |
 
 ---
@@ -45,7 +45,7 @@ Developers migrating from HaasScript or TradingView webhooks often want programm
 
 | Automation Layer | Legacy CEX Bot Stack | OpenGrid Stack |
 | --- | --- | --- |
-| **Discovery & Inspection** | Proprietary REST docs per bot vendor | Standard **MCP server** (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.2.0, 13 public tools discoverable without an API key) |
+| **Discovery & Inspection** | Proprietary REST docs per bot vendor | Standard **MCP server** (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.3.0, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key) |
 | **Programmatic Control** | Broad exchange API keys or webhook URLs | **Scoped Agent API** (`https://opengrid.us/agent`) authenticated with `X-API-Key` and explicit scope boundaries |
 | **Transaction Signing** | Executed inside CEX matching engine via API key | Signed locally inside your own **AWS Policy Vault / Policy Signer** |
 | **Validation Workflow** | Exchange testnets or historical approximations | **Built-in paper trading** directly inside OpenGrid |
@@ -61,7 +61,7 @@ HaasOnline, Shrimpy, and WunderTrading connect to custodial centralized exchange
 Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and supporting Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
 
 ### How does OpenGrid support developers and algorithmic traders?
-OpenGrid provides a Scoped Agent API (`https://opengrid.us/agent`) and a public hosted MCP server (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.2.0 with 13 public tools discoverable without an API key), letting scripts and AI agents inspect and manage grid workflows while keeping signing keys isolated in your AWS Policy Signer.
+OpenGrid provides a Scoped Agent API (`https://opengrid.us/agent`) and a public hosted MCP server (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.3.0 with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key), letting scripts and AI agents inspect and manage grid workflows while keeping signing keys isolated in your AWS Policy Signer.
 
 ### Does OpenGrid include built-in paper trading?
 Yes. Built-in paper trading is included so you can test range bounds, rung counts, and spacing before enabling live execution.
@@ -78,7 +78,7 @@ You can filter and compare custody models, chain coverage, paper trading, and MC
 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)

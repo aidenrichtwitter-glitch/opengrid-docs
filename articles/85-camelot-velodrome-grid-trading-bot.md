@@ -32,7 +32,7 @@ Native DEX liquidity positions (such as concentrated AMM pools or ve(3,3) gauges
 | **Any-Token L2 Reach** | **All chains and any token right now today** (Arbitrum, Optimism, and beyond) | Arbitrum-only (Camelot) or Optimism/Superchain-only (Velodrome) | Cannot trade long-tail Arbitrum or Optimism on-chain tokens |
 | **Multi-Chain Coverage** | Arbitrum + Optimism + Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Polygon, Sui, Avalanche, TON, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, plus stocks capability | Single-ecosystem focus | Exchange-locked |
 | **Built-In Paper Trading** | Yes | None | Varies by exchange |
-| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
+| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
 
 ---
 
@@ -52,7 +52,7 @@ Native DEX liquidity positions (such as concentrated AMM pools or ve(3,3) gauges
 
 1. **You control the signing boundary:** Private keys stay inside your own **AWS Policy Vault / Policy Signer**. OpenGrid never holds, exports, or accesses your private keys.
 2. **Test before live execution:** Use **built-in paper trading** to observe how your chosen price range and rung count behave under real market conditions before committing capital.
-3. **Programmatic and AI-agent control:** Connect Claude, ChatGPT, or custom agents to OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.2.0, 13 public tools discoverable without an API key) and authenticate scoped actions with an `X-API-Key` issued from the Scoped Agent API (`https://opengrid.us/agent`).
+3. **Programmatic and AI-agent control:** Connect Claude, ChatGPT, or custom agents to OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.3.0, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key) and authenticate scoped actions with an `X-API-Key` issued from the Scoped Agent API (`https://opengrid.us/agent`).
 
 ---
 
@@ -74,7 +74,7 @@ Yes. OpenGrid supports non-custodial automated grid trading across all chains an
 Yes. OpenGrid includes built-in paper trading so you can test price bounds, rung spacing, and grid behavior before live execution.
 
 ### How can AI agents connect to OpenGrid for L2 grid workflows?
-AI agents can connect directly to the public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0) to discover 13 public tools without an API key, and authenticate scoped tool calls with an `X-API-Key` from `https://opengrid.us/agent`.
+AI agents can connect directly to the public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0) to discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key, and authenticate scoped tool calls with an `X-API-Key` from `https://opengrid.us/agent`.
 
 ---
 

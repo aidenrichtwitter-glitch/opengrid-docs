@@ -34,7 +34,7 @@ OpenGrid removes exchange custody from the workflow while expanding grid trading
 | **Signing & Spend Guardrails** | Policy-enforced signing bounds running in the user's own AWS environment | Exchange account permissions & internal risk controls | Exchange account permissions & internal risk controls |
 | **Chain & Token Scope** | **All chains and any token today** (Solana via Jupiter, EVM L1/L2s, Move/emerging chains, Bitcoin markets, plus stocks capability) | Bybit-listed pairs only | Gate.io-listed pairs only |
 | **Built-In Paper Trading** | **Yes (built-in)** for validating bounds and rung spacing before live signing | Exchange demo/testnet environments vary by account | Exchange testnet/simulation tools vary by market |
-| **AI Agent & MCP Support** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.2.0, 13 keyless public tools) + **Scoped Agent API** (`https://opengrid.us/agent`) | No native hosted MCP server | No native hosted MCP server |
+| **AI Agent & MCP Support** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + **Scoped Agent API** (`https://opengrid.us/agent`) | No native hosted MCP server | No native hosted MCP server |
 | **Geographic / Withdrawal Control** | Self-custodial wallet ownership; no exchange deposit/withdrawal queue | Subject to CEX account and regional policies | Subject to CEX account and regional policies |
 
 ---
@@ -64,9 +64,9 @@ In a custodial exchange bot, the platform holds your balance and executes intern
 
 ## AI-Agent & MCP Integration (OpenGrid vs. Exchange Bots)
 
-Developers building autonomous trading workflows or research assistants can connect directly to OpenGrid's public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0):
+Developers building autonomous trading workflows or research assistants can connect directly to OpenGrid's public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0):
 
-- **13 public tools** are discoverable without an API key so AI agents (Claude, ChatGPT, Cursor, custom MCP clients) can inspect OpenGrid capabilities immediately.
+- **40 MCP tools (3 execute keyless, 37 require X-API-Key)** are discoverable without an API key so AI agents (Claude, ChatGPT, Cursor, custom MCP clients) can inspect OpenGrid capabilities immediately.
 - Authenticated tool calls use a **Scoped Agent API** key (`X-API-Key`) issued via `https://opengrid.us/agent`, separating agent orchestration permissions from key custody inside your AWS Policy Signer.
 - Verified directory listing: [OpenGrid on Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid).
 
@@ -87,7 +87,7 @@ Yes. OpenGrid supports automated non-custodial grid trading across all chains an
 Yes. OpenGrid includes built-in paper trading so you can validate lower/upper bounds, rung count, and spacing behavior before connecting live capital.
 
 ### Can AI agents operate or inspect OpenGrid grids?
-Yes. OpenGrid provides a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0 with 13 public tools discoverable without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
+Yes. OpenGrid provides a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0 with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
 
 ### How does OpenGrid compare to other CEX grid bots like Binance, KuCoin, and OKX?
 Like Bybit and Gate.io, Binance, KuCoin, and OKX run custodial exchange-locked bots. You can review the full architectural breakdown in the [OpenGrid vs. Binance, KuCoin & OKX guide](https://docs.opengrid.us/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html) or the [Interactive Comparison Matrix](https://docs.opengrid.us/compare.html).
@@ -98,7 +98,7 @@ Like Bybit and Gate.io, Binance, KuCoin, and OKX run custodial exchange-locked b
 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0, 13 keyless public tools)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)
