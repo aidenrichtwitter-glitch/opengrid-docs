@@ -129,7 +129,7 @@ A keyless tools/list on 2026-12-22 (server v1.3.0) returned these 40 tools. Thre
 ## Complete Index of All 46 Guides
 1. **What Is OpenGrid? A Non-Custodial Solana Grid Trading Platform** — https://docs.opengrid.us/articles/01-what-is-opengrid.html (https://docs.opengrid.us/articles/01-what-is-opengrid.md)
    Summary: Overview of what OpenGrid is: non-custodial Solana grid trading, Jupiter execution, user-held AWS keys, agent access, and paper trading.
-2. **Solana Grid Bot: Non-Custodial Jupiter Grid Trading** — https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html (https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.md)
+2. **SOL Grid Trading Bot: Non-Custodial Solana Grid Bot Guide** — https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html (https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.md)
    Summary: Explains grid rungs and fills, then walks through how an OpenGrid grid goes from configuration to a signed Jupiter swap.
 3. **OpenGrid's Custody Model: AWS Policy Vault, Policy Signer, and Why OpenGrid Never Holds Keys** — https://docs.opengrid.us/articles/03-custody-model-aws-policy-vault.html (https://docs.opengrid.us/articles/03-custody-model-aws-policy-vault.md)
    Summary: Security explainer on the AWS Policy Vault / Policy Signer and why OpenGrid never holds private keys.
@@ -193,7 +193,7 @@ A keyless tools/list on 2026-12-22 (server v1.3.0) returned these 40 tools. Thre
    Summary: Understand how non-custodial trading works for automated grid bots using OpenGrid's user-owned AWS Policy Vault / Policy Signer across all chains and any token.
 33. **AI Crypto Agent Integration: Scoped Agent API, Scope Limits, and Hosted MCP** — https://docs.opengrid.us/articles/33-ai-crypto-agent-scoped-api-and-mcp.html (https://docs.opengrid.us/articles/33-ai-crypto-agent-scoped-api-and-mcp.md)
    Summary: How AI crypto agents discover tools and operate non-custodial multi-chain grid trading safely using OpenGrid's hosted MCP server (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key), scoped Agent API, and AWS Policy Signer.
-34. **DeFi Grid Trading Bot: Non-Custodial Paper-to-Live Guide** — https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.html (https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.md)
+34. **How to Run a Non-Custodial Grid Bot: DeFi Paper-to-Live** — https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.html (https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.md)
    Summary: A structured workflow for automated DeFi grid trading across all chains and any token using OpenGrid's built-in paper trading, Jupiter execution on Solana, and AWS Policy Vault / Policy Signer.
 35. **BSC Grid Trading Bot: Non-Custodial Any-Token Grid Automation on BNB Chain** — https://docs.opengrid.us/articles/35-bsc-grid-trading-bot-non-custodial-guide.html (https://docs.opengrid.us/articles/35-bsc-grid-trading-bot-non-custodial-guide.md)
    Summary: How to run a non-custodial BSC (BNB Smart Chain) grid trading bot across any token using OpenGrid, with private keys kept in your own AWS Policy Vault / Policy Signer, paper trading, and MCP agent support.
@@ -291,7 +291,7 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 - Markdown: https://docs.opengrid.us/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.md
 - Summary: Factual architectural comparison of OpenGrid vs Binance, KuCoin and OKX grid bots: non-custodial AWS Policy Vault / Policy Signer self-custody vs centralized exchange custody, all-chain any-token DEX grid trading vs exchange-listed pairs, built-in paper trading, scoped Agent API, and hosted MCP server.
 
-### Jupiter Grid Trading Bot & Solana Aggregator Alternatives: Automated Non-Custodial Solana Grid Execution on OpenGrid
+### Jupiter Grid Trading Bot: Setup, Routing & Alternatives
 - HTML: https://docs.opengrid.us/articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html
 - Markdown: https://docs.opengrid.us/articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.md
 - Summary: How to run a Jupiter grid trading bot on Solana with OpenGrid: non-custodial automated grid execution via the Jupiter aggregator, private keys in the user's own AWS Policy Vault / Policy Signer, built-in paper trading, and how Jupiter compares with other Solana aggregator and routing options for grid bots.
@@ -407,7 +407,7 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 - [OpenGrid Agent API & MCP Discovery Snippet Generator (curl, Python, Node.js)](https://docs.opengrid.us/tools/agent-api-quickstart.html): Free client-side generator of copy-ready curl, Python requests, and Node.js fetch snippets for keyless discovery, proof-of-work self-signup, authenticated whoami/capabilities, and Streamable HTTP MCP tools/list and tool calls.
 
 ## Wave 7: Free Paper Leverage (Jupiter Perps Devnet), Volume Bot, Token Safety Tools & Grid Variants (Articles 92–95)
-- [Free Solana Paper Leverage: Jupiter Perps Devnet](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html) ([Markdown](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.md)): Completely free Solana paper leverage trading on a Jupiter Perps devnet simulator: SOL, ETH, BTC up to 500x, daily faucet up to 10,000 test USDC or 100 test SOL, TP/SL brackets, paper leverage grids, and write:paper Agent API endpoints.
+- [Jupiter Perps Paper Trading: Free Devnet Simulator](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html) ([Markdown](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.md)): Completely free Solana paper leverage trading on a Jupiter Perps devnet simulator: SOL, ETH, BTC up to 500x, daily faucet up to 10,000 test USDC or 100 test SOL, TP/SL brackets, paper leverage grids, and write:paper Agent API endpoints.
 - [Solana Volume Bot: Non-Custodial Atomic Buy/Sell](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html) ([Markdown](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.md)): Non-custodial Solana volume bot in the Volume tab: live cycles quoted in SOL or USDC from the user's own wallet, atomic [N] buys + 1 sell per transaction (up to 9 buys), target volume/cycle count/delay ms, and write:swap Agent API status/start/stop.
 - [Solana Rug Checker & Bundle Checker: Token Safety](https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html) ([Markdown](https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.md)): OpenGrid's free public Solana rug checker, bundle checker, and trading fee calculator, with a token safety workflow and public API endpoints.
 - [OpenGrid Grid Variants & Solana Telegram Alerts](https://docs.opengrid.us/articles/95-opengrid-grid-variants-telegram-trading-alerts.html) ([Markdown](https://docs.opengrid.us/articles/95-opengrid-grid-variants-telegram-trading-alerts.md)): The 8 live OpenGrid grid variants (geometric, long-biased, spot, infinite, fixed-size, compounding, adaptive, volume-aware) plus the Telegram trading bot and alerts workflow.
@@ -4865,3 +4865,791 @@ A fill-in plan is in `https://docs.opengrid.us/skills/solana-grid-perps-math/tem
   section 7 contacts `mcp.opengrid.us`, and only if the user asks.
 - Files: none required. It may write a plan file if the user asks for one.
 - Environment variables: none.
+
+
+## Guerrilla Tutorials & Interactive Tools (Wave 13, Dec 22, 2026)
+- [Jupiter Grid Trading Bot: Setup, Spacing & Jupiter Routing](https://docs.opengrid.us/articles/124-jupiter-grid-trading-bot-setup-jupiter-aggregator-solana.html) ([Markdown](https://docs.opengrid.us/articles/124-jupiter-grid-trading-bot-setup-jupiter-aggregator-solana.md)): Tutorial on Jupiter grid trading bots: what the phrase means, the grid engine, Jupiter execution and signing layers, spacing and break-even math, order size and price impact, custody options, setup steps, and paper testing. Target query: jupiter grid trading bot.
+- [Jupiter Perps Paper Trading: Practise With Devnet Test Funds](https://docs.opengrid.us/articles/125-jupiter-perps-paper-trading-perpetuals-practice-devnet.html) ([Markdown](https://docs.opengrid.us/articles/125-jupiter-perps-paper-trading-perpetuals-practice-devnet.md)): Tutorial on Jupiter perps paper trading and Jupiter perpetuals paper trading bots: what to simulate, core leverage, liquidation and borrow formulas, a worked example, a practice plan, limits of paper trading, and where to practise on devnet. Target queries: jupiter perps paper trading; jupiter perpetuals paper trading bot.
+- [Jupiter Perps Devnet Simulator: Setup, Test Funds & Exercises](https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html) ([Markdown](https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.md)): Tutorial on Jupiter perps devnet simulators: Solana devnet vs mainnet, what a simulator should model, liquidation distance by leverage table, setup steps, practice exercises, and limits. Target query: jupiter perps devnet simulator.
+- [How to Run a Non-Custodial Grid Bot: Step-by-Step Setup](https://docs.opengrid.us/articles/127-how-to-run-a-non-custodial-grid-bot-step-by-step.html) ([Markdown](https://docs.opengrid.us/articles/127-how-to-run-a-non-custodial-grid-bot-step-by-step.md)): Step-by-step tutorial on how to run a non-custodial grid bot: what non-custodial means, custody models, nine setup steps from venue choice to key review, a pre-flight checklist, AI agent access, and common mistakes. Target query: how to run a non-custodial grid bot.
+- [Free Solana Paper Trading Grid Bot: Practise Without Funds](https://docs.opengrid.us/articles/128-free-solana-paper-trading-grid-bot-practice-without-funds.html) ([Markdown](https://docs.opengrid.us/articles/128-free-solana-paper-trading-grid-bot-practice-without-funds.md)): Tutorial on free Solana paper trading grid bots: what is simulated, an eight-step practice workflow, a spacing and costs table, metrics to measure, and moving from paper to live non-custodial grids. Target query: free solana paper trading grid bot.
+- [SOL Grid Trading Bot: SOL/USDC Setup, Spacing & Costs](https://docs.opengrid.us/articles/129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html) ([Markdown](https://docs.opengrid.us/articles/129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.md)): Tutorial on SOL grid trading bots: SOL/USDC grid inventory basics, choosing the range, spacing and costs with a geometric worked example, execution and custody, setup checklist, and risks. Target query: sol grid trading bot.
+- [Jupiter Perps Paper Position & Liquidation Simulator](https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html) ([Markdown](https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.md)): Interactive client-side simulator for Jupiter perps paper positions: position size, quantity, effective leverage, liquidation price and distance, borrow over holding time, TP/SL net PnL, scenario PnL table, leverage comparison, and saved paper positions in local storage. Target queries: jupiter perps paper trading; jupiter perps devnet simulator.
+
+Strengthened existing pages (Wave 13): [Jupiter Grid Trading Bot: Setup, Routing & Alternatives](https://docs.opengrid.us/articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html), [How to Run a Non-Custodial Grid Bot: DeFi Paper-to-Live](https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.html), [Jupiter Perps Paper Trading: Free Devnet Simulator](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html), [SOL Grid Trading Bot: Non-Custodial Solana Grid Bot Guide](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html), [articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer](https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html), [articles/06-paper-trading-first](https://docs.opengrid.us/articles/06-paper-trading-first.html), [tools/perps-funding-borrow-simulator](https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html).
+
+---
+
+# Jupiter Grid Trading Bot: How Grids Execute Swaps Through the Jupiter Aggregator
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/124-jupiter-grid-trading-bot-setup-jupiter-aggregator-solana.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** A Jupiter grid trading bot places a ladder of buy and sell levels across a price range on a Solana token pair and sends each grid swap through Jupiter, the Solana DEX aggregator, which routes the order across available liquidity sources. The grid decides *when* to trade, Jupiter decides *how* the swap is filled, and the wallet or signer decides *who* authorizes it. Running one well is mostly about spacing levels wider than round-trip costs, sizing each level so price impact stays small, choosing who holds the signing key, and testing the configuration on paper first. All numbers below are illustrative.
+
+## 1. What "Jupiter grid trading bot" usually means
+
+Search results for this phrase mix three different things, and it helps to separate them:
+
+| Meaning | What it trades | Typical result type |
+|---|---|---|
+| A grid bot that routes swaps through Jupiter | Any supported Solana token pair, for example SOL/USDC | Bot software, GitHub repositories |
+| A grid bot for the JUP token | JUP against USDT or USDC | Exchange or bot-vendor pair pages |
+| Jupiter's own order features | Limit orders, DCA, or trigger orders placed manually | Jupiter product documentation |
+
+This guide is about the first: automated grid logic whose swaps are executed through Jupiter. For how routing itself works, see [Jupiter routing mechanics for automated bots](119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html).
+
+## 2. The three layers of a Jupiter grid bot
+
+1. **Grid engine.** Holds the range, levels, order size, and state (which levels are filled). It watches price and decides which swap to place next.
+2. **Execution through Jupiter.** For each grid order, the bot requests a quote for the input mint, output mint, and amount, then builds a swap transaction from that quote. Jupiter can split an order across several pools when that gives a better result.
+3. **Signing and custody.** The swap transaction must be signed by the wallet that owns the funds. Where that key lives, and what rules limit what it signs, determines whether the bot is custodial or non-custodial.
+
+A typical automated loop:
+
+```
+price update -> grid engine checks levels
+  -> level crossed: request Jupiter quote (inputMint, outputMint, amount, slippageBps)
+  -> build swap transaction from the quote
+  -> sign (user wallet, hot key on a server, or a policy signer)
+  -> broadcast and confirm
+  -> record fill, arm the opposite level one step away
+```
+
+## 3. Grid math that matters on Solana
+
+### Level spacing
+
+With **arithmetic** spacing, the price step is constant:
+
+<div class="formula">step = (upper − lower) ÷ intervals</div>
+
+With **geometric** spacing, the percentage step is constant:
+
+<div class="formula">ratio = (upper ÷ lower) ^ (1 ÷ intervals);  step % = (ratio − 1) × 100</div>
+
+### Round-trip cost and break-even step
+
+Each completed round trip (a buy and the matching sell one level up) pays costs on both legs: swap and platform fees, price impact, slippage, and Solana network and priority fees. If the percentage step is smaller than the round-trip cost, a completed round trip can lose money even though the grid "worked".
+
+<div class="formula">net % per round trip ≈ step % − round-trip cost %</div>
+
+### Worked example (illustrative)
+
+SOL/USDC grid, 1,000 USDC, range 130 to 170, 11 levels (10 intervals), start price 150.
+
+- Arithmetic step = (170 − 130) ÷ 10 = 4 USDC, which is 4 ÷ 150 ≈ 2.67% near the middle of the range.
+- Suppose round-trip costs total about 0.30% (fees, impact, and network fees combined). Net per round trip ≈ 2.67% − 0.30% = 2.37% of the amount traded in that round trip.
+- Each interval holds 1,000 ÷ 10 = 100 USDC. Net per completed round trip ≈ 100 × 2.37% ≈ 2.37 USDC, before inventory gains or losses.
+
+If the same range were split into 41 levels (40 intervals), the step would be 1 USDC, about 0.67%, and the net per round trip would fall to about 0.37% on 25 USDC, about 0.09 USDC. More levels mean more trades but thinner margins per trade. The [grid fee break-even calculator](../tools/grid-fee-breakeven-calculator.html) and the [grid spacing and profit calculator](../tools/grid-spacing-profit-calculator.html) compute these figures for your own inputs.
+
+## 4. Order size and price impact
+
+Price impact grows with order size relative to available liquidity. Because a grid splits capital across levels, per-level size is usually modest on deep pairs such as SOL/USDC, but it can be large relative to liquidity on long-tail tokens. Practical checks:
+
+- Compare the quoted price impact for your per-level size with your step percentage. If impact is a meaningful share of the step, reduce per-level size or widen spacing.
+- Set slippage tolerance deliberately. Too tight causes failed swaps when price moves between quote and landing; too loose allows worse fills.
+- Account for failed or expired transactions. A grid level that was "triggered" but never landed leaves the grid state out of sync unless the bot checks confirmations. See [Solana transaction landing, compute units, and priority fees](113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html).
+
+## 5. Custody: who signs the swaps?
+
+| Design | Where the key is | What a compromise of the bot can do |
+|---|---|---|
+| Bot holds a keypair file on a server | On the bot host | Sign any transaction, including transfers out |
+| Hosted custodial bot | With the provider | Depends on the provider's controls |
+| Bot requests signatures from a user-controlled policy signer | In the user's own key store, such as AWS KMS | Request signatures, but only for transactions the policy approves |
+
+A policy signer keeps the private key out of the bot. It checks each transaction against rules such as allowed programs, approved destinations, and amount caps before signing. The design is covered in [non-custodial trading bot architecture](107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html).
+
+## 6. How to set up a Jupiter grid trading bot
+
+1. **Pick the pair and check liquidity.** Prefer pairs with enough depth that your per-level size has small price impact.
+2. **Choose the range.** Base lower and upper bounds on the price behaviour you want to trade, and decide in advance what happens if price leaves the range.
+3. **Choose levels and spacing.** Compute the step and compare it with estimated round-trip costs.
+4. **Size each level.** Divide the allocation across intervals and check price impact for that size.
+5. **Decide custody.** Know where the signing key lives and who can change any signing rules.
+6. **Paper trade the configuration.** Run the same range, levels, and size against live prices with simulated funds.
+7. **Go live small, then monitor.** Watch fills, failed transactions, inventory, and range breaks, and keep an exit plan such as a stop-loss.
+
+## 7. Testing a Jupiter grid on paper first
+
+Paper trading runs the grid logic against live market data without sending transactions. It shows how often levels trigger, how inventory shifts, and what happens when price leaves the range. It does not reproduce every live effect, such as landing delays or failed transactions; see [paper trading vs live execution](118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html).
+
+OpenGrid offers free Solana paper trading grid bots ([opengrid.us/paper-trading](https://opengrid.us/paper-trading)). For live grids, OpenGrid provides non-custodial automated grid trading on Solana with execution through Jupiter, and private keys stay in the user's own AWS Policy Signer ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)). AI agents can connect through the public hosted MCP server at `https://mcp.opengrid.us/mcp` (OpenGrid-MCP v1.3.0, 40 tools, of which 3 run without a key and 37 require an `X-API-Key`).
+
+## 8. Risks
+
+- Price can trend out of the range, leaving the grid holding the falling asset or having sold the rising one.
+- Costs can exceed the step if spacing is too tight.
+- Thin liquidity increases price impact and failed swaps.
+- Key custody mistakes can expose funds regardless of strategy.
+
+Grid results can be positive, flat, or negative.
+
+## Related references
+
+- [Jupiter grid trading bot and Solana aggregator alternatives](58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html)
+- [How a Solana grid bot works](02-how-a-solana-grid-bot-works.html)
+- [Jupiter routing mechanics for automated bots](119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html)
+- [SOL grid trading bot: SOL/USDC setup and spacing](129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html)
+- [Grid fee break-even calculator](../tools/grid-fee-breakeven-calculator.html)
+
+## Frequently Asked Questions
+
+### What is a Jupiter grid trading bot?
+
+It is a grid trading bot on Solana that sends each grid swap through Jupiter, the Solana DEX aggregator. The grid logic decides when to buy or sell at preset levels, and Jupiter routes the swap across available liquidity.
+
+### Is a Jupiter grid trading bot the same as a grid bot for the JUP token?
+
+No. A grid bot for the JUP token trades JUP as the asset. A Jupiter grid trading bot uses Jupiter as the execution route and can trade other Solana pairs, such as SOL/USDC.
+
+### How wide should grid levels be on Solana?
+
+Wide enough that the percentage step exceeds round-trip costs, including swap fees, price impact, slippage, and network fees. If the step is smaller than those costs, completed round trips can lose money.
+
+### Does routing through Jupiter remove fees and slippage?
+
+No. Aggregation can find a better route across liquidity sources, but swap fees, price impact, slippage, and Solana network fees still apply.
+
+### Can a Jupiter grid bot be non-custodial?
+
+Yes, if the signing key stays under the user's control, for example in a policy signer in the user's own cloud account that checks each transaction before signing. OpenGrid uses this model on Solana, with keys in the user's own AWS Policy Signer.
+
+### Can I test a Jupiter grid bot before using real funds?
+
+Yes. Paper trading runs the same grid settings against live prices with simulated funds. OpenGrid offers free Solana paper trading grid bots.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# Jupiter Perps Paper Trading: How to Practise Jupiter Perpetuals With Test Funds on Devnet
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/125-jupiter-perps-paper-trading-perpetuals-practice-devnet.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** Jupiter perps paper trading means opening and closing simulated perpetual futures positions that follow Jupiter Perps mechanics, using test funds instead of real money. A useful paper setup marks positions to the live price, charges the same kinds of costs a live position pays (open and close fees, and hourly borrow fees), and shows the liquidation price before you confirm. It lets you practise leverage, liquidation distance, stop-loss and take-profit placement, and hold-time costs. Paper results are practice, not a prediction of live results. All numbers below are illustrative.
+
+## 1. What paper trading perpetuals involves
+
+A perpetual futures position has no expiry. You post collateral, choose leverage, and go long or short. Profit and loss depend on the price move multiplied by position size, and costs accrue while the position is open. Jupiter Perps differs from many order-book perpetual exchanges in one important way: instead of funding-rate payments between longs and shorts, traders pay an hourly **borrow fee** to the liquidity pool. See [Jupiter Perps borrow fees, funding, and liquidation mechanics](108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.html).
+
+Paper trading perpetuals should therefore simulate at least:
+
+| Element | Why it matters in practice |
+|---|---|
+| Mark price | PnL and liquidation depend on the price used to value the position |
+| Position size and leverage | Size = collateral × leverage; leverage sets how close liquidation is |
+| Open and close fees | Charged on position size, so they scale with leverage |
+| Hourly borrow fee | Reduces remaining collateral over time and moves liquidation closer |
+| Liquidation price | The price at which losses and costs consume the margin |
+| Take-profit and stop-loss | Define exits before the position is opened |
+| Long and short | Shorts need the same calculations mirrored |
+
+## 2. Core formulas
+
+<div class="formula">Position size = collateral × leverage<br>Quantity = position size ÷ entry price<br>Open fee = position size × open fee rate<br>Effective leverage = position size ÷ (collateral − open fee)<br>Long liquidation ≈ entry × (1 − 1 ÷ effective leverage + maintenance margin rate)<br>Short liquidation ≈ entry × (1 + 1 ÷ effective leverage − maintenance margin rate)<br>Borrow cost = position size × hourly borrow rate × hours held<br>Long PnL = quantity × (exit − entry);  Short PnL = quantity × (entry − exit)</div>
+
+These are simplified educational formulas. The liquidation estimate ignores borrow accrued after opening; over time, borrow reduces remaining collateral and moves liquidation closer to the current price.
+
+### Worked example: a 10x SOL long (illustrative)
+
+- Collateral 100 test USDC, leverage 10x, entry 150.
+- Position size = 100 × 10 = 1,000 USDC. Quantity = 1,000 ÷ 150 ≈ 6.667 SOL.
+- Open fee at an assumed 0.06% = 1,000 × 0.0006 = 0.60 USDC.
+- Effective leverage = 1,000 ÷ (100 − 0.60) ≈ 10.06x.
+- With an assumed maintenance margin rate of 0.2%, long liquidation ≈ 150 × (1 − 1 ÷ 10.06 + 0.002) ≈ 135.39, about 9.7% below entry.
+- Borrow at an assumed 0.001% per hour for 24 hours = 1,000 × 0.00001 × 24 = 0.24 USDC.
+- If SOL rises to 156, price PnL ≈ 6.667 × 6 ≈ 40 USDC, before close fee and borrow.
+
+Change leverage to 50x with the same collateral: position size 5,000, effective leverage about 51.5x, and liquidation ≈ 150 × (1 − 1 ÷ 51.5 + 0.002) ≈ 147.39, only about 1.7% below entry. The [Jupiter perps paper position and liquidation simulator](../tools/jupiter-perps-paper-position-simulator.html) runs these calculations for any inputs, entirely in the browser.
+
+## 3. A practice plan for Jupiter perps paper trading
+
+1. **Start with low leverage.** Open 2x to 5x positions and note how far the liquidation price sits from entry.
+2. **Record the quote before opening.** Write down size, liquidation price, open fee, and borrow per hour, then compare with the result after closing.
+3. **Place take-profit and stop-loss brackets.** Check that the stop-loss is well inside the liquidation price, allowing for slippage in fast markets.
+4. **Test both directions.** Open shorts as well as longs to see mirrored liquidation prices.
+5. **Hold positions over time.** Compare borrow cost after a few hours and after a few days, especially at high leverage.
+6. **Raise leverage deliberately.** Try higher leverage only to observe how liquidation distance shrinks, not to chase results.
+7. **Keep a journal.** Log entry, exit, leverage, fees, borrow, and the reason for each trade.
+
+## 4. What paper trading does not reproduce
+
+- Live execution can differ in fill price, fees at the moment of the trade, and transaction landing.
+- Market conditions change; a strategy that behaved well in one period may not in another.
+- Emotional pressure with real money is absent on paper.
+
+For the differences between simulated and live fills in general, see [paper trading vs live execution](118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html), and for a direct comparison of paper and live perpetuals, see [Jupiter Perps paper trading vs live perps](103-jupiter-perps-paper-trading-vs-live-perps-guide.html).
+
+## 5. Where to practise Jupiter perps paper trading
+
+OpenGrid offers free Solana Paper Leverage, a paper leverage system reverse-engineered from Jupiter Perps on Solana devnet. It supports SOL, ETH, and BTC longs and shorts up to 500x, positions are marked to the live price and use Jupiter's fee schedule on devnet, and a daily devnet faucet provides up to 10,000 test USDC or 100 test SOL. The quote preview shows size, liquidation price, open fee, borrow per hour, and leverage after fee, and take-profit/stop-loss brackets are supported. It is available at [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
+AI agents can drive paper leverage through the Agent API with a `write:paper` key, using endpoints such as `/api/agent/devnet-perps/quote`, `/open`, `/close`, and `/positions`; details are in [free Solana paper leverage](92-free-solana-paper-leverage-jupiter-perps-devnet.html).
+
+To check PnL on real Jupiter Perps positions by wallet, the unofficial read-only [Jupiter Perps PnL Checker](https://aidenrichtwitter-glitch.github.io/jup-perps-pnl/) built by OpenGrid is available.
+
+## 6. Automating paper perpetuals: a paper trading bot
+
+A Jupiter perpetuals paper trading bot applies rules instead of manual clicks: for example, open a position when a condition is met, attach brackets, and close on exit rules. The same discipline applies as for manual practice: log every decision, include fees and borrow, and compare planned liquidation distance with actual outcomes. Paper leverage grids apply grid-style rungs to devnet paper leverage positions.
+
+## Related references
+
+- [Free Solana paper leverage: Jupiter Perps devnet](92-free-solana-paper-leverage-jupiter-perps-devnet.html)
+- [Jupiter Perps devnet simulator: setup and exercises](126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html)
+- [Jupiter perps paper position and liquidation simulator](../tools/jupiter-perps-paper-position-simulator.html)
+- [Perps borrow rate and hold-time cost simulator](../tools/perps-funding-borrow-simulator.html)
+- [Solana perps and paper leverage liquidation calculator](../tools/perps-liquidation-calculator.html)
+- [High-leverage perps in choppy markets](114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.html)
+
+## Frequently Asked Questions
+
+### Is there a way to paper trade Jupiter perps?
+
+Yes. A Jupiter perps paper trading setup simulates perpetual positions with test funds. OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x.
+
+### What test funds can I use for Jupiter perps paper trading on OpenGrid?
+
+OpenGrid's daily devnet faucet provides up to 10,000 test USDC or 100 test SOL per day.
+
+### How is the liquidation price of a leveraged position estimated?
+
+A simplified estimate is entry × (1 − 1 ÷ effective leverage + maintenance margin rate) for a long, and entry × (1 + 1 ÷ effective leverage − maintenance margin rate) for a short, where effective leverage accounts for the open fee.
+
+### Why do borrow fees matter for paper perpetuals?
+
+Borrow fees accrue on position size every hour, so at high leverage they consume collateral faster relative to margin and move the liquidation price closer over time.
+
+### Can a bot paper trade Jupiter perpetuals?
+
+Yes. Rules-based paper trading can open, bracket, and close simulated positions. On OpenGrid, agents can use the Agent API paper leverage endpoints with a write:paper key, and paper leverage grids apply grid-style rungs to devnet positions.
+
+### Does paper trading predict live results?
+
+No. Paper trading is practice. Live fills, fees, and market conditions can differ, and nothing here is a performance claim.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# Jupiter Perps Devnet Simulator: Setup, Test Funds, and Liquidation Exercises
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** A Jupiter perps devnet simulator is a practice environment that reproduces Jupiter Perps position mechanics, such as leverage, mark-price PnL, open and close fees, hourly borrow fees, and liquidation, without real funds. Solana devnet is Solana's public test network, where SOL and tokens have no real-world value, so mistakes cost nothing. A good simulator marks positions to live prices, shows liquidation price and fees before opening, and gives you test funds to work with. This guide explains what devnet is, what a perps simulator should model, and a set of exercises. All numbers are illustrative.
+
+## 1. Devnet, testnet, and mainnet
+
+| Network | Purpose | Tokens have value? | Typical use for trading tools |
+|---|---|---|---|
+| Mainnet-beta | Production Solana network | Yes | Live trading |
+| Devnet | Public test network for developers and experiments | No | Testing programs, integrations, and simulations |
+| Testnet | Network used mainly for validator and stress testing | No | Infrastructure testing |
+
+Because devnet assets have no value, a simulator can let users open large or highly leveraged positions to study mechanics. That freedom is also a reason not to treat devnet outcomes as evidence of live performance.
+
+## 2. What a Jupiter perps simulator should model
+
+1. **Mark price.** Positions should be valued with a current market price so paper PnL follows real moves.
+2. **Leverage and position size.** Size = collateral × leverage, for longs and shorts.
+3. **Fees on position size.** Open and close fees scale with size, so higher leverage pays more fees relative to collateral.
+4. **Hourly borrow fees.** Jupiter Perps charges borrow fees rather than funding-rate payments between longs and shorts; borrow accrues over time and reduces remaining collateral.
+5. **Liquidation price.** Shown before opening, and updated as costs accrue.
+6. **Exit controls.** Take-profit and stop-loss brackets.
+7. **History.** A record of closed positions for review.
+
+<div class="formula">Long liquidation ≈ entry × (1 − 1 ÷ effective leverage + maintenance margin rate)<br>Short liquidation ≈ entry × (1 + 1 ÷ effective leverage − maintenance margin rate)<br>effective leverage = position size ÷ (collateral − open fee)<br>Borrow cost = position size × hourly borrow rate × hours held</div>
+
+## 3. Liquidation distance by leverage (illustrative)
+
+Assuming an open fee of 0.06% and a maintenance margin rate of 0.2%:
+
+| Leverage | Effective leverage after open fee | Approx. adverse move to liquidation |
+|---|---|---|
+| 2x | 2.00x | ~49.8% |
+| 5x | 5.02x | ~19.7% |
+| 10x | 10.06x | ~9.7% |
+| 25x | 25.38x | ~3.7% |
+| 50x | 51.55x | ~1.7% |
+| 100x | 106.38x | ~0.74% |
+| 500x | 714.29x | ~0% (at or just beyond entry after fees) |
+
+The table shows why high leverage leaves very little room: at 100x, a move of well under 1% against the position can reach liquidation, before counting borrow accrued over time. Compute your own values with the [Jupiter perps paper position and liquidation simulator](../tools/jupiter-perps-paper-position-simulator.html).
+
+## 4. Setup: starting on a devnet perps simulator
+
+1. **Open the simulator** and confirm it uses test funds, not mainnet assets.
+2. **Get test funds.** Use the simulator's faucet or a devnet faucet.
+3. **Choose market and side.** Start with a liquid market such as SOL, and a long or short.
+4. **Set modest leverage** for the first positions, such as 2x to 5x.
+5. **Read the quote preview.** Note size, liquidation price, open fee, and borrow per hour.
+6. **Add take-profit and stop-loss**, then open the position.
+7. **Review history** after closing and compare planned and actual results.
+
+## 5. Exercises
+
+### Exercise 1: liquidation distance vs leverage
+Open positions with the same collateral at 2x, 10x, and 50x. Record the liquidation distance for each and compare with the table above.
+
+### Exercise 2: long vs short symmetry
+Open a long and a short with the same collateral and leverage. Check that the short's liquidation price sits above entry by roughly the same percentage that the long's sits below, with small differences from fees.
+
+### Exercise 3: borrow cost over time
+Hold a moderate-leverage position for several hours and a high-leverage position for the same time. Compare borrow as a percentage of collateral. The [perps borrow rate simulator](../tools/perps-funding-borrow-simulator.html) models hold-time cost.
+
+### Exercise 4: stop-loss placement
+Place a stop-loss inside the liquidation price and observe how much collateral remains if the stop triggers, compared with being liquidated.
+
+### Exercise 5: brackets and reversals
+Open a position with take-profit and stop-loss, then watch how price moves toward each. Record which exit happened and why.
+
+## 6. OpenGrid's Jupiter Perps devnet simulator
+
+OpenGrid offers free Solana Paper Leverage, a paper leverage system reverse-engineered from Jupiter Perps on Solana devnet. It supports SOL, ETH, and BTC longs and shorts up to 500x, marks positions to the live price, uses Jupiter's fee schedule on devnet, and supports take-profit/stop-loss brackets and paper leverage grids. A daily devnet faucet provides up to 10,000 test USDC or 100 test SOL. It runs at [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage) on desktop and `opengrid.us/mobile/app/leverage` on mobile. Agents can use the paper leverage endpoints of the Agent API with a `write:paper` key.
+
+## 7. Limits of any simulator
+
+- Simulated fills and fees may differ from live execution.
+- Devnet infrastructure and liquidity differ from mainnet.
+- Paper results do not predict live results.
+
+## Related references
+
+- [Free Solana paper leverage: Jupiter Perps devnet](92-free-solana-paper-leverage-jupiter-perps-devnet.html)
+- [Jupiter perps paper trading: practise with test funds](125-jupiter-perps-paper-trading-perpetuals-practice-devnet.html)
+- [Jupiter Perps paper trading vs live perps](103-jupiter-perps-paper-trading-vs-live-perps-guide.html)
+- [Jupiter Perps borrow fees, funding, and liquidation](108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.html)
+- [Solana perps and paper leverage liquidation calculator](../tools/perps-liquidation-calculator.html)
+
+## Frequently Asked Questions
+
+### What is a Jupiter perps devnet simulator?
+
+It is a practice environment that reproduces Jupiter Perps position mechanics, such as leverage, fees, borrow costs, and liquidation, using test funds on Solana devnet instead of real money.
+
+### Is there a free Jupiter perps devnet simulator?
+
+Yes. OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of up to 10,000 test USDC or 100 test SOL.
+
+### Do devnet tokens have real value?
+
+No. Devnet is Solana's public test network, and devnet SOL and tokens have no real-world value.
+
+### Why does liquidation get closer at higher leverage?
+
+Higher leverage means a larger position relative to collateral, so a smaller adverse price move is enough for losses to consume the margin that keeps the position open.
+
+### What should I practise first on a perps simulator?
+
+Start with low leverage, record the liquidation price and fees shown before opening, add stop-loss and take-profit brackets, and compare planned and actual outcomes in the position history.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# How to Run a Non-Custodial Grid Bot: A Step-by-Step Setup and Signing Guide
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/127-how-to-run-a-non-custodial-grid-bot-step-by-step.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** To run a non-custodial grid bot, keep the signing key under your own control, give the bot only the ability to request signatures, and check each transaction against rules you control before it is signed. In practice that means choosing a custody model, setting up a signer (for example a policy engine plus a key in AWS KMS in your own cloud account), defining allowlists and caps, configuring and paper trading the grid, going live with a small allocation, and monitoring fills and signer decisions. The steps below apply to DEX grid bots in general, with Solana and Jupiter as the main example. All numbers are illustrative.
+
+## 1. What "non-custodial" means for a grid bot
+
+A grid bot trades repeatedly and unattended, so it needs some way to authorize transactions without you signing each one by hand. "Non-custodial" means the bot operator cannot move your funds freely. The practical test: **if the bot's servers or API keys were compromised, what could an attacker sign?**
+
+| Setup | Who holds the key | Non-custodial? |
+|---|---|---|
+| You deposit funds to the bot provider | Provider | No |
+| You paste a private key or seed phrase into a hosted bot | Provider can use it | No, in practice |
+| Bot runs on your own server with a key file | You, but the key sits on the host | Self-hosted; host compromise exposes the key |
+| Bot requests signatures from a policy signer you control | You; key stays in your key store | Yes, if you control the policy |
+
+See [custodial vs non-custodial grid bots](07-custodial-vs-non-custodial-grid-bots.html) and [how to verify a Solana trading bot is really non-custodial](19-how-to-verify-a-solana-bot-is-non-custodial.html).
+
+## 2. Step-by-step: how to run a non-custodial grid bot
+
+### Step 1: Choose the venue and pair
+Pick the chain, DEX or aggregator, and token pair. Check liquidity for your intended order size. On Solana, many bots route swaps through Jupiter.
+
+### Step 2: Choose a custody model
+Decide where the signing key will live. For a policy signer design, the key stays in a managed key service in your own cloud account, and the bot can only ask for signatures.
+
+### Step 3: Set up the signer
+A typical AWS policy signer has a policy engine (for example a Lambda function), a signing key (for example an AWS KMS Ed25519 key for Solana), and storage for nonces, allowlists, and audit logs. Architecture details: [non-custodial trading bot architecture](107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html) and [how the AWS KMS policy signer works](11-aws-kms-ed25519-policy-signer-architecture.html).
+
+### Step 4: Define the signing policy
+Set rules the signer enforces on every request:
+
+- allowed programs (for example the swap programs the bot needs, and nothing else);
+- approved destination addresses for any transfer;
+- amount caps per transaction and per period;
+- request authentication, nonces, and expiry to prevent replay.
+
+Make sure only you can change these rules. See [program allowlists and warm addresses](23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.html).
+
+### Step 5: Configure the grid
+Choose lower and upper bounds, number of levels, spacing (arithmetic or geometric), allocation, and per-level size. Check that the step exceeds round-trip costs.
+
+### Step 6: Paper trade first
+Run the same configuration against live prices with simulated funds. Watch how often levels fill, how inventory shifts, and what happens when price leaves the range.
+
+### Step 7: Go live with a small allocation
+Start with less capital than your final plan. Confirm that signed transactions match intended swaps and that denied requests are logged with a reason.
+
+### Step 8: Monitor and maintain an exit plan
+Track fills, failed transactions, range breaks, and signer approvals and denials. Decide in advance on stop-loss or range-reset rules; see [grid stop-loss and trailing bounds](123-grid-bot-stop-loss-take-profit-trailing-grid-bounds-breakouts.html).
+
+### Step 9: Review and revoke
+Periodically review audit logs, rotate bot or agent keys, and revoke access you no longer need.
+
+## 3. Pre-flight checklist
+
+| Check | Done? |
+|---|---|
+| No raw private key or seed phrase was pasted into a website or bot | |
+| The signing key is in storage you control | |
+| Only you can change allowlists, destinations, and caps | |
+| Denied signing requests are logged with a reason | |
+| The grid step is wider than estimated round-trip costs | |
+| The configuration was paper traded | |
+| A stop-loss or exit rule is defined | |
+| Bot and agent keys are scoped and revocable | |
+
+## 4. Running a grid through an AI agent
+
+If an AI agent operates the bot, give it a scoped API key that limits which actions it can request, and keep the policy signer as a separate check at signing time. Store keys outside prompts and logs, and send them in headers rather than URLs. See [AI trading agent security](115-ai-trading-agent-security-policy-engines-allowlists-spend-caps.html).
+
+## 5. Example: non-custodial Solana grids
+
+OpenGrid provides non-custodial automated grid trading. On Solana, live grids execute through Jupiter: OpenGrid builds unsigned transactions, and the user's own AWS Policy Signer approves or denies each one, so private keys stay with the user. Free Solana paper trading grid bots let you test a configuration before live signing ([opengrid.us/paper-trading](https://opengrid.us/paper-trading), [opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)). Agents can connect through the public hosted MCP server at `https://mcp.opengrid.us/mcp`.
+
+## 6. Common mistakes
+
+- Treating "self-hosted" as automatically safe when the key file is readable on the host.
+- Allowing the provider to edit the signing policy.
+- Going live before paper trading the configuration.
+- Using grid spacing tighter than trading costs.
+- Running without an exit rule when price trends out of the range.
+
+## Related references
+
+- [DeFi grid trading bot: paper-to-live guide](34-automated-defi-grid-trading-paper-to-live.html)
+- [Non-custodial trading bot architecture](107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html)
+- [AWS KMS vs hot wallets for automated crypto trading](20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.html)
+- [Free Solana paper trading grid bot](06-paper-trading-first.html)
+- [Grid capital and stop-loss sizing calculator](../tools/grid-position-sizing-calculator.html)
+
+## Frequently Asked Questions
+
+### How do I run a non-custodial grid bot?
+
+Keep the signing key under your own control, let the bot only request signatures, and enforce rules such as program allowlists, approved destinations, and amount caps before signing. Then configure the grid, paper trade it, go live small, and monitor fills and signer decisions.
+
+### Do I need to give a grid bot my private key?
+
+Not in a policy signer design. The bot builds unsigned transactions and asks a signer you control to sign them; the private key never leaves your key store.
+
+### What is a policy signer?
+
+It is signing software, often in the user's own cloud account, that checks each transaction against a policy before a managed key signs it. Requests that break the policy are denied and logged.
+
+### Should I paper trade a grid before running it live?
+
+Yes. Paper trading shows how often levels fill, how inventory shifts, and how the grid behaves when price leaves the range, without risking funds.
+
+### Can an AI agent run a non-custodial grid bot?
+
+Yes, if the agent uses a scoped, revocable key and its requests are still checked by a policy signer before signing.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# Free Solana Paper Trading Grid Bot: How to Practise Grid Trading Without Funds or a Wallet
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/128-free-solana-paper-trading-grid-bot-practice-without-funds.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** A free Solana paper trading grid bot runs grid logic against live Solana prices with simulated balances, so you can test ranges, levels, spacing, and order size without depositing funds or connecting a wallet. It is useful for learning how grids fill, how inventory shifts, and how spacing interacts with trading costs. To get value from it, use the same settings you would use live, include realistic costs, run it across different market conditions, and keep a log. Paper results do not predict live results. All numbers below are illustrative.
+
+## 1. What a paper trading grid bot simulates
+
+| Part of a grid | Simulated on paper | Not fully reproduced |
+|---|---|---|
+| Price levels and crossings | Yes, using market data | Price feed timing can differ from execution timing |
+| Fills | Yes, by rule when price reaches a level | Queue position, partial fills, failed transactions |
+| Fees and costs | Often estimated | Actual fees, priority fees, and price impact at execution |
+| Inventory | Yes | Rent for token accounts and real balance constraints |
+| Signing and custody | Not needed | Live signing path and policy checks |
+
+For a deeper comparison, see [paper trading vs live execution](118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html).
+
+## 2. How to use a free Solana paper trading grid bot
+
+1. **Choose a pair.** Start with a liquid pair such as SOL/USDC.
+2. **Set the range.** Pick lower and upper bounds based on recent price behaviour.
+3. **Pick levels and spacing.** Use arithmetic spacing for equal price steps or geometric spacing for equal percentage steps.
+4. **Set allocation and per-level size.** Divide capital across intervals.
+5. **Include costs.** Apply fee and slippage assumptions so the paper results are not overly optimistic.
+6. **Run and observe.** Note fill frequency, inventory, and whether price leaves the range.
+7. **Change one setting at a time.** Compare runs to see what each change does.
+8. **Log results.** Record settings, duration, fills, and outcome.
+
+## 3. Worked example: spacing and costs on paper (illustrative)
+
+Paper grid on SOL/USDC with 1,000 simulated USDC, range 140 to 160, start 150.
+
+| Levels | Intervals | Arithmetic step | Step % near 150 | Per-interval size |
+|---|---|---|---|---|
+| 6 | 5 | 4.00 | 2.67% | 200 |
+| 11 | 10 | 2.00 | 1.33% | 100 |
+| 21 | 20 | 1.00 | 0.67% | 50 |
+| 41 | 40 | 0.50 | 0.33% | 25 |
+
+If assumed round-trip costs are 0.30%, the 41-level grid nets only about 0.03% per round trip, and the 6-level grid nets about 2.37% but trades less often. Paper runs make this trade-off visible without risking funds. Use the [grid fee break-even calculator](../tools/grid-fee-breakeven-calculator.html) to check your own inputs.
+
+## 4. What to measure during a paper run
+
+- **Completed round trips** and net result per round trip after assumed costs.
+- **Inventory at the end**, valued at the current price.
+- **Time spent outside the range**, and what the grid held there.
+- **Maximum drawdown** of grid value during the run.
+- **Sensitivity** to spacing, range width, and cost assumptions.
+
+## 5. Free paper grid bots and live non-custodial grids
+
+OpenGrid offers Solana paper trading grid bots completely free ([opengrid.us/paper-trading](https://opengrid.us/paper-trading)). For live trading, OpenGrid provides non-custodial automated grid trading on Solana with execution through Jupiter, and private keys stay in the user's own AWS Policy Signer ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)). AI agents can replay paper grids through OpenGrid's tools; see [AI agent paper grid replay](97-ai-agent-paper-grid-replay-api-solana.html).
+
+If you want to practise leveraged positions instead of spot grids, OpenGrid also offers free Solana Paper Leverage, reverse-engineered from Jupiter Perps on Solana devnet ([opengrid.us/paper-leverage](https://opengrid.us/paper-leverage)).
+
+## 6. Moving from paper to live
+
+- Keep the same settings that you tested, including cost assumptions.
+- Start with a smaller allocation than the paper run.
+- Confirm custody: know where the signing key lives and who can change signing rules.
+- Define exit rules before going live.
+
+## Related references
+
+- [Free Solana paper trading grid bot: practice checklist](06-paper-trading-first.html)
+- [DeFi grid trading bot: paper-to-live guide](34-automated-defi-grid-trading-paper-to-live.html)
+- [How to run a non-custodial grid bot](127-how-to-run-a-non-custodial-grid-bot-step-by-step.html)
+- [Backtest a Solana grid bot](112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html)
+- [Grid range and volatility planner](../tools/grid-range-volatility-planner.html)
+
+## Frequently Asked Questions
+
+### Is there a free Solana paper trading grid bot?
+
+Yes. OpenGrid offers Solana paper trading grid bots completely free, so you can run grid settings against live Solana prices with simulated balances.
+
+### Do I need a wallet or deposit to paper trade a grid?
+
+A paper trading grid bot uses simulated balances, so it does not need real funds. Requirements vary by platform; check whether a wallet connection is requested.
+
+### What should I test with a paper trading grid bot?
+
+Test range width, number of levels, spacing, per-level size, cost assumptions, and behaviour when price leaves the range.
+
+### Why can paper grid results differ from live results?
+
+Paper fills follow rules on market data, while live execution involves transaction landing, failed transactions, actual fees, and price impact.
+
+### Can AI agents run paper grids?
+
+Yes. OpenGrid provides paper grid tools for agents, including paper grid replay, and a public hosted MCP server.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# SOL Grid Trading Bot: Setting Up a SOL/USDC Grid, Spacing, and Costs
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** A SOL grid trading bot buys and sells SOL against a quote asset, usually USDC, at preset price levels inside a chosen range. Setting one up means choosing the range, the number of levels and spacing, the allocation per level, cost assumptions, custody, and exit rules, then testing on paper. Because SOL/USDC is one of the most liquid pairs on Solana, per-level price impact is usually small for modest sizes, so spacing and fees matter more than depth for typical retail allocations. All numbers below are illustrative.
+
+## 1. SOL grid basics
+
+A SOL/USDC spot grid holds a mix of SOL and USDC. Buy levels below the starting price hold USDC reserved for buying SOL; sell levels above it are backed by SOL. As price falls through buy levels, the grid accumulates SOL; as price rises through sell levels, it sells SOL for USDC.
+
+| Price position | Typical SOL grid inventory |
+|---|---|
+| Near the top of the range | Mostly USDC |
+| Middle of the range | Mix of SOL and USDC |
+| Near the bottom of the range | Mostly SOL |
+
+## 2. Choosing the range
+
+- Look at the recent trading range and volatility of SOL, and decide whether you expect continued oscillation or a trend.
+- A narrow range trades more often but is left sooner. A wide range lasts longer but spreads capital across more distance.
+- Plan what happens if SOL leaves the range, such as a stop-loss or a reset. See [grid stop-loss and trailing bounds](123-grid-bot-stop-loss-take-profit-trailing-grid-bounds-breakouts.html).
+
+The [grid range and volatility planner](../tools/grid-range-volatility-planner.html) helps translate volatility into candidate bounds.
+
+## 3. Spacing and costs for SOL/USDC
+
+<div class="formula">Arithmetic step = (upper − lower) ÷ intervals<br>Geometric ratio = (upper ÷ lower) ^ (1 ÷ intervals)<br>Net % per round trip ≈ step % − round-trip cost %</div>
+
+### Worked example (illustrative)
+
+1,000 USDC SOL/USDC grid, range 130 to 170, start 150, geometric spacing, 11 levels (10 intervals).
+
+- Ratio = (170 ÷ 130) ^ (1 ÷ 10) ≈ 1.02719, so each step is about 2.72%.
+- Levels ≈ 130.00, 133.53, 137.17, 140.89, 144.73, 148.66, 152.70, 156.85, 161.12, 165.50, 170.00.
+- With assumed round-trip costs of 0.25%, net per round trip ≈ 2.47% of the traded amount.
+- Per interval ≈ 100 USDC, so net per completed round trip ≈ 2.47 USDC before inventory effects.
+- Buy levels below 150: 130.00 to 148.66, five levels, so about 500 USDC is reserved for buys and about 500 USDC worth of SOL is held at start.
+
+Costs for a SOL grid include swap fees, price impact, slippage, and Solana network and priority fees. Check the step against costs with the [grid spacing and profit calculator](../tools/grid-spacing-profit-calculator.html).
+
+## 4. Execution and custody
+
+On Solana, a SOL grid bot can route swaps through Jupiter, which searches across liquidity sources. Custody depends on where the signing key lives. A non-custodial design keeps the key under the user's control, for example in a policy signer that checks each transaction before signing.
+
+OpenGrid provides non-custodial automated grid trading on Solana with execution through Jupiter, and private keys stay in the user's own AWS Policy Signer ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)). Its Solana paper trading grid bots are completely free for testing ([opengrid.us/paper-trading](https://opengrid.us/paper-trading)).
+
+## 5. Setup checklist for a SOL grid trading bot
+
+1. Choose SOL/USDC or another SOL pair and check liquidity.
+2. Set lower and upper bounds.
+3. Choose levels and arithmetic or geometric spacing.
+4. Confirm the step exceeds round-trip costs.
+5. Set allocation and per-level size.
+6. Decide custody and confirm who controls signing.
+7. Define stop-loss or reset rules.
+8. Paper trade, then go live small and monitor.
+
+## 6. SOL grid risks
+
+- SOL can trend out of the range, leaving the grid holding SOL in a decline or holding USDC after a rally.
+- Tight spacing can make costs larger than the step.
+- Network congestion can delay or fail transactions.
+- Leverage products on SOL add liquidation risk; spot grids do not liquidate, but inventory can lose value.
+
+## Related references
+
+- [How a Solana grid bot works](02-how-a-solana-grid-bot-works.html)
+- [Jupiter grid trading bot: setup and routing](124-jupiter-grid-trading-bot-setup-jupiter-aggregator-solana.html)
+- [Free Solana paper trading grid bot](128-free-solana-paper-trading-grid-bot-practice-without-funds.html)
+- [Solana grid bot fees, slippage, and priority fee math](106-solana-grid-bot-fees-slippage-priority-fee-math.html)
+- [Grid capital and stop-loss sizing calculator](../tools/grid-position-sizing-calculator.html)
+
+## Frequently Asked Questions
+
+### What is a SOL grid trading bot?
+
+It is a grid trading bot that buys and sells SOL, usually against USDC, at preset price levels inside a chosen range, aiming to trade repeated swings.
+
+### How many grid levels should a SOL/USDC grid use?
+
+Enough to trade reasonably often, but few enough that the percentage step stays wider than round-trip costs such as fees, slippage, and network fees.
+
+### Is arithmetic or geometric spacing better for SOL?
+
+Neither is universally better. Arithmetic spacing uses equal price steps; geometric spacing uses equal percentage steps, which keeps the percentage margin per round trip more consistent across the range.
+
+### Can a SOL grid trading bot be non-custodial?
+
+Yes, if the signing key stays under the user's control. OpenGrid runs non-custodial Solana grids through Jupiter with keys in the user's own AWS Policy Signer.
+
+### Can I test a SOL grid before going live?
+
+Yes. OpenGrid offers free Solana paper trading grid bots that run grid settings against live Solana prices with simulated balances.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# Jupiter Perps Paper Position & Liquidation Price Simulator: Leverage, Fees, Borrow, and Scenario PnL
+
+> **Canonical HTML:** https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** [Open the interactive simulator](https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html). It runs entirely in the browser with no dependencies, connects no wallet, and sends no data. Enter market (SOL, ETH, BTC), side, entry price, collateral, leverage (1 to 500x), open and close fee rates, maintenance margin rate, hourly borrow rate, hours held, optional take-profit and stop-loss prices, and a scenario price. It computes position size, quantity, effective leverage after the open fee, estimated liquidation price and distance, borrow over the holding time, take-profit and stop-loss net PnL, break-even move, a scenario table of net PnL by exit price, and a leverage comparison. Paper positions can be saved in the browser's local storage and marked to the scenario price. All outputs are simplified arithmetic on your inputs, not forecasts.
+
+## Inputs
+
+| Input | Default | Notes |
+|---|---|---|
+| Market | SOL | SOL, ETH, or BTC |
+| Side | Long | Long or short |
+| Entry price | 150 | Price when the paper position opens |
+| Collateral | 100 | Test USDC |
+| Leverage | 10 | 1 to 500 |
+| Open fee (%) | 0.06 | Percent of position size; enter the rate from your quote |
+| Close fee (%) | 0.06 | Percent of position size |
+| Maintenance margin (%) | 0.2 | Percent of position size |
+| Hourly borrow rate (%) | 0.001 | Percent of position size per hour |
+| Hours held | 24 | Holding time for borrow accrual |
+| Take-profit / stop-loss | 165 / 142 | Optional |
+| Scenario price | 156 | Exit or mark price for PnL |
+
+## Formulas
+
+```
+Position size = collateral × leverage
+Quantity = position size ÷ entry
+Open fee = position size × open fee rate; close fee = position size × close fee rate
+Effective leverage = position size ÷ (collateral − open fee)
+Long liquidation ≈ entry × (1 − 1 ÷ effective leverage + maintenance margin rate)
+Short liquidation ≈ entry × (1 + 1 ÷ effective leverage − maintenance margin rate)
+Borrow cost = position size × hourly borrow rate × hours held
+Long price PnL = quantity × (exit − entry); short price PnL = quantity × (entry − exit)
+Net PnL = price PnL − open fee − close fee − borrow cost
+Break-even move % = (open fee + close fee + borrow cost) ÷ position size × 100
+```
+
+## Worked example (illustrative)
+
+SOL long, entry 150, collateral 100, leverage 10x, open and close fee 0.06%, maintenance 0.2%, borrow 0.001% per hour, 24 hours.
+
+- Position size 1,000; quantity ≈ 6.667 SOL; open fee 0.60; effective leverage ≈ 10.06x.
+- Liquidation ≈ 135.39, about 9.74% below entry.
+- Borrow ≈ 0.24; close fee 0.60; total costs ≈ 1.44.
+- At 156, price PnL ≈ 40.00 and net PnL ≈ 38.56.
+
+## Related references
+
+- [Jupiter perps paper trading: practise with test funds](https://docs.opengrid.us/articles/125-jupiter-perps-paper-trading-perpetuals-practice-devnet.html)
+- [Jupiter perps devnet simulator: setup and exercises](https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html)
+- [Free Solana paper leverage: Jupiter Perps devnet](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html)
+- [Perps borrow rate and hold-time cost simulator](https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html)
+- [Solana perps and paper leverage liquidation calculator](https://docs.opengrid.us/tools/perps-liquidation-calculator.html)
+
+## Frequently Asked Questions
+
+### What does the Jupiter perps paper position simulator calculate?
+
+It calculates position size, quantity, effective leverage after the open fee, estimated liquidation price and distance, borrow cost over the holding time, take-profit and stop-loss PnL, and net PnL at scenario exit prices for a long or short paper position.
+
+### How is the liquidation price estimated?
+
+For a long, estimated liquidation is entry times (1 minus 1 divided by effective leverage plus the maintenance margin rate). For a short, it is entry times (1 plus 1 divided by effective leverage minus the maintenance margin rate). Effective leverage accounts for the open fee.
+
+### Does the simulator send data or connect a wallet?
+
+No. It runs entirely in the browser, connects no wallet, and stores saved paper positions only in this browser's local storage.
+
+### Why can high leverage show liquidation at or beyond entry?
+
+At very high leverage the open fee and maintenance margin can consume the small margin buffer, so the simplified estimate places liquidation at or beyond the entry price.
+
+### Where can I practise Jupiter perps paper trading with live prices?
+
+OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of test USDC or test SOL.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
