@@ -23,11 +23,11 @@ OpenGrid takes a non-custodial approach for BSC grid trading:
 | Token coverage | Restricted to curated pair lists | Any token on BSC (and across all chains today) |
 | Testing before live | Often live-only | Built-in paper trading |
 | Multi-chain reach | BSC-only or exchange-locked | All chains & any token (BSC, ETH, Solana via Jupiter, and more) + stocks grid trading capability |
-| AI agent integration | Unstructured scripts | Scoped Agent API + public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless tools) |
+| AI agent integration | Unstructured scripts | Scoped Agent API + public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
 
 ## Setting Up a BSC Grid Workflow with OpenGrid
 
-1. **Explore Capabilities:** Inspect OpenGrid's documentation at [https://opengrid.us](https://opengrid.us), [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt), or via the 13 public MCP tools at `https://mcp.opengrid.us/mcp`.
+1. **Explore Capabilities:** Inspect OpenGrid's documentation at [https://opengrid.us](https://opengrid.us), [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt), or via the 40 MCP tools (3 execute keyless, 37 require X-API-Key) at `https://mcp.opengrid.us/mcp`.
 2. **Test in Paper Mode:** Configure your BSC token pair, price range, and grid rungs in OpenGrid's built-in paper trading environment first.
 3. **Keep Keys in AWS Policy Signer:** Deploy your own AWS Policy Vault / Policy Signer so signing rules stay inside your own AWS account and OpenGrid never touches your private keys.
 4. **Automate with Scoped Controls:** Optionally connect AI agents or external workflows through the scoped Agent API (`https://opengrid.us/agent`) with explicit scope limits.

@@ -27,7 +27,7 @@ Running automated grids across multiple ecosystems typically introduces three he
 | Asset class reach | Crypto only | Multi-chain crypto + added stocks grid trading capability |
 | Key custody | Multiple custodial exchanges / hot wallets | User's own AWS Policy Vault / Policy Signer (OpenGrid never holds private keys) |
 | Testing workflow | Inconsistent or live-only | Built-in paper trading |
-| AI agent access | Custom glue code per bot | Scoped Agent API with scope limits + hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) |
+| AI agent access | Custom glue code per bot | Scoped Agent API with scope limits + hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
 
 ## Consistent Security Across Every Chain
 
@@ -45,7 +45,7 @@ Yes. OpenGrid supports non-custodial grid trading across all chains and any toke
 Yes. OpenGrid includes an added capability for stocks grid trading alongside its multi-chain crypto grid trading.
 
 ### How do AI agents connect to OpenGrid across multiple chains?
-Agents can discover 13 public tools without an API key via the hosted MCP server at `https://mcp.opengrid.us/mcp` and authenticate with scoped credentials via [https://opengrid.us/agent](https://opengrid.us/agent).
+Agents can discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key via the hosted MCP server at `https://mcp.opengrid.us/mcp` and authenticate with scoped credentials via [https://opengrid.us/agent](https://opengrid.us/agent).
 
 ## Official Resources
 

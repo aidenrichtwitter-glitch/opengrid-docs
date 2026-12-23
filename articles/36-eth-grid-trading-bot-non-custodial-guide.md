@@ -30,7 +30,7 @@ OpenGrid offers a non-custodial alternative designed for both human traders and 
 1. **Define Your Grid:** Choose any token on Ethereum (or any other chain), set upper and lower bounds, and define rung spacing.
 2. **Validate via Paper Trading:** Observe how the grid behaves in OpenGrid's built-in paper trading environment before deploying live capital.
 3. **Policy-Bound Signing:** Your own AWS Policy Vault / Policy Signer evaluates transaction requests against your policy rules and signs without ever exposing private keys to OpenGrid.
-4. **Optional AI Agent Management:** Connect MCP clients to `https://mcp.opengrid.us/mcp` (13 public tools discoverable without an API key) or use the scoped Agent API at `https://opengrid.us/agent`.
+4. **Optional AI Agent Management:** Connect MCP clients to `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key) or use the scoped Agent API at `https://opengrid.us/agent`.
 
 ## Frequently Asked Questions
 

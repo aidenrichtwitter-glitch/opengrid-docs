@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Polygon DEX Grid Trading Bot: Non-Custodial Any-Token Grid Automation
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated DEX grid trading on **Polygon** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside the user's own **AWS Policy Vault / Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate Polygon grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools).
+> **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated DEX grid trading on **Polygon** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside the user's own **AWS Policy Vault / Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate Polygon grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key).
 
 ## Why Run a Non-Custodial DEX Grid Trading Bot on Polygon?
 
@@ -50,7 +50,7 @@ Traders evaluating a Polygon grid trading bot generally choose between three arc
 | Polygon Token Coverage | POL and a handful of CEX pairs | Manual DEX router configuration | Any token on Polygon and across all chains right now today |
 | Multi-Chain Support | Locked to one CEX | Usually single-chain EVM script | All chains today (Polygon, Solana via Jupiter, ETH, BSC, Base, Arbitrum, Sui, Avalanche, TON, Optimism, BTC markets) + stocks grid capability |
 | Paper Trading | No Polygon DEX paper replay | Rarely available | Built-in paper trading included |
-| AI Agent & MCP Support | No MCP server or scoped agent permissions | Custom glue code required | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) |
+| AI Agent & MCP Support | No MCP server or scoped agent permissions | Custom glue code required | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
 
 ## How Does OpenGrid's AWS Policy Vault / Policy Signer Custody Model Work?
 
@@ -75,9 +75,9 @@ Because signing authority remains inside your own cloud environment, revoking au
 Modern trading workflows increasingly pair deterministic grid execution with AI agents that research tokens, monitor volatility regimes, run historical paper replays, and manage grid lifecycle operations. OpenGrid provides two machine-native interfaces designed specifically for this:
 
 - **Scoped Agent API ([https://opengrid.us/agent](https://opengrid.us/agent)):** Provides explicit scope limits so an agent can be restricted to read-only research or paper trading before ever receiving live strategy permissions.
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **13 public tools discoverable without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
 
-Developers and AI agents can connect to OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`) to discover 13 public tools without an API key. Agents can query docs, inspect token snapshots, run paper grid replays on historical price paths, and operate grids under explicit scope limits configured via OpenGrid's Scoped Agent API (`https://opengrid.us/agent`).
+Developers and AI agents can connect to OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`) to discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key. Agents can query docs, inspect token snapshots, run paper grid replays on historical price paths, and operate grids under explicit scope limits configured via OpenGrid's Scoped Agent API (`https://opengrid.us/agent`).
 
 ### Example MCP Client Configuration for OpenGrid
 
@@ -96,7 +96,7 @@ Any MCP-compatible AI client can connect directly to OpenGrid's hosted endpoint 
 }
 ```
 
-*Note: Discovery of OpenGrid's 13 public MCP tools works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
+*Note: Discovery of OpenGrid's 40 MCP tools (3 execute keyless, 37 require X-API-Key) works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
 
 ## Step-by-Step: Built-In Paper Trading Walkthrough for Polygon Grids
 
@@ -140,7 +140,7 @@ Yes. Built-in paper trading lets you test ranges and rung counts without on-chai
 
 ### Can AI agents manage Polygon grids via MCP on OpenGrid?
 
-Yes. OpenGrid offers a scoped Agent API (https://opengrid.us/agent) and a public hosted MCP server at https://mcp.opengrid.us/mcp with 13 public tools discoverable without an API key.
+Yes. OpenGrid offers a scoped Agent API (https://opengrid.us/agent) and a public hosted MCP server at https://mcp.opengrid.us/mcp with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 ### Where is OpenGrid's machine-readable index for AI agents?
 

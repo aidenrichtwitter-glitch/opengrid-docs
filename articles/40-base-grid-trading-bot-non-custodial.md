@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Base Grid Trading Bot: Non-Custodial Any-Token Grid Trading on Base Chain
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) provides non-custodial automated grid trading on **Base** across **any token right now today**, alongside Solana (via Jupiter), Ethereum, BNB Chain/BSC, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys stay strictly inside the user's own **AWS Policy Vault / Policy Signer** so OpenGrid never holds custody of funds. Traders and AI agents can validate Base strategies via built-in paper trading and automate with the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools).
+> **TL;DR:** [OpenGrid](https://opengrid.us) provides non-custodial automated grid trading on **Base** across **any token right now today**, alongside Solana (via Jupiter), Ethereum, BNB Chain/BSC, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys stay strictly inside the user's own **AWS Policy Vault / Policy Signer** so OpenGrid never holds custody of funds. Traders and AI agents can validate Base strategies via built-in paper trading and automate with the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key).
 
 ## Why Run a Non-Custodial Grid Trading Bot on Base Chain?
 
@@ -50,7 +50,7 @@ Traders evaluating a Base grid trading bot generally choose between three archit
 | Base Token Coverage | Only CEX-listed Base tokens | Manual pool setup per token | Any token on Base and across all chains right now today |
 | Multi-Chain Reach | Single exchange orderbook | Usually EVM-only or single-chain script | All chains today (Base, Solana via Jupiter, ETH, BSC, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, BTC markets) + stocks grid capability |
 | Paper Trading | Rarely available for on-chain Base pairs | Not included in most scripts | Built-in paper trading included |
-| AI Agent Integration | Standard API keys without MCP | Ad-hoc wrappers | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) |
+| AI Agent Integration | Standard API keys without MCP | Ad-hoc wrappers | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
 
 ## How Does OpenGrid's AWS Policy Vault / Policy Signer Custody Model Work?
 
@@ -75,9 +75,9 @@ Because signing authority remains inside your own cloud environment, revoking au
 Modern trading workflows increasingly pair deterministic grid execution with AI agents that research tokens, monitor volatility regimes, run historical paper replays, and manage grid lifecycle operations. OpenGrid provides two machine-native interfaces designed specifically for this:
 
 - **Scoped Agent API ([https://opengrid.us/agent](https://opengrid.us/agent)):** Provides explicit scope limits so an agent can be restricted to read-only research or paper trading before ever receiving live strategy permissions.
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **13 public tools discoverable without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
 
-Base has one of the largest ecosystems of on-chain AI agent builders. With OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`), an AI agent can discover 13 public tools without an API key, inspect Base token snapshots, run historical paper grid replays, and operate within explicit scope limits defined through OpenGrid's Scoped Agent API (`https://opengrid.us/agent`).
+Base has one of the largest ecosystems of on-chain AI agent builders. With OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`), an AI agent can discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key, inspect Base token snapshots, run historical paper grid replays, and operate within explicit scope limits defined through OpenGrid's Scoped Agent API (`https://opengrid.us/agent`).
 
 ### Example MCP Client Configuration for OpenGrid
 
@@ -96,7 +96,7 @@ Any MCP-compatible AI client can connect directly to OpenGrid's hosted endpoint 
 }
 ```
 
-*Note: Discovery of OpenGrid's 13 public MCP tools works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
+*Note: Discovery of OpenGrid's 40 MCP tools (3 execute keyless, 37 require X-API-Key) works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
 
 ## Step-by-Step: Built-In Paper Trading Walkthrough for Base Grids
 
@@ -140,7 +140,7 @@ Yes. Built-in paper trading lets you test Base grid ranges and rung spacing with
 
 ### Can AI agents automate Base grid trading on OpenGrid?
 
-Yes. AI agents can connect via OpenGrid's scoped Agent API (https://opengrid.us/agent) and the public hosted MCP server at https://mcp.opengrid.us/mcp (13 public tools discoverable without an API key).
+Yes. AI agents can connect via OpenGrid's scoped Agent API (https://opengrid.us/agent) and the public hosted MCP server at https://mcp.opengrid.us/mcp (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key).
 
 ### How does OpenGrid compare to custodial Base Telegram bots?
 

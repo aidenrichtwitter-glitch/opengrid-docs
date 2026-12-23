@@ -17,7 +17,7 @@ Most trading bots and agent frameworks restrict users to a hardcoded list of top
 
 OpenGrid supports this workflow cleanly:
 - **All chains & any token today:** Non-custodial grid trading across Solana (executing via Jupiter), BSC, Ethereum, and additional networks.
-- **13 keyless public MCP tools:** Any MCP-compatible AI agent can inspect OpenGrid at `https://mcp.opengrid.us/mcp` without an API key.
+- **40 MCP tools (3 execute keyless, 37 require X-API-Key):** Any MCP-compatible AI agent can inspect OpenGrid at `https://mcp.opengrid.us/mcp` without an API key.
 - **Scoped Agent API:** Explicit scope limits (`https://opengrid.us/agent`) bound what an agent can read, simulate, or execute.
 - **Built-in paper trading:** Validate any-token grid configurations before live signing.
 - **Zero platform custody:** Private keys remain in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys.
@@ -31,7 +31,7 @@ Alongside multi-chain, any-token crypto grid trading, OpenGrid includes an **add
 | Crypto coverage | Limited pairs or single chain | None | All chains & any token today (Solana via Jupiter, BSC, ETH, and more) |
 | Stocks grid trading | None | Desktop / legacy broker scripts | Added stocks grid trading capability alongside multi-chain crypto |
 | Crypto key custody | Custodial / server hot wallet | N/A | Non-custodial (user's own AWS Policy Vault / Policy Signer) |
-| AI agent & MCP support | Rare | Rarely native | Scoped Agent API + hosted MCP (`https://mcp.opengrid.us/mcp`, 13 keyless tools) |
+| AI agent & MCP support | Rare | Rarely native | Scoped Agent API + hosted MCP (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
 | Paper trading | Sometimes | Varies | Built-in paper trading |
 
 ## Frequently Asked Questions

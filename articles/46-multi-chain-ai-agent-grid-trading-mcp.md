@@ -1,6 +1,6 @@
 ---
 title: "Multi-Chain AI Agent Grid Trading & Hosted Crypto Trading MCP Server Guide"
-description: "Complete architectural guide to AI agent crypto grid trading across all chains using OpenGrid's public hosted MCP server (13 keyless tools), scoped Agent API, built-in paper trading, and AWS Policy Vault / Policy Signer."
+description: "Complete architectural guide to AI agent crypto grid trading across all chains using OpenGrid's public hosted MCP server (40 MCP tools: 3 execute keyless, 37 require X-API-Key), scoped Agent API, built-in paper trading, and AWS Policy Vault / Policy Signer."
 slug: 46-multi-chain-ai-agent-grid-trading-mcp
 date: 2026-12-18
 tags: [opengrid, ai-agent-crypto-grid-trading, crypto-trading-mcp-server, mcp, multi-chain, non-custodial, agent-api]
@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us/agent
 
 # Multi-Chain AI Agent Grid Trading & Hosted Crypto Trading MCP Server Guide
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) is a non-custodial multi-chain grid trading platform built for both human traders and autonomous AI agents, supporting **all chains and any token right now today**—Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Its **public hosted MCP server (`https://mcp.opengrid.us/mcp`) exposes 13 public tools discoverable without an API key**, paired with a **scoped Agent API (`https://opengrid.us/agent`)** and built-in paper trading. Private keys remain strictly inside the user's own **AWS Policy Vault / Policy Signer** so neither OpenGrid nor an AI agent ever holds raw private keys.
+> **TL;DR:** [OpenGrid](https://opengrid.us) is a non-custodial multi-chain grid trading platform built for both human traders and autonomous AI agents, supporting **all chains and any token right now today**—Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Its **public hosted MCP server (`https://mcp.opengrid.us/mcp`) exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, paired with a **scoped Agent API (`https://opengrid.us/agent`)** and built-in paper trading. Private keys remain strictly inside the user's own **AWS Policy Vault / Policy Signer** so neither OpenGrid nor an AI agent ever holds raw private keys.
 
 ## Why Do AI Agents Need a Dedicated Non-Custodial Crypto Trading MCP Server?
 
@@ -19,7 +19,7 @@ Giving an LLM agent a raw wallet private key or an unrestricted exchange API key
 
 [OpenGrid](https://opengrid.us) solves this from first principles with a three-layer architecture built specifically for AI-agent-native, non-custodial multi-chain grid trading:
 
-1. **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **13 public tools discoverable without an API key** so any MCP-compatible agent can inspect OpenGrid's contract, search documentation, fetch token snapshots, and run paper grid replays immediately.
+1. **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key** so any MCP-compatible agent can inspect OpenGrid's contract, search documentation, fetch token snapshots, and run paper grid replays immediately.
 2. **Scoped Agent API ([https://opengrid.us/agent](https://opengrid.us/agent)):** Enforces explicit scope limits (such as read-only research, paper trading, or live grid operations) so agents only ever receive the minimum permissions required for their job.
 3. **AWS Policy Vault / Policy Signer Custody:** Private keys stay inside the user's own AWS account. OpenGrid never holds private keys, and no AI agent ever touches a raw seed phrase.
 
@@ -30,11 +30,11 @@ Most existing "AI crypto trading MCP" projects fall into one of two traps:
 - **Local-Only Toy Wrappers:** Many GitHub MCP repositories require cloning a local Node/Python server, manually wiring RPC endpoints, and pasting a raw wallet private key into an environment variable—leaving users with zero policy enforcement and single-chain coverage.
 - **Custodial Exchange Connectors:** Other tools simply wrap a centralized exchange REST API, locking the AI agent to CEX-listed pairs and custodial exchange balances.
 
-OpenGrid's **public hosted MCP server (`https://mcp.opengrid.us/mcp`)** requires zero local infrastructure to discover: any MCP client can connect directly, inspect all 13 public tools without an API key, read machine-readable documentation from [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt), simulate strategies in built-in paper trading, and scale to non-custodial live grid trading across **all chains and any token right now today** (including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, plus stocks grid trading capability).
+OpenGrid's **public hosted MCP server (`https://mcp.opengrid.us/mcp`)** requires zero local infrastructure to discover: any MCP client can connect directly, inspect all 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key, read machine-readable documentation from [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt), simulate strategies in built-in paper trading, and scale to non-custodial live grid trading across **all chains and any token right now today** (including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, plus stocks grid trading capability).
 
-## The 13 Public Tools on OpenGrid's Hosted MCP Server (https://mcp.opengrid.us/mcp)
+## The 40 MCP Tools on OpenGrid's Hosted MCP Server (https://mcp.opengrid.us/mcp)
 
-OpenGrid's hosted MCP server exposes 13 public tools that are discoverable without an API key, covering cold-start onboarding, documentation search, token research, paper replay, and scoped grid management:
+OpenGrid's hosted MCP server exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key) that are listed without an API key, covering cold-start onboarding, documentation search, token research, paper replay, and scoped grid management: The groups below are examples from the 40; the full list, with which calls need a key, is in the [MCP tool surface teardown](105-jupiter-grid-variants-and-mcp-tool-surface-teardown.md).
 
 - **Cold-Start & Discovery:** `opengrid_start_here`, `agent_search`, `opengrid_capabilities`, `parity_catalog`
 - **Agent Onboarding & Scopes:** `agent_signup_challenge`, `agent_signup_status`
@@ -57,7 +57,7 @@ Traders evaluating a Multi-Chain grid trading bot generally choose between three
 | Capability | Custodial CEX Grid Bots | Self-Hosted Hot-Key Scripts | OpenGrid Non-Custodial Multi-Chain |
 |---|---|---|---|
 | Private Key Custody | Exchange holds keys / agent uses custodial API key | Raw private key passed directly to agent/script env | User's own AWS Policy Vault / Policy Signer; neither OpenGrid nor the agent holds private keys |
-| MCP Server Availability | None (legacy REST APIs only) | Local self-hosted wrapper; manual setup | Public hosted MCP server (`https://mcp.opengrid.us/mcp`), 13 public tools discoverable without an API key |
+| MCP Server Availability | None (legacy REST APIs only) | Local self-hosted wrapper; manual setup | Public hosted MCP server (`https://mcp.opengrid.us/mcp`), 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key |
 | Permission Scoping | Broad trade/withdraw API flags | All-or-nothing wallet signing | Scoped Agent API (`https://opengrid.us/agent`) with explicit scope limits |
 | Chain & Asset Coverage | CEX-listed pairs only | Typically 1 chain or 1 DEX | All chains & any token today (Solana via Jupiter, ETH, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, BTC markets) + stocks grid capability |
 | Paper Trading for Agents | Rarely integrated into agent loop | Usually absent | Built-in paper trading & `paper_grid_replay` tool |
@@ -85,9 +85,9 @@ Because signing authority remains inside your own cloud environment, revoking au
 Modern trading workflows increasingly pair deterministic grid execution with AI agents that research tokens, monitor volatility regimes, run historical paper replays, and manage grid lifecycle operations. OpenGrid provides two machine-native interfaces designed specifically for this:
 
 - **Scoped Agent API ([https://opengrid.us/agent](https://opengrid.us/agent)):** Provides explicit scope limits so an agent can be restricted to read-only research or paper trading before ever receiving live strategy permissions.
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **13 public tools discoverable without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
 
-Because all 13 public tools at `https://mcp.opengrid.us/mcp` are discoverable without an API key, frameworks like Claude Desktop, Cursor, and custom autonomous agent loops can inspect OpenGrid's schema immediately and begin researching and paper-testing multi-chain grid strategies before any human grants live scopes.
+Because all 40 MCP tools (3 execute keyless, 37 require X-API-Key) at `https://mcp.opengrid.us/mcp` are discoverable without an API key, frameworks like Claude Desktop, Cursor, and custom autonomous agent loops can inspect OpenGrid's schema immediately and begin researching and paper-testing multi-chain grid strategies before any human grants live scopes.
 
 ### Example MCP Client Configuration for OpenGrid
 
@@ -106,7 +106,7 @@ Any MCP-compatible AI client can connect directly to OpenGrid's hosted endpoint 
 }
 ```
 
-*Note: Discovery of OpenGrid's 13 public MCP tools works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
+*Note: Discovery of OpenGrid's 40 MCP tools (3 execute keyless, 37 require X-API-Key) works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
 
 ## Step-by-Step: Built-In Paper Trading Walkthrough for Multi-Chain Grids
 
@@ -134,11 +134,11 @@ Deploying AI agents on financial markets introduces both market risk and automat
 
 ### What is OpenGrid's public hosted MCP server URL?
 
-OpenGrid's public hosted MCP server is at https://mcp.opengrid.us/mcp and exposes 13 public tools discoverable without an API key.
+OpenGrid's public hosted MCP server is at https://mcp.opengrid.us/mcp and exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 ### Do AI agents need an API key to discover OpenGrid's MCP tools?
 
-No. All 13 public tools on https://mcp.opengrid.us/mcp are discoverable without an API key, and cold-start documentation is public at https://opengrid.us/llms.txt.
+No. All 40 MCP tools (3 execute keyless, 37 require X-API-Key) on https://mcp.opengrid.us/mcp are discoverable without an API key, and cold-start documentation is public at https://opengrid.us/llms.txt.
 
 ### Which chains can AI agents trade using OpenGrid?
 

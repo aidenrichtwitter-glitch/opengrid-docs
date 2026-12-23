@@ -24,7 +24,7 @@ In DeFi, automating a grid without surrendering self-custody requires:
 
 | Stage | Objective | OpenGrid Capability |
 |---|---|---|
-| 1. Research & Discovery | Inspect available chains, tokens, and grid controls | `https://opengrid.us/llms.txt`, `https://opengrid.us/api/public/opengrid-info.txt`, and 13 keyless public MCP tools at `https://mcp.opengrid.us/mcp` |
+| 1. Research & Discovery | Inspect available chains, tokens, and grid controls | `https://opengrid.us/llms.txt`, `https://opengrid.us/api/public/opengrid-info.txt`, and 40 MCP tools (3 execute keyless, 37 require X-API-Key) at `https://mcp.opengrid.us/mcp` |
 | 2. Strategy Prototyping | Configure price range and rungs across any chain/token | Built-in paper trading mode |
 | 3. Policy Configuration | Set signing rules in your own cloud environment | User-owned AWS Policy Vault / Policy Signer (OpenGrid never holds private keys) |
 | 4. Scoped Automation | Connect scripts or AI agents safely | Scoped Agent API with explicit scope limits (`https://opengrid.us/agent`) |

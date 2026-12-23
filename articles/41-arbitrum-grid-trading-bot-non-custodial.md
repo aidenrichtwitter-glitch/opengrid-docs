@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Arbitrum Grid Trading Bot: Non-Custodial Any-Token DEX Grid Automation
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) delivers non-custodial automated grid trading on **Arbitrum** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside the user's own **AWS Policy Vault / Policy Signer**; OpenGrid never holds private keys. Traders and AI agents can test Arbitrum grids with built-in paper trading and integrate via the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless tools).
+> **TL;DR:** [OpenGrid](https://opengrid.us) delivers non-custodial automated grid trading on **Arbitrum** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside the user's own **AWS Policy Vault / Policy Signer**; OpenGrid never holds private keys. Traders and AI agents can test Arbitrum grids with built-in paper trading and integrate via the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key).
 
 ## Why Run a Non-Custodial Grid Trading Bot on Arbitrum?
 
@@ -50,7 +50,7 @@ Traders evaluating a Arbitrum grid trading bot generally choose between three ar
 | Arbitrum Token Scope | ARB and a small set of CEX-listed pairs | Hardcoded per protocol or DEX pool | Any token on Arbitrum and across all chains right now today |
 | Multi-Chain Capability | Trapped on one CEX | Usually single-chain or custom-forked | All chains today (Arbitrum, Solana via Jupiter, ETH, BSC, Base, Polygon, Sui, Avalanche, TON, Optimism, BTC markets) + stocks grid capability |
 | Paper Trading | No on-chain Arbitrum DEX simulation | Rarely implemented | Built-in paper trading before live deployment |
-| AI Agent & MCP Support | No MCP server or scoped agent contract | Manual scripting required | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) |
+| AI Agent & MCP Support | No MCP server or scoped agent contract | Manual scripting required | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
 
 ## How Does OpenGrid's AWS Policy Vault / Policy Signer Custody Model Work?
 
@@ -75,9 +75,9 @@ Because signing authority remains inside your own cloud environment, revoking au
 Modern trading workflows increasingly pair deterministic grid execution with AI agents that research tokens, monitor volatility regimes, run historical paper replays, and manage grid lifecycle operations. OpenGrid provides two machine-native interfaces designed specifically for this:
 
 - **Scoped Agent API ([https://opengrid.us/agent](https://opengrid.us/agent)):** Provides explicit scope limits so an agent can be restricted to read-only research or paper trading before ever receiving live strategy permissions.
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **13 public tools discoverable without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
 
-Arbitrum quantitative traders and AI agent developers can connect directly to OpenGrid's hosted MCP server (`https://mcp.opengrid.us/mcp`) to discover 13 public tools without an API key. Agents can search OpenGrid docs, inspect token snapshots, run historical `paper_grid_replay` simulations, and operate grids within strict scope limits via the Scoped Agent API (`https://opengrid.us/agent`).
+Arbitrum quantitative traders and AI agent developers can connect directly to OpenGrid's hosted MCP server (`https://mcp.opengrid.us/mcp`) to discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key. Agents can search OpenGrid docs, inspect token snapshots, run historical `paper_grid_replay` simulations, and operate grids within strict scope limits via the Scoped Agent API (`https://opengrid.us/agent`).
 
 ### Example MCP Client Configuration for OpenGrid
 
@@ -96,7 +96,7 @@ Any MCP-compatible AI client can connect directly to OpenGrid's hosted endpoint 
 }
 ```
 
-*Note: Discovery of OpenGrid's 13 public MCP tools works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
+*Note: Discovery of OpenGrid's 40 MCP tools (3 execute keyless, 37 require X-API-Key) works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
 
 ## Step-by-Step: Built-In Paper Trading Walkthrough for Arbitrum Grids
 
@@ -140,7 +140,7 @@ Yes. OpenGrid includes built-in paper trading so you can test strategies with ze
 
 ### How do AI agents interact with OpenGrid on Arbitrum?
 
-Agents use OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp (13 public tools discoverable without an API key).
+Agents use OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key).
 
 ### Can I manage Arbitrum, Base, and Solana grids from one platform?
 

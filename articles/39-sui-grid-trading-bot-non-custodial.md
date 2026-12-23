@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Sui Grid Trading Bot: Non-Custodial Any-Token Grid Automation with OpenGrid
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated grid trading on **Sui** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys stay strictly inside your own **AWS Policy Vault / Policy Signer** so OpenGrid never holds custody of your funds. Both human traders and AI agents can validate Sui grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless discoverable tools).
+> **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated grid trading on **Sui** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys stay strictly inside your own **AWS Policy Vault / Policy Signer** so OpenGrid never holds custody of your funds. Both human traders and AI agents can validate Sui grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key).
 
 ## Why Run a Non-Custodial Grid Trading Bot on Sui?
 
@@ -51,7 +51,7 @@ Traders evaluating a Sui grid trading bot generally choose between three archite
 | Sui Token Coverage | Limited to SUI and a few CEX-listed pairs | Custom coding required per DEX/pool | Any token on Sui and across all chains right now today |
 | Multi-Chain Support | Locked inside one CEX account | Single-chain script; rewrite per chain | All chains today (Sui, Solana via Jupiter, ETH, BSC, Base, Arbitrum, Polygon, Avalanche, TON, Optimism, BTC markets) + stocks grid capability |
 | Paper Trading | Often absent or disconnected from on-chain tokens | Rarely built in | Built-in paper trading before live capital |
-| AI Agent & MCP Support | Legacy REST keys without MCP or scoped agent contracts | No standardized agent protocol | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) |
+| AI Agent & MCP Support | Legacy REST keys without MCP or scoped agent contracts | No standardized agent protocol | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
 
 ## How Does OpenGrid's AWS Policy Vault / Policy Signer Custody Model Work?
 
@@ -76,7 +76,7 @@ Because signing authority remains inside your own cloud environment, revoking au
 Modern trading workflows increasingly pair deterministic grid execution with AI agents that research tokens, monitor volatility regimes, run historical paper replays, and manage grid lifecycle operations. OpenGrid provides two machine-native interfaces designed specifically for this:
 
 - **Scoped Agent API ([https://opengrid.us/agent](https://opengrid.us/agent)):** Provides explicit scope limits so an agent can be restricted to read-only research or paper trading before ever receiving live strategy permissions.
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **13 public tools discoverable without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
 
 For Sui traders building autonomous research-and-execution pipelines, the MCP server lets an AI agent inspect token snapshots, query OpenGrid's documentation, simulate historical Sui price oscillations with `paper_grid_replay`, and check scoped capabilities—all before a human ever approves live grid scopes. Because OpenGrid's Agent API enforces explicit scope limits, you can grant an agent read-only or paper-only permissions while keeping live execution gated behind your own controls.
 
@@ -97,7 +97,7 @@ Any MCP-compatible AI client can connect directly to OpenGrid's hosted endpoint 
 }
 ```
 
-*Note: Discovery of OpenGrid's 13 public MCP tools works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
+*Note: Discovery of OpenGrid's 40 MCP tools (3 execute keyless, 37 require X-API-Key) works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
 
 ## Step-by-Step: Built-In Paper Trading Walkthrough for Sui Grids
 
@@ -141,7 +141,7 @@ Yes. OpenGrid includes built-in paper trading so you can test ranges, rung count
 
 ### How do AI agents connect to OpenGrid for Sui grid trading?
 
-AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 13 public tools discoverable without an API key.
+AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 ### Where can I find OpenGrid's machine-readable documentation?
 

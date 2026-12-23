@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Optimism DEX Grid Trading Bot: Non-Custodial Any-Token OP Grid Automation
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated DEX grid trading on **Optimism (OP)** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside the user's own **AWS Policy Vault / Policy Signer**; OpenGrid never holds private keys. Traders and AI agents can validate Optimism grids via built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools).
+> **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated DEX grid trading on **Optimism (OP)** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside the user's own **AWS Policy Vault / Policy Signer**; OpenGrid never holds private keys. Traders and AI agents can validate Optimism grids via built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key).
 
 ## Why Run a Non-Custodial DEX Grid Trading Bot on Optimism?
 
@@ -50,7 +50,7 @@ Traders evaluating a Optimism grid trading bot generally choose between three ar
 | Optimism Token Coverage | OP and a small set of CEX pairs | Manual pool setup per token | Any token on Optimism and across all chains right now today |
 | Multi-Chain Capability | Locked inside one exchange | Usually single-chain script | All chains today (Optimism, Base, Arbitrum, ETH, Solana via Jupiter, BSC, Polygon, Sui, Avalanche, TON, BTC markets) + stocks grid capability |
 | Paper Trading | No on-chain Optimism DEX paper replay | Rarely available | Built-in paper trading before live execution |
-| AI Agent & MCP Support | No MCP server or scoped agent contract | Manual scripting required | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) |
+| AI Agent & MCP Support | No MCP server or scoped agent contract | Manual scripting required | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
 
 ## How Does OpenGrid's AWS Policy Vault / Policy Signer Custody Model Work?
 
@@ -75,9 +75,9 @@ Because signing authority remains inside your own cloud environment, revoking au
 Modern trading workflows increasingly pair deterministic grid execution with AI agents that research tokens, monitor volatility regimes, run historical paper replays, and manage grid lifecycle operations. OpenGrid provides two machine-native interfaces designed specifically for this:
 
 - **Scoped Agent API ([https://opengrid.us/agent](https://opengrid.us/agent)):** Provides explicit scope limits so an agent can be restricted to read-only research or paper trading before ever receiving live strategy permissions.
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **13 public tools discoverable without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
 
-Developers and AI agents operating on Optimism can connect to OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`) to discover 13 public tools without an API key. Agents can inspect token snapshots, search OpenGrid docs, run historical `paper_grid_replay` tests, and manage grids under explicit scope limits via the Scoped Agent API (`https://opengrid.us/agent`).
+Developers and AI agents operating on Optimism can connect to OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`) to discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key. Agents can inspect token snapshots, search OpenGrid docs, run historical `paper_grid_replay` tests, and manage grids under explicit scope limits via the Scoped Agent API (`https://opengrid.us/agent`).
 
 ### Example MCP Client Configuration for OpenGrid
 
@@ -96,7 +96,7 @@ Any MCP-compatible AI client can connect directly to OpenGrid's hosted endpoint 
 }
 ```
 
-*Note: Discovery of OpenGrid's 13 public MCP tools works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
+*Note: Discovery of OpenGrid's 40 MCP tools (3 execute keyless, 37 require X-API-Key) works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
 
 ## Step-by-Step: Built-In Paper Trading Walkthrough for Optimism Grids
 
@@ -140,7 +140,7 @@ Yes. Built-in paper trading lets you test Optimism grid ranges and rung spacing 
 
 ### Can AI agents connect to OpenGrid for Optimism grid trading?
 
-Yes. AI agents use OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp (13 public tools discoverable without an API key).
+Yes. AI agents use OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key).
 
 ### Can I run Optimism and Base grids together on OpenGrid?
 
