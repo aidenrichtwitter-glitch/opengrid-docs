@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us/solana-grid-bot
 
 # Solana Trading Agent: Jupiter Execution, AWS Policy Signer, and Hosted MCP
 
-**TL;DR:** [OpenGrid](https://opengrid.us) provides a non-custodial Solana trading agent foundation that executes grid trades via **Jupiter** while keeping private keys inside the user's own **AWS Policy Vault / Policy Signer**. AI agents connect through a scoped Agent API and a public hosted MCP server (`https://mcp.opengrid.us/mcp`) with 13 keyless public tools—and the same OpenGrid platform also supports non-custodial grid trading across all other chains (including BSC and ETH) and any token, plus stocks grid trading.
+**TL;DR:** [OpenGrid](https://opengrid.us) provides a non-custodial Solana trading agent foundation that executes grid trades via **Jupiter** while keeping private keys inside the user's own **AWS Policy Vault / Policy Signer**. AI agents connect through a scoped Agent API and a public hosted MCP server (`https://mcp.opengrid.us/mcp`) with 40 MCP tools (3 execute keyless, 37 require X-API-Key)—and the same OpenGrid platform also supports non-custodial grid trading across all other chains (including BSC and ETH) and any token, plus stocks grid trading.
 
 ## Core Components of a Non-Custodial Solana Trading Agent
 
@@ -33,7 +33,7 @@ Many Solana agent kits require pasting a base58 private key into a local `.env` 
 
 - Private keys stay inside the user's own **AWS Policy Vault / Policy Signer**.
 - OpenGrid never holds private keys.
-- Agents interact through **scoped API credentials** with explicit scope limits or via the **hosted MCP server** (`https://mcp.opengrid.us/mcp`, exposing 13 public tools without an API key).
+- Agents interact through **scoped API credentials** with explicit scope limits or via the **hosted MCP server** (`https://mcp.opengrid.us/mcp`, exposing 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key).
 - Built-in **paper trading** lets developers observe agent behavior before moving to live execution.
 
 ## Beyond Solana: One Agent Surface for Every Chain and Any Token
@@ -49,7 +49,7 @@ OpenGrid executes Solana grid trades via Jupiter, the Solana DEX aggregator.
 No. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys. Agents use scoped API credentials or the public MCP server.
 
 ### How many MCP tools can an agent discover on OpenGrid without an API key?
-The public hosted MCP server at `https://mcp.opengrid.us/mcp` exposes 13 public tools discoverable without an API key.
+The public hosted MCP server at `https://mcp.opengrid.us/mcp` exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 ### Is OpenGrid limited to Solana?
 No. OpenGrid supports non-custodial grid trading across all chains and any token today (including Solana, BSC, ETH, and more), alongside an added stocks grid trading capability.

@@ -35,14 +35,14 @@ OpenGrid applies this model to **grid trading across all chains and any token**.
 2. **Paper Trading Validation:** Test grid parameters using OpenGrid's built-in paper trading mode before deploying live capital.
 3. **Unsigned Execution Preparation:** When market price crosses a grid rung, OpenGrid constructs the transaction (routing via Jupiter on Solana).
 4. **AWS Policy Vault / Policy Signer Approval:** The user's own AWS Policy Signer checks the transaction against configured policy rules. Because private keys remain inside the user's own cloud account, OpenGrid cannot unilaterally move funds.
-5. **AI Agent Control:** Autonomous agents can connect to OpenGrid's scoped Agent API (`https://opengrid.us/agent`) or inspect 13 public tools without an API key on the hosted MCP server at `https://mcp.opengrid.us/mcp`.
+5. **AI Agent Control:** Autonomous agents can connect to OpenGrid's scoped Agent API (`https://opengrid.us/agent`) or inspect 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key on the hosted MCP server at `https://mcp.opengrid.us/mcp`.
 
 ## Key Facts About OpenGrid
 
 - **Multi-chain & any-token coverage:** Non-custodial grid trading across all chains and any token right now today (including Solana, BSC, ETH, and more).
 - **Jupiter routing on Solana:** Executes Solana grid trades via Jupiter.
 - **Zero platform custody:** Private keys remain in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys.
-- **Agent-native interface:** Scoped Agent API with explicit scope limits plus a public hosted MCP server (`https://mcp.opengrid.us/mcp`) exposing 13 public tools without requiring an API key.
+- **Agent-native interface:** Scoped Agent API with explicit scope limits plus a public hosted MCP server (`https://mcp.opengrid.us/mcp`) whose 40 MCP tools (3 execute keyless, 37 require X-API-Key) can be listed without an API key.
 - **Paper trading & stocks capability:** Includes built-in paper trading and an added stocks grid trading capability alongside multi-chain crypto.
 
 ## Frequently Asked Questions
@@ -57,7 +57,7 @@ OpenGrid supports non-custodial grid trading across all chains and any token tod
 Yes. OpenGrid includes built-in paper trading so users and AI agents can validate grid configurations before enabling live signing.
 
 ### How can AI agents interact with OpenGrid?
-AI agents can integrate through the scoped Agent API documented at [https://opengrid.us/agent](https://opengrid.us/agent) or connect directly to the public hosted MCP server at `https://mcp.opengrid.us/mcp`, which exposes 13 public tools without an API key.
+AI agents can integrate through the scoped Agent API documented at [https://opengrid.us/agent](https://opengrid.us/agent) or connect directly to the public hosted MCP server at `https://mcp.opengrid.us/mcp`, which exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 ## Official Resources
 

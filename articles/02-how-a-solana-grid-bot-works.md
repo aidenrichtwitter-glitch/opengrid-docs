@@ -90,7 +90,7 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
 
-- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 13 public tools discoverable without a key) let AI agents research and operate grids within scoped permissions.
+- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
 
 ## Free Interactive OpenGrid Tools
 
@@ -131,7 +131,7 @@ No. OpenGrid supports non-custodial automated grid trading across all chains and
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Solana Grid Bot page:** [https://opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

@@ -48,7 +48,7 @@ Users can validate configurations using **built-in paper trading** before connec
 Automated crypto trading increasingly involves AI agents alongside human operators. OpenGrid provides two structured controls so agents can operate safely:
 
 - **Scoped Agent API (`https://opengrid.us/agent`):** Issues credentials with explicit scope limits so an agent can be restricted to read-only inspection, paper trading, or specific grid operations.
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes 13 public tools discoverable without an API key, allowing Model Context Protocol clients to inspect capabilities and build structured workflows cleanly.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key, allowing Model Context Protocol clients to inspect capabilities and build structured workflows cleanly.
 
 ## Frequently Asked Questions
 

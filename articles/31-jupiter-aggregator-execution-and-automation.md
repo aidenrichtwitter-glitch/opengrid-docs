@@ -22,7 +22,7 @@ A DEX aggregator solves a specific problem: finding a swap route for a single tr
 | Custody model | Manual wallet approval per tx | Non-custodial: keys stay in user's own AWS Policy Vault / Policy Signer |
 | Testing mode | Live transactions only | Built-in paper trading |
 | Multi-chain & asset scope | Often single-chain focused | All chains and any token today (Solana, BSC, ETH, and more) + stocks grid trading capability |
-| AI agent access | Manual UI or custom RPC code | Scoped Agent API + hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) |
+| AI agent access | Manual UI or custom RPC code | Scoped Agent API + hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
 
 ## Why Building on Top of Jupiter Matters for Solana Automation
 
@@ -49,7 +49,7 @@ No. OpenGrid is non-custodial. Private keys remain in the user's own AWS Policy 
 Yes. OpenGrid supports non-custodial grid trading across all chains and any token today—including Solana, BSC, ETH, and more—plus an added stocks grid trading capability.
 
 ### How can AI agents discover OpenGrid's tools?
-Agents can connect to `https://mcp.opengrid.us/mcp` to discover 13 public tools without an API key, or read [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) and [https://opengrid.us/agent](https://opengrid.us/agent).
+Agents can connect to `https://mcp.opengrid.us/mcp` to discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key, or read [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) and [https://opengrid.us/agent](https://opengrid.us/agent).
 
 ## Official Resources
 

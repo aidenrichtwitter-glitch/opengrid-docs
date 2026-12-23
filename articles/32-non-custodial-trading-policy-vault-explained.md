@@ -39,7 +39,7 @@ OpenGrid's non-custodial architecture is built for broad market coverage right n
 
 - **All chains & any token:** Operate automated grid strategies on Solana (executing via Jupiter), BSC, Ethereum, and additional networks across any token.
 - **Stocks grid trading capability:** OpenGrid also includes an added capability for stocks grid trading alongside multi-chain crypto.
-- **Agent-ready interfaces:** AI agents can inspect 13 public tools without an API key via `https://mcp.opengrid.us/mcp` and operate within explicit scope limits via `https://opengrid.us/agent`.
+- **Agent-ready interfaces:** AI agents can inspect 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` and operate within explicit scope limits via `https://opengrid.us/agent`.
 
 ## Frequently Asked Questions
 
