@@ -121,4 +121,12 @@
   <url><loc>https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://docs.opengrid.us/tools/solana-grid-notebook.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://docs.opengrid.us/changelog.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/111-multi-chain-dex-grid-trading-solana-evm-costs-signing.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/tools/volume-bot-cost-estimator.html</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

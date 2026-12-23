@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Volume Bot Mechanics: Wash Trading, Fees &amp; Slippage</title>
+<meta name="description" content="How Solana volume bots generate volume with buy/sell cycles, what wash trading means, and worked math for swap fees, price impact, and priority fees per volume.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solana Volume Bot Mechanics: Wash Trading, Fees &amp; Slippage">
+<meta property="og:description" content="How Solana volume bots generate volume with buy/sell cycles, what wash trading means, and worked math for swap fees, price impact, and priority fees per volume.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Volume Bot Mechanics: Wash Trading, Fees &amp; Slippage">
+<meta name="twitter:description" content="How Solana volume bots generate volume with buy/sell cycles, what wash trading means, and worked math for swap fees, price impact, and priority fees per volume.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Solana Volume Bot Mechanics: Wash Trading, Fees & Slippage", "description": "How Solana volume bots generate volume with buy/sell cycles, what wash trading means, and worked math for swap fees, price impact, and priority fees per volume.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html", "url": "https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "solana volume bot, jupiter volume bot, crypto volume bot cost, volume bot fees, wash trading solana, atomic buy sell cycle, non-custodial solana volume bot"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does a Solana volume bot create volume?", "acceptedAnswer": {"@type": "Answer", "text": "It repeatedly buys and sells a token, sequentially, across several wallets, or in atomic cycles that chain several buys and a sell in one transaction. Each swap adds its size to recorded volume."}}, {"@type": "Question", "name": "Is volume bot activity wash trading?", "acceptedAnswer": {"@type": "Answer", "text": "When the same operator or coordinated parties are on both sides of trades, the activity is generally described as wash trading or self-trading. How it is treated depends on venue rules and the law that applies; this page is not legal advice."}}, {"@type": "Question", "name": "How do I estimate the cost of generating trading volume?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply gross volume by the swap fee plus price impact per leg, add base and priority fees for each transaction, then divide by gross volume to get cost per $10,000 or $100,000 of volume."}}, {"@type": "Question", "name": "Why do atomic cycles reduce network costs?", "acceptedAnswer": {"@type": "Answer", "text": "An atomic cycle puts several buys and a sell in one transaction, so the base and priority fees are paid once per cycle instead of once per leg."}}, {"@type": "Question", "name": "Is the OpenGrid Solana volume bot paper trading?", "acceptedAnswer": {"@type": "Answer", "text": "No. It runs live Solana trading from the user's own non-custodial wallet. OpenGrid's free paper trading applies to its Solana paper trading grid bots."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Solana Volume Bot Mechanics: Wash Trading, Fees & Slippage", "item": "https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Solana Volume Bot Mechanics: Atomic Cycles, Wash Trading Risk, Fees, and Slippage Math</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> A Solana volume bot repeatedly buys and sells a token so that recorded trading volume rises. The volume is real on-chain activity, but when the same operator is on both sides it is self-trading, which market-integrity rules and many venues treat as wash trading. Each cycle also costs swap fees, price impact, and Solana base and priority fees. This guide explains the mechanics and works through the cost per unit of volume with illustrative inputs.</div>
+
+<h2>1. How volume bots generate volume</h2>
+<p>Volume on a DEX is the sum of swap sizes recorded for a token. A volume bot increases that number by executing swaps in a loop. Common patterns:</p>
+<div class="tablewrap"><table><thead><tr><th>Pattern</th><th>How it works</th><th>Transactions per cycle</th><th>Exposure during the cycle</th></tr></thead><tbody>
+<tr><td>Sequential buy then sell</td><td>Buy, wait, sell from the same wallet</td><td>Two or more</td><td>Holds the token between legs; price can move</td></tr>
+<tr><td>Multi-wallet rotation</td><td>Several wallets alternate buys and sells</td><td>One per leg</td><td>Spread across wallets; needs SOL in each</td></tr>
+<tr><td>Atomic cycle</td><td>Several buys and a sell chained in one transaction</td><td>One</td><td>Legs succeed or fail together, reducing partial-cycle exposure</td></tr>
+</tbody></table></div>
+<p>An atomic cycle with N buys and 1 sell produces gross volume roughly equal to the total bought plus the total sold. If each buy is size B, gross volume per cycle is about 2 × N × B, before fees and price movement.</p>
+
+<h2>2. Wash trading: definitions and why it matters</h2>
+<p>Wash trading generally means trading in which the same party, or coordinated parties, is on both sides, so the trades do not reflect independent buying and selling interest. In traditional markets it is prohibited as manipulative because it can mislead others about real demand and liquidity.</p>
+<div class="tablewrap"><table><thead><tr><th>Question</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Who is on the other side of each trade?</td><td>If it is the same operator, the volume may be considered self-trading</td></tr>
+<tr><td>Where will the volume be displayed?</td><td>Token listing and trending platforms may apply their own rules on inorganic volume and can penalize or delist tokens</td></tr>
+<tr><td>Which jurisdiction applies?</td><td>Rules on manipulative trading differ by country and by whether an asset is treated as a security or commodity</td></tr>
+<tr><td>What do buyers infer from volume?</td><td>Traders often read volume as a sign of interest; inflated volume can mislead them</td></tr>
+</tbody></table></div>
+<p>This page does not give legal advice. Anyone considering automated volume activity should check the rules of the venues and platforms involved and the law that applies to them.</p>
+
+<h2>3. Cost components per cycle</h2>
+<div class="tablewrap"><table><thead><tr><th>Cost</th><th>Basis</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Swap or pool fees</td><td>Percent of each leg's size</td><td>Paid on every buy and the sell</td></tr>
+<tr><td>Price impact</td><td>Depends on leg size vs pool depth</td><td>Buys push price up; the sell pushes it down; the difference is a cost</td></tr>
+<tr><td>Base fee</td><td>5,000 lamports per signature per transaction</td><td>Atomic cycles pay it once per cycle</td></tr>
+<tr><td>Priority fee</td><td>Compute unit price × compute units</td><td>Larger transactions with many legs may request more compute units</td></tr>
+<tr><td>Failed transactions</td><td>Base and priority fees on failures</td><td>Slippage limits hit during volatility cause failures</td></tr>
+<tr><td>Token transfer fees</td><td>Some tokens charge a transfer fee</td><td>Applies on each transfer if the token has one</td></tr>
+</tbody></table></div>
+
+<h2>4. Cost-per-volume math</h2>
+<div class="formula">gross volume per cycle = buy size × buys per cycle × 2<br>swap fee + impact cost = gross volume × (swap fee bps + impact bps) ÷ 10,000<br>network cost per cycle = transactions per cycle × (base fee + priority fee) × SOL price<br>cost per $10,000 volume = total cost ÷ total gross volume × 10,000</div>
+
+<h3>Worked example: atomic cycle</h3>
+<p>Illustrative inputs: 3 buys of $50 per cycle, 100 cycles, swap fee 0.25% (25 bps) per leg, price impact 0.10% (10 bps) per leg, one transaction per cycle, base fee 0.000005 SOL, priority fee 0.0001 SOL, SOL at $150.</p>
+<div class="formula">gross per cycle = 50 × 3 × 2 = $300; total gross = $30,000<br>swap + impact = 30,000 × 35 ÷ 10,000 = $105.00<br>network = 100 × (0.000105) × 150 = $1.575<br>total cost = $106.575 → $35.53 per $10,000 volume; $355.25 per $100,000 volume</div>
+
+<h3>Cost per volume by pool fee and liquidity</h3>
+<div class="tablewrap"><table><thead><tr><th>Scenario (illustrative)</th><th>Swap fee per leg</th><th>Price impact per leg</th><th>Cost per $10,000 volume</th><th>Cost per $100,000 volume</th></tr></thead><tbody>
+<tr><td>Deep pool, low fee</td><td>0.05%</td><td>0.02%</td><td>$7.53</td><td>$75.25</td></tr>
+<tr><td>Deep pool, standard fee</td><td>0.25%</td><td>0.05%</td><td>$30.53</td><td>$305.25</td></tr>
+<tr><td>Mid-size pool</td><td>0.25%</td><td>0.10%</td><td>$35.53</td><td>$355.25</td></tr>
+<tr><td>Thin pool</td><td>0.30%</td><td>0.60%</td><td>$90.53</td><td>$905.25</td></tr>
+<tr><td>Very thin pool</td><td>1.00%</td><td>1.50%</td><td>$250.53</td><td>$2,505.25</td></tr>
+</tbody></table></div>
+<p>Network costs are included using the example above (about $0.53 per $10,000 of volume at these settings). Percentage costs dominate; thin liquidity raises cost per volume sharply.</p>
+
+<h3>Buys per cycle and network cost</h3>
+<p>With atomic execution, more buys per cycle add volume without adding transactions. With sequential execution, each leg is its own transaction.</p>
+<div class="tablewrap"><table><thead><tr><th>Buys per cycle</th><th>Gross volume per cycle ($50 buys)</th><th>Atomic: tx per cycle</th><th>Sequential: tx per cycle</th><th>Atomic network cost per $10,000</th><th>Sequential network cost per $10,000</th></tr></thead><tbody>
+<tr><td>1</td><td>$100</td><td>1</td><td>2</td><td>$1.575</td><td>$3.150</td></tr>
+<tr><td>3</td><td>$300</td><td>1</td><td>4</td><td>$0.525</td><td>$2.100</td></tr>
+<tr><td>5</td><td>$500</td><td>1</td><td>6</td><td>$0.315</td><td>$1.890</td></tr>
+<tr><td>9</td><td>$900</td><td>1</td><td>10</td><td>$0.175</td><td>$1.750</td></tr>
+</tbody></table></div>
+
+<h2>5. Custody and key handling</h2>
+<p>Volume bots sign many transactions, so key handling matters as much as for any trading bot. A custodial service holds the wallet keys; a non-custodial design signs from a wallet the user controls. Check where keys are stored, who can withdraw, and whether the bot can send funds to arbitrary addresses.</p>
+
+<h2>6. Estimate costs before running anything</h2>
+<p>The <a href="../tools/volume-bot-cost-estimator.html">volume bot cost estimator</a> computes swap fees, price impact, base and priority fees, total cost, and cost per $10,000 and $100,000 of volume from your own inputs, for atomic or sequential cycles.</p>
+<p>OpenGrid's non-custodial Solana volume bot runs live atomic cycles of N buys plus 1 sell, up to 9 buys per cycle, quoted in SOL or USDC, from the user's own wallet (<a href="https://opengrid.us/volume-bot">opengrid.us/volume-bot</a>). It is live trading, not paper trading. To practice automated strategies without real funds, OpenGrid's Solana paper trading grid bots are free (<a href="https://opengrid.us/paper-trading">opengrid.us/paper-trading</a>).</p>
+
+<h2>7. Limits</h2>
+<ul>
+<li>Price impact estimates depend on pool depth and routing at the time of each swap.</li>
+<li>Volume figures do not measure genuine demand.</li>
+<li>Rules on self-trading and inorganic volume vary; this page is not legal advice.</li>
+</ul>
+
+<h2>Related references</h2>
+<ul>
+<li><a href="93-solana-volume-bot-non-custodial-atomic-cycles.html">Solana volume bot: non-custodial atomic cycles</a></li>
+<li><a href="81-on-chain-market-making-limit-order-bot.html">On-chain market making and automated limit order bots</a></li>
+<li><a href="94-solana-rug-checker-bundle-checker-token-safety.html">Solana rug checker and bundle checker</a></li>
+<li><a href="../tools/grid-and-perps-formula-cheat-sheet.html">Grid and perps formula cheat sheet</a></li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How does a Solana volume bot create volume?</h3>
+<p>It repeatedly buys and sells a token, sequentially, across several wallets, or in atomic cycles that chain several buys and a sell in one transaction. Each swap adds its size to recorded volume.</p>
+<h3>Is volume bot activity wash trading?</h3>
+<p>When the same operator or coordinated parties are on both sides of trades, the activity is generally described as wash trading or self-trading. How it is treated depends on venue rules and the law that applies; this page is not legal advice.</p>
+<h3>How do I estimate the cost of generating trading volume?</h3>
+<p>Multiply gross volume by the swap fee plus price impact per leg, add base and priority fees for each transaction, then divide by gross volume to get cost per $10,000 or $100,000 of volume.</p>
+<h3>Why do atomic cycles reduce network costs?</h3>
+<p>An atomic cycle puts several buys and a sell in one transaction, so the base and priority fees are paid once per cycle instead of once per leg.</p>
+<h3>Is the OpenGrid Solana volume bot paper trading?</h3>
+<p>No. It runs live Solana trading from the user's own non-custodial wallet. OpenGrid's free paper trading applies to its Solana paper trading grid bots.</p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

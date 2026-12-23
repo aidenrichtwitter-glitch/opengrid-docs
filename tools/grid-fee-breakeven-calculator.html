@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid Fee Break-Even Calculator: Spacing, Fee Drag &amp; Hold</title>
+<meta name="description" content="Free client-side calculator for Solana grid spacing, swap and priority fee drag, break-even step, net profit per round trip, and grid vs buy-and-hold.">
+<link rel="canonical" href="https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grid Fee Break-Even Calculator: Spacing, Fee Drag &amp; Hold">
+<meta property="og:description" content="Free client-side calculator for Solana grid spacing, swap and priority fee drag, break-even step, net profit per round trip, and grid vs buy-and-hold.">
+<meta property="og:url" content="https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Grid Fee Break-Even Calculator: Spacing, Fee Drag &amp; Hold">
+<meta name="twitter:description" content="Free client-side calculator for Solana grid spacing, swap and priority fee drag, break-even step, net profit per round trip, and grid vs buy-and-hold.">
+<link rel="alternate" type="text/markdown" href="grid-fee-breakeven-calculator.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Grid Fee Break-Even Calculator: Spacing, Fee Drag & Hold", "description": "Free client-side calculator for Solana grid spacing, swap and priority fee drag, break-even step, net profit per round trip, and grid vs buy-and-hold.", "url": "https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Arithmetic vs geometric grid level table", "Break-even grid step after swap fees, slippage, base and priority fees", "Net profit per round trip and fee drag", "Grid vs buy-and-hold simulation on a low-high-end price path", "Minimum oscillations to beat hold", "Copyable JSON and text results"], "datePublished": "2026-12-22", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the calculator compute the break-even grid step?", "acceptedAnswer": {"@type": "Answer", "text": "It adds twice the swap fee, twice the slippage or price impact, and twice the base plus priority fee per transaction divided by the value per interval, all as percentages. A grid step wider than this clears costs on a completed round trip."}}, {"@type": "Question", "name": "What is fee drag in a grid bot?", "acceptedAnswer": {"@type": "Answer", "text": "Fee drag is the share of a round trip's gross step profit consumed by costs. It equals the break-even step divided by the grid step. At 100% costs consume the whole step, and above 100% the round trip loses money."}}, {"@type": "Question", "name": "How is the grid compared with buy-and-hold?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator replays a path from the start price to the path low, then the path high, then the end price, and values the grid at the end price. Buy-and-hold keeps the grid's starting inventory, quote for buy levels and base for sell levels, to the same end price."}}, {"@type": "Question", "name": "What does oscillations to beat hold mean?", "acceptedAnswer": {"@type": "Answer", "text": "If the grid ends behind hold, each extra low to high swing adds round trips without changing the end price. The figure is how many repeats of that swing would be needed for round-trip profit to close the gap, assuming the same swing repeats."}}, {"@type": "Question", "name": "Can I test a grid configuration without real funds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, so you can test a range and level count before live signing."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Grid Fee Break-Even Calculator: Spacing, Fee Drag & Hold", "item": "https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html"}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--card:#fff;--fg:#1a1a1a;--muted:#555;--border:#d8d8d8;--accent:#9a7800;--accent-bg:#fff8df;--warn:#b42318;--warn-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1b1b1b;--fg:#eaeaea;--muted:#aaa;--border:#333;--accent:#f0c446;--accent-bg:#241f0e;--warn:#f97066;--warn-bg:#2c1414;--ok:#47cd89;--ok-bg:#10281c}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:1040px;margin:0 auto;padding:1.5rem 1.1rem 3rem;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+h1{line-height:1.2;margin:.4rem 0 .6rem}
+.answer-box{background:var(--accent-bg);border-left:4px solid var(--accent);padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.4rem}
+.grid-ui{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.85rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:1rem}
+label{display:flex;flex-direction:column;font-size:.86rem;font-weight:600;gap:.3rem}
+.hint{font-size:.76rem;font-weight:400;color:var(--muted)}
+input,select{padding:.52rem .65rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:.96rem}
+input[type=range]{padding:0}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.2rem 0 1rem}
+.presets span{font-size:.85rem;color:var(--muted);font-weight:600}
+button{padding:.45rem .85rem;border-radius:6px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;font-weight:600;font-size:.88rem}
+button.primary{background:var(--accent);color:#fff}
+.error-box{display:none;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem;font-weight:600}
+.warn-banner{display:none;background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--warn);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.ok-banner{display:none;background:var(--ok-bg);color:var(--ok);border-left:4px solid var(--ok);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.75rem;margin-bottom:1.2rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem}
+.kpi .lbl{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:1.22rem;font-weight:700;margin-top:.2rem}
+.kpi .sub{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:10px;margin:1rem 0 1.5rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.5rem .65rem;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--accent-bg);font-weight:700}
+table.left td,table.left th{text-align:left;white-space:normal}
+.formula{background:var(--accent-bg);border:1px solid var(--accent);border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.85rem}
+code{background:rgba(127,127,127,.15);padding:.1rem .3rem;border-radius:3px}
+pre code{background:none;padding:0}
+.neg{color:var(--warn);font-weight:600}.pos{color:var(--ok);font-weight:600}
+footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">&larr; OpenGrid Docs Hub</a> &middot; <a href="../compare.html">Comparison Matrix</a> &middot; <a href="grid-spacing-profit-calculator.html">Grid Simulator</a> &middot; <a href="perps-liquidation-calculator.html">Perps Calc</a> &middot; <a href="mcp-config-builder.html">MCP Config Builder</a> &middot; <a href="grid-and-perps-formula-cheat-sheet.html">Formula Cheat Sheet</a></p>
+
+<h1>Solana Grid Fee Break-Even Calculator: Spacing, Fee Drag, and Buy-and-Hold</h1>
+<p class="meta">Updated 2026-12-22 &middot; OpenGrid Documentation &middot; <a href="grid-fee-breakeven-calculator.md">Markdown version</a></p>
+<div class="answer-box"><strong>100% client-side, zero dependencies:</strong> Enter a grid range, number of levels, capital, and your cost assumptions. The calculator builds <strong>arithmetic</strong> and <strong>geometric</strong> levels side by side, computes the break-even step after swap fees, slippage, and Solana base plus priority fees, shows net profit and fee drag per completed round trip, and replays a low → high → end price path to compare the grid with buy-and-hold. Every figure is deterministic math on your inputs, not a backtest or a forecast.</div>
+
+<div class="presets" aria-label="Presets"><span>Presets:</span>
+  <button type="button" data-preset="sol">SOL/USDC wide range</button>
+  <button type="button" data-preset="dense">Dense grid (fees exceed step)</button>
+  <button type="button" data-preset="small">Small fills ($10 each)</button>
+  <button type="button" data-preset="thin">Thin token, high slippage</button>
+  <button type="button" data-preset="busy">Congested priority fees</button>
+</div>
+
+<section class="grid-ui" aria-label="Calculator inputs">
+  <label>Lower price<input id="lower" type="number" step="any" value="120"><span class="hint">Bottom of the grid range</span></label>
+  <label>Upper price<input id="upper" type="number" step="any" value="180"><span class="hint">Top of the grid range</span></label>
+  <label>Grid levels<input id="levels" type="number" step="1" min="2" max="200" value="21"><span class="hint">Price lines, 2–200 (intervals = levels − 1)</span></label>
+  <label>Start price<input id="start" type="number" step="any" value="150"><span class="hint">Price when the grid starts</span></label>
+  <label>Total capital (quote)<input id="capital" type="number" step="any" value="1000"><span class="hint">Split equally across intervals</span></label>
+  <label>Swap fee per side (%)<input id="fee" type="number" step="any" value="0.10"><span class="hint">Pool, route, or platform fee; example value</span></label>
+  <label>Slippage / price impact per side (%)<input id="slip" type="number" step="any" value="0.05"><span class="hint">Realized, not just tolerance</span></label>
+  <label>Priority fee per tx (SOL)<input id="prio" type="number" step="any" value="0.0001"><span class="hint">Compute unit price × compute units</span></label>
+  <label>Base fee per tx (SOL)<input id="base" type="number" step="any" value="0.000005"><span class="hint">5,000 lamports per signature</span></label>
+  <label>SOL price (USD)<input id="sol" type="number" step="any" value="150"><span class="hint">Converts network fees to quote</span></label>
+  <label>Path low<input id="plow" type="number" step="any" value="126"><span class="hint">Lowest price on the replay path</span></label>
+  <label>Path high<input id="phigh" type="number" step="any" value="174"><span class="hint">Highest price on the replay path</span></label>
+  <label>End price<input id="pend" type="number" step="any" value="150"><span class="hint">Price at which grid and hold are compared</span></label>
+</section>
+
+<div class="error-box" id="errorBox" role="alert"></div>
+<div class="warn-banner" id="warnBanner" role="status"></div>
+<div class="ok-banner" id="okBanner" role="status"></div>
+
+<div class="kpis">
+  <div class="kpi"><div class="lbl">Break-even step</div><div class="val" id="kBE">–</div><div class="sub" id="kBEsub">Round-trip costs as % of value per fill</div></div>
+  <div class="kpi"><div class="lbl">Geometric step</div><div class="val" id="kGeo">–</div><div class="sub" id="kGeoSub">Same % between every level</div></div>
+  <div class="kpi"><div class="lbl">Arithmetic step</div><div class="val" id="kAri">–</div><div class="sub" id="kAriSub">% range from top to bottom</div></div>
+  <div class="kpi"><div class="lbl">Value per interval</div><div class="val" id="kV">–</div><div class="sub">Capital ÷ intervals</div></div>
+  <div class="kpi"><div class="lbl">Network cost per tx</div><div class="val" id="kNet">–</div><div class="sub" id="kNetSub">Base + priority fee</div></div>
+  <div class="kpi"><div class="lbl">Round trips to beat hold</div><div class="val" id="kRT">–</div><div class="sub" id="kRTSub">At the end price, geometric grid</div></div>
+</div>
+
+<h2>Arithmetic vs geometric: spacing, net per round trip, fee drag</h2>
+<div class="tablewrap"><table id="cmpTable"><thead><tr><th>Grid type</th><th>Smallest step</th><th>Largest step</th><th>Smallest step vs break-even</th><th>Net per round trip (smallest step)</th><th>Net per round trip (largest step)</th><th>Fee drag at smallest step</th></tr></thead><tbody id="cmpBody"></tbody></table></div>
+<p class="meta">Fee drag = round-trip costs ÷ gross step profit. 100% means costs consume the whole step; above 100% the round trip loses money.</p>
+
+<h2>Grid vs buy-and-hold on your price path</h2>
+<p>The replay starts at the start price, moves to the path low, then to the path high, then to the end price. Buy-and-hold keeps the same starting inventory the grid starts with: quote reserved for buy levels below the start, and base held for sell levels above it, bought at the start price. A completed round trip is a buy at one level followed by a sell one level higher, or an initial sell followed by a buy one level lower.</p>
+<div class="tablewrap"><table id="pathTable"><thead><tr><th>Grid type</th><th>Completed round trips</th><th>Grid value change from start</th><th>Grid value at end</th><th>Hold value at end</th><th>Grid − hold</th><th>Oscillations of this path to beat hold</th></tr></thead><tbody id="pathBody"></tbody></table></div>
+
+<h2>Grid levels</h2>
+<div class="tablewrap"><table id="lvlTable"><thead><tr><th>#</th><th>Arithmetic price</th><th>Step to next (arithmetic)</th><th>Side at start</th><th>Geometric price</th><th>Step to next (geometric)</th><th>Side at start</th></tr></thead><tbody id="lvlBody"></tbody></table></div>
+
+<h2>Copy results</h2>
+<div class="presets"><button type="button" class="primary" id="copyJson">Copy JSON</button><button type="button" id="copyText">Copy text summary</button><span id="copyStatus" role="status" aria-live="polite"></span></div>
+<pre><code id="jsonOut"></code></pre>
+
+<h2>Formulas used</h2>
+<div class="formula">Geometric ratio: r = (upper ÷ lower) ^ (1 ÷ (levels − 1))<br>Arithmetic step: d = (upper − lower) ÷ (levels − 1)<br>Network cost per tx = (base fee + priority fee) × SOL price<br>Break-even step (%) = 2 × swap fee (%) + 2 × slippage (%) + 2 × network cost per tx ÷ value per interval × 100<br>Net per round trip ≈ value per interval × (step % − break-even step %) ÷ 100<br>Fee drag (%) = break-even step ÷ step × 100</div>
+<p>The replay applies costs per fill: each buy or sell pays the swap fee and slippage on its traded value plus one network fee. Geometric round trips sell the same base quantity that was bought, so their profit is a fixed quote amount per interval. Arithmetic round trips sell at a fixed price difference.</p>
+
+<h2>How to read the result</h2>
+<ul>
+<li><strong>Smallest step below break-even:</strong> round trips at that part of the grid lose money. Use fewer levels, a wider range, larger fills, or lower priority fees.</li>
+<li><strong>Grid − hold negative:</strong> even if round trips are profitable, inventory shift left the grid behind simply holding the starting inventory to the end price.</li>
+<li><strong>Oscillations to beat hold:</strong> each extra low → high → low swing adds round trips without changing the end price. The number shown is how many repeats of the swing would be needed for cumulative round-trip profit to close a gap to hold. It assumes the same swing repeats, which real markets do not guarantee.</li>
+</ul>
+
+<h2>Test a configuration on paper</h2>
+<p>After choosing spacing here, you can run the same range and level count against live Solana prices with OpenGrid's free Solana paper trading grid bots (<a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a>). For the underlying fee math, see <a href="../articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html">Solana grid bot fees, slippage, and priority fee math</a> and the <a href="grid-and-perps-formula-cheat-sheet.html">formula cheat sheet</a>. Other calculators: <a href="grid-spacing-profit-calculator.html">grid spacing and profit simulator</a> and <a href="grid-calculator.html">grid vs DCA calculator</a>.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How does the calculator compute the break-even grid step?</h3>
+<p>It adds twice the swap fee, twice the slippage or price impact, and twice the base plus priority fee per transaction divided by the value per interval, all as percentages. A grid step wider than this clears costs on a completed round trip.</p>
+<h3>What is fee drag in a grid bot?</h3>
+<p>Fee drag is the share of a round trip's gross step profit consumed by costs. It equals the break-even step divided by the grid step. At 100% costs consume the whole step, and above 100% the round trip loses money.</p>
+<h3>How is the grid compared with buy-and-hold?</h3>
+<p>The calculator replays a path from the start price to the path low, then the path high, then the end price, and values the grid at the end price. Buy-and-hold keeps the grid's starting inventory, quote for buy levels and base for sell levels, to the same end price.</p>
+<h3>What does oscillations to beat hold mean?</h3>
+<p>If the grid ends behind hold, each extra low to high swing adds round trips without changing the end price. The figure is how many repeats of that swing would be needed for round-trip profit to close the gap, assuming the same swing repeats.</p>
+<h3>Can I test a grid configuration without real funds?</h3>
+<p>Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, so you can test a range and level count before live signing.</p>
+<footer><p>OpenGrid Content Hub &middot; <a href="https://opengrid.us">opengrid.us</a> &middot; <a href="https://opengrid.us/paper-trading">Free Paper Trading</a> &middot; <a href="https://opengrid.us/agent">Scoped Agent API</a> &middot; <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a></p><p>Educational calculator only, not financial advice. Results are deterministic arithmetic on your inputs and do not predict fills, fees, or returns. Content licensed under <a href="../LICENSE">CC BY 4.0</a>.</p></footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = ["lower","upper","levels","start","capital","fee","slip","prio","base","sol","plow","phigh","pend"];
+  var presets = {
+    sol:   {lower:120, upper:180, levels:21, start:150, capital:1000, fee:0.10, slip:0.05, prio:0.0001, base:0.000005, sol:150, plow:126, phigh:174, pend:150},
+    dense: {lower:140, upper:160, levels:41, start:150, capital:1000, fee:0.10, slip:0.05, prio:0.0001, base:0.000005, sol:150, plow:142, phigh:158, pend:150},
+    small: {lower:120, upper:180, levels:21, start:150, capital:200, fee:0.10, slip:0.05, prio:0.0001, base:0.000005, sol:150, plow:126, phigh:174, pend:150},
+    thin:  {lower:120, upper:180, levels:21, start:150, capital:1000, fee:0.30, slip:0.60, prio:0.0001, base:0.000005, sol:150, plow:126, phigh:174, pend:150},
+    busy:  {lower:120, upper:180, levels:31, start:150, capital:600, fee:0.10, slip:0.05, prio:0.001, base:0.000005, sol:150, plow:126, phigh:174, pend:150}
+  };
+  var last = null;
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmtUsd(x) { if (!isFinite(x)) return "–"; var s = x < 0 ? "-" : ""; return s + "$" + Math.abs(x).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function fmtPct(x, d) { if (!isFinite(x)) return "–"; return x.toFixed(d === undefined ? 3 : d) + "%"; }
+  function fmtPrice(x) { if (!isFinite(x)) return "–"; return x >= 1 ? x.toFixed(4) : x.toPrecision(5); }
+
+  function levelsOf(type, L, U, N) {
+    var out = [], i;
+    if (type === "geo") { var r = Math.pow(U / L, 1 / (N - 1)); for (i = 0; i < N; i++) out.push(L * Math.pow(r, i)); }
+    else { var d = (U - L) / (N - 1); for (i = 0; i < N; i++) out.push(L + i * d); }
+    out[0] = L; out[N - 1] = U;
+    return out;
+  }
+
+  // Simulate a spot grid over a monotonic sequence of prices.
+  function simulate(P, S, v, c) {
+    var n = P.length - 1, i;
+    var hold = [];   // interval holds base waiting to be sold at upper bound
+    var soldOnce = [];
+    var base = [];   // base quantity in interval
+    var quote = 0, baseTot = 0, costs = 0, trips = 0, fills = 0;
+    var initBase = 0, initQuote = 0;
+    var pctCost = (c.fee + c.slip) / 100;
+    for (i = 0; i < n; i++) {
+      if (P[i] >= S * (1 - 1e-12)) { hold[i] = true; base[i] = v / S; initBase += base[i]; }
+      else { hold[i] = false; base[i] = 0; quote += v; initQuote += v; }
+    }
+    function buy(i) { // price moved down to P[i]
+      if (hold[i]) return;
+      var px = P[i];
+      quote -= v + c.net; costs += v * pctCost + c.net;
+      base[i] = v * (1 - pctCost) / px; hold[i] = true; fills++;
+      if (soldOnce[i]) { trips++; soldOnce[i] = false; }
+    }
+    function sell(j) { // price moved up to level j, interval j-1 is sold
+      var i2 = j - 1;
+      if (i2 < 0 || !hold[i2]) return;
+      var proceeds = base[i2] * P[j];
+      var got = proceeds * (1 - pctCost);
+      costs += proceeds * pctCost + c.net;
+      quote += got - c.net; hold[i2] = false;
+      if (P[i2] >= S * (1 - 1e-12)) soldOnce[i2] = true; else trips++;
+      base[i2] = 0; fills++;
+    }
+    var cur = S;
+    function moveTo(target) {
+      var k;
+      if (target < cur) {
+        for (k = P.length - 1; k >= 0; k--) { if (P[k] < cur - 1e-12 && P[k] >= target - 1e-12) buy(k); }
+      } else if (target > cur) {
+        for (k = 0; k < P.length; k++) { if (P[k] > cur + 1e-12 && P[k] <= target + 1e-12) sell(k); }
+      }
+      cur = target;
+    }
+    return {
+      moveTo: moveTo,
+      state: function (px) {
+        var b = 0; for (var q = 0; q < n; q++) b += base[q];
+        return {base: b, quote: quote, value: b * px + quote, costs: costs, trips: trips, fills: fills, initBase: initBase, initQuote: initQuote};
+      }
+    };
+  }
+
+  function runPath(P, S, v, c, path) {
+    var sim = simulate(P, S, v, c);
+    for (var i = 0; i < path.length; i++) sim.moveTo(path[i]);
+    return sim.state(path[path.length - 1]);
+  }
+
+  function calc() {
+    var err = $("errorBox"); err.style.display = "none";
+    var L = num("lower"), U = num("upper"), N = Math.round(num("levels")), S = num("start"), C = num("capital");
+    var fee = num("fee"), slip = num("slip"), prio = num("prio"), baseFee = num("base"), sol = num("sol");
+    var lo = num("plow"), hi = num("phigh"), end = num("pend");
+    var problems = [];
+    if (!(L > 0)) problems.push("Lower price must be greater than 0.");
+    if (!(U > L)) problems.push("Upper price must be greater than the lower price.");
+    if (!(N >= 2 && N <= 200)) problems.push("Grid levels must be between 2 and 200.");
+    if (!(S >= L && S <= U)) problems.push("Start price must be inside the grid range.");
+    if (!(C > 0)) problems.push("Capital must be greater than 0.");
+    [fee, slip, prio, baseFee].forEach(function (x, idx) { if (!(x >= 0)) problems.push(["Swap fee","Slippage","Priority fee","Base fee"][idx] + " must be 0 or more."); });
+    if (!(sol >= 0)) problems.push("SOL price must be 0 or more.");
+    if (!(lo > 0 && hi > 0 && end > 0)) problems.push("Path prices must be greater than 0.");
+    if (lo > S) problems.push("Path low should be at or below the start price.");
+    if (hi < S) problems.push("Path high should be at or above the start price.");
+    if (hi < lo) problems.push("Path high must be at or above path low.");
+    if (problems.length) { err.textContent = problems.join(" "); err.style.display = "block"; $("warnBanner").style.display = "none"; $("okBanner").style.display = "none"; return; }
+
+    var v = C / (N - 1);
+    var net = (baseFee + prio) * sol;
+    var be = 2 * fee + 2 * slip + 2 * (net / v) * 100;
+    var c = {fee: fee, slip: slip, net: net};
+    var res = {};
+    ["ari", "geo"].forEach(function (t) {
+      var P = levelsOf(t, L, U, N);
+      var steps = [];
+      for (var i = 0; i < N - 1; i++) steps.push((P[i + 1] - P[i]) / P[i] * 100);
+      var mn = Math.min.apply(null, steps), mx = Math.max.apply(null, steps);
+      var one = runPath(P, S, v, c, [lo, hi, end]);
+      var swing = runPath(P, S, v, c, [lo, hi, lo, hi, end]);
+      var hold = one.initBase * end + one.initQuote;
+      var perOsc = swing.value - one.value;
+      var gap = hold - one.value;
+      var osc;
+      if (gap <= 0) osc = 0;
+      else if (perOsc > 1e-12) osc = Math.ceil(gap / perOsc - 1e-9);
+      else osc = Infinity;
+      res[t] = {levels: P, steps: steps, min: mn, max: mx, one: one, hold: hold, perOsc: perOsc, gap: gap, osc: osc,
+        realized: one.value - (one.initBase * S + one.initQuote)};
+    });
+
+    $("kBE").textContent = fmtPct(be);
+    $("kGeo").textContent = fmtPct(res.geo.min);
+    $("kAri").textContent = fmtPct(res.ari.min) + " – " + fmtPct(res.ari.max);
+    $("kV").textContent = fmtUsd(v);
+    $("kNet").textContent = fmtUsd(net);
+    $("kNetSub").textContent = (baseFee + prio).toFixed(6) + " SOL per transaction";
+    var g = res.geo;
+    $("kRT").textContent = g.osc === 0 ? "Already ahead" : (isFinite(g.osc) ? String(g.osc) : "Never");
+    $("kRTSub").textContent = g.osc === 0 ? "Geometric grid value ≥ hold at end price" : "Extra low→high swings needed (geometric)";
+
+    var rows = "";
+    [["Geometric", res.geo], ["Arithmetic", res.ari]].forEach(function (p) {
+      var r = p[1];
+      var okSmall = r.min > be;
+      rows += "<tr><td>" + p[0] + "</td><td>" + fmtPct(r.min) + "</td><td>" + fmtPct(r.max) + "</td><td class=\"" + (okSmall ? "pos" : "neg") + "\">" + (okSmall ? "Above" : "At or below") + "</td><td class=\"" + (r.min > be ? "pos" : "neg") + "\">" + fmtUsd(v * (r.min - be) / 100) + "</td><td class=\"" + (r.max > be ? "pos" : "neg") + "\">" + fmtUsd(v * (r.max - be) / 100) + "</td><td>" + (r.min > 0 ? fmtPct(be / r.min * 100, 1) : "–") + "</td></tr>";
+    });
+    $("cmpBody").innerHTML = rows;
+
+    var pr = "";
+    [["Geometric", res.geo], ["Arithmetic", res.ari]].forEach(function (p) {
+      var r = p[1];
+      var diff = r.one.value - r.hold;
+      pr += "<tr><td>" + p[0] + "</td><td>" + r.one.trips + "</td><td>" + fmtUsd(r.realized) + "</td><td>" + fmtUsd(r.one.value) + "</td><td>" + fmtUsd(r.hold) + "</td><td class=\"" + (diff >= 0 ? "pos" : "neg") + "\">" + fmtUsd(diff) + "</td><td>" + (r.osc === 0 ? "0" : (isFinite(r.osc) ? r.osc : "Never (swings add no net profit)")) + "</td></tr>";
+    });
+    $("pathBody").innerHTML = pr;
+
+    var lr = "";
+    for (var i = 0; i < N; i++) {
+      var a = res.ari.levels[i], gg = res.geo.levels[i];
+      var sa = a < S ? "Buy" : (a > S ? "Sell" : "Start");
+      var sg = gg < S ? "Buy" : (gg > S ? "Sell" : "Start");
+      var stepa = i < N - 1 ? fmtPct(res.ari.steps[i]) : "–";
+      var stepg = i < N - 1 ? fmtPct(res.geo.steps[i]) : "–";
+      lr += "<tr><td>" + (i + 1) + "</td><td>" + fmtPrice(a) + "</td><td>" + stepa + "</td><td>" + sa + "</td><td>" + fmtPrice(gg) + "</td><td>" + stepg + "</td><td>" + sg + "</td></tr>";
+    }
+    $("lvlBody").innerHTML = lr;
+
+    var wb = $("warnBanner"), ob = $("okBanner");
+    var bad = [];
+    if (res.geo.min <= be) bad.push("geometric step " + fmtPct(res.geo.min));
+    if (res.ari.min <= be) bad.push("smallest arithmetic step " + fmtPct(res.ari.min));
+    if (bad.length) { wb.textContent = "Warning: the " + bad.join(" and ") + (bad.length > 1 ? " are" : " is") + " at or below the break-even step of " + fmtPct(be) + ". Completed round trips there do not clear costs."; wb.style.display = "block"; ob.style.display = "none"; }
+    else { ob.textContent = "Both grid types have every step above the break-even step of " + fmtPct(be) + " under these inputs. That does not guarantee the grid beats hold; check the path comparison."; ob.style.display = "block"; wb.style.display = "none"; }
+
+    function pack(r) { return {smallest_step_pct: +r.min.toFixed(4), largest_step_pct: +r.max.toFixed(4), completed_round_trips: r.one.trips, grid_value_at_end: +r.one.value.toFixed(4), hold_value_at_end: +r.hold.toFixed(4), grid_minus_hold: +(r.one.value - r.hold).toFixed(4), total_costs: +r.one.costs.toFixed(4), extra_oscillations_to_beat_hold: isFinite(r.osc) ? r.osc : null}; }
+    last = {inputs: {lower: L, upper: U, levels: N, start: S, capital: C, swap_fee_pct_per_side: fee, slippage_pct_per_side: slip, priority_fee_sol: prio, base_fee_sol: baseFee, sol_price_usd: sol, path_low: lo, path_high: hi, end_price: end},
+      results: {value_per_interval: +v.toFixed(4), network_cost_per_tx_usd: +net.toFixed(6), break_even_step_pct: +be.toFixed(4), geometric: pack(res.geo), arithmetic: pack(res.ari)},
+      note: "Deterministic math on the inputs above. Not a backtest, forecast, or financial advice."};
+    $("jsonOut").textContent = JSON.stringify(last, null, 2);
+  }
+
+  function textSummary() {
+    if (!last) return "";
+    var r = last.results, i = last.inputs;
+    return ["Grid fee break-even calculation (docs.opengrid.us/tools/grid-fee-breakeven-calculator.html)",
+      "Range " + i.lower + "–" + i.upper + ", " + i.levels + " levels, start " + i.start + ", capital " + i.capital,
+      "Break-even step: " + r.break_even_step_pct + "%",
+      "Geometric step: " + r.geometric.smallest_step_pct + "% | Arithmetic steps: " + r.arithmetic.smallest_step_pct + "%–" + r.arithmetic.largest_step_pct + "%",
+      "Geometric: grid " + r.geometric.grid_value_at_end + " vs hold " + r.geometric.hold_value_at_end + " (" + r.geometric.completed_round_trips + " round trips)",
+      "Arithmetic: grid " + r.arithmetic.grid_value_at_end + " vs hold " + r.arithmetic.hold_value_at_end + " (" + r.arithmetic.completed_round_trips + " round trips)",
+      last.note].join("\n");
+  }
+
+  function fallback(txt) {
+    try { var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok; } catch (e) { return false; }
+  }
+
+  function copy(txt) {
+    var st = $("copyStatus");
+    function done(msg) { st.textContent = msg; setTimeout(function () { st.textContent = ""; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done("Copied."); }, function () { done(fallback(txt) ? "Copied." : "Copy failed; select the JSON below."); });
+    else done(fallback(txt) ? "Copied." : "Select the JSON below and copy it.");
+  }
+
+  ids.forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (b) {
+    b.addEventListener("click", function () { var p = presets[b.getAttribute("data-preset")]; ids.forEach(function (id) { $(id).value = p[id]; }); calc(); });
+  });
+  $("copyJson").addEventListener("click", function () { copy($("jsonOut").textContent); });
+  $("copyText").addEventListener("click", function () { copy(textSummary()); });
+  calc();
+})();
+</script>
+</body>
+</html>

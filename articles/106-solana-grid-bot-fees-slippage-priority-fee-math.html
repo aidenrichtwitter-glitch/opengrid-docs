@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Grid Bot Fees, Slippage &amp; Priority Fee Math</title>
+<meta name="description" content="Worked Solana grid bot math: swap fees, slippage, priority and base fees per fill, break-even grid step, arithmetic vs geometric spacing, and inventory shift.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solana Grid Bot Fees, Slippage &amp; Priority Fee Math">
+<meta property="og:description" content="Worked Solana grid bot math: swap fees, slippage, priority and base fees per fill, break-even grid step, arithmetic vs geometric spacing, and inventory shift.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Grid Bot Fees, Slippage &amp; Priority Fee Math">
+<meta name="twitter:description" content="Worked Solana grid bot math: swap fees, slippage, priority and base fees per fill, break-even grid step, arithmetic vs geometric spacing, and inventory shift.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Solana Grid Bot Fees, Slippage & Priority Fee Math", "description": "Worked Solana grid bot math: swap fees, slippage, priority and base fees per fill, break-even grid step, arithmetic vs geometric spacing, and inventory shift.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html", "url": "https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "solana grid bot fees, grid bot slippage, priority fee grid trading, break-even grid step, jupiter grid trading bot math, arithmetic vs geometric grid"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate the break-even grid step on Solana?", "acceptedAnswer": {"@type": "Answer", "text": "Add the round-trip costs as a percentage of the value per fill: twice the swap fee, twice the expected slippage or price impact, and twice the base plus priority fee per transaction divided by the value per fill. A grid step wider than that total clears costs on a completed buy-and-sell round trip."}}, {"@type": "Question", "name": "Why do small grid fills lose more to priority fees?", "acceptedAnswer": {"@type": "Answer", "text": "Solana base and priority fees are fixed per transaction, so as a percentage of trade value they are much larger for a $10 fill than for a $1,000 fill. In the worked example, fixed network costs raise the break-even step by about 0.25 percentage points for a $10 fill compared with a $1,000 fill."}}, {"@type": "Question", "name": "Is geometric or arithmetic spacing better after fees?", "acceptedAnswer": {"@type": "Answer", "text": "Neither is always better. Geometric spacing keeps the percentage step constant, while arithmetic spacing has a smaller percentage step near the top of the range. Check the smallest percentage step in the grid against the break-even step."}}, {"@type": "Question", "name": "Can a grid be profitable per round trip but still trail buy-and-hold?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Round trips can clear costs while inventory shift works against the grid, for example when price leaves the range upward after the grid sold its base. Compare the grid value with the starting inventory held to the same end price."}}, {"@type": "Question", "name": "Are the numbers on this page trading results?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every figure is formula-based worked math on illustrative inputs. It is not a backtest and does not predict fills, fees, or returns."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Solana Grid Bot Fees, Slippage & Priority Fee Math", "item": "https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Solana Grid Bot Fees, Slippage, and Priority Fee Math: Break-Even Step by Step</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="106-solana-grid-bot-fees-slippage-priority-fee-math.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> A Solana grid bot earns the gap between a buy fill and the next sell fill, and that gap has to cover every cost on both sides: the swap fee, slippage or price impact, and the Solana base plus priority fee on each transaction. The break-even step is roughly <code>2 × swap fee + 2 × slippage + 2 × network fee ÷ value per fill</code>. Below that step, completed round trips lose money even when the grid fills often. All numbers on this page are worked examples on illustrative inputs, not results.</div>
+
+<h2>1. What a grid round trip actually costs</h2>
+<p>A spot grid places buy orders below the current price and sell orders above it. When a buy fills and price later rises one step, the matching sell fills, and that pair is one completed round trip. Each round trip pays costs on two transactions:</p>
+<div class="tablewrap"><table><thead><tr><th>Cost</th><th>Where it comes from</th><th>How it scales</th><th>Typical way to express it</th></tr></thead><tbody>
+<tr><td>Swap or route fee</td><td>The DEX pool fee and any routing or platform fee charged on the swap</td><td>Proportional to trade value</td><td>Percent or basis points (bps) per side</td></tr>
+<tr><td>Slippage and price impact</td><td>Price movement between quote and execution, plus the curve impact of your own order size</td><td>Grows with order size relative to pool depth; larger on thin tokens</td><td>Percent per side</td></tr>
+<tr><td>Base transaction fee</td><td>Solana charges 5,000 lamports (0.000005 SOL) per signature</td><td>Fixed per transaction</td><td>SOL, converted to USD</td></tr>
+<tr><td>Priority fee</td><td>Optional fee to raise inclusion priority: compute unit price × compute units requested</td><td>Fixed per transaction, but rises when you bid more during congestion</td><td>SOL or lamports per transaction</td></tr>
+<tr><td>Account rent (one-off)</td><td>Creating a token account that does not exist yet requires a rent deposit</td><td>One-time per new token account, not per fill</td><td>SOL</td></tr>
+</tbody></table></div>
+<p>The percentage costs (swap fee, slippage) hurt every fill the same way regardless of size. The fixed costs (base and priority fees) hurt small fills much more than large ones, because they are spread over less value.</p>
+
+<h2>2. Break-even grid step formula</h2>
+<div class="formula">network_usd per tx = (base_fee_SOL + priority_fee_SOL) × SOL_price_USD<br>network_pct per side = network_usd per tx ÷ value_per_fill_USD × 100<br><br>break-even step (%) = 2 × swap_fee (%) + 2 × slippage (%) + 2 × network_pct per side</div>
+<p>A step wider than the break-even step leaves a positive net amount per completed round trip. A step at or below it does not.</p>
+
+<h3>Worked example</h3>
+<p>Illustrative inputs: swap fee 0.10% per side, slippage 0.05% per side, base fee 0.000005 SOL, priority fee 0.0001 SOL per transaction, SOL at $150, value per fill $50.</p>
+<div class="formula">network_usd = (0.000005 + 0.0001) × 150 = $0.01575 per tx<br>network_pct = 0.01575 ÷ 50 × 100 = 0.0315% per side<br>break-even = 2 × 0.10 + 2 × 0.05 + 2 × 0.0315 = 0.363% per step</div>
+
+<h3>How fill size changes the break-even step</h3>
+<p>Same fee inputs, different value per fill:</p>
+<div class="tablewrap"><table><thead><tr><th>Value per fill</th><th>Network cost per side</th><th>Swap fee + slippage per side</th><th>Break-even step</th><th>Net per round trip at a 1.00% step</th></tr></thead><tbody>
+<tr><td>$10</td><td>0.1575%</td><td>0.15%</td><td>0.615%</td><td>$0.0385</td></tr>
+<tr><td>$25</td><td>0.0630%</td><td>0.15%</td><td>0.426%</td><td>$0.1435</td></tr>
+<tr><td>$50</td><td>0.0315%</td><td>0.15%</td><td>0.363%</td><td>$0.3185</td></tr>
+<tr><td>$100</td><td>0.0158%</td><td>0.15%</td><td>0.3315%</td><td>$0.6685</td></tr>
+<tr><td>$250</td><td>0.0063%</td><td>0.15%</td><td>0.3126%</td><td>$1.7185</td></tr>
+<tr><td>$1,000</td><td>0.0016%</td><td>0.15%</td><td>0.3032%</td><td>$6.9685</td></tr>
+</tbody></table></div>
+<p>At $10 per fill, fixed network costs add about 0.25 percentage points to the break-even step compared with a $1,000 fill. If you raise the priority fee to $0.001 SOL per transaction during congestion, the $10 fill's break-even step rises further, while the $1,000 fill barely moves.</p>
+
+<h2>3. Arithmetic vs geometric spacing and fees</h2>
+<p>Geometric grids keep the same percentage step between neighbouring levels, so every round trip clears the same percentage after costs. Arithmetic grids keep the same price step, so the percentage step shrinks as price rises.</p>
+<div class="formula">Geometric: r = (upper ÷ lower) ^ (1 ÷ (levels − 1)); step % = (r − 1) × 100<br>Arithmetic: d = (upper − lower) ÷ (levels − 1); step % at level i = d ÷ P_i × 100</div>
+<p>Example: range $120 to $180, 11 levels. The geometric step is 4.138% everywhere. The arithmetic step is $6.00, which is 5.000% at the bottom and falls to 3.448% between $174 and $180. With wide steps like these, both stay well above a 0.36% break-even. The difference matters when many levels are packed into a range.</p>
+<div class="tablewrap"><table><thead><tr><th>Range</th><th>Levels</th><th>Geometric step</th><th>Arithmetic step at top of range</th><th>Top arithmetic step vs 0.363% break-even</th></tr></thead><tbody>
+<tr><td>$120–$180</td><td>11</td><td>4.138%</td><td>3.448%</td><td>Above</td></tr>
+<tr><td>$120–$180</td><td>41</td><td>1.019%</td><td>0.840%</td><td>Above</td></tr>
+<tr><td>$120–$180</td><td>81</td><td>0.508%</td><td>0.418%</td><td>Above, thin margin</td></tr>
+<tr><td>$140–$160</td><td>41</td><td>0.334%</td><td>0.313%</td><td>Below</td></tr>
+<tr><td>$140–$160</td><td>21</td><td>0.670%</td><td>0.629%</td><td>Above</td></tr>
+</tbody></table></div>
+<p>The $140–$160 range with 41 levels is the failure case: a 0.334% geometric step is below the 0.363% break-even, so every completed round trip loses a little. More fills do not fix that; they multiply the loss.</p>
+
+<h2>4. Slippage tolerance vs realized slippage</h2>
+<p>Slippage tolerance is the worst execution you allow; realized slippage is what actually happens. For grid math, use a realistic realized figure, then check the worst case:</p>
+<ul>
+<li><strong>Deep pairs</strong> such as SOL/USDC usually have small price impact for modest order sizes, but tolerance still caps how far execution can move.</li>
+<li><strong>Thin tokens</strong> can have price impact several times the pool fee. If realized slippage rises from 0.05% to 0.40% per side, the $50 example's break-even step jumps from 0.363% to 1.063%.</li>
+<li><strong>Failed transactions</strong> still cost the base fee and any priority fee, and they add no fill. A grid that retries aggressively during congestion pays those costs repeatedly.</li>
+<li><strong>Tolerance set too tight</strong> causes failed swaps; set too loose, it allows poor fills. Both show up as cost in the round-trip math.</li>
+</ul>
+
+<h2>5. Priority fees on Solana: what the grid pays</h2>
+<p>The priority fee equals the compute unit price (in micro-lamports per compute unit) multiplied by the compute units requested, divided by 1,000,000 to get lamports. A transaction requesting 200,000 compute units at 5,000 micro-lamports each pays 1,000,000 lamports, or 0.001 SOL. Because it is fixed per transaction, it belongs in the network term of the break-even formula, not in the percentage fee term.</p>
+<div class="tablewrap"><table><thead><tr><th>Priority fee per tx (SOL)</th><th>USD at $150/SOL</th><th>Break-even step, $25 fill</th><th>Break-even step, $100 fill</th></tr></thead><tbody>
+<tr><td>0</td><td>$0.00075 (base fee only)</td><td>0.3060%</td><td>0.3015%</td></tr>
+<tr><td>0.0001</td><td>$0.01575</td><td>0.4260%</td><td>0.3315%</td></tr>
+<tr><td>0.0005</td><td>$0.07575</td><td>0.9060%</td><td>0.4515%</td></tr>
+<tr><td>0.001</td><td>$0.15075</td><td>1.5060%</td><td>0.6015%</td></tr>
+</tbody></table></div>
+<p>Swap fee 0.10% and slippage 0.05% per side in every row. The table shows why priority fee settings that look tiny in SOL can dominate the economics of small grid fills.</p>
+
+<h2>6. Inventory shift: why beating fees is not the same as beating hold</h2>
+<p>A grid converts base into quote as price rises and quote into base as price falls. If price leaves the range upward, the grid has sold its base and misses further gains; if price leaves downward, it holds base bought at higher levels. Compare the grid with simply holding the starting inventory at the end price:</p>
+<div class="formula">grid_value = base_end × end_price + quote_end<br>hold_value = base_start × end_price + quote_start<br>inventory effect = grid_value − hold_value</div>
+<p>Round-trip profits can be positive while the inventory effect is negative. That is why a useful check is the minimum number of completed round trips whose net profit covers the inventory gap against hold, plus any costs.</p>
+
+<h2>7. A checklist before running a grid</h2>
+<ol>
+<li>Estimate realized swap fee and slippage per side for the pair and order size.</li>
+<li>Add base and priority fees per transaction, converted to a percentage of the value per fill.</li>
+<li>Compute the break-even step and confirm the smallest step in your grid (top of the range for arithmetic) is comfortably wider.</li>
+<li>Check what happens if slippage or priority fees double.</li>
+<li>Decide what happens if price leaves the range, and compare against hold.</li>
+<li>Run the configuration on paper with live prices before signing live transactions.</li>
+</ol>
+
+<h2>8. Try the math and test on paper</h2>
+<p>The <a href="../tools/grid-fee-breakeven-calculator.html">grid fee break-even calculator</a> computes arithmetic and geometric levels, break-even step, net profit per round trip, and a grid-vs-hold comparison from your own inputs. For formulas in one place, see the <a href="../tools/grid-and-perps-formula-cheat-sheet.html">grid and perps formula cheat sheet</a>.</p>
+<p>To see how a spacing choice behaves against live Solana prices without risking funds, OpenGrid offers free Solana paper trading grid bots that route through Jupiter when run live, with private keys kept in the user's own AWS Policy Signer (<a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a>).</p>
+
+<h2>9. Limits of this math</h2>
+<ul>
+<li>It assumes fills happen at grid levels; real execution can fill at slightly different prices.</li>
+<li>It does not predict how often price oscillates, which determines how many round trips occur.</li>
+<li>Fee schedules and priority fee markets change; re-check inputs before relying on them.</li>
+<li>It ignores taxes and any one-off account rent deposits.</li>
+</ul>
+
+<h2>Related references</h2>
+<ul>
+<li><a href="02-how-a-solana-grid-bot-works.html">How a Solana grid bot works</a></li>
+<li><a href="13-grid-spacing-rungs-and-batch-settlement-on-solana.html">Grid spacing, rungs, and batch settlement on Solana</a></li>
+<li><a href="100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html">SOL/USDC grid trading bot spacing guide</a></li>
+<li><a href="../tools/grid-spacing-profit-calculator.html">Grid spacing and profit simulator</a></li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How do I calculate the break-even grid step on Solana?</h3>
+<p>Add the round-trip costs as a percentage of the value per fill: twice the swap fee, twice the expected slippage or price impact, and twice the base plus priority fee per transaction divided by the value per fill. A grid step wider than that total clears costs on a completed buy-and-sell round trip.</p>
+<h3>Why do small grid fills lose more to priority fees?</h3>
+<p>Solana base and priority fees are fixed per transaction, so as a percentage of trade value they are much larger for a $10 fill than for a $1,000 fill. In the worked example, fixed network costs raise the break-even step by about 0.25 percentage points for a $10 fill compared with a $1,000 fill.</p>
+<h3>Is geometric or arithmetic spacing better after fees?</h3>
+<p>Neither is always better. Geometric spacing keeps the percentage step constant, while arithmetic spacing has a smaller percentage step near the top of the range. Check the smallest percentage step in the grid against the break-even step.</p>
+<h3>Can a grid be profitable per round trip but still trail buy-and-hold?</h3>
+<p>Yes. Round trips can clear costs while inventory shift works against the grid, for example when price leaves the range upward after the grid sold its base. Compare the grid value with the starting inventory held to the same end price.</p>
+<h3>Are the numbers on this page trading results?</h3>
+<p>No. Every figure is formula-based worked math on illustrative inputs. It is not a backtest and does not predict fills, fees, or returns.</p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

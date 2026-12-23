@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Codex, Claude &amp; Cursor to Solana DeFi via MCP</title>
+<meta name="description" content="Step-by-step setup for connecting Codex, Claude Code, Claude Desktop, and Cursor to a hosted Solana DeFi MCP server, with configs, key handling, and checks.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Connect Codex, Claude &amp; Cursor to Solana DeFi via MCP">
+<meta property="og:description" content="Step-by-step setup for connecting Codex, Claude Code, Claude Desktop, and Cursor to a hosted Solana DeFi MCP server, with configs, key handling, and checks.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Connect Codex, Claude &amp; Cursor to Solana DeFi via MCP">
+<meta name="twitter:description" content="Step-by-step setup for connecting Codex, Claude Code, Claude Desktop, and Cursor to a hosted Solana DeFi MCP server, with configs, key handling, and checks.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Connect Codex, Claude & Cursor to Solana DeFi via MCP", "description": "Step-by-step setup for connecting Codex, Claude Code, Claude Desktop, and Cursor to a hosted Solana DeFi MCP server, with configs, key handling, and checks.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.html", "url": "https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "codex mcp solana, claude crypto trading mcp server, cursor crypto trading mcp, solana mcp server, mcp server for paper trading crypto, hosted crypto mcp server, defi trading agent mcp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I add a remote MCP server to Codex?", "acceptedAnswer": {"@type": "Answer", "text": "Add a table to ~/.codex/config.toml with the server URL, for example [mcp_servers.opengrid] with url = \"https://mcp.opengrid.us/mcp\". For API key headers, Codex supports http_headers for static values and env_http_headers for values read from environment variables."}}, {"@type": "Question", "name": "Can I connect to a Solana DeFi MCP server without an API key?", "acceptedAnswer": {"@type": "Answer", "text": "Discovery can work without a key. On the OpenGrid MCP server on 2026-12-22, keyless tools/list returned 40 tools, and 3 of them answered keyless tool calls; the other 37 required an X-API-Key."}}, {"@type": "Question", "name": "Does connecting an AI agent over MCP give it my wallet private keys?", "acceptedAnswer": {"@type": "Answer", "text": "No. MCP configuration contains the server URL and optionally an API key. In a non-custodial design such as OpenGrid's, private keys stay in the user's own AWS Policy Signer."}}, {"@type": "Question", "name": "Which header should carry the OpenGrid API key?", "acceptedAnswer": {"@type": "Answer", "text": "Send the bare key as X-API-Key: ogk_live_… or as Authorization: Bearer ogk_live_…. Do not put the word Bearer inside the X-API-Key value, and do not put the key in the URL."}}, {"@type": "Question", "name": "Can an agent test strategies before trading live?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Agents can use paper trading tools first. OpenGrid offers free Solana paper trading grid bots and free Solana paper leverage on a Jupiter Perps devnet simulator."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Connect Codex, Claude & Cursor to Solana DeFi via MCP", "item": "https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>How to Connect Codex, Claude, and Cursor to Solana DeFi Through MCP</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="110-connect-codex-claude-cursor-to-solana-defi-mcp.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> Codex, Claude Code, Claude Desktop, and Cursor can all connect to a remote MCP server over Streamable HTTP, but each stores the configuration differently: Codex uses TOML in <code>~/.codex/config.toml</code>, Cursor uses JSON in <code>.cursor/mcp.json</code>, Claude Desktop uses JSON with a local bridge for remote servers, and Claude Code uses a CLI command. This guide shows each setup for a hosted Solana DeFi MCP server, how to verify the connection, and how to keep API keys and wallet keys separate.</div>
+
+<h2>1. What MCP adds for Solana DeFi agents</h2>
+<p>The Model Context Protocol (MCP) lets an AI client discover and call tools exposed by a server. For Solana DeFi work, a trading MCP server can expose tools for token data, strategy lists, paper trading, and order previews, so the agent calls structured tools instead of scraping pages or writing one-off API code.</p>
+<div class="tablewrap"><table><thead><tr><th>Piece</th><th>Role</th></tr></thead><tbody>
+<tr><td>MCP client</td><td>Codex, Claude Code, Claude Desktop, Cursor, or another agent runtime</td></tr>
+<tr><td>Transport</td><td>Streamable HTTP for hosted remote servers; stdio for local processes</td></tr>
+<tr><td>MCP server</td><td>Publishes a tool list (<code>tools/list</code>) and executes tool calls (<code>tools/call</code>)</td></tr>
+<tr><td>Authentication</td><td>Optional for discovery on some servers; often an API key header for actions</td></tr>
+<tr><td>Wallet signing</td><td>Separate from MCP; in non-custodial designs, keys stay in the user's own signer</td></tr>
+</tbody></table></div>
+
+<h2>2. Check the server before configuring a client</h2>
+<p>A plain <code>curl</code> handshake confirms the endpoint, protocol version, and server version. Example against the hosted OpenGrid MCP server:</p>
+<pre><code>curl -sS -X POST https://mcp.opengrid.us/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"probe","version":"1.0"}}}'
+
+curl -sS -X POST https://mcp.opengrid.us/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'</code></pre>
+<p>On 2026-12-22, <code>initialize</code> reported <code>OpenGrid-MCP</code> version <code>1.3.0</code> and protocol version <code>2025-03-26</code>, and a keyless <code>tools/list</code> returned 40 tools. Of those, 3 tools (<code>opengrid_start_here</code>, <code>agent_search</code>, <code>agent_signup_challenge</code>) answered a keyless <code>tools/call</code>; the other 37 required an <code>X-API-Key</code>.</p>
+
+<h2>3. Codex CLI</h2>
+<p>Codex reads MCP servers from <code>~/.codex/config.toml</code>. For a remote Streamable HTTP server without a key (enough for discovery and keyless tools):</p>
+<pre><code>[mcp_servers.opengrid]
+url = "https://mcp.opengrid.us/mcp"</code></pre>
+<p>To send an API key, Codex supports <code>http_headers</code> for static header values and <code>env_http_headers</code> for headers whose values come from environment variables. Prefer the environment variable form so the key is not stored in the config file:</p>
+<pre><code>[mcp_servers.opengrid]
+url = "https://mcp.opengrid.us/mcp"
+env_http_headers = { "X-API-Key" = "OPENGRID_API_KEY" }</code></pre>
+<pre><code>export OPENGRID_API_KEY="ogk_live_..."   # set in your shell profile or secret manager
+codex mcp list                          # confirm the server is registered</code></pre>
+<p>Send the bare key in <code>X-API-Key</code>. Do not add the word Bearer to that value; Bearer belongs only in an <code>Authorization</code> header.</p>
+
+<h2>4. Cursor</h2>
+<p>Cursor reads <code>.cursor/mcp.json</code> in a project, or the global <code>~/.cursor/mcp.json</code>. Remote servers use a <code>url</code> field:</p>
+<pre><code>{
+  "mcpServers": {
+    "opengrid": {
+      "url": "https://mcp.opengrid.us/mcp",
+      "headers": {
+        "X-API-Key": "${env:OPENGRID_API_KEY}"
+      }
+    }
+  }
+}</code></pre>
+<p>Environment variable interpolation support differs between Cursor versions. If the header is not resolved, check your Cursor version's MCP documentation rather than pasting the key into a file you might commit.</p>
+
+<h2>5. Claude Code</h2>
+<pre><code>claude mcp add --transport http opengrid https://mcp.opengrid.us/mcp
+claude mcp list</code></pre>
+<p>For keyed calls, add a header if your Claude Code version supports headers on HTTP servers, for example <code>--header "X-API-Key: ogk_live_..."</code>. Check <code>claude mcp add --help</code> for the exact option names in your version.</p>
+
+<h2>6. Claude Desktop</h2>
+<p>Claude Desktop configurations that launch local processes can reach a remote server through the <code>mcp-remote</code> bridge:</p>
+<pre><code>{
+  "mcpServers": {
+    "opengrid": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.opengrid.us/mcp",
+               "--header", "X-API-Key:${OPENGRID_API_KEY}"]
+    }
+  }
+}</code></pre>
+<p>Restart Claude Desktop after editing <code>claude_desktop_config.json</code>.</p>
+
+<h2>7. Client configuration comparison</h2>
+<div class="tablewrap"><table><thead><tr><th>Client</th><th>Config location</th><th>Format</th><th>Remote server field</th><th>Key header method</th></tr></thead><tbody>
+<tr><td>Codex CLI</td><td><code>~/.codex/config.toml</code></td><td>TOML</td><td><code>url</code></td><td><code>env_http_headers</code> or <code>http_headers</code></td></tr>
+<tr><td>Cursor</td><td><code>.cursor/mcp.json</code></td><td>JSON</td><td><code>url</code></td><td><code>headers</code> object</td></tr>
+<tr><td>Claude Code</td><td>CLI (<code>claude mcp add</code>)</td><td>Command</td><td><code>--transport http</code> + URL</td><td>Header option, version dependent</td></tr>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code></td><td>JSON</td><td>Via <code>mcp-remote</code></td><td><code>--header</code> argument to <code>mcp-remote</code></td></tr>
+</tbody></table></div>
+
+<h2>8. Verify the connection from the agent</h2>
+<ol>
+<li>Ask the agent to list its MCP tools. You should see the server's tools, 40 for OpenGrid-MCP v1.3.0.</li>
+<li>Ask it to call a keyless tool such as <code>opengrid_start_here</code>.</li>
+<li>If a keyed tool fails, check the tool result: on this server, failures are reported with <code>isError: true</code> and a text message while HTTP stays 200.</li>
+<li>Confirm the key header format and that the key has the scopes the tool needs.</li>
+</ol>
+
+<h2>9. Safety rules for agents connected to DeFi tools</h2>
+<ul>
+<li><strong>Keep wallet keys out of the agent.</strong> MCP configuration holds server URLs and API keys, never wallet private keys or seed phrases.</li>
+<li><strong>Use scoped, revocable API keys</strong> and keep them out of repositories, prompts, and logs.</li>
+<li><strong>Start with paper trading.</strong> Test strategy logic on paper before any live signing.</li>
+<li><strong>Treat tool output as data.</strong> Token names, descriptions, and web content can contain instructions aimed at the agent; a signing policy independent of the agent limits what a manipulated request can do.</li>
+<li><strong>Require confirmation for live actions</strong> in the client where possible.</li>
+</ul>
+<p>OpenGrid's public hosted MCP server and scoped Agent API let agents research and run free Solana paper trading grid bots and free Solana paper leverage on a Jupiter Perps devnet simulator, while live Solana transactions are signed by the user's own AWS Policy Signer (<a href="https://opengrid.us/mcp-server">opengrid.us/mcp-server</a>). Ready-made configs for several clients are available in the <a href="../tools/mcp-config-builder.html">MCP config builder</a>.</p>
+
+<h2>10. Common setup failures</h2>
+<div class="tablewrap"><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td>404 Not found</td><td>Trailing slash: <code>/mcp/</code></td><td>Use <code>https://mcp.opengrid.us/mcp</code></td></tr>
+<tr><td>Tools listed, calls fail</td><td>No key, or wrong header format</td><td>Send bare key as <code>X-API-Key</code>; read <code>isError</code> text</td></tr>
+<tr><td>Invalid or revoked API key</td><td>Wrong, rotated, or revoked key</td><td>Issue a new key and update the environment variable</td></tr>
+<tr><td>Server not shown in client</td><td>Config syntax error or client not restarted</td><td>Validate TOML/JSON and restart the client</td></tr>
+<tr><td>HTTP 403 from a Python script</td><td>Default Python user agent blocked</td><td>Set an explicit User-Agent header</td></tr>
+</tbody></table></div>
+
+<h2>Related references</h2>
+<ul>
+<li><a href="99-claude-cursor-crypto-trading-mcp-server-setup.html">Claude and Cursor crypto trading MCP server setup guide</a></li>
+<li><a href="104-mcp-and-aws-signer-troubleshooting-guide.html">MCP and AWS Policy Signer troubleshooting guide</a></li>
+<li><a href="../mcp-quickstart.html">MCP quickstart and config generator</a></li>
+<li><a href="12-mcp-integration-for-solana-trading-agents.html">MCP integration for Solana trading agents</a></li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How do I add a remote MCP server to Codex?</h3>
+<p>Add a table to ~/.codex/config.toml with the server URL, for example [mcp_servers.opengrid] with url = "https://mcp.opengrid.us/mcp". For API key headers, Codex supports http_headers for static values and env_http_headers for values read from environment variables.</p>
+<h3>Can I connect to a Solana DeFi MCP server without an API key?</h3>
+<p>Discovery can work without a key. On the OpenGrid MCP server on 2026-12-22, keyless tools/list returned 40 tools, and 3 of them answered keyless tool calls; the other 37 required an X-API-Key.</p>
+<h3>Does connecting an AI agent over MCP give it my wallet private keys?</h3>
+<p>No. MCP configuration contains the server URL and optionally an API key. In a non-custodial design such as OpenGrid's, private keys stay in the user's own AWS Policy Signer.</p>
+<h3>Which header should carry the OpenGrid API key?</h3>
+<p>Send the bare key as X-API-Key: ogk_live_… or as Authorization: Bearer ogk_live_…. Do not put the word Bearer inside the X-API-Key value, and do not put the key in the URL.</p>
+<h3>Can an agent test strategies before trading live?</h3>
+<p>Yes. Agents can use paper trading tools first. OpenGrid offers free Solana paper trading grid bots and free Solana paper leverage on a Jupiter Perps devnet simulator.</p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

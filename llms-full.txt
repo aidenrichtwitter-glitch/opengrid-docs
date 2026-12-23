@@ -796,6 +796,17 @@ OpenGrid paper leverage runs on Solana devnet with free faucet funds so zero rea
 - [Public surface snapshot JSON](https://docs.opengrid.us/data/opengrid-public-surface-2026-12-22.json) / [CSV](https://docs.opengrid.us/data/opengrid-public-surface-2026-12-22.csv) / [collection script](https://docs.opengrid.us/data/collect_snapshot.py)
 
 
+
+## Guerrilla Tutorials & Interactive Tools (Wave 10, Dec 22, 2026)
+- [Solana Grid Bot Fees, Slippage & Priority Fee Math](https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html) ([Markdown](https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.md)): Grid fee and slippage math tutorial with break-even step formula, worked SOL/USDC examples, spacing tables, and inventory shift.
+- [Non-Custodial Trading Bot Architecture & AWS KMS Signer](https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html) ([Markdown](https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.md)): Architecture tutorial comparing custody models and walking through a policy-bound AWS KMS signer pattern, threat table, and verification checklist.
+- [Jupiter Perps Borrow Fees & Liquidation: Devnet Paper Test](https://docs.opengrid.us/articles/108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.html) ([Markdown](https://docs.opengrid.us/articles/108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.md)): Perpetuals mechanics tutorial: borrow-fee model vs funding rates, liquidation math at 2x-500x, holding-cost table, and a devnet paper testing checklist.
+- [Solana Volume Bot Mechanics: Wash Trading, Fees & Slippage](https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html) ([Markdown](https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.md)): Volume bot mechanics tutorial covering atomic cycles, wash-trading definitions and venue risk, and cost-per-volume math with worked tables.
+- [Connect Codex, Claude & Cursor to Solana DeFi via MCP](https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.html) ([Markdown](https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.md)): MCP client setup tutorial for Codex, Claude Code, Claude Desktop, and Cursor connecting to a hosted Solana DeFi MCP server, with verification steps and safety checks.
+- [Multi-Chain DEX Grid Trading: Solana vs EVM Costs & Signing](https://docs.opengrid.us/articles/111-multi-chain-dex-grid-trading-solana-evm-costs-signing.html) ([Markdown](https://docs.opengrid.us/articles/111-multi-chain-dex-grid-trading-solana-evm-costs-signing.md)): Multi-chain DEX grid tutorial comparing Solana and EVM execution costs, approvals, signing, and failure modes with a worked per-fill cost table.
+- [Grid Fee Break-Even Calculator: Spacing, Fee Drag & Hold](https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html) ([Markdown](https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.md)): Interactive client-side calculator comparing arithmetic and geometric grids, fee drag, break-even step, net per round trip, and oscillations needed to beat hold.
+- [Solana Volume Bot Cost Estimator: Fees, Slippage & Priority](https://docs.opengrid.us/tools/volume-bot-cost-estimator.html) ([Markdown](https://docs.opengrid.us/tools/volume-bot-cost-estimator.md)): Interactive client-side estimator of volume bot costs per cycle and per $10k/$100k of volume, for atomic and sequential cycles, with presets and copyable output.
+
 ---
 
 # MCP Connection and AWS Policy Signer Troubleshooting Guide
@@ -1293,6 +1304,1047 @@ Dates and items come from the git history of the public opengrid-docs repository
 ### Does the changelog list product performance?
 
 No. It lists documentation, tool, and listing milestones only.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# Solana Grid Bot Fees, Slippage, and Priority Fee Math
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** A Solana grid bot earns the gap between a buy fill and the next sell fill, and that gap has to cover every cost on both sides: the swap fee, slippage or price impact, and the Solana base plus priority fee on each transaction. The break-even step is roughly `2 × swap fee + 2 × slippage + 2 × network fee ÷ value per fill`. Below that step, completed round trips lose money even when the grid fills often. All numbers on this page are worked examples on illustrative inputs, not results.
+
+## 1. What a grid round trip actually costs
+
+A spot grid places buy orders below the current price and sell orders above it. When a buy fills and price later rises one step, the matching sell fills, and that pair is one completed round trip. Each round trip pays costs on two transactions:
+
+| Cost | Where it comes from | How it scales | Typical way to express it |
+|---|---|---|---|
+| Swap or route fee | The DEX pool fee and any routing or platform fee charged on the swap | Proportional to trade value | Percent or basis points (bps) per side |
+| Slippage and price impact | Price movement between quote and execution, plus the curve impact of your own order size | Grows with order size relative to pool depth; larger on thin tokens | Percent per side |
+| Base transaction fee | Solana charges 5,000 lamports (0.000005 SOL) per signature | Fixed per transaction | SOL, converted to USD |
+| Priority fee | Optional fee to raise inclusion priority: compute unit price × compute units requested | Fixed per transaction, but rises when you bid more during congestion | SOL or lamports per transaction |
+| Account rent (one-off) | Creating a token account that does not exist yet requires a rent deposit | One-time per new token account, not per fill | SOL |
+
+The percentage costs (swap fee, slippage) hurt every fill the same way regardless of size. The fixed costs (base and priority fees) hurt small fills much more than large ones, because they are spread over less value.
+
+## 2. Break-even grid step formula
+
+```
+network_usd per tx = (base_fee_SOL + priority_fee_SOL) × SOL_price_USD
+network_pct per side = network_usd per tx ÷ value_per_fill_USD × 100
+
+break-even step (%) = 2 × swap_fee (%) + 2 × slippage (%) + 2 × network_pct per side
+```
+
+A step wider than the break-even step leaves a positive net amount per completed round trip. A step at or below it does not.
+
+### Worked example
+
+Illustrative inputs: swap fee 0.10% per side, slippage 0.05% per side, base fee 0.000005 SOL, priority fee 0.0001 SOL per transaction, SOL at $150, value per fill $50.
+
+```
+network_usd = (0.000005 + 0.0001) × 150 = $0.01575 per tx
+network_pct = 0.01575 ÷ 50 × 100 = 0.0315% per side
+break-even = 2 × 0.10 + 2 × 0.05 + 2 × 0.0315 = 0.363% per step
+```
+
+### How fill size changes the break-even step
+
+Same fee inputs, different value per fill:
+
+| Value per fill | Network cost per side | Swap fee + slippage per side | Break-even step | Net per round trip at a 1.00% step |
+|---|---|---|---|---|
+| $10 | 0.1575% | 0.15% | 0.615% | $0.0385 |
+| $25 | 0.0630% | 0.15% | 0.426% | $0.1435 |
+| $50 | 0.0315% | 0.15% | 0.363% | $0.3185 |
+| $100 | 0.0158% | 0.15% | 0.3315% | $0.6685 |
+| $250 | 0.0063% | 0.15% | 0.3126% | $1.7185 |
+| $1,000 | 0.0016% | 0.15% | 0.3032% | $6.9685 |
+
+At $10 per fill, fixed network costs add about 0.25 percentage points to the break-even step compared with a $1,000 fill. If you raise the priority fee to $0.001 SOL per transaction during congestion, the $10 fill's break-even step rises further, while the $1,000 fill barely moves.
+
+## 3. Arithmetic vs geometric spacing and fees
+
+Geometric grids keep the same percentage step between neighbouring levels, so every round trip clears the same percentage after costs. Arithmetic grids keep the same price step, so the percentage step shrinks as price rises.
+
+```
+Geometric: r = (upper ÷ lower) ^ (1 ÷ (levels − 1)); step % = (r − 1) × 100
+Arithmetic: d = (upper − lower) ÷ (levels − 1); step % at level i = d ÷ P_i × 100
+```
+
+Example: range $120 to $180, 11 levels. The geometric step is 4.138% everywhere. The arithmetic step is $6.00, which is 5.000% at the bottom and falls to 3.448% between $174 and $180. With wide steps like these, both stay well above a 0.36% break-even. The difference matters when many levels are packed into a range.
+
+| Range | Levels | Geometric step | Arithmetic step at top of range | Top arithmetic step vs 0.363% break-even |
+|---|---|---|---|---|
+| $120–$180 | 11 | 4.138% | 3.448% | Above |
+| $120–$180 | 41 | 1.019% | 0.840% | Above |
+| $120–$180 | 81 | 0.508% | 0.418% | Above, thin margin |
+| $140–$160 | 41 | 0.334% | 0.313% | Below |
+| $140–$160 | 21 | 0.670% | 0.629% | Above |
+
+The $140–$160 range with 41 levels is the failure case: a 0.334% geometric step is below the 0.363% break-even, so every completed round trip loses a little. More fills do not fix that; they multiply the loss.
+
+## 4. Slippage tolerance vs realized slippage
+
+Slippage tolerance is the worst execution you allow; realized slippage is what actually happens. For grid math, use a realistic realized figure, then check the worst case:
+
+- **Deep pairs** such as SOL/USDC usually have small price impact for modest order sizes, but tolerance still caps how far execution can move.
+- **Thin tokens** can have price impact several times the pool fee. If realized slippage rises from 0.05% to 0.40% per side, the $50 example's break-even step jumps from 0.363% to 1.063%.
+- **Failed transactions** still cost the base fee and any priority fee, and they add no fill. A grid that retries aggressively during congestion pays those costs repeatedly.
+- **Tolerance set too tight** causes failed swaps; set too loose, it allows poor fills. Both show up as cost in the round-trip math.
+
+## 5. Priority fees on Solana: what the grid pays
+
+The priority fee equals the compute unit price (in micro-lamports per compute unit) multiplied by the compute units requested, divided by 1,000,000 to get lamports. A transaction requesting 200,000 compute units at 5,000 micro-lamports each pays 1,000,000 lamports, or 0.001 SOL. Because it is fixed per transaction, it belongs in the network term of the break-even formula, not in the percentage fee term.
+
+| Priority fee per tx (SOL) | USD at $150/SOL | Break-even step, $25 fill | Break-even step, $100 fill |
+|---|---|---|---|
+| 0 | $0.00075 (base fee only) | 0.3060% | 0.3015% |
+| 0.0001 | $0.01575 | 0.4260% | 0.3315% |
+| 0.0005 | $0.07575 | 0.9060% | 0.4515% |
+| 0.001 | $0.15075 | 1.5060% | 0.6015% |
+
+Swap fee 0.10% and slippage 0.05% per side in every row. The table shows why priority fee settings that look tiny in SOL can dominate the economics of small grid fills.
+
+## 6. Inventory shift: why beating fees is not the same as beating hold
+
+A grid converts base into quote as price rises and quote into base as price falls. If price leaves the range upward, the grid has sold its base and misses further gains; if price leaves downward, it holds base bought at higher levels. Compare the grid with simply holding the starting inventory at the end price:
+
+```
+grid_value = base_end × end_price + quote_end
+hold_value = base_start × end_price + quote_start
+inventory effect = grid_value − hold_value
+```
+
+Round-trip profits can be positive while the inventory effect is negative. That is why a useful check is the minimum number of completed round trips whose net profit covers the inventory gap against hold, plus any costs.
+
+## 7. A checklist before running a grid
+
+1. Estimate realized swap fee and slippage per side for the pair and order size.
+2. Add base and priority fees per transaction, converted to a percentage of the value per fill.
+3. Compute the break-even step and confirm the smallest step in your grid (top of the range for arithmetic) is comfortably wider.
+4. Check what happens if slippage or priority fees double.
+5. Decide what happens if price leaves the range, and compare against hold.
+6. Run the configuration on paper with live prices before signing live transactions.
+
+## 8. Try the math and test on paper
+
+The [grid fee break-even calculator](https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html) computes arithmetic and geometric levels, break-even step, net profit per round trip, and a grid-vs-hold comparison from your own inputs. For formulas in one place, see the [grid and perps formula cheat sheet](https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html).
+
+To see how a spacing choice behaves against live Solana prices without risking funds, OpenGrid offers free Solana paper trading grid bots that route through Jupiter when run live, with private keys kept in the user's own AWS Policy Signer ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)).
+
+## 9. Limits of this math
+
+- It assumes fills happen at grid levels; real execution can fill at slightly different prices.
+- It does not predict how often price oscillates, which determines how many round trips occur.
+- Fee schedules and priority fee markets change; re-check inputs before relying on them.
+- It ignores taxes and any one-off account rent deposits.
+
+## Related references
+
+- [How a Solana grid bot works](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html)
+- [Grid spacing, rungs, and batch settlement on Solana](https://docs.opengrid.us/articles/13-grid-spacing-rungs-and-batch-settlement-on-solana.html)
+- [SOL/USDC grid trading bot spacing guide](https://docs.opengrid.us/articles/100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html)
+- [Grid spacing and profit simulator](https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html)
+
+## Frequently Asked Questions
+
+### How do I calculate the break-even grid step on Solana?
+
+Add the round-trip costs as a percentage of the value per fill: twice the swap fee, twice the expected slippage or price impact, and twice the base plus priority fee per transaction divided by the value per fill. A grid step wider than that total clears costs on a completed buy-and-sell round trip.
+
+### Why do small grid fills lose more to priority fees?
+
+Solana base and priority fees are fixed per transaction, so as a percentage of trade value they are much larger for a $10 fill than for a $1,000 fill. In the worked example, fixed network costs raise the break-even step by about 0.25 percentage points for a $10 fill compared with a $1,000 fill.
+
+### Is geometric or arithmetic spacing better after fees?
+
+Neither is always better. Geometric spacing keeps the percentage step constant, while arithmetic spacing has a smaller percentage step near the top of the range. Check the smallest percentage step in the grid against the break-even step.
+
+### Can a grid be profitable per round trip but still trail buy-and-hold?
+
+Yes. Round trips can clear costs while inventory shift works against the grid, for example when price leaves the range upward after the grid sold its base. Compare the grid value with the starting inventory held to the same end price.
+
+### Are the numbers on this page trading results?
+
+No. Every figure is formula-based worked math on illustrative inputs. It is not a backtest and does not predict fills, fees, or returns.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# Non-Custodial Crypto Trading Bot Architecture: AWS KMS and Policy Signer Patterns
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** A non-custodial crypto trading bot can place trades automatically without the bot operator ever being able to move the user's funds freely. The usual architecture separates *requesting* a signature from *granting* one: the bot builds an unsigned transaction, and signing software controlled by the user checks it against a policy before a key held in the user's own key store, such as AWS KMS, signs it. Whether a bot is truly non-custodial depends on who can change that policy and who can export the key.
+
+## 1. Custody models for automated trading bots
+
+| Model | Where the signing key lives | Who can move funds | Main risk | Exchange API keys needed? |
+|---|---|---|---|---|
+| Custodial bot or exchange bot | The provider or exchange | The provider, within its own controls | Provider compromise, freeze, or insolvency | Sometimes; exchange bots trade inside the exchange account |
+| API-key bot on a centralized exchange | The exchange holds the assets; the bot holds API keys | Anyone holding a key with withdrawal permission | Leaked keys with withdrawal rights | Yes |
+| Hot-wallet bot on the user's machine or server | A key file or environment variable on a host | Anyone who can read that host | Host compromise exposes the raw key | No, for on-chain DEX trading |
+| Delegated or session-key bot | User wallet plus a limited key granted to the bot | The bot, within the delegation's limits | Over-broad delegation; revocation gaps | No |
+| Policy signer in the user's cloud account | A managed key service such as AWS KMS in the user's account | Only transactions the user's policy approves; key export depends on IAM | Weak policy, or IAM permissions that let others change it | No |
+
+"Non-custodial" is not a single design. The useful question is: **if the bot operator, its servers, or its API keys were compromised, what could an attacker sign?**
+
+## 2. The policy signer pattern
+
+A policy signer puts the decision to sign inside infrastructure the user controls. A common AWS layout has three parts:
+
+- **A policy engine**, for example an AWS Lambda function behind a Function URL, that receives unsigned transactions and decides whether to sign.
+- **A managed signing key**, for example an AWS KMS asymmetric key. For Solana, that is an Ed25519 key. KMS performs the signature without returning the private key material to the caller.
+- **State storage**, for example DynamoDB, holding nonces, approved destination lists, counters, and an audit log.
+
+### Signing flow
+
+```
+1. Bot / strategy engine builds an unsigned swap transaction
+2. Request -> user's policy signer endpoint
+     headers: bearer token, nonce, expiry (TTL)
+3. Signer authenticates the request and rejects replays (nonce) and stale requests (TTL)
+4. Signer decodes the transaction and runs policy checks
+5a. Approved -> KMS signs -> signed transaction returned -> broadcast
+5b. Denied   -> structured audit reason returned, nothing signed
+```
+
+The strategy engine never needs the private key. It needs only permission to ask for a signature, and the signer decides.
+
+## 3. Policy checks that matter
+
+| Check | What it prevents | Failure if missing |
+|---|---|---|
+| Request authentication (bearer token) | Strangers submitting transactions to the signer | Anyone who finds the endpoint can request signatures |
+| Nonce and TTL | Replaying an old approved request | A captured request could be resubmitted |
+| Program allowlist | Invoking unexpected programs, such as token approvals or unknown contracts | A malicious payload could grant spending rights or call arbitrary code |
+| Destination restrictions (warm addresses) | Sending funds to addresses the user never approved | Outbound transfers could drain funds to an attacker |
+| Amount caps and anti-drain limits | A single request or a burst of requests moving too much value | Compromise of the request path could move large amounts quickly |
+| Simulation before signing | Transactions whose actual effects differ from their stated intent | Hidden transfers or balance changes go unnoticed |
+| Audit log of approvals and denials | Silent misuse | The user cannot see what was signed or refused, or why |
+
+## 4. Who controls the policy?
+
+A policy only protects the user if the bot operator cannot loosen it. In an AWS design, that comes down to IAM:
+
+- The token the bot uses to request signatures should not be able to edit allowlists, destination lists, or caps.
+- Changing those lists should require IAM permissions in the user's AWS account.
+- KMS key policies should prevent exporting key material and restrict which roles can call sign.
+- CloudTrail or equivalent logging should record KMS signing calls and IAM changes.
+
+If the operator can change the policy, the setup behaves more like custody with extra steps, even if the key lives in the user's account.
+
+## 5. Threat table
+
+| Compromise | Hot-wallet bot | Policy signer in user's AWS account |
+|---|---|---|
+| Bot server breached | Raw key may be stolen; attacker can sign anything | Attacker can request signatures, but only for transactions the policy allows |
+| Bot API key leaked | Depends on design; often full control | Requests possible within policy; key can be revoked |
+| Malicious strategy or prompt injection against an AI agent | Agent with key access can sign arbitrary transactions | Agent requests are still checked against program, destination, and amount rules |
+| User's AWS account compromised | Not applicable | Attacker with IAM control could change policy or key permissions; protect the AWS account itself |
+
+No design removes all risk. A policy signer narrows what a compromised bot can do; it does not protect against a compromised user cloud account or a policy that is too permissive.
+
+## 6. AI agents and signing
+
+When an AI agent operates a bot, it usually authenticates with a scoped API key. Scopes limit which actions the agent can request, and a policy signer adds a second, independent check at signing time. Keys should be revocable, stored outside prompts and logs, and sent in headers rather than URLs.
+
+## 7. Verification checklist: is a bot really non-custodial?
+
+1. Where is the private key generated, and where is it stored?
+2. Can the provider export, decrypt, or use the key without the user's policy?
+3. Who can change the signing policy, allowlists, destination lists, and caps?
+4. Are denied requests logged with a reason the user can read?
+5. Can the user pause signing and revoke bot or agent keys?
+6. Are withdrawals or outbound transfers restricted to user-approved destinations?
+7. Does the bot need exchange API keys with withdrawal permissions?
+
+## 8. A reference implementation
+
+OpenGrid uses this pattern for non-custodial automated grid trading: OpenGrid builds unsigned transactions, and the user's own AWS Policy Signer, a policy-bound Lambda with an Ed25519 KMS key in the user's AWS account, approves or denies each one. Solana execution is live via Jupiter; EVM DEX execution is gated on the user's own AWS EVM signer. The architecture is described in [how the OpenGrid Policy Signer works](https://docs.opengrid.us/articles/11-aws-kms-ed25519-policy-signer-architecture.html), and signer setup errors are covered in the [MCP and AWS Policy Signer troubleshooting guide](https://docs.opengrid.us/articles/104-mcp-and-aws-signer-troubleshooting-guide.html).
+
+## Related references
+
+- [How to verify a Solana trading bot is really non-custodial](https://docs.opengrid.us/articles/19-how-to-verify-a-solana-bot-is-non-custodial.html)
+- [AWS KMS vs hot wallets for automated crypto trading](https://docs.opengrid.us/articles/20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.html)
+- [Program allowlists and warm addresses in policy signing](https://docs.opengrid.us/articles/23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.html)
+- [Custodial vs non-custodial grid bots](https://docs.opengrid.us/articles/07-custodial-vs-non-custodial-grid-bots.html)
+- [OpenGrid comparison page](https://opengrid.us/compare)
+
+## Frequently Asked Questions
+
+### What makes a crypto trading bot non-custodial?
+
+The bot operator cannot move the user's funds freely. In a policy signer design, the bot builds unsigned transactions and signing software in the user's own environment checks each one against a policy before a key the user controls signs it.
+
+### Does AWS KMS expose the private key to the trading bot?
+
+KMS performs signing operations without returning private key material to the caller. Whether anyone can export or change the key depends on the KMS key policy and IAM permissions in the user's AWS account.
+
+### Do non-custodial DEX trading bots need exchange API keys?
+
+Not for on-chain DEX trading. Exchange API keys apply to centralized exchanges, where withdrawal permissions on a leaked key are a common risk. On-chain bots instead depend on how transactions are signed.
+
+### Can an AI agent drain a wallet through a policy signer?
+
+A scoped API key limits what an agent can request, and the signer separately checks program allowlists, destinations, and amount caps. A permissive policy or a compromised user cloud account can still create risk.
+
+### How can I check who controls a bot's signing policy?
+
+Ask who can edit allowlists, approved destinations, and caps, and whether that requires permissions in the user's own account. If the provider can loosen the policy, the protection is weaker than it appears.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# Jupiter Perps Borrow Fees, Funding, and Liquidation Mechanics
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** Jupiter Perps does not use the funding-rate payments common on order-book perpetual exchanges. Instead, the side that borrows from the liquidity pool pays an hourly borrow fee based on how much of that pool's assets are locked by open positions, and every open and close pays a fee on position size. Liquidation depends on leverage, fees, and that accruing borrow cost. This guide works through the mechanics with formulas and illustrative numbers, then gives a checklist for testing them on a devnet paper leverage simulator.
+
+## 1. Borrow fees vs funding rates
+
+| Mechanism | Typical order-book perpetual exchange | Pool-based perpetuals such as Jupiter Perps |
+|---|---|---|
+| Who pays whom | Longs and shorts pay each other periodically | Traders pay a borrow fee to the liquidity pool |
+| Direction | Can be positive or negative depending on which side is crowded | A cost to the position; it does not pay the trader |
+| What drives it | Gap between perpetual and index price, and positioning | Utilization: the share of the pool's assets locked by open positions on that side |
+| Frequency | Commonly every 1 or 8 hours | Accrues hourly while the position is open |
+| Effect on liquidation | Funding paid reduces margin over time | Accrued borrow fees reduce remaining collateral, moving liquidation closer over time |
+
+Exact parameters are set by the protocol and can change, so read the current fee values from the venue or from an order quote rather than assuming a fixed rate.
+
+## 2. Position size, collateral, and leverage
+
+```
+position size = collateral × leverage
+open fee = position size × open fee rate
+effective leverage = position size ÷ (collateral − open fee)
+```
+
+The open fee is charged on position size, so at high leverage it consumes a large share of the collateral. That is why effective leverage is higher than the selected leverage.
+
+| Selected leverage | Collateral | Position size | Open fee at 0.06% | Effective leverage |
+|---|---|---|---|---|
+| 2x | $1,000 | $2,000 | $1.20 | 2.00x |
+| 10x | $1,000 | $10,000 | $6.00 | 10.06x |
+| 50x | $1,000 | $50,000 | $30.00 | 51.55x |
+| 100x | $1,000 | $100,000 | $60.00 | 106.38x |
+| 250x | $1,000 | $250,000 | $150.00 | 294.12x |
+| 500x | $1,000 | $500,000 | $300.00 | 714.29x |
+
+The 0.06% open fee is an illustrative input used across the examples on this page; check the fee shown in your own quote.
+
+## 3. Liquidation price and distance
+
+```
+Long:  liquidation price = entry × (1 − 1 ÷ effective leverage + maintenance margin ratio)
+Short: liquidation price = entry × (1 + 1 ÷ effective leverage − maintenance margin ratio)
+distance (%) = |liquidation price − entry| ÷ entry × 100
+```
+
+Worked example with entry $150, maintenance margin ratio 0.002, open fee 0.06%:
+
+| Leverage | Effective leverage | Long liquidation price | Short liquidation price | Distance from entry |
+|---|---|---|---|---|
+| 2x | 2.00x | $75.39 | $224.61 | 49.74% |
+| 10x | 10.06x | $135.39 | $164.61 | 9.74% |
+| 50x | 51.55x | $147.39 | $152.61 | 1.74% |
+| 100x | 106.38x | $148.89 | $151.11 | 0.74% |
+| 250x | 294.12x | $149.79 | $150.21 | 0.14% |
+| 500x | 714.29x | $149.91 | $150.09 | See note |
+
+At 500x, the open fee alone uses 30% of the collateral, and the formula gives a negative distance once the maintenance margin ratio (0.2% of size) exceeds the remaining margin. In other words, with these illustrative parameters the position would already be at or past liquidation when opened. Check the liquidation price in a quote preview before using very high leverage.
+
+## 4. Holding cost: borrow fees over time
+
+Borrow fees accrue on position size, so their cost relative to collateral grows with leverage.
+
+```
+borrow cost = position size × hourly borrow rate × hours held
+borrow cost as % of collateral = leverage × hourly borrow rate × hours held × 100
+```
+
+Illustrative hourly borrow rate of 0.001% (0.00001), $1,000 collateral:
+
+| Leverage | Position size | Borrow per hour | Borrow over 24 hours | Borrow over 7 days | 7-day borrow as % of collateral |
+|---|---|---|---|---|---|
+| 2x | $2,000 | $0.02 | $0.48 | $3.36 | 0.34% |
+| 10x | $10,000 | $0.10 | $2.40 | $16.80 | 1.68% |
+| 50x | $50,000 | $0.50 | $12.00 | $84.00 | 8.40% |
+| 100x | $100,000 | $1.00 | $24.00 | $168.00 | 16.80% |
+
+Because accrued fees reduce the collateral backing the position, a position held for a long time can be liquidated by a smaller adverse move than at the moment it was opened.
+
+## 5. PnL at close
+
+```
+price PnL (long)  = position size × (exit − entry) ÷ entry
+price PnL (short) = position size × (entry − exit) ÷ entry
+net PnL = price PnL − open fee − close fee − accrued borrow fees − price impact
+```
+
+Example: 10x long, $1,000 collateral, $10,000 size, entry $150, exit $153. Price PnL = 10,000 × 3 ÷ 150 = $200. Subtracting a $6.00 open fee, a $6.00 close fee, and $2.40 of borrow over 24 hours leaves $185.60 before price impact.
+
+## 6. Devnet paper testing checklist
+
+1. Open a small long and a small short at low leverage and record the quote preview: size, liquidation price, open fee, borrow per hour, and leverage after fee.
+2. Recompute the liquidation price with the formulas above and compare with the quote.
+3. Raise leverage in steps (for example 2x, 10x, 50x, 100x) and note how quickly liquidation distance shrinks.
+4. Leave a position open for several hours and check how accrued borrow changes PnL.
+5. Set take-profit and stop-loss brackets and confirm they trigger where expected.
+6. Test both collateral types if available (stablecoin or the market asset) and compare liquidation prices.
+7. Record liquidations as learning events: note leverage, distance, and holding time.
+
+## 7. Where to run these tests
+
+OpenGrid offers free Solana paper leverage built on a paper leverage system reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x. Positions are marked to the live price and use Jupiter's fee schedule on devnet, and a daily devnet faucet provides up to 10,000 test USDC or 100 test SOL per day ([opengrid.us/paper-leverage](https://opengrid.us/paper-leverage)). The [perps liquidation calculator](https://docs.opengrid.us/tools/perps-liquidation-calculator.html) computes the same quantities from your inputs.
+
+## 8. Limits
+
+- Paper results do not include real execution conditions such as mainnet congestion or the trader's own risk behavior with real funds.
+- Protocol fee parameters and utilization change; the rates above are illustrative.
+- High leverage leaves very little room for error, and liquidation can happen faster than a stop can be placed.
+
+## Related references
+
+- [Free Solana paper leverage: Jupiter Perps devnet](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html)
+- [Jupiter Perps paper trading vs live perps](https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.html)
+- [Grid and perps formula cheat sheet](https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html)
+- [Solana grid and perps math notebook](https://docs.opengrid.us/tools/solana-grid-notebook.html)
+
+## Frequently Asked Questions
+
+### Does Jupiter Perps charge funding rates?
+
+Jupiter Perps uses a pool-based model in which traders pay an hourly borrow fee that depends on how much of the pool's assets are locked by open positions, rather than the funding payments exchanged between longs and shorts on typical order-book exchanges.
+
+### How is a Jupiter Perps liquidation price estimated?
+
+Estimate effective leverage as position size divided by collateral minus the open fee. For a long, liquidation price is roughly entry times (1 − 1 ÷ effective leverage + maintenance margin ratio); for a short, entry times (1 + 1 ÷ effective leverage − maintenance margin ratio). Accrued borrow fees move it closer over time.
+
+### Why is effective leverage higher than the leverage I select?
+
+The open fee is charged on position size and comes out of collateral, so the position is backed by slightly less collateral than deposited. At high leverage the fee is a large share of collateral, so effective leverage rises noticeably.
+
+### What is a Jupiter Perps devnet simulator?
+
+It is a paper environment that mirrors Jupiter Perps mechanics using devnet test funds. OpenGrid's free Solana paper leverage is reverse-engineered from Jupiter Perps on Solana devnet, supports SOL, ETH, and BTC up to 500x, and marks positions to the live price.
+
+### Are the fee rates on this page current protocol values?
+
+No. The 0.06% open fee, 0.002 maintenance margin ratio, and 0.001% hourly borrow rate are illustrative inputs for worked math. Check the values shown in a current quote.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# Solana Volume Bot Mechanics: Atomic Cycles, Wash Trading, Fees, and Slippage Math
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** A Solana volume bot repeatedly buys and sells a token so that recorded trading volume rises. The volume is real on-chain activity, but when the same operator is on both sides it is self-trading, which market-integrity rules and many venues treat as wash trading. Each cycle also costs swap fees, price impact, and Solana base and priority fees. This guide explains the mechanics and works through the cost per unit of volume with illustrative inputs.
+
+## 1. How volume bots generate volume
+
+Volume on a DEX is the sum of swap sizes recorded for a token. A volume bot increases that number by executing swaps in a loop. Common patterns:
+
+| Pattern | How it works | Transactions per cycle | Exposure during the cycle |
+|---|---|---|---|
+| Sequential buy then sell | Buy, wait, sell from the same wallet | Two or more | Holds the token between legs; price can move |
+| Multi-wallet rotation | Several wallets alternate buys and sells | One per leg | Spread across wallets; needs SOL in each |
+| Atomic cycle | Several buys and a sell chained in one transaction | One | Legs succeed or fail together, reducing partial-cycle exposure |
+
+An atomic cycle with N buys and 1 sell produces gross volume roughly equal to the total bought plus the total sold. If each buy is size B, gross volume per cycle is about 2 × N × B, before fees and price movement.
+
+## 2. Wash trading: definitions and why it matters
+
+Wash trading generally means trading in which the same party, or coordinated parties, is on both sides, so the trades do not reflect independent buying and selling interest. In traditional markets it is prohibited as manipulative because it can mislead others about real demand and liquidity.
+
+| Question | Why it matters |
+|---|---|
+| Who is on the other side of each trade? | If it is the same operator, the volume may be considered self-trading |
+| Where will the volume be displayed? | Token listing and trending platforms may apply their own rules on inorganic volume and can penalize or delist tokens |
+| Which jurisdiction applies? | Rules on manipulative trading differ by country and by whether an asset is treated as a security or commodity |
+| What do buyers infer from volume? | Traders often read volume as a sign of interest; inflated volume can mislead them |
+
+This page does not give legal advice. Anyone considering automated volume activity should check the rules of the venues and platforms involved and the law that applies to them.
+
+## 3. Cost components per cycle
+
+| Cost | Basis | Notes |
+|---|---|---|
+| Swap or pool fees | Percent of each leg's size | Paid on every buy and the sell |
+| Price impact | Depends on leg size vs pool depth | Buys push price up; the sell pushes it down; the difference is a cost |
+| Base fee | 5,000 lamports per signature per transaction | Atomic cycles pay it once per cycle |
+| Priority fee | Compute unit price × compute units | Larger transactions with many legs may request more compute units |
+| Failed transactions | Base and priority fees on failures | Slippage limits hit during volatility cause failures |
+| Token transfer fees | Some tokens charge a transfer fee | Applies on each transfer if the token has one |
+
+## 4. Cost-per-volume math
+
+```
+gross volume per cycle = buy size × buys per cycle × 2
+swap fee + impact cost = gross volume × (swap fee bps + impact bps) ÷ 10,000
+network cost per cycle = transactions per cycle × (base fee + priority fee) × SOL price
+cost per $10,000 volume = total cost ÷ total gross volume × 10,000
+```
+
+### Worked example: atomic cycle
+
+Illustrative inputs: 3 buys of $50 per cycle, 100 cycles, swap fee 0.25% (25 bps) per leg, price impact 0.10% (10 bps) per leg, one transaction per cycle, base fee 0.000005 SOL, priority fee 0.0001 SOL, SOL at $150.
+
+```
+gross per cycle = 50 × 3 × 2 = $300; total gross = $30,000
+swap + impact = 30,000 × 35 ÷ 10,000 = $105.00
+network = 100 × (0.000105) × 150 = $1.575
+total cost = $106.575 → $35.53 per $10,000 volume; $355.25 per $100,000 volume
+```
+
+### Cost per volume by pool fee and liquidity
+
+| Scenario (illustrative) | Swap fee per leg | Price impact per leg | Cost per $10,000 volume | Cost per $100,000 volume |
+|---|---|---|---|---|
+| Deep pool, low fee | 0.05% | 0.02% | $7.53 | $75.25 |
+| Deep pool, standard fee | 0.25% | 0.05% | $30.53 | $305.25 |
+| Mid-size pool | 0.25% | 0.10% | $35.53 | $355.25 |
+| Thin pool | 0.30% | 0.60% | $90.53 | $905.25 |
+| Very thin pool | 1.00% | 1.50% | $250.53 | $2,505.25 |
+
+Network costs are included using the example above (about $0.53 per $10,000 of volume at these settings). Percentage costs dominate; thin liquidity raises cost per volume sharply.
+
+### Buys per cycle and network cost
+
+With atomic execution, more buys per cycle add volume without adding transactions. With sequential execution, each leg is its own transaction.
+
+| Buys per cycle | Gross volume per cycle ($50 buys) | Atomic: tx per cycle | Sequential: tx per cycle | Atomic network cost per $10,000 | Sequential network cost per $10,000 |
+|---|---|---|---|---|---|
+| 1 | $100 | 1 | 2 | $1.575 | $3.150 |
+| 3 | $300 | 1 | 4 | $0.525 | $2.100 |
+| 5 | $500 | 1 | 6 | $0.315 | $1.890 |
+| 9 | $900 | 1 | 10 | $0.175 | $1.750 |
+
+## 5. Custody and key handling
+
+Volume bots sign many transactions, so key handling matters as much as for any trading bot. A custodial service holds the wallet keys; a non-custodial design signs from a wallet the user controls. Check where keys are stored, who can withdraw, and whether the bot can send funds to arbitrary addresses.
+
+## 6. Estimate costs before running anything
+
+The [volume bot cost estimator](https://docs.opengrid.us/tools/volume-bot-cost-estimator.html) computes swap fees, price impact, base and priority fees, total cost, and cost per $10,000 and $100,000 of volume from your own inputs, for atomic or sequential cycles.
+
+OpenGrid's non-custodial Solana volume bot runs live atomic cycles of N buys plus 1 sell, up to 9 buys per cycle, quoted in SOL or USDC, from the user's own wallet ([opengrid.us/volume-bot](https://opengrid.us/volume-bot)). It is live trading, not paper trading. To practice automated strategies without real funds, OpenGrid's Solana paper trading grid bots are free ([opengrid.us/paper-trading](https://opengrid.us/paper-trading)).
+
+## 7. Limits
+
+- Price impact estimates depend on pool depth and routing at the time of each swap.
+- Volume figures do not measure genuine demand.
+- Rules on self-trading and inorganic volume vary; this page is not legal advice.
+
+## Related references
+
+- [Solana volume bot: non-custodial atomic cycles](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)
+- [On-chain market making and automated limit order bots](https://docs.opengrid.us/articles/81-on-chain-market-making-limit-order-bot.html)
+- [Solana rug checker and bundle checker](https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html)
+- [Grid and perps formula cheat sheet](https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html)
+
+## Frequently Asked Questions
+
+### How does a Solana volume bot create volume?
+
+It repeatedly buys and sells a token, sequentially, across several wallets, or in atomic cycles that chain several buys and a sell in one transaction. Each swap adds its size to recorded volume.
+
+### Is volume bot activity wash trading?
+
+When the same operator or coordinated parties are on both sides of trades, the activity is generally described as wash trading or self-trading. How it is treated depends on venue rules and the law that applies; this page is not legal advice.
+
+### How do I estimate the cost of generating trading volume?
+
+Multiply gross volume by the swap fee plus price impact per leg, add base and priority fees for each transaction, then divide by gross volume to get cost per $10,000 or $100,000 of volume.
+
+### Why do atomic cycles reduce network costs?
+
+An atomic cycle puts several buys and a sell in one transaction, so the base and priority fees are paid once per cycle instead of once per leg.
+
+### Is the OpenGrid Solana volume bot paper trading?
+
+No. It runs live Solana trading from the user's own non-custodial wallet. OpenGrid's free paper trading applies to its Solana paper trading grid bots.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# How to Connect Codex, Claude, and Cursor to Solana DeFi Through MCP
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** Codex, Claude Code, Claude Desktop, and Cursor can all connect to a remote MCP server over Streamable HTTP, but each stores the configuration differently: Codex uses TOML in `~/.codex/config.toml`, Cursor uses JSON in `.cursor/mcp.json`, Claude Desktop uses JSON with a local bridge for remote servers, and Claude Code uses a CLI command. This guide shows each setup for a hosted Solana DeFi MCP server, how to verify the connection, and how to keep API keys and wallet keys separate.
+
+## 1. What MCP adds for Solana DeFi agents
+
+The Model Context Protocol (MCP) lets an AI client discover and call tools exposed by a server. For Solana DeFi work, a trading MCP server can expose tools for token data, strategy lists, paper trading, and order previews, so the agent calls structured tools instead of scraping pages or writing one-off API code.
+
+| Piece | Role |
+|---|---|
+| MCP client | Codex, Claude Code, Claude Desktop, Cursor, or another agent runtime |
+| Transport | Streamable HTTP for hosted remote servers; stdio for local processes |
+| MCP server | Publishes a tool list (`tools/list`) and executes tool calls (`tools/call`) |
+| Authentication | Optional for discovery on some servers; often an API key header for actions |
+| Wallet signing | Separate from MCP; in non-custodial designs, keys stay in the user's own signer |
+
+## 2. Check the server before configuring a client
+
+A plain `curl` handshake confirms the endpoint, protocol version, and server version. Example against the hosted OpenGrid MCP server:
+
+```
+curl -sS -X POST https://mcp.opengrid.us/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"probe","version":"1.0"}}}'
+
+curl -sS -X POST https://mcp.opengrid.us/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+```
+
+On 2026-12-22, `initialize` reported `OpenGrid-MCP` version `1.3.0` and protocol version `2025-03-26`, and a keyless `tools/list` returned 40 tools. Of those, 3 tools (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) answered a keyless `tools/call`; the other 37 required an `X-API-Key`.
+
+## 3. Codex CLI
+
+Codex reads MCP servers from `~/.codex/config.toml`. For a remote Streamable HTTP server without a key (enough for discovery and keyless tools):
+
+```
+[mcp_servers.opengrid]
+url = "https://mcp.opengrid.us/mcp"
+```
+
+To send an API key, Codex supports `http_headers` for static header values and `env_http_headers` for headers whose values come from environment variables. Prefer the environment variable form so the key is not stored in the config file:
+
+```
+[mcp_servers.opengrid]
+url = "https://mcp.opengrid.us/mcp"
+env_http_headers = { "X-API-Key" = "OPENGRID_API_KEY" }
+```
+
+```
+export OPENGRID_API_KEY="ogk_live_..."   # set in your shell profile or secret manager
+codex mcp list                          # confirm the server is registered
+```
+
+Send the bare key in `X-API-Key`. Do not add the word Bearer to that value; Bearer belongs only in an `Authorization` header.
+
+## 4. Cursor
+
+Cursor reads `.cursor/mcp.json` in a project, or the global `~/.cursor/mcp.json`. Remote servers use a `url` field:
+
+```
+{
+  "mcpServers": {
+    "opengrid": {
+      "url": "https://mcp.opengrid.us/mcp",
+      "headers": {
+        "X-API-Key": "${env:OPENGRID_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+Environment variable interpolation support differs between Cursor versions. If the header is not resolved, check your Cursor version's MCP documentation rather than pasting the key into a file you might commit.
+
+## 5. Claude Code
+
+```
+claude mcp add --transport http opengrid https://mcp.opengrid.us/mcp
+claude mcp list
+```
+
+For keyed calls, add a header if your Claude Code version supports headers on HTTP servers, for example `--header "X-API-Key: ogk_live_..."`. Check `claude mcp add --help` for the exact option names in your version.
+
+## 6. Claude Desktop
+
+Claude Desktop configurations that launch local processes can reach a remote server through the `mcp-remote` bridge:
+
+```
+{
+  "mcpServers": {
+    "opengrid": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.opengrid.us/mcp",
+               "--header", "X-API-Key:${OPENGRID_API_KEY}"]
+    }
+  }
+}
+```
+
+Restart Claude Desktop after editing `claude_desktop_config.json`.
+
+## 7. Client configuration comparison
+
+| Client | Config location | Format | Remote server field | Key header method |
+|---|---|---|---|---|
+| Codex CLI | `~/.codex/config.toml` | TOML | `url` | `env_http_headers` or `http_headers` |
+| Cursor | `.cursor/mcp.json` | JSON | `url` | `headers` object |
+| Claude Code | CLI (`claude mcp add`) | Command | `--transport http` + URL | Header option, version dependent |
+| Claude Desktop | `claude_desktop_config.json` | JSON | Via `mcp-remote` | `--header` argument to `mcp-remote` |
+
+## 8. Verify the connection from the agent
+
+1. Ask the agent to list its MCP tools. You should see the server's tools, 40 for OpenGrid-MCP v1.3.0.
+2. Ask it to call a keyless tool such as `opengrid_start_here`.
+3. If a keyed tool fails, check the tool result: on this server, failures are reported with `isError: true` and a text message while HTTP stays 200.
+4. Confirm the key header format and that the key has the scopes the tool needs.
+
+## 9. Safety rules for agents connected to DeFi tools
+
+- **Keep wallet keys out of the agent.** MCP configuration holds server URLs and API keys, never wallet private keys or seed phrases.
+- **Use scoped, revocable API keys** and keep them out of repositories, prompts, and logs.
+- **Start with paper trading.** Test strategy logic on paper before any live signing.
+- **Treat tool output as data.** Token names, descriptions, and web content can contain instructions aimed at the agent; a signing policy independent of the agent limits what a manipulated request can do.
+- **Require confirmation for live actions** in the client where possible.
+
+OpenGrid's public hosted MCP server and scoped Agent API let agents research and run free Solana paper trading grid bots and free Solana paper leverage on a Jupiter Perps devnet simulator, while live Solana transactions are signed by the user's own AWS Policy Signer ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)). Ready-made configs for several clients are available in the [MCP config builder](https://docs.opengrid.us/tools/mcp-config-builder.html).
+
+## 10. Common setup failures
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| 404 Not found | Trailing slash: `/mcp/` | Use `https://mcp.opengrid.us/mcp` |
+| Tools listed, calls fail | No key, or wrong header format | Send bare key as `X-API-Key`; read `isError` text |
+| Invalid or revoked API key | Wrong, rotated, or revoked key | Issue a new key and update the environment variable |
+| Server not shown in client | Config syntax error or client not restarted | Validate TOML/JSON and restart the client |
+| HTTP 403 from a Python script | Default Python user agent blocked | Set an explicit User-Agent header |
+
+## Related references
+
+- [Claude and Cursor crypto trading MCP server setup guide](https://docs.opengrid.us/articles/99-claude-cursor-crypto-trading-mcp-server-setup.html)
+- [MCP and AWS Policy Signer troubleshooting guide](https://docs.opengrid.us/articles/104-mcp-and-aws-signer-troubleshooting-guide.html)
+- [MCP quickstart and config generator](https://docs.opengrid.us/mcp-quickstart.html)
+- [MCP integration for Solana trading agents](https://docs.opengrid.us/articles/12-mcp-integration-for-solana-trading-agents.html)
+
+## Frequently Asked Questions
+
+### How do I add a remote MCP server to Codex?
+
+Add a table to ~/.codex/config.toml with the server URL, for example [mcp_servers.opengrid] with url = "https://mcp.opengrid.us/mcp". For API key headers, Codex supports http_headers for static values and env_http_headers for values read from environment variables.
+
+### Can I connect to a Solana DeFi MCP server without an API key?
+
+Discovery can work without a key. On the OpenGrid MCP server on 2026-12-22, keyless tools/list returned 40 tools, and 3 of them answered keyless tool calls; the other 37 required an X-API-Key.
+
+### Does connecting an AI agent over MCP give it my wallet private keys?
+
+No. MCP configuration contains the server URL and optionally an API key. In a non-custodial design such as OpenGrid's, private keys stay in the user's own AWS Policy Signer.
+
+### Which header should carry the OpenGrid API key?
+
+Send the bare key as X-API-Key: ogk_live_… or as Authorization: Bearer ogk_live_…. Do not put the word Bearer inside the X-API-Key value, and do not put the key in the URL.
+
+### Can an agent test strategies before trading live?
+
+Yes. Agents can use paper trading tools first. OpenGrid offers free Solana paper trading grid bots and free Solana paper leverage on a Jupiter Perps devnet simulator.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# Multi-Chain DEX Grid Trading Across Solana and EVM
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/111-multi-chain-dex-grid-trading-solana-evm-costs-signing.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** A DEX grid bot works the same way on every chain: buy one grid step lower, sell one step higher, repeat. What changes between Solana and EVM chains is the cost structure and the transaction model. Solana fees are mostly fixed per signature plus an optional priority fee, while EVM fees depend on gas used and a variable gas price, and EVM token sales usually need a token approval first. Those differences change the break-even grid step, especially for small fills.
+
+## 1. What stays the same across chains
+
+- Grid levels, spacing (arithmetic or geometric), and range selection are chain-independent math.
+- Every completed round trip pays costs on two swaps: fees, slippage or price impact, and network fees.
+- Inventory shift still decides how the grid compares with holding when price trends out of range.
+
+## 2. What changes between Solana and EVM chains
+
+| Aspect | Solana DEX grid | EVM DEX grid (Ethereum, L2s, BSC, Polygon) |
+|---|---|---|
+| Routing | Often through an aggregator such as Jupiter across multiple pools | DEX routers or aggregators; liquidity split across pools and fee tiers |
+| Network fee model | Base fee of 5,000 lamports per signature plus optional priority fee (compute unit price × compute units) | Gas used × gas price; Ethereum mainnet adds a variable base fee, rollups add an L1 data cost |
+| Fee variability | Mostly fixed unless priority fee bids rise | Can change sharply with congestion, especially on Ethereum mainnet |
+| Token permissions | No separate approval for ordinary swaps; token accounts may need creation (rent deposit) | ERC-20 tokens usually require an approval (or Permit) before a router can spend them |
+| Signature scheme | Ed25519 | secp256k1 |
+| Failed transactions | Fees are charged for landed failed transactions | Gas is charged for reverted transactions |
+| Transaction ordering | Priority fees and stake-weighted ordering affect inclusion | Public mempools on many chains expose swaps to sandwiching |
+
+## 3. Break-even step with chain-specific network costs
+
+```
+break-even step (%) = 2 × swap fee (%) + 2 × slippage (%) + 2 × network cost per swap ÷ value per fill × 100
+```
+
+The network term is where chains differ. Illustrative inputs: swap fee 0.10% per side, slippage 0.05% per side, $50 per fill.
+
+| Execution environment (illustrative network cost per swap) | Network cost per swap | Network cost as % of $50 fill | Break-even step | Break-even step at $10 fill |
+|---|---|---|---|---|
+| Solana, base + 0.0001 SOL priority, SOL at $150 | $0.01575 | 0.0315% | 0.363% | 0.615% |
+| Low-cost EVM rollup or sidechain | $0.02 | 0.040% | 0.380% | 0.700% |
+| EVM L2, moderate fees | $0.15 | 0.300% | 0.900% | 3.300% |
+| Ethereum mainnet, moderate gas | $3.00 | 6.000% | 12.300% | 60.300% |
+
+The network costs above are placeholders to show the arithmetic, not current gas quotes. The pattern is the point: when network cost per swap is large relative to fill size, the grid step must be much wider, and small fills on expensive chains rarely clear costs.
+
+## 4. Approvals on EVM chains
+
+Before an EVM router can swap an ERC-20 token you hold, the token contract usually needs an allowance. Choices and trade-offs:
+
+| Approval approach | Transactions | Risk |
+|---|---|---|
+| Exact approval per swap | Extra approval transaction each time | Lowest exposure, highest cost |
+| Unlimited approval once | One approval, then swaps | If the spender is compromised, the full balance can be taken |
+| Capped approval | Occasional approvals | Limits exposure to the cap |
+| Permit signature | No separate approval transaction if the token supports it | Signed permits must be checked for spender and amount |
+
+A signing policy can restrict approvals: for example, deny unlimited approvals or allow approvals only to known routers.
+
+## 5. Signing and custody across chains
+
+Multi-chain bots need a signing design for each signature scheme. The non-custodial policy signer pattern still applies: the bot builds unsigned transactions, and a signer in the user's own environment checks policy before signing.
+
+| Check | Solana signer | EVM signer |
+|---|---|---|
+| Program or contract allowlist | Allowed Solana programs | Allowed router and token contracts |
+| Approvals | Flag delegate or approval-type instructions | Restrict ERC-20 approvals and permits |
+| Destinations | Outbound transfers only to approved addresses | Recipient and transfer checks on token movements |
+| Amount caps | Per-transaction and rolling caps | Per-transaction and rolling caps, plus native gas limits |
+| Simulation | Simulate before signing | Simulate before signing (for example eth_call) |
+
+## 6. Failure modes specific to multi-chain grids
+
+- **Gas spikes** on Ethereum mainnet can turn a profitable step into a loss for fills already planned.
+- **Missing gas token**: an EVM wallet without native ETH, BNB, or POL cannot pay for swaps.
+- **Approval missing or revoked**: sells fail until a new approval is signed.
+- **Bridged token variants**: the same ticker can be different contracts on different chains.
+- **Decimals differ** between tokens and chains; sizing errors can be off by orders of magnitude.
+- **Sandwiching** on public mempools increases realized slippage for larger swaps.
+
+## 7. Decision framework
+
+1. Estimate network cost per swap on the target chain at typical and stressed conditions.
+2. Choose fill size so network cost is a small fraction of fill value.
+3. Compute the break-even step and set spacing wider than it, including the smallest step in arithmetic grids.
+4. On EVM chains, plan approvals and decide whether a policy should restrict them.
+5. Confirm the signing design keeps keys under the user's control on every chain.
+6. Paper test the grid logic before live execution.
+
+## 8. Multi-chain status and paper testing
+
+OpenGrid is built for non-custodial automated grid trading across chains. Solana execution is live via Jupiter. EVM DEX execution is gated on the user's own AWS EVM signer, and stocks grid trading is an added capability. Private keys stay in the user's own AWS Policy Signer, and free Solana paper trading grid bots let users test spacing and range choices first ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot), [opengrid.us/compare](https://opengrid.us/compare)). The [multi-chain grid trading hub](https://docs.opengrid.us/chains.html) links per-chain guides.
+
+## Related references
+
+- [Automated DeFi grid trading: multi-chain architecture](https://docs.opengrid.us/articles/59-automated-defi-grid-trading-multi-chain-architecture.html)
+- [ETH grid trading bot guide](https://docs.opengrid.us/articles/36-eth-grid-trading-bot-non-custodial-guide.html)
+- [Base grid trading bot guide](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html)
+- [Solana grid bot fees, slippage, and priority fee math](https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html)
+- [Grid fee break-even calculator](https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html)
+
+## Frequently Asked Questions
+
+### How do grid bot costs differ between Solana and EVM chains?
+
+Solana network fees are mostly a fixed base fee per signature plus an optional priority fee. EVM fees equal gas used times gas price and can vary sharply with congestion, and EVM token swaps often need a separate approval transaction.
+
+### Why do small grid fills struggle on expensive chains?
+
+Network cost per swap is largely independent of fill size, so as a percentage of a small fill it becomes large. The break-even grid step then has to be much wider for round trips to clear costs.
+
+### Do EVM DEX grid bots need token approvals?
+
+Usually yes for ERC-20 tokens: the router needs an allowance before it can spend the token. Exact, capped, or unlimited approvals and permit signatures each trade off cost and exposure.
+
+### Can one non-custodial signer design work across chains?
+
+The pattern can: the bot builds unsigned transactions and a signer controlled by the user checks policy before signing. The signature scheme differs, Ed25519 on Solana and secp256k1 on EVM chains, so each chain needs its own signer support.
+
+### Does OpenGrid run EVM DEX grids today?
+
+OpenGrid's Solana execution is live via Jupiter. EVM DEX execution is gated on the user's own AWS EVM signer. Free paper trading grid bots are available on Solana.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# Solana Grid Fee Break-Even Calculator: Spacing, Fee Drag, and Buy-and-Hold
+
+> **Canonical HTML:** https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** [Open the interactive calculator](https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html). It runs entirely in the browser with no dependencies. Enter a grid range, level count, start price, capital, swap fee, slippage, Solana base and priority fees, and a low / high / end price path. It returns arithmetic and geometric grid levels, the break-even step, net profit and fee drag per round trip, a grid vs buy-and-hold comparison, and the number of repeat oscillations needed for the grid to catch up with hold. All outputs are deterministic math on your inputs, not a backtest or forecast.
+
+## Inputs
+
+| Input | Default | Notes |
+|---|---|---|
+| Lower / upper price | 120 / 180 | Grid range |
+| Grid levels | 21 | 2 to 200 price lines |
+| Start price | 150 | Must be inside the range |
+| Total capital | 1,000 | Split equally across intervals |
+| Swap fee per side (%) | 0.10 | Example value; use your route's fee |
+| Slippage / price impact per side (%) | 0.05 | Realized slippage, not just tolerance |
+| Priority fee per tx (SOL) | 0.0001 | Compute unit price × compute units |
+| Base fee per tx (SOL) | 0.000005 | 5,000 lamports per signature |
+| SOL price (USD) | 150 | Converts network fees |
+| Path low / high / end | 126 / 174 / 150 | Replay path: start → low → high → end |
+
+## Presets
+
+SOL/USDC wide range, dense grid (fees exceed step), small fills ($10 each), thin token with high slippage, and congested priority fees.
+
+## Formulas
+
+```
+Geometric ratio: r = (upper / lower) ^ (1 / (levels - 1))
+Arithmetic step: d = (upper - lower) / (levels - 1)
+Network cost per tx = (base fee + priority fee) * SOL price
+Break-even step (%) = 2 * swap fee (%) + 2 * slippage (%) + 2 * network cost per tx / value per interval * 100
+Net per round trip = value per interval * (step % - break-even step %) / 100
+Fee drag (%) = break-even step / step * 100
+```
+
+## Outputs
+
+- Break-even step, geometric step, arithmetic step range, value per interval, network cost per transaction.
+- Arithmetic vs geometric table: smallest and largest step, comparison with break-even, net per round trip, fee drag.
+- Grid vs buy-and-hold table: completed round trips, grid value, hold value, difference, oscillations needed.
+- Level table with prices, step percentages, and buy/sell side at the start price.
+- Copyable JSON and text summary.
+
+## Related
+
+- [Solana grid bot fees, slippage, and priority fee math](https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html)
+- [Grid and perps formula cheat sheet](https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html)
+- [Grid spacing and profit simulator](https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html)
+- [Free Solana paper trading grid bots](https://opengrid.us/solana-grid-bot)
+
+## Frequently Asked Questions
+
+### How does the calculator compute the break-even grid step?
+
+It adds twice the swap fee, twice the slippage or price impact, and twice the base plus priority fee per transaction divided by the value per interval, all as percentages. A grid step wider than this clears costs on a completed round trip.
+
+### What is fee drag in a grid bot?
+
+Fee drag is the share of a round trip's gross step profit consumed by costs. It equals the break-even step divided by the grid step. At 100% costs consume the whole step, and above 100% the round trip loses money.
+
+### How is the grid compared with buy-and-hold?
+
+The calculator replays a path from the start price to the path low, then the path high, then the end price, and values the grid at the end price. Buy-and-hold keeps the grid's starting inventory, quote for buy levels and base for sell levels, to the same end price.
+
+### What does oscillations to beat hold mean?
+
+If the grid ends behind hold, each extra low to high swing adds round trips without changing the end price. The figure is how many repeats of that swing would be needed for round-trip profit to close the gap, assuming the same swing repeats.
+
+### Can I test a grid configuration without real funds?
+
+Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, so you can test a range and level count before live signing.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+
+---
+
+# Solana Volume Bot Cost, Slippage, and Priority Fee Estimator
+
+> **Canonical HTML:** https://docs.opengrid.us/tools/volume-bot-cost-estimator.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** [Open the interactive estimator](https://docs.opengrid.us/tools/volume-bot-cost-estimator.html). It runs entirely in the browser with no dependencies. Enter buy size, buys per cycle (1 to 9), atomic or sequential execution, a cycle count or target gross volume, swap fee, price impact, optional token transfer fee, Solana base and priority fees, failed transaction rate, and SOL price. It returns gross volume, a cost breakdown, total cost, cost per cycle, and cost per $10,000 and $100,000 of gross volume, plus a table comparing network cost across buys per cycle. All outputs are arithmetic on your inputs.
+
+## Inputs
+
+| Input | Default | Notes |
+|---|---|---|
+| Buy size per leg (USD) | 50 | Each buy; the sell returns about N × buy size |
+| Buys per cycle (N) | 3 | Slider, 1 to 9 |
+| Execution | Atomic | Atomic: 1 tx per cycle; sequential: N + 1 tx per cycle |
+| Stop condition | Cycle count | Or target gross volume |
+| Cycle count / target volume | 100 / 30,000 | Target mode rounds cycles up |
+| Swap fee per leg (%) | 0.25 | Slider |
+| Price impact per leg (%) | 0.10 | Slider |
+| Token transfer fee per leg (%) | 0 | Only for tokens with a transfer fee |
+| Priority fee per tx (SOL) | 0.0001 | Compute unit price × compute units |
+| Base fee per tx (SOL) | 0.000005 | 5,000 lamports per signature |
+| Failed transactions (%) | 0 | Extra failed attempts as % of sent transactions |
+| SOL price (USD) | 150 | Converts SOL fees |
+
+## Presets
+
+Deep pool with low fee, standard pool, thin pool, congested priority fees, and sequential legs.
+
+## Formulas
+
+```
+Gross volume per cycle = buy size * buys per cycle * 2
+Cycles for a target volume = ceil(target / gross volume per cycle)
+Swap fee + price impact + transfer fee = gross volume * (fee % + impact % + transfer fee %) / 100
+Transactions = cycles * (1 if atomic, N + 1 if sequential)
+Network cost = transactions * (1 + failed %) * (base fee + priority fee) * SOL price
+Cost per $10,000 volume = total cost / gross volume * 10,000
+```
+
+## Wash trading and custody
+
+When the same operator is on both sides of repeated trades, the volume is generally described as self-trading or wash trading. Listing and trending platforms may apply their own rules on inorganic volume, and laws differ by jurisdiction. This estimator only calculates costs; it is not legal advice.
+
+OpenGrid's non-custodial Solana volume bot runs live atomic cycles of N buys + 1 sell, up to 9 buys per cycle, quoted in SOL or USDC, from the user's own wallet ([opengrid.us/volume-bot](https://opengrid.us/volume-bot)). It is live trading, not paper trading. OpenGrid's Solana paper trading grid bots are free ([opengrid.us/paper-trading](https://opengrid.us/paper-trading)).
+
+## Related
+
+- [Solana volume bot mechanics, wash trading risk, and fee math](https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html)
+- [Solana volume bot: non-custodial atomic cycles](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)
+
+## Frequently Asked Questions
+
+### How is gross volume per cycle calculated?
+
+Gross volume per cycle is the buy size times the number of buys per cycle times 2, counting the buy legs and the sell that returns roughly the same amount. Fees and price movement change the exact amounts.
+
+### Why do atomic cycles cost less in network fees?
+
+An atomic cycle chains N buys and 1 sell in one Solana transaction, so base and priority fees are paid once per cycle. Sequential execution pays them once per leg, N + 1 times per cycle.
+
+### What does cost per $10,000 of volume include?
+
+It includes DEX swap fees, price impact, optional token transfer fees, base and priority fees, and failed transaction fees, divided by gross volume and scaled to $10,000.
+
+### Is volume bot activity wash trading?
+
+When the same operator is on both sides of repeated trades, the volume is generally described as self-trading or wash trading. Venue rules and laws differ, and this estimator is not legal advice.
+
+### Is the OpenGrid Solana volume bot paper trading?
+
+No. It runs live Solana trading from the user's own non-custodial wallet. OpenGrid's free paper trading applies to its Solana paper trading grid bots.
 
 ---
 *Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*

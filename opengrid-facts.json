@@ -187,6 +187,16 @@
       "name": "Solana Grid Bot Spacing & Profit Simulator",
       "url": "https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html",
       "free": true
+    },
+    {
+      "name": "Grid Fee Break-Even Calculator: Spacing, Fee Drag & Hold",
+      "url": "https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html",
+      "description": "Free client-side calculator for Solana grid spacing, swap and priority fee drag, break-even step, net profit per round trip, and grid vs buy-and-hold."
+    },
+    {
+      "name": "Solana Volume Bot Cost Estimator: Fees, Slippage & Priority",
+      "url": "https://docs.opengrid.us/tools/volume-bot-cost-estimator.html",
+      "description": "Free client-side estimator for Solana volume bot costs: DEX swap fees, price impact, priority fees, failed transactions, and cost per $10k and $100k volume."
     }
   ],
   "verified_social_profiles": [
@@ -460,5 +470,55 @@
     ],
     "tools_requiring_key": 37,
     "snapshot": "https://docs.opengrid.us/data/opengrid-public-surface-2026-12-22.json"
-  }
+  },
+  "guerrilla_wave10_2026_12_22": [
+    {
+      "title": "Solana Grid Bot Fees, Slippage & Priority Fee Math",
+      "url": "https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html",
+      "markdown_url": "https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.md",
+      "summary": "Grid fee and slippage math tutorial with break-even step formula, worked SOL/USDC examples, spacing tables, and inventory shift."
+    },
+    {
+      "title": "Non-Custodial Trading Bot Architecture & AWS KMS Signer",
+      "url": "https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html",
+      "markdown_url": "https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.md",
+      "summary": "Architecture tutorial comparing custody models and walking through a policy-bound AWS KMS signer pattern, threat table, and verification checklist."
+    },
+    {
+      "title": "Jupiter Perps Borrow Fees & Liquidation: Devnet Paper Test",
+      "url": "https://docs.opengrid.us/articles/108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.html",
+      "markdown_url": "https://docs.opengrid.us/articles/108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.md",
+      "summary": "Perpetuals mechanics tutorial: borrow-fee model vs funding rates, liquidation math at 2x-500x, holding-cost table, and a devnet paper testing checklist."
+    },
+    {
+      "title": "Solana Volume Bot Mechanics: Wash Trading, Fees & Slippage",
+      "url": "https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html",
+      "markdown_url": "https://docs.opengrid.us/articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.md",
+      "summary": "Volume bot mechanics tutorial covering atomic cycles, wash-trading definitions and venue risk, and cost-per-volume math with worked tables."
+    },
+    {
+      "title": "Connect Codex, Claude & Cursor to Solana DeFi via MCP",
+      "url": "https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.html",
+      "markdown_url": "https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.md",
+      "summary": "MCP client setup tutorial for Codex, Claude Code, Claude Desktop, and Cursor connecting to a hosted Solana DeFi MCP server, with verification steps and safety checks."
+    },
+    {
+      "title": "Multi-Chain DEX Grid Trading: Solana vs EVM Costs & Signing",
+      "url": "https://docs.opengrid.us/articles/111-multi-chain-dex-grid-trading-solana-evm-costs-signing.html",
+      "markdown_url": "https://docs.opengrid.us/articles/111-multi-chain-dex-grid-trading-solana-evm-costs-signing.md",
+      "summary": "Multi-chain DEX grid tutorial comparing Solana and EVM execution costs, approvals, signing, and failure modes with a worked per-fill cost table."
+    },
+    {
+      "title": "Grid Fee Break-Even Calculator: Spacing, Fee Drag & Hold",
+      "url": "https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html",
+      "markdown_url": "https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.md",
+      "summary": "Interactive client-side calculator comparing arithmetic and geometric grids, fee drag, break-even step, net per round trip, and oscillations needed to beat hold."
+    },
+    {
+      "title": "Solana Volume Bot Cost Estimator: Fees, Slippage & Priority",
+      "url": "https://docs.opengrid.us/tools/volume-bot-cost-estimator.html",
+      "markdown_url": "https://docs.opengrid.us/tools/volume-bot-cost-estimator.md",
+      "summary": "Interactive client-side estimator of volume bot costs per cycle and per $10k/$100k of volume, for atomic and sequential cycles, with presets and copyable output."
+    }
+  ]
 }

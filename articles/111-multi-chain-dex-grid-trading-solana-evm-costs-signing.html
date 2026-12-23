@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Chain DEX Grid Trading: Solana vs EVM Costs &amp; Signing</title>
+<meta name="description" content="Compare multi-chain DEX grid trading on Solana and EVM chains: gas vs priority fees, approvals, slippage, signing models, and a worked per-fill cost table.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/111-multi-chain-dex-grid-trading-solana-evm-costs-signing.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Multi-Chain DEX Grid Trading: Solana vs EVM Costs &amp; Signing">
+<meta property="og:description" content="Compare multi-chain DEX grid trading on Solana and EVM chains: gas vs priority fees, approvals, slippage, signing models, and a worked per-fill cost table.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/111-multi-chain-dex-grid-trading-solana-evm-costs-signing.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Multi-Chain DEX Grid Trading: Solana vs EVM Costs &amp; Signing">
+<meta name="twitter:description" content="Compare multi-chain DEX grid trading on Solana and EVM chains: gas vs priority fees, approvals, slippage, signing models, and a worked per-fill cost table.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Multi-Chain DEX Grid Trading: Solana vs EVM Costs & Signing", "description": "Compare multi-chain DEX grid trading on Solana and EVM chains: gas vs priority fees, approvals, slippage, signing models, and a worked per-fill cost table.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/111-multi-chain-dex-grid-trading-solana-evm-costs-signing.html", "url": "https://docs.opengrid.us/articles/111-multi-chain-dex-grid-trading-solana-evm-costs-signing.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "multi-chain grid trading bot, multi-chain dex grid trading, solana vs evm grid bot, evm dex grid trading, non-custodial multi-chain trading bot, dex grid bot gas fees"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/111-multi-chain-dex-grid-trading-solana-evm-costs-signing.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do grid bot costs differ between Solana and EVM chains?", "acceptedAnswer": {"@type": "Answer", "text": "Solana network fees are mostly a fixed base fee per signature plus an optional priority fee. EVM fees equal gas used times gas price and can vary sharply with congestion, and EVM token swaps often need a separate approval transaction."}}, {"@type": "Question", "name": "Why do small grid fills struggle on expensive chains?", "acceptedAnswer": {"@type": "Answer", "text": "Network cost per swap is largely independent of fill size, so as a percentage of a small fill it becomes large. The break-even grid step then has to be much wider for round trips to clear costs."}}, {"@type": "Question", "name": "Do EVM DEX grid bots need token approvals?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes for ERC-20 tokens: the router needs an allowance before it can spend the token. Exact, capped, or unlimited approvals and permit signatures each trade off cost and exposure."}}, {"@type": "Question", "name": "Can one non-custodial signer design work across chains?", "acceptedAnswer": {"@type": "Answer", "text": "The pattern can: the bot builds unsigned transactions and a signer controlled by the user checks policy before signing. The signature scheme differs, Ed25519 on Solana and secp256k1 on EVM chains, so each chain needs its own signer support."}}, {"@type": "Question", "name": "Does OpenGrid run EVM DEX grids today?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid's Solana execution is live via Jupiter. EVM DEX execution is gated on the user's own AWS EVM signer. Free paper trading grid bots are available on Solana."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Multi-Chain DEX Grid Trading: Solana vs EVM Costs & Signing", "item": "https://docs.opengrid.us/articles/111-multi-chain-dex-grid-trading-solana-evm-costs-signing.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Multi-Chain DEX Grid Trading Across Solana and EVM: Costs, Signing, and Execution Differences</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="111-multi-chain-dex-grid-trading-solana-evm-costs-signing.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> A DEX grid bot works the same way on every chain: buy one grid step lower, sell one step higher, repeat. What changes between Solana and EVM chains is the cost structure and the transaction model. Solana fees are mostly fixed per signature plus an optional priority fee, while EVM fees depend on gas used and a variable gas price, and EVM token sales usually need a token approval first. Those differences change the break-even grid step, especially for small fills.</div>
+
+<h2>1. What stays the same across chains</h2>
+<ul>
+<li>Grid levels, spacing (arithmetic or geometric), and range selection are chain-independent math.</li>
+<li>Every completed round trip pays costs on two swaps: fees, slippage or price impact, and network fees.</li>
+<li>Inventory shift still decides how the grid compares with holding when price trends out of range.</li>
+</ul>
+
+<h2>2. What changes between Solana and EVM chains</h2>
+<div class="tablewrap"><table><thead><tr><th>Aspect</th><th>Solana DEX grid</th><th>EVM DEX grid (Ethereum, L2s, BSC, Polygon)</th></tr></thead><tbody>
+<tr><td>Routing</td><td>Often through an aggregator such as Jupiter across multiple pools</td><td>DEX routers or aggregators; liquidity split across pools and fee tiers</td></tr>
+<tr><td>Network fee model</td><td>Base fee of 5,000 lamports per signature plus optional priority fee (compute unit price × compute units)</td><td>Gas used × gas price; Ethereum mainnet adds a variable base fee, rollups add an L1 data cost</td></tr>
+<tr><td>Fee variability</td><td>Mostly fixed unless priority fee bids rise</td><td>Can change sharply with congestion, especially on Ethereum mainnet</td></tr>
+<tr><td>Token permissions</td><td>No separate approval for ordinary swaps; token accounts may need creation (rent deposit)</td><td>ERC-20 tokens usually require an approval (or Permit) before a router can spend them</td></tr>
+<tr><td>Signature scheme</td><td>Ed25519</td><td>secp256k1</td></tr>
+<tr><td>Failed transactions</td><td>Fees are charged for landed failed transactions</td><td>Gas is charged for reverted transactions</td></tr>
+<tr><td>Transaction ordering</td><td>Priority fees and stake-weighted ordering affect inclusion</td><td>Public mempools on many chains expose swaps to sandwiching</td></tr>
+</tbody></table></div>
+
+<h2>3. Break-even step with chain-specific network costs</h2>
+<div class="formula">break-even step (%) = 2 × swap fee (%) + 2 × slippage (%) + 2 × network cost per swap ÷ value per fill × 100</div>
+<p>The network term is where chains differ. Illustrative inputs: swap fee 0.10% per side, slippage 0.05% per side, $50 per fill.</p>
+<div class="tablewrap"><table><thead><tr><th>Execution environment (illustrative network cost per swap)</th><th>Network cost per swap</th><th>Network cost as % of $50 fill</th><th>Break-even step</th><th>Break-even step at $10 fill</th></tr></thead><tbody>
+<tr><td>Solana, base + 0.0001 SOL priority, SOL at $150</td><td>$0.01575</td><td>0.0315%</td><td>0.363%</td><td>0.615%</td></tr>
+<tr><td>Low-cost EVM rollup or sidechain</td><td>$0.02</td><td>0.040%</td><td>0.380%</td><td>0.700%</td></tr>
+<tr><td>EVM L2, moderate fees</td><td>$0.15</td><td>0.300%</td><td>0.900%</td><td>3.300%</td></tr>
+<tr><td>Ethereum mainnet, moderate gas</td><td>$3.00</td><td>6.000%</td><td>12.300%</td><td>60.300%</td></tr>
+</tbody></table></div>
+<p>The network costs above are placeholders to show the arithmetic, not current gas quotes. The pattern is the point: when network cost per swap is large relative to fill size, the grid step must be much wider, and small fills on expensive chains rarely clear costs.</p>
+
+<h2>4. Approvals on EVM chains</h2>
+<p>Before an EVM router can swap an ERC-20 token you hold, the token contract usually needs an allowance. Choices and trade-offs:</p>
+<div class="tablewrap"><table><thead><tr><th>Approval approach</th><th>Transactions</th><th>Risk</th></tr></thead><tbody>
+<tr><td>Exact approval per swap</td><td>Extra approval transaction each time</td><td>Lowest exposure, highest cost</td></tr>
+<tr><td>Unlimited approval once</td><td>One approval, then swaps</td><td>If the spender is compromised, the full balance can be taken</td></tr>
+<tr><td>Capped approval</td><td>Occasional approvals</td><td>Limits exposure to the cap</td></tr>
+<tr><td>Permit signature</td><td>No separate approval transaction if the token supports it</td><td>Signed permits must be checked for spender and amount</td></tr>
+</tbody></table></div>
+<p>A signing policy can restrict approvals: for example, deny unlimited approvals or allow approvals only to known routers.</p>
+
+<h2>5. Signing and custody across chains</h2>
+<p>Multi-chain bots need a signing design for each signature scheme. The non-custodial policy signer pattern still applies: the bot builds unsigned transactions, and a signer in the user's own environment checks policy before signing.</p>
+<div class="tablewrap"><table><thead><tr><th>Check</th><th>Solana signer</th><th>EVM signer</th></tr></thead><tbody>
+<tr><td>Program or contract allowlist</td><td>Allowed Solana programs</td><td>Allowed router and token contracts</td></tr>
+<tr><td>Approvals</td><td>Flag delegate or approval-type instructions</td><td>Restrict ERC-20 approvals and permits</td></tr>
+<tr><td>Destinations</td><td>Outbound transfers only to approved addresses</td><td>Recipient and transfer checks on token movements</td></tr>
+<tr><td>Amount caps</td><td>Per-transaction and rolling caps</td><td>Per-transaction and rolling caps, plus native gas limits</td></tr>
+<tr><td>Simulation</td><td>Simulate before signing</td><td>Simulate before signing (for example eth_call)</td></tr>
+</tbody></table></div>
+
+<h2>6. Failure modes specific to multi-chain grids</h2>
+<ul>
+<li><strong>Gas spikes</strong> on Ethereum mainnet can turn a profitable step into a loss for fills already planned.</li>
+<li><strong>Missing gas token</strong>: an EVM wallet without native ETH, BNB, or POL cannot pay for swaps.</li>
+<li><strong>Approval missing or revoked</strong>: sells fail until a new approval is signed.</li>
+<li><strong>Bridged token variants</strong>: the same ticker can be different contracts on different chains.</li>
+<li><strong>Decimals differ</strong> between tokens and chains; sizing errors can be off by orders of magnitude.</li>
+<li><strong>Sandwiching</strong> on public mempools increases realized slippage for larger swaps.</li>
+</ul>
+
+<h2>7. Decision framework</h2>
+<ol>
+<li>Estimate network cost per swap on the target chain at typical and stressed conditions.</li>
+<li>Choose fill size so network cost is a small fraction of fill value.</li>
+<li>Compute the break-even step and set spacing wider than it, including the smallest step in arithmetic grids.</li>
+<li>On EVM chains, plan approvals and decide whether a policy should restrict them.</li>
+<li>Confirm the signing design keeps keys under the user's control on every chain.</li>
+<li>Paper test the grid logic before live execution.</li>
+</ol>
+
+<h2>8. Multi-chain status and paper testing</h2>
+<p>OpenGrid is built for non-custodial automated grid trading across chains. Solana execution is live via Jupiter. EVM DEX execution is gated on the user's own AWS EVM signer, and stocks grid trading is an added capability. Private keys stay in the user's own AWS Policy Signer, and free Solana paper trading grid bots let users test spacing and range choices first (<a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a>, <a href="https://opengrid.us/compare">opengrid.us/compare</a>). The <a href="../chains.html">multi-chain grid trading hub</a> links per-chain guides.</p>
+
+<h2>Related references</h2>
+<ul>
+<li><a href="59-automated-defi-grid-trading-multi-chain-architecture.html">Automated DeFi grid trading: multi-chain architecture</a></li>
+<li><a href="36-eth-grid-trading-bot-non-custodial-guide.html">ETH grid trading bot guide</a></li>
+<li><a href="40-base-grid-trading-bot-non-custodial.html">Base grid trading bot guide</a></li>
+<li><a href="106-solana-grid-bot-fees-slippage-priority-fee-math.html">Solana grid bot fees, slippage, and priority fee math</a></li>
+<li><a href="../tools/grid-fee-breakeven-calculator.html">Grid fee break-even calculator</a></li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How do grid bot costs differ between Solana and EVM chains?</h3>
+<p>Solana network fees are mostly a fixed base fee per signature plus an optional priority fee. EVM fees equal gas used times gas price and can vary sharply with congestion, and EVM token swaps often need a separate approval transaction.</p>
+<h3>Why do small grid fills struggle on expensive chains?</h3>
+<p>Network cost per swap is largely independent of fill size, so as a percentage of a small fill it becomes large. The break-even grid step then has to be much wider for round trips to clear costs.</p>
+<h3>Do EVM DEX grid bots need token approvals?</h3>
+<p>Usually yes for ERC-20 tokens: the router needs an allowance before it can spend the token. Exact, capped, or unlimited approvals and permit signatures each trade off cost and exposure.</p>
+<h3>Can one non-custodial signer design work across chains?</h3>
+<p>The pattern can: the bot builds unsigned transactions and a signer controlled by the user checks policy before signing. The signature scheme differs, Ed25519 on Solana and secp256k1 on EVM chains, so each chain needs its own signer support.</p>
+<h3>Does OpenGrid run EVM DEX grids today?</h3>
+<p>OpenGrid's Solana execution is live via Jupiter. EVM DEX execution is gated on the user's own AWS EVM signer. Free paper trading grid bots are available on Solana.</p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

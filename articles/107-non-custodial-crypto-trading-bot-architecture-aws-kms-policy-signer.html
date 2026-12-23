@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Non-Custodial Trading Bot Architecture &amp; AWS KMS Signer</title>
+<meta name="description" content="How non-custodial crypto trading bots are built: key custody models compared, AWS KMS signing flow, policy checks, threat table, and a verification checklist.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Non-Custodial Trading Bot Architecture &amp; AWS KMS Signer">
+<meta property="og:description" content="How non-custodial crypto trading bots are built: key custody models compared, AWS KMS signing flow, policy checks, threat table, and a verification checklist.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Non-Custodial Trading Bot Architecture &amp; AWS KMS Signer">
+<meta name="twitter:description" content="How non-custodial crypto trading bots are built: key custody models compared, AWS KMS signing flow, policy checks, threat table, and a verification checklist.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Non-Custodial Trading Bot Architecture & AWS KMS Signer", "description": "How non-custodial crypto trading bots are built: key custody models compared, AWS KMS signing flow, policy checks, threat table, and a verification checklist.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html", "url": "https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "non-custodial crypto trading bot, non-custodial trading bot architecture, aws kms crypto trading bot, aws policy signer, trading bot without exchange api keys, program allowlist"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What makes a crypto trading bot non-custodial?", "acceptedAnswer": {"@type": "Answer", "text": "The bot operator cannot move the user's funds freely. In a policy signer design, the bot builds unsigned transactions and signing software in the user's own environment checks each one against a policy before a key the user controls signs it."}}, {"@type": "Question", "name": "Does AWS KMS expose the private key to the trading bot?", "acceptedAnswer": {"@type": "Answer", "text": "KMS performs signing operations without returning private key material to the caller. Whether anyone can export or change the key depends on the KMS key policy and IAM permissions in the user's AWS account."}}, {"@type": "Question", "name": "Do non-custodial DEX trading bots need exchange API keys?", "acceptedAnswer": {"@type": "Answer", "text": "Not for on-chain DEX trading. Exchange API keys apply to centralized exchanges, where withdrawal permissions on a leaked key are a common risk. On-chain bots instead depend on how transactions are signed."}}, {"@type": "Question", "name": "Can an AI agent drain a wallet through a policy signer?", "acceptedAnswer": {"@type": "Answer", "text": "A scoped API key limits what an agent can request, and the signer separately checks program allowlists, destinations, and amount caps. A permissive policy or a compromised user cloud account can still create risk."}}, {"@type": "Question", "name": "How can I check who controls a bot's signing policy?", "acceptedAnswer": {"@type": "Answer", "text": "Ask who can edit allowlists, approved destinations, and caps, and whether that requires permissions in the user's own account. If the provider can loosen the policy, the protection is weaker than it appears."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Non-Custodial Trading Bot Architecture & AWS KMS Signer", "item": "https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Non-Custodial Crypto Trading Bot Architecture: AWS KMS and Policy Signer Patterns</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> A non-custodial crypto trading bot can place trades automatically without the bot operator ever being able to move the user's funds freely. The usual architecture separates <em>requesting</em> a signature from <em>granting</em> one: the bot builds an unsigned transaction, and signing software controlled by the user checks it against a policy before a key held in the user's own key store, such as AWS KMS, signs it. Whether a bot is truly non-custodial depends on who can change that policy and who can export the key.</div>
+
+<h2>1. Custody models for automated trading bots</h2>
+<div class="tablewrap"><table><thead><tr><th>Model</th><th>Where the signing key lives</th><th>Who can move funds</th><th>Main risk</th><th>Exchange API keys needed?</th></tr></thead><tbody>
+<tr><td>Custodial bot or exchange bot</td><td>The provider or exchange</td><td>The provider, within its own controls</td><td>Provider compromise, freeze, or insolvency</td><td>Sometimes; exchange bots trade inside the exchange account</td></tr>
+<tr><td>API-key bot on a centralized exchange</td><td>The exchange holds the assets; the bot holds API keys</td><td>Anyone holding a key with withdrawal permission</td><td>Leaked keys with withdrawal rights</td><td>Yes</td></tr>
+<tr><td>Hot-wallet bot on the user's machine or server</td><td>A key file or environment variable on a host</td><td>Anyone who can read that host</td><td>Host compromise exposes the raw key</td><td>No, for on-chain DEX trading</td></tr>
+<tr><td>Delegated or session-key bot</td><td>User wallet plus a limited key granted to the bot</td><td>The bot, within the delegation's limits</td><td>Over-broad delegation; revocation gaps</td><td>No</td></tr>
+<tr><td>Policy signer in the user's cloud account</td><td>A managed key service such as AWS KMS in the user's account</td><td>Only transactions the user's policy approves; key export depends on IAM</td><td>Weak policy, or IAM permissions that let others change it</td><td>No</td></tr>
+</tbody></table></div>
+<p>"Non-custodial" is not a single design. The useful question is: <strong>if the bot operator, its servers, or its API keys were compromised, what could an attacker sign?</strong></p>
+
+<h2>2. The policy signer pattern</h2>
+<p>A policy signer puts the decision to sign inside infrastructure the user controls. A common AWS layout has three parts:</p>
+<ul>
+<li><strong>A policy engine</strong>, for example an AWS Lambda function behind a Function URL, that receives unsigned transactions and decides whether to sign.</li>
+<li><strong>A managed signing key</strong>, for example an AWS KMS asymmetric key. For Solana, that is an Ed25519 key. KMS performs the signature without returning the private key material to the caller.</li>
+<li><strong>State storage</strong>, for example DynamoDB, holding nonces, approved destination lists, counters, and an audit log.</li>
+</ul>
+<h3>Signing flow</h3>
+<pre><code>1. Bot / strategy engine builds an unsigned swap transaction
+2. Request -&gt; user's policy signer endpoint
+     headers: bearer token, nonce, expiry (TTL)
+3. Signer authenticates the request and rejects replays (nonce) and stale requests (TTL)
+4. Signer decodes the transaction and runs policy checks
+5a. Approved -&gt; KMS signs -&gt; signed transaction returned -&gt; broadcast
+5b. Denied   -&gt; structured audit reason returned, nothing signed</code></pre>
+<p>The strategy engine never needs the private key. It needs only permission to ask for a signature, and the signer decides.</p>
+
+<h2>3. Policy checks that matter</h2>
+<div class="tablewrap"><table><thead><tr><th>Check</th><th>What it prevents</th><th>Failure if missing</th></tr></thead><tbody>
+<tr><td>Request authentication (bearer token)</td><td>Strangers submitting transactions to the signer</td><td>Anyone who finds the endpoint can request signatures</td></tr>
+<tr><td>Nonce and TTL</td><td>Replaying an old approved request</td><td>A captured request could be resubmitted</td></tr>
+<tr><td>Program allowlist</td><td>Invoking unexpected programs, such as token approvals or unknown contracts</td><td>A malicious payload could grant spending rights or call arbitrary code</td></tr>
+<tr><td>Destination restrictions (warm addresses)</td><td>Sending funds to addresses the user never approved</td><td>Outbound transfers could drain funds to an attacker</td></tr>
+<tr><td>Amount caps and anti-drain limits</td><td>A single request or a burst of requests moving too much value</td><td>Compromise of the request path could move large amounts quickly</td></tr>
+<tr><td>Simulation before signing</td><td>Transactions whose actual effects differ from their stated intent</td><td>Hidden transfers or balance changes go unnoticed</td></tr>
+<tr><td>Audit log of approvals and denials</td><td>Silent misuse</td><td>The user cannot see what was signed or refused, or why</td></tr>
+</tbody></table></div>
+
+<h2>4. Who controls the policy?</h2>
+<p>A policy only protects the user if the bot operator cannot loosen it. In an AWS design, that comes down to IAM:</p>
+<ul>
+<li>The token the bot uses to request signatures should not be able to edit allowlists, destination lists, or caps.</li>
+<li>Changing those lists should require IAM permissions in the user's AWS account.</li>
+<li>KMS key policies should prevent exporting key material and restrict which roles can call sign.</li>
+<li>CloudTrail or equivalent logging should record KMS signing calls and IAM changes.</li>
+</ul>
+<p>If the operator can change the policy, the setup behaves more like custody with extra steps, even if the key lives in the user's account.</p>
+
+<h2>5. Threat table</h2>
+<div class="tablewrap"><table><thead><tr><th>Compromise</th><th>Hot-wallet bot</th><th>Policy signer in user's AWS account</th></tr></thead><tbody>
+<tr><td>Bot server breached</td><td>Raw key may be stolen; attacker can sign anything</td><td>Attacker can request signatures, but only for transactions the policy allows</td></tr>
+<tr><td>Bot API key leaked</td><td>Depends on design; often full control</td><td>Requests possible within policy; key can be revoked</td></tr>
+<tr><td>Malicious strategy or prompt injection against an AI agent</td><td>Agent with key access can sign arbitrary transactions</td><td>Agent requests are still checked against program, destination, and amount rules</td></tr>
+<tr><td>User's AWS account compromised</td><td>Not applicable</td><td>Attacker with IAM control could change policy or key permissions; protect the AWS account itself</td></tr>
+</tbody></table></div>
+<p>No design removes all risk. A policy signer narrows what a compromised bot can do; it does not protect against a compromised user cloud account or a policy that is too permissive.</p>
+
+<h2>6. AI agents and signing</h2>
+<p>When an AI agent operates a bot, it usually authenticates with a scoped API key. Scopes limit which actions the agent can request, and a policy signer adds a second, independent check at signing time. Keys should be revocable, stored outside prompts and logs, and sent in headers rather than URLs.</p>
+
+<h2>7. Verification checklist: is a bot really non-custodial?</h2>
+<ol>
+<li>Where is the private key generated, and where is it stored?</li>
+<li>Can the provider export, decrypt, or use the key without the user's policy?</li>
+<li>Who can change the signing policy, allowlists, destination lists, and caps?</li>
+<li>Are denied requests logged with a reason the user can read?</li>
+<li>Can the user pause signing and revoke bot or agent keys?</li>
+<li>Are withdrawals or outbound transfers restricted to user-approved destinations?</li>
+<li>Does the bot need exchange API keys with withdrawal permissions?</li>
+</ol>
+
+<h2>8. A reference implementation</h2>
+<p>OpenGrid uses this pattern for non-custodial automated grid trading: OpenGrid builds unsigned transactions, and the user's own AWS Policy Signer, a policy-bound Lambda with an Ed25519 KMS key in the user's AWS account, approves or denies each one. Solana execution is live via Jupiter; EVM DEX execution is gated on the user's own AWS EVM signer. The architecture is described in <a href="11-aws-kms-ed25519-policy-signer-architecture.html">how the OpenGrid Policy Signer works</a>, and signer setup errors are covered in the <a href="104-mcp-and-aws-signer-troubleshooting-guide.html">MCP and AWS Policy Signer troubleshooting guide</a>.</p>
+
+<h2>Related references</h2>
+<ul>
+<li><a href="19-how-to-verify-a-solana-bot-is-non-custodial.html">How to verify a Solana trading bot is really non-custodial</a></li>
+<li><a href="20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.html">AWS KMS vs hot wallets for automated crypto trading</a></li>
+<li><a href="23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.html">Program allowlists and warm addresses in policy signing</a></li>
+<li><a href="07-custodial-vs-non-custodial-grid-bots.html">Custodial vs non-custodial grid bots</a></li>
+<li><a href="https://opengrid.us/compare">OpenGrid comparison page</a></li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>What makes a crypto trading bot non-custodial?</h3>
+<p>The bot operator cannot move the user's funds freely. In a policy signer design, the bot builds unsigned transactions and signing software in the user's own environment checks each one against a policy before a key the user controls signs it.</p>
+<h3>Does AWS KMS expose the private key to the trading bot?</h3>
+<p>KMS performs signing operations without returning private key material to the caller. Whether anyone can export or change the key depends on the KMS key policy and IAM permissions in the user's AWS account.</p>
+<h3>Do non-custodial DEX trading bots need exchange API keys?</h3>
+<p>Not for on-chain DEX trading. Exchange API keys apply to centralized exchanges, where withdrawal permissions on a leaked key are a common risk. On-chain bots instead depend on how transactions are signed.</p>
+<h3>Can an AI agent drain a wallet through a policy signer?</h3>
+<p>A scoped API key limits what an agent can request, and the signer separately checks program allowlists, destinations, and amount caps. A permissive policy or a compromised user cloud account can still create risk.</p>
+<h3>How can I check who controls a bot's signing policy?</h3>
+<p>Ask who can edit allowlists, approved destinations, and caps, and whether that requires permissions in the user's own account. If the provider can loosen the policy, the protection is weaker than it appears.</p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

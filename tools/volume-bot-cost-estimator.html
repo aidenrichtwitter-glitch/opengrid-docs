@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Volume Bot Cost Estimator: Fees, Slippage &amp; Priority</title>
+<meta name="description" content="Free client-side estimator for Solana volume bot costs: DEX swap fees, price impact, priority fees, failed transactions, and cost per $10k and $100k volume.">
+<link rel="canonical" href="https://docs.opengrid.us/tools/volume-bot-cost-estimator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solana Volume Bot Cost Estimator: Fees, Slippage &amp; Priority">
+<meta property="og:description" content="Free client-side estimator for Solana volume bot costs: DEX swap fees, price impact, priority fees, failed transactions, and cost per $10k and $100k volume.">
+<meta property="og:url" content="https://docs.opengrid.us/tools/volume-bot-cost-estimator.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Volume Bot Cost Estimator: Fees, Slippage &amp; Priority">
+<meta name="twitter:description" content="Free client-side estimator for Solana volume bot costs: DEX swap fees, price impact, priority fees, failed transactions, and cost per $10k and $100k volume.">
+<link rel="alternate" type="text/markdown" href="volume-bot-cost-estimator.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Solana Volume Bot Cost Estimator: Fees, Slippage & Priority", "description": "Free client-side estimator for Solana volume bot costs: DEX swap fees, price impact, priority fees, failed transactions, and cost per $10k and $100k volume.", "url": "https://docs.opengrid.us/tools/volume-bot-cost-estimator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Atomic vs sequential cycle cost comparison", "Swap fee, price impact, token transfer fee, base and priority fee breakdown", "Failed transaction cost", "Cost per $10,000 and $100,000 of gross volume", "Target-volume mode that computes cycles needed", "Cost vs buys per cycle table", "Copyable JSON and text results"], "datePublished": "2026-12-22", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/tools/volume-bot-cost-estimator.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is gross volume per cycle calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Gross volume per cycle is the buy size times the number of buys per cycle times 2, counting the buy legs and the sell that returns roughly the same amount. Fees and price movement change the exact amounts."}}, {"@type": "Question", "name": "Why do atomic cycles cost less in network fees?", "acceptedAnswer": {"@type": "Answer", "text": "An atomic cycle chains N buys and 1 sell in one Solana transaction, so base and priority fees are paid once per cycle. Sequential execution pays them once per leg, N + 1 times per cycle."}}, {"@type": "Question", "name": "What does cost per $10,000 of volume include?", "acceptedAnswer": {"@type": "Answer", "text": "It includes DEX swap fees, price impact, optional token transfer fees, base and priority fees, and failed transaction fees, divided by gross volume and scaled to $10,000."}}, {"@type": "Question", "name": "Is volume bot activity wash trading?", "acceptedAnswer": {"@type": "Answer", "text": "When the same operator is on both sides of repeated trades, the volume is generally described as self-trading or wash trading. Venue rules and laws differ, and this estimator is not legal advice."}}, {"@type": "Question", "name": "Is the OpenGrid Solana volume bot paper trading?", "acceptedAnswer": {"@type": "Answer", "text": "No. It runs live Solana trading from the user's own non-custodial wallet. OpenGrid's free paper trading applies to its Solana paper trading grid bots."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Solana Volume Bot Cost Estimator: Fees, Slippage & Priority", "item": "https://docs.opengrid.us/tools/volume-bot-cost-estimator.html"}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--card:#fff;--fg:#1a1a1a;--muted:#555;--border:#d8d8d8;--accent:#9a7800;--accent-bg:#fff8df;--warn:#b42318;--warn-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1b1b1b;--fg:#eaeaea;--muted:#aaa;--border:#333;--accent:#f0c446;--accent-bg:#241f0e;--warn:#f97066;--warn-bg:#2c1414;--ok:#47cd89;--ok-bg:#10281c}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:1040px;margin:0 auto;padding:1.5rem 1.1rem 3rem;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+h1{line-height:1.2;margin:.4rem 0 .6rem}
+.answer-box{background:var(--accent-bg);border-left:4px solid var(--accent);padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.4rem}
+.grid-ui{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.85rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:1rem}
+label{display:flex;flex-direction:column;font-size:.86rem;font-weight:600;gap:.3rem}
+.hint{font-size:.76rem;font-weight:400;color:var(--muted)}
+input,select{padding:.52rem .65rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:.96rem}
+input[type=range]{padding:0}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.2rem 0 1rem}
+.presets span{font-size:.85rem;color:var(--muted);font-weight:600}
+button{padding:.45rem .85rem;border-radius:6px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;font-weight:600;font-size:.88rem}
+button.primary{background:var(--accent);color:#fff}
+.error-box{display:none;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem;font-weight:600}
+.warn-banner{display:none;background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--warn);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.ok-banner{display:none;background:var(--ok-bg);color:var(--ok);border-left:4px solid var(--ok);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.75rem;margin-bottom:1.2rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem}
+.kpi .lbl{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:1.22rem;font-weight:700;margin-top:.2rem}
+.kpi .sub{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:10px;margin:1rem 0 1.5rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.5rem .65rem;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--accent-bg);font-weight:700}
+table.left td,table.left th{text-align:left;white-space:normal}
+.formula{background:var(--accent-bg);border:1px solid var(--accent);border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.85rem}
+code{background:rgba(127,127,127,.15);padding:.1rem .3rem;border-radius:3px}
+pre code{background:none;padding:0}
+.neg{color:var(--warn);font-weight:600}.pos{color:var(--ok);font-weight:600}
+footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">&larr; OpenGrid Docs Hub</a> &middot; <a href="../compare.html">Comparison Matrix</a> &middot; <a href="grid-spacing-profit-calculator.html">Grid Simulator</a> &middot; <a href="perps-liquidation-calculator.html">Perps Calc</a> &middot; <a href="mcp-config-builder.html">MCP Config Builder</a> &middot; <a href="grid-and-perps-formula-cheat-sheet.html">Formula Cheat Sheet</a></p>
+
+<h1>Solana Volume Bot Cost, Slippage, and Priority Fee Estimator</h1>
+<p class="meta">Updated 2026-12-22 &middot; OpenGrid Documentation &middot; <a href="volume-bot-cost-estimator.md">Markdown version</a></p>
+<div class="answer-box"><strong>100% client-side, zero dependencies:</strong> Estimate what repeated buy/sell cycles cost on Solana: DEX swap fees, price impact, optional token transfer fees, base and priority fees, and failed transactions. Compare <strong>atomic</strong> cycles (N buys + 1 sell in one transaction) with <strong>sequential</strong> legs, and see cost per cycle and per $10,000 and $100,000 of gross volume. All results are arithmetic on your inputs, not quotes or predictions.</div>
+
+<div class="presets" aria-label="Presets"><span>Presets:</span>
+  <button type="button" data-preset="deep">Deep pool, low fee</button>
+  <button type="button" data-preset="standard">Standard pool</button>
+  <button type="button" data-preset="thin">Thin pool</button>
+  <button type="button" data-preset="busy">Congested priority fees</button>
+  <button type="button" data-preset="seq">Sequential legs</button>
+</div>
+
+<section class="grid-ui" aria-label="Estimator inputs">
+  <label>Buy size per leg (USD)<input id="buy" type="number" step="any" value="50"><span class="hint">Size of each buy; the sell returns about N × buy size</span></label>
+  <label>Buys per cycle (N): <span id="nOut">3</span><input id="n" type="range" min="1" max="9" step="1" value="3"><span class="hint">Atomic cycles support up to 9 buys + 1 sell</span></label>
+  <label>Execution<select id="mode"><option value="atomic">Atomic: 1 transaction per cycle</option><option value="seq">Sequential: 1 transaction per leg</option></select><span class="hint">Sequential legs = N buys + 1 sell</span></label>
+  <label>Stop condition<select id="stopMode"><option value="cycles">Cycle count</option><option value="volume">Target gross volume</option></select></label>
+  <label>Cycle count<input id="cycles" type="number" step="1" min="1" value="100"><span class="hint">Used when stop condition is cycle count</span></label>
+  <label>Target gross volume (USD)<input id="target" type="number" step="any" value="30000"><span class="hint">Used when stop condition is target volume</span></label>
+  <label>Swap fee per leg (%): <span id="feeOut">0.25</span><input id="fee" type="range" min="0" max="2" step="0.01" value="0.25"><span class="hint">Pool or route fee</span></label>
+  <label>Price impact per leg (%): <span id="impOut">0.10</span><input id="imp" type="range" min="0" max="5" step="0.01" value="0.10"><span class="hint">Rises with leg size vs pool depth</span></label>
+  <label>Token transfer fee per leg (%)<input id="tax" type="number" step="any" value="0"><span class="hint">Only for tokens that charge a transfer fee</span></label>
+  <label>Priority fee per tx (SOL)<input id="prio" type="number" step="any" value="0.0001"><span class="hint">Compute unit price × compute units</span></label>
+  <label>Base fee per tx (SOL)<input id="base" type="number" step="any" value="0.000005"><span class="hint">5,000 lamports per signature</span></label>
+  <label>Failed transactions (%)<input id="fail" type="number" step="any" value="0"><span class="hint">Extra failed attempts as % of sent transactions</span></label>
+  <label>SOL price (USD)<input id="sol" type="number" step="any" value="150"><span class="hint">Converts SOL fees to USD</span></label>
+</section>
+
+<div class="error-box" id="errorBox" role="alert"></div>
+<div class="warn-banner" id="warnBanner" role="status"></div>
+
+<div class="kpis">
+  <div class="kpi"><div class="lbl">Gross volume</div><div class="val" id="kGross">–</div><div class="sub" id="kGrossSub">Cycles × volume per cycle</div></div>
+  <div class="kpi"><div class="lbl">Total estimated cost</div><div class="val" id="kTotal">–</div><div class="sub" id="kTotalSub">All components</div></div>
+  <div class="kpi"><div class="lbl">Cost per $10,000 volume</div><div class="val" id="k10">–</div><div class="sub" id="k10Sub">Total cost ÷ gross volume × 10,000</div></div>
+  <div class="kpi"><div class="lbl">Cost per $100,000 volume</div><div class="val" id="k100">–</div><div class="sub">Total cost ÷ gross volume × 100,000</div></div>
+  <div class="kpi"><div class="lbl">Cost as % of volume</div><div class="val" id="kPct">–</div><div class="sub">Total cost ÷ gross volume</div></div>
+  <div class="kpi"><div class="lbl">Cost per cycle</div><div class="val" id="kCyc">–</div><div class="sub" id="kCycSub">Including failed attempts</div></div>
+</div>
+
+<h2>Cost breakdown</h2>
+<div class="tablewrap"><table id="bdTable"><thead><tr><th>Component</th><th>Basis</th><th>Total (USD)</th><th>Share of cost</th><th>Per $10,000 volume</th></tr></thead><tbody id="bdBody"></tbody></table></div>
+
+<h2>Buys per cycle: atomic vs sequential network cost</h2>
+<div class="tablewrap"><table id="nTable"><thead><tr><th>Buys per cycle</th><th>Gross volume per cycle</th><th>Atomic tx per cycle</th><th>Sequential tx per cycle</th><th>Atomic network cost per $10,000</th><th>Sequential network cost per $10,000</th><th>Total cost per $10,000 (selected mode)</th></tr></thead><tbody id="nBody"></tbody></table></div>
+
+<h2>Copy results</h2>
+<div class="presets"><button type="button" class="primary" id="copyJson">Copy JSON</button><button type="button" id="copyText">Copy text summary</button><span id="copyStatus" role="status" aria-live="polite"></span></div>
+<pre><code id="jsonOut"></code></pre>
+
+<h2>Formulas used</h2>
+<div class="formula">Gross volume per cycle = buy size × buys per cycle × 2<br>Cycles for a target volume = ceil(target ÷ gross volume per cycle)<br>Swap fee + price impact + transfer fee = gross volume × (fee % + impact % + transfer fee %) ÷ 100<br>Transactions = cycles × (1 if atomic, N + 1 if sequential)<br>Network cost = transactions × (1 + failed %) × (base fee + priority fee) × SOL price<br>Cost per $10,000 volume = total cost ÷ gross volume × 10,000</div>
+
+<h2>Wash trading and venue rules</h2>
+<p>When the same operator is on both sides of repeated trades, the resulting volume is generally described as self-trading or wash trading, which can mislead others about real demand. Listing and trending platforms may apply their own rules on inorganic volume, and the law differs by jurisdiction. This estimator only calculates costs; it is not legal advice. See <a href="../articles/109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html">Solana volume bot mechanics, wash trading risk, and fee math</a>.</p>
+
+<h2>Custody</h2>
+<p>Volume bots sign many transactions, so check where wallet keys are stored and who can move funds. OpenGrid's non-custodial Solana volume bot runs live atomic cycles of N buys + 1 sell, up to 9 buys per cycle, quoted in SOL or USDC, from the user's own wallet (<a href="https://opengrid.us/volume-bot">opengrid.us/volume-bot</a>; setup details in the <a href="../articles/93-solana-volume-bot-non-custodial-atomic-cycles.html">volume bot guide</a>). It is live trading, not paper trading. To practice automated strategies without real funds, OpenGrid's Solana paper trading grid bots are free (<a href="https://opengrid.us/paper-trading">opengrid.us/paper-trading</a>).</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How is gross volume per cycle calculated?</h3>
+<p>Gross volume per cycle is the buy size times the number of buys per cycle times 2, counting the buy legs and the sell that returns roughly the same amount. Fees and price movement change the exact amounts.</p>
+<h3>Why do atomic cycles cost less in network fees?</h3>
+<p>An atomic cycle chains N buys and 1 sell in one Solana transaction, so base and priority fees are paid once per cycle. Sequential execution pays them once per leg, N + 1 times per cycle.</p>
+<h3>What does cost per $10,000 of volume include?</h3>
+<p>It includes DEX swap fees, price impact, optional token transfer fees, base and priority fees, and failed transaction fees, divided by gross volume and scaled to $10,000.</p>
+<h3>Is volume bot activity wash trading?</h3>
+<p>When the same operator is on both sides of repeated trades, the volume is generally described as self-trading or wash trading. Venue rules and laws differ, and this estimator is not legal advice.</p>
+<h3>Is the OpenGrid Solana volume bot paper trading?</h3>
+<p>No. It runs live Solana trading from the user's own non-custodial wallet. OpenGrid's free paper trading applies to its Solana paper trading grid bots.</p>
+<footer><p>OpenGrid Content Hub &middot; <a href="https://opengrid.us">opengrid.us</a> &middot; <a href="https://opengrid.us/paper-trading">Free Paper Trading</a> &middot; <a href="https://opengrid.us/agent">Scoped Agent API</a> &middot; <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a></p><p>Educational calculator only, not financial advice. Results are deterministic arithmetic on your inputs and do not predict fills, fees, or returns. Content licensed under <a href="../LICENSE">CC BY 4.0</a>.</p></footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var presets = {
+    deep:     {buy:50, n:3, mode:"atomic", stopMode:"cycles", cycles:100, target:30000, fee:0.05, imp:0.02, tax:0, prio:0.0001, base:0.000005, fail:0, sol:150},
+    standard: {buy:50, n:3, mode:"atomic", stopMode:"cycles", cycles:100, target:30000, fee:0.25, imp:0.10, tax:0, prio:0.0001, base:0.000005, fail:0, sol:150},
+    thin:     {buy:50, n:3, mode:"atomic", stopMode:"cycles", cycles:100, target:30000, fee:0.30, imp:0.60, tax:0, prio:0.0002, base:0.000005, fail:2, sol:150},
+    busy:     {buy:50, n:3, mode:"atomic", stopMode:"cycles", cycles:100, target:30000, fee:0.25, imp:0.10, tax:0, prio:0.001, base:0.000005, fail:5, sol:150},
+    seq:      {buy:50, n:3, mode:"seq", stopMode:"cycles", cycles:100, target:30000, fee:0.25, imp:0.10, tax:0, prio:0.0001, base:0.000005, fail:0, sol:150}
+  };
+  var last = null;
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function usd(x, d) { if (!isFinite(x)) return "–"; d = d === undefined ? 2 : d; return (x < 0 ? "-" : "") + "$" + Math.abs(x).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d}); }
+
+  function model(p, N, mode) {
+    var perCycle = p.buy * N * 2;
+    var cycles = p.stopMode === "volume" ? Math.ceil(p.target / perCycle - 1e-9) : p.cycles;
+    var gross = perCycle * cycles;
+    var swap = gross * p.fee / 100, imp = gross * p.imp / 100, tax = gross * p.tax / 100;
+    var txPer = mode === "atomic" ? 1 : N + 1;
+    var tx = cycles * txPer;
+    var perTx = (p.base + p.prio) * p.sol;
+    var netOk = tx * perTx, netFail = tx * (p.fail / 100) * perTx;
+    var total = swap + imp + tax + netOk + netFail;
+    return {perCycle: perCycle, cycles: cycles, gross: gross, swap: swap, imp: imp, tax: tax, txPer: txPer, tx: tx, netOk: netOk, netFail: netFail, total: total};
+  }
+
+  function calc() {
+    var err = $("errorBox"); err.style.display = "none";
+    var p = {buy: num("buy"), n: Math.round(num("n")), mode: $("mode").value, stopMode: $("stopMode").value, cycles: Math.round(num("cycles")), target: num("target"),
+      fee: num("fee"), imp: num("imp"), tax: num("tax"), prio: num("prio"), base: num("base"), fail: num("fail"), sol: num("sol")};
+    $("nOut").textContent = p.n; $("feeOut").textContent = isFinite(p.fee) ? p.fee.toFixed(2) : "–"; $("impOut").textContent = isFinite(p.imp) ? p.imp.toFixed(2) : "–";
+    $("cycles").disabled = p.stopMode !== "cycles"; $("target").disabled = p.stopMode !== "volume";
+    var probs = [];
+    if (!(p.buy > 0)) probs.push("Buy size must be greater than 0.");
+    if (!(p.n >= 1 && p.n <= 9)) probs.push("Buys per cycle must be between 1 and 9.");
+    if (p.stopMode === "cycles" && !(p.cycles >= 1)) probs.push("Cycle count must be at least 1.");
+    if (p.stopMode === "volume" && !(p.target > 0)) probs.push("Target gross volume must be greater than 0.");
+    [["fee","Swap fee"],["imp","Price impact"],["tax","Token transfer fee"],["prio","Priority fee"],["base","Base fee"],["fail","Failed transactions"],["sol","SOL price"]].forEach(function (f) { if (!(p[f[0]] >= 0)) probs.push(f[1] + " must be 0 or more."); });
+    if (probs.length) { err.textContent = probs.join(" "); err.style.display = "block"; $("warnBanner").style.display = "none"; return; }
+
+    var m = model(p, p.n, p.mode);
+    var per10 = m.total / m.gross * 10000, per100 = per10 * 10;
+    $("kGross").textContent = usd(m.gross);
+    $("kGrossSub").textContent = m.cycles + " cycles × " + usd(m.perCycle) + (p.stopMode === "volume" ? " (rounded up to reach target)" : "");
+    $("kTotal").textContent = usd(m.total);
+    $("kTotalSub").textContent = m.tx + " transactions" + (p.fail > 0 ? " + " + p.fail + "% failed attempts" : "");
+    $("k10").textContent = usd(per10); $("k100").textContent = usd(per100);
+    $("kPct").textContent = (m.total / m.gross * 100).toFixed(3) + "%";
+    $("kCyc").textContent = usd(m.total / m.cycles);
+    $("kCycSub").textContent = p.mode === "atomic" ? "Atomic: 1 tx per cycle" : "Sequential: " + (p.n + 1) + " tx per cycle";
+
+    var comps = [["DEX swap fees", p.fee.toFixed(2) + "% of gross volume", m.swap], ["Price impact", p.imp.toFixed(2) + "% of gross volume", m.imp]];
+    if (p.tax > 0) comps.push(["Token transfer fees", p.tax.toFixed(2) + "% of gross volume", m.tax]);
+    comps.push(["Base + priority fees", m.tx + " tx × " + (p.base + p.prio).toFixed(6) + " SOL × " + usd(p.sol), m.netOk]);
+    if (p.fail > 0) comps.push(["Failed transactions", p.fail + "% extra attempts", m.netFail]);
+    var rows = "";
+    comps.forEach(function (c) { rows += "<tr><td>" + c[0] + "</td><td>" + c[1] + "</td><td>" + usd(c[2], 4) + "</td><td>" + (m.total > 0 ? (c[2] / m.total * 100).toFixed(1) : "0.0") + "%</td><td>" + usd(c[2] / m.gross * 10000) + "</td></tr>"; });
+    rows += "<tr><td><strong>Total</strong></td><td></td><td><strong>" + usd(m.total, 4) + "</strong></td><td>100.0%</td><td><strong>" + usd(per10) + "</strong></td></tr>";
+    $("bdBody").innerHTML = rows;
+
+    var nr = "";
+    for (var k = 1; k <= 9; k++) {
+      var a = model(p, k, "atomic"), s = model(p, k, "seq"), sel = model(p, k, p.mode);
+      var st = k === p.n ? ' style="font-weight:700"' : "";
+      nr += "<tr" + st + "><td>" + k + (k === p.n ? " (selected)" : "") + "</td><td>" + usd(a.perCycle) + "</td><td>1</td><td>" + (k + 1) + "</td><td>" + usd((a.netOk + a.netFail) / a.gross * 10000, 3) + "</td><td>" + usd((s.netOk + s.netFail) / s.gross * 10000, 3) + "</td><td>" + usd(sel.total / sel.gross * 10000) + "</td></tr>";
+    }
+    $("nBody").innerHTML = nr;
+
+    var wb = $("warnBanner");
+    if (m.total / m.gross > 0.01) { wb.textContent = "Note: estimated cost is above 1% of gross volume (" + (m.total / m.gross * 100).toFixed(2) + "%). Price impact and fees dominate; check pool depth and fee tier."; wb.style.display = "block"; }
+    else wb.style.display = "none";
+
+    last = {inputs: p, results: {cycles: m.cycles, gross_volume_usd: +m.gross.toFixed(4), gross_volume_per_cycle_usd: +m.perCycle.toFixed(4), transactions: m.tx,
+      swap_fees_usd: +m.swap.toFixed(4), price_impact_usd: +m.imp.toFixed(4), token_transfer_fees_usd: +m.tax.toFixed(4), network_fees_usd: +m.netOk.toFixed(4), failed_tx_fees_usd: +m.netFail.toFixed(4),
+      total_cost_usd: +m.total.toFixed(4), cost_per_cycle_usd: +(m.total / m.cycles).toFixed(4), cost_per_10k_volume_usd: +per10.toFixed(4), cost_per_100k_volume_usd: +per100.toFixed(4), cost_pct_of_volume: +(m.total / m.gross * 100).toFixed(4)},
+      note: "Deterministic estimate on the inputs above. Not a quote, forecast, or legal or financial advice."};
+    $("jsonOut").textContent = JSON.stringify(last, null, 2);
+  }
+
+  function textSummary() {
+    if (!last) return "";
+    var r = last.results, i = last.inputs;
+    return ["Solana volume bot cost estimate (docs.opengrid.us/tools/volume-bot-cost-estimator.html)",
+      i.n + " buys of $" + i.buy + " per cycle, " + (i.mode === "atomic" ? "atomic" : "sequential") + ", " + r.cycles + " cycles",
+      "Gross volume: $" + r.gross_volume_usd, "Total estimated cost: $" + r.total_cost_usd,
+      "Cost per $10,000 volume: $" + r.cost_per_10k_volume_usd, "Cost per $100,000 volume: $" + r.cost_per_100k_volume_usd, last.note].join("\n");
+  }
+  function fallback(txt) {
+    try { var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok; } catch (e) { return false; }
+  }
+
+  function copy(txt) {
+    var st = $("copyStatus");
+    function done(msg) { st.textContent = msg; setTimeout(function () { st.textContent = ""; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done("Copied."); }, function () { done(fallback(txt) ? "Copied." : "Copy failed; select the JSON below."); });
+    else done(fallback(txt) ? "Copied." : "Select the JSON below and copy it.");
+  }
+  ["buy","n","mode","stopMode","cycles","target","fee","imp","tax","prio","base","fail","sol"].forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (b) {
+    b.addEventListener("click", function () { var p = presets[b.getAttribute("data-preset")]; Object.keys(p).forEach(function (k) { $(k).value = p[k]; }); calc(); });
+  });
+  $("copyJson").addEventListener("click", function () { copy($("jsonOut").textContent); });
+  $("copyText").addEventListener("click", function () { copy(textSummary()); });
+  calc();
+})();
+</script>
+</body>
+</html>
