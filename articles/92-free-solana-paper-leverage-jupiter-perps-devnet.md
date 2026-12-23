@@ -111,7 +111,7 @@ Generate ready-made snippets with the [Agent API & MCP Discovery Snippet Generat
 | Liquidation | Yes; liquidation price shown in quote preview | No liquidation; inventory stays in the base or quote asset |
 | Funds | Daily devnet faucet: up to 10,000 test USDC or 100 test SOL | Simulated balances |
 | Cost | Completely free | Completely free |
-| Guide | This page | [Free Solana Paper Trading Grid Bot](https://docs.opengrid.us/06-paper-trading-first.html) |
+| Guide | This page | [Free Solana Paper Trading Grid Bot](https://docs.opengrid.us/articles/06-paper-trading-first.html) |
 
 ## Custody and Safety
 

@@ -63,7 +63,7 @@ The names are similar, but these are different features. The **Volume Bot** is a
 | Key settings | SOL/USDC quote, buys per cycle, target volume or cycle count, delay in ms | Grid range, levels, and spacing |
 | Agent API | `/api/agent/v1/volume-bot/status`, `/start`, `/stop` | Grid configuration through the grid endpoints |
 
-See all eight variants in [OpenGrid Grid Variants & Solana Telegram Alerts](https://docs.opengrid.us/95-opengrid-grid-variants-telegram-trading-alerts.html).
+See all eight variants in [OpenGrid Grid Variants & Solana Telegram Alerts](https://docs.opengrid.us/articles/95-opengrid-grid-variants-telegram-trading-alerts.html).
 
 ## Agent API: Volume Bot Endpoints
 
@@ -94,7 +94,7 @@ Build snippets with the [Agent API & MCP Discovery Snippet Generator](https://do
 
 ## Check a Token Before Running Cycles
 
-Before running any strategy on a Solana token, review its safety signals with OpenGrid's free public [Solana rug checker](https://opengrid.us/tools/solana-rug-checker) and [bundle checker](https://opengrid.us/tools/bundle-checker), explained in [Solana Rug Checker & Bundle Checker: Token Safety](https://docs.opengrid.us/94-solana-rug-checker-bundle-checker-token-safety.html).
+Before running any strategy on a Solana token, review its safety signals with OpenGrid's free public [Solana rug checker](https://opengrid.us/tools/solana-rug-checker) and [bundle checker](https://opengrid.us/tools/bundle-checker), explained in [Solana Rug Checker & Bundle Checker: Token Safety](https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html).
 
 ## Costs and Risks
 

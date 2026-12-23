@@ -3,12 +3,12 @@
 > **Canonical HTML:** https://docs.opengrid.us/articles/99-claude-cursor-crypto-trading-mcp-server-setup.html  
 > **Updated:** 2026-12-21
 
-**Direct Answer:** Connect Claude Desktop, Cursor IDE, or Claude Code to OpenGrid's public hosted crypto trading MCP server at https://mcp.opengrid.us/mcp (Streamable HTTP, v1.2.0). All 13 public tools support keyless discovery without an API key, while paper trading, paper leverage, and non-custodial grid calls use a scoped X-API-Key header and keep live private keys inside your own AWS Policy Signer.
+**Direct Answer:** Connect Claude Desktop, Cursor IDE, or Claude Code to OpenGrid's public hosted crypto trading MCP server at https://mcp.opengrid.us/mcp (Streamable HTTP, v1.3.0). All 40 MCP tools (3 execute keyless, 37 require X-API-Key) support keyless discovery without an API key, while paper trading, paper leverage, and non-custodial grid calls use a scoped X-API-Key header and keep live private keys inside your own AWS Policy Signer.
 
 ## Client Setup Summary
 
-- **Hosted Endpoint:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.2.0)
-- **Keyless Discovery:** 13 public tools discoverable without an API key
+- **Hosted Endpoint:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0)
+- **Keyless Discovery:** 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key
 - **Cursor IDE:** Add `url: "https://mcp.opengrid.us/mcp"` in `.cursor/mcp.json`
 - **Claude Desktop:** Connect via `npx -y mcp-remote https://mcp.opengrid.us/mcp` in `claude_desktop_config.json`
 - **Claude Code CLI:** `claude mcp add --transport http opengrid https://mcp.opengrid.us/mcp`
@@ -19,11 +19,11 @@
 
 ### Does OpenGrid have a crypto trading MCP server for Claude Desktop and Cursor?
 
-Yes. OpenGrid runs a public hosted Streamable HTTP MCP server at https://mcp.opengrid.us/mcp (v1.2.0) that works natively in Cursor (.cursor/mcp.json), Claude Code CLI, and Claude Desktop via mcp-remote.
+Yes. OpenGrid runs a public hosted Streamable HTTP MCP server at https://mcp.opengrid.us/mcp (v1.3.0) that works natively in Cursor (.cursor/mcp.json), Claude Code CLI, and Claude Desktop via mcp-remote.
 
 ### Can I test OpenGrid's MCP server without an API key?
 
-Yes. All 13 public MCP tools are discoverable over Streamable HTTP with zero API key. Scoped X-API-Key headers are only needed for authenticated paper or live actions.
+Yes. All 40 MCP tools (3 execute keyless, 37 require X-API-Key) are discoverable over Streamable HTTP with zero API key. Scoped X-API-Key headers are only needed for authenticated paper or live actions.
 
 ### Can an AI agent paper trade crypto via OpenGrid MCP before risking real funds?
 

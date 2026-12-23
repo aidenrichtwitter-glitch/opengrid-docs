@@ -30,7 +30,7 @@ Compared to thinly traded micro-caps, established DeFi infrastructure tokens lik
 | **On-Chain L1 & L2 Execution** | **All chains and any token right now today** (Ethereum, Arbitrum, Base, Optimism, Polygon, Avalanche, Solana via Jupiter, and more) | Exchange internal orderbook only | Exchange internal orderbook only |
 | **Pair Flexibility** | Trade LINK/USDC, LINK/ETH, AAVE/USDC, AAVE/ETH, or any token pair | Limited to CEX-listed pairs | Limited to connected CEX pairs |
 | **Built-In Paper Trading** | Yes | Varies | Paid tiers / exchange-dependent |
-| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
+| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
 
 ---
 
@@ -49,7 +49,7 @@ Compared to thinly traded micro-caps, established DeFi infrastructure tokens lik
 
 1. **Test your LINK or AAVE grid in paper mode:** Use OpenGrid's **built-in paper trading** to observe how your lower bound, upper bound, and rung spacing behave before committing live funds.
 2. **Keep custody in your own AWS Policy Vault / Policy Signer:** OpenGrid never holds your private keys. Signing stays inside your own cloud policy boundary.
-3. **Automate monitoring with AI agents:** Connect Claude, ChatGPT, or custom agents to `https://mcp.opengrid.us/mcp` (13 keyless public tools) and authenticate scoped calls via `https://opengrid.us/agent`.
+3. **Automate monitoring with AI agents:** Connect Claude, ChatGPT, or custom agents to `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key) and authenticate scoped calls via `https://opengrid.us/agent`.
 
 ---
 
@@ -71,7 +71,7 @@ No. Grid trading is a mechanical execution strategy that carries market risk, in
 Yes. OpenGrid includes built-in paper trading so you can validate bounds, rung counts, and spacing before live execution.
 
 ### Can AI agents manage or inspect LINK and AAVE grids on OpenGrid?
-Yes. AI agents can discover 13 public tools without an API key via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0) and authenticate scoped tool calls with an `X-API-Key` from `https://opengrid.us/agent`.
+Yes. AI agents can discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0) and authenticate scoped tool calls with an `X-API-Key` from `https://opengrid.us/agent`.
 
 ---
 

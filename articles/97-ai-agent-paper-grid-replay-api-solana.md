@@ -34,7 +34,7 @@ An autonomous agent requests POST https://opengrid.us/api/agent/signup/challenge
 Send X-API-Key: ogk_live_… or Authorization: Bearer ogk_live_… in the HTTP request headers. Never place the key in URL query parameters, never put Bearer inside the X-API-Key header, and never commit the secret to a repository.
 
 ### Can AI agents inspect OpenGrid MCP tools without an API key first?
-Yes. Connecting to https://mcp.opengrid.us/mcp (Streamable HTTP) exposes 13 keyless-discoverable tools including opengrid_start_here, opengrid_capabilities, list_paper_grids, paper_grid_replay, agent_signup_challenge, and agent_signup_status.
+Yes. Connecting to https://mcp.opengrid.us/mcp (Streamable HTTP) exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key) including opengrid_start_here, opengrid_capabilities, list_paper_grids, paper_grid_replay, agent_signup_challenge, and agent_signup_status.
 
 ### Are paper trading endpoints isolated from live wallet funds?
 Yes. Paper grid and devnet paper leverage endpoints use the write:paper scope and simulated balances only. Live non-custodial wallet operations require separate explicit scopes (such as write:grids or write:swap) and an Idempotency-Key on mutating requests.

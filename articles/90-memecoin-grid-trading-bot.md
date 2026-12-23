@@ -31,7 +31,7 @@ Grid trading is a mechanical, non-directional strategy—not a profit guarantee�
 | **Any-Token On-Chain Access** | **All chains and any token right now today** (Solana via Jupiter, Base, Ethereum, BSC, Arbitrum, Sui, TON, and more) | Strong on-chain token reach, but usually chain-specific | Limited to tokens that survive long enough to earn a CEX listing |
 | **Structured Spot Grid Ladders** | Yes — automated buy/sell rungs with arithmetic or geometric spacing | Primarily manual market sniping, copy-trading, or basic limit/TP orders | Yes, but CEX-listed tokens only |
 | **Built-In Paper Trading** | Yes — test volatile ranges before live execution | Rarely available | Varies |
-| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 13 keyless public tools) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
+| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
 
 ---
 
@@ -52,7 +52,7 @@ Grid trading is a mechanical, non-directional strategy—not a profit guarantee�
 High-volatility token trading attracts phishing links, malicious Telegram clones, and compromised hot-wallet scripts. OpenGrid separates strategy execution from private key storage:
 1. **Your keys stay in your own AWS Policy Vault / Policy Signer:** OpenGrid never holds your private keys.
 2. **Built-in paper trading:** Observe how a wide geometric grid behaves on any token before risking real capital.
-3. **Scoped AI-agent automation:** Connect agents to `https://mcp.opengrid.us/mcp` (13 public tools discoverable without an API key) and use explicitly scoped `X-API-Key` credentials from `https://opengrid.us/agent`.
+3. **Scoped AI-agent automation:** Connect agents to `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key) and use explicitly scoped `X-API-Key` credentials from `https://opengrid.us/agent`.
 
 ---
 
@@ -74,7 +74,7 @@ Many Telegram bots generate or store wallet private keys on third-party infrastr
 Yes. OpenGrid includes built-in paper trading specifically so you can validate range width, rung count, and volatility behavior before committing live funds.
 
 ### Can AI agents interact with OpenGrid for any-token grid research and automation?
-Yes. AI agents can discover 13 public tools without an API key via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.2.0) and authenticate scoped calls using an `X-API-Key` from `https://opengrid.us/agent`.
+Yes. AI agents can discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0) and authenticate scoped calls using an `X-API-Key` from `https://opengrid.us/agent`.
 
 ---
 

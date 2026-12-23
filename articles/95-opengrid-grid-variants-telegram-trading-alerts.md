@@ -54,7 +54,7 @@ Model spacing and capital per level with the [Crypto Grid Trading Calculator](ht
 
 ## Volume-Aware Grid vs. Volume Bot
 
-The **volume-aware grid** is a grid variant. The **Volume Bot** is a separate tool in the Volume tab of the Grid Command Center that runs live atomic `[N] buys + 1 sell` cycles. See [Solana Volume Bot: Non-Custodial Atomic Buy/Sell](https://docs.opengrid.us/93-solana-volume-bot-non-custodial-atomic-cycles.html).
+The **volume-aware grid** is a grid variant. The **Volume Bot** is a separate tool in the Volume tab of the Grid Command Center that runs live atomic `[N] buys + 1 sell` cycles. See [Solana Volume Bot: Non-Custodial Atomic Buy/Sell](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html).
 
 ## Solana Telegram Trading Bot & Alerts
 
