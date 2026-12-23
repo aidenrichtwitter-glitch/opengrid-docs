@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous Solana Trading Workflow with MCP Agent Loops</title>
+<meta name="description" content="Build an autonomous Solana trading workflow with MCP and scheduled agent loops: guardrails, dry-run checks, idempotency, verification, logging, and paper-first.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/121-autonomous-solana-trading-workflow-mcp-scheduled-agent-loops.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Autonomous Solana Trading Workflow with MCP Agent Loops">
+<meta property="og:description" content="Build an autonomous Solana trading workflow with MCP and scheduled agent loops: guardrails, dry-run checks, idempotency, verification, logging, and paper-first.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/121-autonomous-solana-trading-workflow-mcp-scheduled-agent-loops.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Autonomous Solana Trading Workflow with MCP Agent Loops">
+<meta name="twitter:description" content="Build an autonomous Solana trading workflow with MCP and scheduled agent loops: guardrails, dry-run checks, idempotency, verification, logging, and paper-first.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Autonomous Solana Trading Workflow with MCP Agent Loops", "description": "Build an autonomous Solana trading workflow with MCP and scheduled agent loops: guardrails, dry-run checks, idempotency, verification, logging, and paper-first.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/121-autonomous-solana-trading-workflow-mcp-scheduled-agent-loops.html", "url": "https://docs.opengrid.us/articles/121-autonomous-solana-trading-workflow-mcp-scheduled-agent-loops.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "autonomous solana trading agent, scheduled agent loop, mcp trading agent, ai agent grid trading bot crypto, autonomous defi grid agent, solana ai trading agent"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/121-autonomous-solana-trading-workflow-mcp-scheduled-agent-loops.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a scheduled agent loop for trading?", "acceptedAnswer": {"@type": "Answer", "text": "It is an AI agent run on a timer that reads state, checks guardrails, proposes an action, validates it with a dry-run, acts only if allowed, verifies the result, and logs every run."}}, {"@type": "Question", "name": "Should an autonomous trading agent start with live trades?", "acceptedAnswer": {"@type": "Answer", "text": "No. A common progression is read-only first, then paper trading, then live trading with small caps only if intended."}}, {"@type": "Question", "name": "How do scheduled loops avoid duplicate orders?", "acceptedAnswer": {"@type": "Answer", "text": "By sending an idempotency key with each write, preventing overlapping runs, and verifying state before retrying."}}, {"@type": "Question", "name": "How many tools does OpenGrid-MCP list?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid-MCP v1.3.0 lists 40 tools. Three execute without a key: opengrid_start_here, agent_search, and agent_signup_challenge. The other 37 require an API key sent as X-API-Key."}}, {"@type": "Question", "name": "Can an MCP agent access my private keys?", "acceptedAnswer": {"@type": "Answer", "text": "Not in a non-custodial policy signer design. On OpenGrid, private keys stay in the user's own AWS Policy Signer, and API keys are scoped."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Autonomous Solana Trading Workflow with MCP Agent Loops", "item": "https://docs.opengrid.us/articles/121-autonomous-solana-trading-workflow-mcp-scheduled-agent-loops.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>How to Build an Autonomous Solana Trading Workflow with MCP and Scheduled Agent Loops</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="121-autonomous-solana-trading-workflow-mcp-scheduled-agent-loops.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> An autonomous trading workflow lets an AI agent such as Claude, Cursor, or Codex run on a schedule, read market and strategy state through MCP tools, decide whether anything needs to change, and act only within guardrails. The reliable pattern is a loop with fixed stages: observe, check guardrails, propose, dry-run, act with an idempotency key, verify, and log. Most loops should be read-only or paper-only. Live actions should be limited by scopes, allowlists, spend caps, and a policy signer the user controls. All examples below are illustrative.</div>
+<h2>1. What a scheduled agent loop is</h2>
+<p>A scheduled loop runs an agent at intervals, for example every 15 minutes or hourly. Each run is short and has a defined job:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Purpose</th>
+<th>Typical tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observe</td>
+<td>Read prices, token data, strategy state, positions</td>
+<td>Read-only MCP tools</td>
+</tr>
+<tr>
+<td>Check guardrails</td>
+<td>Compare state with limits set by the user</td>
+<td>Local rules, policy settings</td>
+</tr>
+<tr>
+<td>Propose</td>
+<td>Decide on an action or no action</td>
+<td>The agent's reasoning</td>
+</tr>
+<tr>
+<td>Dry-run</td>
+<td>Validate the action without executing</td>
+<td>Dry-run or preview tools</td>
+</tr>
+<tr>
+<td>Act</td>
+<td>Execute only if allowed</td>
+<td>Scoped write tools</td>
+</tr>
+<tr>
+<td>Verify</td>
+<td>Confirm the result from state, not from the request</td>
+<td>Read tools after the action</td>
+</tr>
+<tr>
+<td>Log</td>
+<td>Record inputs, decision, result, and errors</td>
+<td>Local log file or store</td>
+</tr>
+</tbody>
+</table></div>
+<p>The loop should be safe to run twice. If a run is repeated after a timeout, it must not duplicate an order.</p>
+<h2>2. Scheduling options</h2>
+<ul>
+<li><strong>Agent CLI in headless mode</strong> triggered by cron, a systemd timer, or CI scheduler.</li>
+<li><strong>A small supervisor script</strong> that calls the agent with a fixed prompt and a restricted tool list.</li>
+<li><strong>Hosted schedulers</strong> that run a task on an interval.</li>
+</ul>
+<p>Whichever is used, the scheduler should enforce a maximum run time, prevent overlapping runs, and stop after repeated errors.</p>
+<h2>3. Loop design</h2>
+<h3>Observe</h3>
+<p>Read only what the decision needs: current price or token snapshot, active strategies, paper positions, and recent alerts. Record the timestamp of each data point and skip decisions on stale data.</p>
+<h3>Guardrails</h3>
+<p>Guardrails are rules checked before any action:</p>
+<ul>
+<li>Allowed tokens and programs.</li>
+<li>Maximum order size and maximum total exposure.</li>
+<li>Maximum number of actions per run and per day.</li>
+<li>Price sanity checks, such as rejecting a quote far from recent prices.</li>
+<li>A kill switch that disables actions without changing the schedule.</li>
+</ul>
+<p><a href="115-ai-trading-agent-security-policy-engines-allowlists-spend-caps.html">AI trading agent security</a> covers allowlists and caps in depth.</p>
+<h3>Dry-run validation</h3>
+<p>Before a live action, run a dry-run or preview and check the result: expected output, price impact, and whether the policy would allow signing. If the dry-run fails, log it and stop.</p>
+<h3>Idempotency</h3>
+<p>Every write should carry an idempotency key derived from the strategy, action, and time bucket, so a retry returns the original result instead of creating a second order. See <a href="24-idempotency-keys-in-automated-trading-apis.html">idempotency keys in automated trading APIs</a>.</p>
+<h3>Verify and log</h3>
+<p>After an action, read the strategy or position state again. Log the decision even when no action was taken, because "no action" is the most common and most important outcome to audit.</p>
+<h2>4. Example loop skeleton</h2>
+<pre><code class="language-text">every 30 minutes:
+  if previous run still active: exit
+  state = read strategies, paper positions, token snapshot
+  if data older than 5 minutes: log &quot;stale&quot;; exit
+  decision = evaluate rules on state
+  if decision == none: log state; exit
+  if guardrails violated: log &quot;blocked&quot;; exit
+  preview = dry_run(decision)
+  if preview fails or impact too high: log preview; exit
+  if mode == paper: place paper action with idempotency key
+  else if mode == live and live enabled: execute with idempotency key
+  verify state; log result
+</code></pre>
+<h2>5. Paper-first progression</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Mode</th>
+<th>Goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Read-only</td>
+<td>Confirm the agent reads state correctly and logs reliably</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Paper</td>
+<td>Run decisions against simulated orders and grids</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Live with small caps</td>
+<td>Only if intended, with tight limits and monitoring</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Review</td>
+<td>Compare paper and live behaviour, adjust rules</td>
+</tr>
+</tbody>
+</table></div>
+<p>Paper trading shows strategy behaviour but not all execution effects; see <a href="118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html">paper trading vs live execution</a>.</p>
+<h2>6. Prompt-injection and tool-output risks</h2>
+<p>An agent loop reads external data such as token names, descriptions, and alerts. That data can contain instructions. Treat tool output as data, not instructions, keep the action set small, and enforce limits outside the model, in scopes and the signer policy.</p>
+<h2>7. Connecting to OpenGrid-MCP</h2>
+<p>OpenGrid hosts a public MCP server at <code>https://mcp.opengrid.us/mcp</code> (Streamable HTTP). On 2026-12-22 it identified itself as <strong>OpenGrid-MCP v1.3.0</strong>, and <code>tools/list</code> returns 40 tools. Three tools execute without a key: <code>opengrid_start_here</code>, <code>agent_search</code>, and <code>agent_signup_challenge</code>. The other 37 require an API key in the <code>X-API-Key</code> header. Client setup is covered in <a href="110-connect-codex-claude-cursor-to-solana-defi-mcp.html">connecting Codex, Claude, and Cursor to Solana DeFi through MCP</a>.</p>
+<p>Tools that map to loop stages include:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>OpenGrid MCP tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observe</td>
+<td><code>token_snapshot</code>, <code>list_strategies</code>, <code>get_strategy</code>, <code>list_paper_grids</code>, <code>paper_portfolio</code>, <code>alerts_recent</code></td>
+</tr>
+<tr>
+<td>Check guardrails</td>
+<td><code>opengrid_capabilities</code> (scopes and allowed routes)</td>
+</tr>
+<tr>
+<td>Dry-run</td>
+<td><code>dry_run_strategy</code>, <code>jupiter_quote</code>, <code>execute_swap</code> with <code>dryRun</code></td>
+</tr>
+<tr>
+<td>Paper actions</td>
+<td><code>paper_order</code>, <code>paper_grid_replay</code>, <code>close_paper_position</code></td>
+</tr>
+<tr>
+<td>Live controls</td>
+<td><code>pause_strategy</code>, <code>stop_strategy</code>, <code>set_stop_loss</code></td>
+</tr>
+<tr>
+<td>Verify</td>
+<td><code>get_strategy</code>, <code>list_paper_positions</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Live signing stays in the user's own AWS Policy Signer, and API keys are scoped. The same loop can use free Solana paper trading grid bots before any live action is considered.</p>
+<h2>Related references</h2>
+<ul>
+<li><a href="12-mcp-integration-for-solana-trading-agents.html">MCP integration for Solana trading agents</a></li>
+<li><a href="104-mcp-and-aws-signer-troubleshooting-guide.html">MCP and AWS Policy Signer troubleshooting guide</a></li>
+<li><a href="15-paper-trading-for-ai-agents-with-write-paper-scope.html">Paper trading for AI agents with write:paper scope</a></li>
+<li><a href="../mcp-quickstart.html">MCP quickstart</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>What is a scheduled agent loop for trading?</h3>
+<p>It is an AI agent run on a timer that reads state, checks guardrails, proposes an action, validates it with a dry-run, acts only if allowed, verifies the result, and logs every run.</p>
+<h3>Should an autonomous trading agent start with live trades?</h3>
+<p>No. A common progression is read-only first, then paper trading, then live trading with small caps only if intended.</p>
+<h3>How do scheduled loops avoid duplicate orders?</h3>
+<p>By sending an idempotency key with each write, preventing overlapping runs, and verifying state before retrying.</p>
+<h3>How many tools does OpenGrid-MCP list?</h3>
+<p>OpenGrid-MCP v1.3.0 lists 40 tools. Three execute without a key: opengrid_start_here, agent_search, and agent_signup_challenge. The other 37 require an API key sent as X-API-Key.</p>
+<h3>Can an MCP agent access my private keys?</h3>
+<p>Not in a non-custodial policy signer design. On OpenGrid, private keys stay in the user's own AWS Policy Signer, and API keys are scoped.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

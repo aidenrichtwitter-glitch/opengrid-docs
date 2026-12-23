@@ -207,6 +207,16 @@
       "name": "Perps Borrow Rate Simulator: Hold-Time Cost & Liquidation",
       "url": "https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html",
       "description": "Free client-side simulator for perps borrow costs at 2x to 500x: cumulative borrow drag, liquidation price movement over holding time, and break-even move."
+    },
+    {
+      "name": "Stablecoin & LST Pair Grid Calculator: Net bps and Depeg",
+      "url": "https://docs.opengrid.us/tools/correlated-pair-grid-calculator.html",
+      "description": "Free client-side calculator for tight-spread grids on USDC/USDT, JitoSOL/SOL and mSOL/SOL: geometric step, net bps after fees, round trips per day, depeg loss."
+    },
+    {
+      "name": "Crypto Grid Capital & Stop-Loss Sizing Calculator: Risk",
+      "url": "https://docs.opengrid.us/tools/grid-position-sizing-calculator.html",
+      "description": "Free client-side calculator for grid sizing: risk budget, worst-case loss at the stop-loss, max safe bot allocation, per-level order size, and paper-test size."
     }
   ],
   "verified_social_profiles": [
@@ -579,6 +589,63 @@
       "url": "https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html",
       "markdown_url": "https://docs.opengrid.us/tools/perps-funding-borrow-simulator.md",
       "summary": "Interactive client-side simulator for perps borrow costs at 2x-500x: cumulative borrow, liquidation price over the holding period, borrow-only liquidation time, and break-even price move."
+    }
+  ],
+  "guerrilla_wave12_2026_12_22": [
+    {
+      "title": "Solana Paper Trading vs Live Execution: Slippage and Fills",
+      "url": "https://docs.opengrid.us/articles/118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html",
+      "markdown_url": "https://docs.opengrid.us/articles/118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.md",
+      "summary": "Tutorial on why paper trading fills differ from live Solana execution: paper fill models, quote and landing gaps, missed touches, failed transactions, measuring the gap, and calibrating paper grid bots."
+    },
+    {
+      "title": "Jupiter Routing for Bots: Split Routes and Price Impact",
+      "url": "https://docs.opengrid.us/articles/119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html",
+      "markdown_url": "https://docs.opengrid.us/articles/119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.md",
+      "summary": "Tutorial on Jupiter routing mechanics for automated bots: quote and swap flow, split routes, price impact vs order size, slippage tolerance, transaction size and account limits, and routing for volume cycles."
+    },
+    {
+      "title": "Crypto Grid Bot Tax Basics: Cost Basis and Fill Logs",
+      "url": "https://docs.opengrid.us/articles/120-crypto-grid-bot-tax-accounting-cost-basis-lot-tracking-fill-logs.html",
+      "markdown_url": "https://docs.opengrid.us/articles/120-crypto-grid-bot-tax-accounting-cost-basis-lot-tracking-fill-logs.md",
+      "summary": "Educational primer, not tax advice, on accounting for high-frequency grid bot fills: cost basis and proceeds, FIFO, LIFO, and HIFO lot methods, fee treatment, fill log fields, and reconciliation."
+    },
+    {
+      "title": "Autonomous Solana Trading Workflow with MCP Agent Loops",
+      "url": "https://docs.opengrid.us/articles/121-autonomous-solana-trading-workflow-mcp-scheduled-agent-loops.html",
+      "markdown_url": "https://docs.opengrid.us/articles/121-autonomous-solana-trading-workflow-mcp-scheduled-agent-loops.md",
+      "summary": "Architecture guide for scheduled AI agent loops over MCP for Solana trading: loop stages, scheduling, guardrails, dry-run validation, idempotency, prompt-injection risks, paper-first progression, and OpenGrid-MCP v1.3.0 tools by stage."
+    },
+    {
+      "title": "Stablecoin and LST Pair Grids on Solana: Tight Spreads",
+      "url": "https://docs.opengrid.us/articles/122-stablecoin-lst-correlated-pair-grid-trading-solana-tight-spread-fee-math.html",
+      "markdown_url": "https://docs.opengrid.us/articles/122-stablecoin-lst-correlated-pair-grid-trading-solana-tight-spread-fee-math.md",
+      "summary": "Tutorial on stablecoin and LST correlated-pair grids on Solana: why tight spreads behave differently, net bps per round trip after costs, daily round trips needed, stablecoin depeg risk, and LST exchange-rate rise."
+    },
+    {
+      "title": "Grid Stop-Loss and Trailing Bounds: Breakout Protection",
+      "url": "https://docs.opengrid.us/articles/123-grid-bot-stop-loss-take-profit-trailing-grid-bounds-breakouts.html",
+      "markdown_url": "https://docs.opengrid.us/articles/123-grid-bot-stop-loss-take-profit-trailing-grid-bounds-breakouts.md",
+      "summary": "Tutorial on grid bot exit rules: why grids need them, hard stop-loss with a worked example, take-profit, trailing bounds, range resets, sizing the loss at the stop, and testing exit rules."
+    },
+    {
+      "title": "Stablecoin & LST Pair Grid Calculator: Net bps and Depeg",
+      "url": "https://docs.opengrid.us/tools/correlated-pair-grid-calculator.html",
+      "markdown_url": "https://docs.opengrid.us/tools/correlated-pair-grid-calculator.md",
+      "summary": "Interactive client-side calculator for tight-spread stablecoin and LST pair grids: geometric step, net bps per round trip after fees, round trips per day needed, step sensitivity, depeg or discount scenarios, and LST exchange-rate note."
+    },
+    {
+      "title": "Crypto Grid Capital & Stop-Loss Sizing Calculator: Risk",
+      "url": "https://docs.opengrid.us/tools/grid-position-sizing-calculator.html",
+      "markdown_url": "https://docs.opengrid.us/tools/grid-position-sizing-calculator.md",
+      "summary": "Interactive client-side calculator for grid capital and stop-loss sizing: risk budget, worst-case loss fraction at the stop, max safe bot allocation, per-level order size, worst-case drawdown, paper-test sizing, and stop distance sensitivity."
+    },
+    {
+      "title": "Solana Grid and Perps Math Skill: SKILL.md for AI Agents",
+      "url": "https://docs.opengrid.us/skills/solana-grid-perps-math/",
+      "skill_md_url": "https://docs.opengrid.us/skills/solana-grid-perps-math/SKILL.md",
+      "script_url": "https://docs.opengrid.us/skills/solana-grid-perps-math/scripts/grid_perps_math.py",
+      "summary": "Open agent skill (SKILL.md, offline Python calculator, formula reference, grid plan template) for AI coding agents, with install instructions for Claude Code, Cursor, Codex, and Gemini CLI."
     }
   ]
 }

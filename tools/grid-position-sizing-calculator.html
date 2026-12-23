@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Grid Capital &amp; Stop-Loss Sizing Calculator: Risk</title>
+<meta name="description" content="Free client-side calculator for grid sizing: risk budget, worst-case loss at the stop-loss, max safe bot allocation, per-level order size, and paper-test size.">
+<link rel="canonical" href="https://docs.opengrid.us/tools/grid-position-sizing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crypto Grid Capital &amp; Stop-Loss Sizing Calculator: Risk">
+<meta property="og:description" content="Free client-side calculator for grid sizing: risk budget, worst-case loss at the stop-loss, max safe bot allocation, per-level order size, and paper-test size.">
+<meta property="og:url" content="https://docs.opengrid.us/tools/grid-position-sizing-calculator.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Crypto Grid Capital &amp; Stop-Loss Sizing Calculator: Risk">
+<meta name="twitter:description" content="Free client-side calculator for grid sizing: risk budget, worst-case loss at the stop-loss, max safe bot allocation, per-level order size, and paper-test size.">
+<link rel="alternate" type="text/markdown" href="grid-position-sizing-calculator.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crypto Grid Capital & Stop-Loss Sizing Calculator: Risk", "description": "Free client-side calculator for grid sizing: risk budget, worst-case loss at the stop-loss, max safe bot allocation, per-level order size, and paper-test size.", "url": "https://docs.opengrid.us/tools/grid-position-sizing-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Risk budget from portfolio and max risk %", "Worst-case loss fraction at the stop including exit cost", "Max safe bot allocation capped at portfolio", "Per-level order size for arithmetic or geometric grids", "Worst-case drawdown as % of portfolio", "Paper-test allocation and per-level size", "Stop distance sensitivity table", "Copyable JSON and text results"], "datePublished": "2026-12-22", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/tools/grid-position-sizing-calculator.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the maximum safe bot allocation calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator finds the worst-case loss as a fraction of bot capital if the grid fills its buy levels down to the lower bound and is closed at the stop, including exit costs. It then divides the portfolio risk budget by that fraction and caps the result at the total portfolio."}}, {"@type": "Question", "name": "Why must the stop-loss be at or below the lower bound?", "acceptedAnswer": {"@type": "Answer", "text": "A stop inside the range would trigger while the grid is still active and only partly filled. Placing it at or below the lower bound models the common case of stopping after price leaves the range downward."}}, {"@type": "Question", "name": "How is the per-level order size computed?", "acceptedAnswer": {"@type": "Answer", "text": "The maximum bot allocation is divided equally across the grid intervals, where intervals equal levels minus one."}}, {"@type": "Question", "name": "Does the worst-case loss include fees?", "acceptedAnswer": {"@type": "Answer", "text": "It includes the exit cost entered for closing the base position at the stop. Fees paid on earlier grid fills are not included."}}, {"@type": "Question", "name": "Can I paper test the sized grid first?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, so the range, levels, and sizing can be rehearsed before live signing."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Crypto Grid Capital & Stop-Loss Sizing Calculator: Risk", "item": "https://docs.opengrid.us/tools/grid-position-sizing-calculator.html"}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--card:#fff;--fg:#1a1a1a;--muted:#555;--border:#d8d8d8;--accent:#9a7800;--accent-bg:#fff8df;--warn:#b42318;--warn-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1b1b1b;--fg:#eaeaea;--muted:#aaa;--border:#333;--accent:#f0c446;--accent-bg:#241f0e;--warn:#f97066;--warn-bg:#2c1414;--ok:#47cd89;--ok-bg:#10281c}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:1040px;margin:0 auto;padding:1.5rem 1.1rem 3rem;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+h1{line-height:1.2;margin:.4rem 0 .6rem}
+.answer-box{background:var(--accent-bg);border-left:4px solid var(--accent);padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.4rem}
+.grid-ui{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.85rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:1rem}
+label{display:flex;flex-direction:column;font-size:.86rem;font-weight:600;gap:.3rem}
+.hint{font-size:.76rem;font-weight:400;color:var(--muted)}
+input,select{padding:.52rem .65rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:.96rem}
+input[type=range]{padding:0}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.2rem 0 1rem}
+.presets span{font-size:.85rem;color:var(--muted);font-weight:600}
+button{padding:.45rem .85rem;border-radius:6px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;font-weight:600;font-size:.88rem}
+button.primary{background:var(--accent);color:#fff}
+.error-box{display:none;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem;font-weight:600}
+.warn-banner{display:none;background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--warn);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.ok-banner{display:none;background:var(--ok-bg);color:var(--ok);border-left:4px solid var(--ok);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.75rem;margin-bottom:1.2rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem}
+.kpi .lbl{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:1.22rem;font-weight:700;margin-top:.2rem}
+.kpi .sub{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:10px;margin:1rem 0 1.5rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.5rem .65rem;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--accent-bg);font-weight:700}
+table.left td,table.left th{text-align:left;white-space:normal}
+.formula{background:var(--accent-bg);border:1px solid var(--accent);border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.85rem}
+code{background:rgba(127,127,127,.15);padding:.1rem .3rem;border-radius:3px}
+pre code{background:none;padding:0}
+.neg{color:var(--warn);font-weight:600}.pos{color:var(--ok);font-weight:600}
+footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">&larr; OpenGrid Docs Hub</a> &middot; <a href="../compare.html">Comparison Matrix</a> &middot; <a href="grid-spacing-profit-calculator.html">Grid Simulator</a> &middot; <a href="grid-range-volatility-planner.html">Range Planner</a> &middot; <a href="correlated-pair-grid-calculator.html">Correlated-Pair Grid Calc</a> &middot; <a href="grid-and-perps-formula-cheat-sheet.html">Formula Cheat Sheet</a></p>
+
+<h1>Crypto Grid Capital &amp; Stop-Loss Sizing Calculator: Risk Budget, Per-Level Size, and Drawdown</h1>
+<p class="meta">Updated 2026-12-22 &middot; OpenGrid Documentation &middot; <a href="grid-position-sizing-calculator.md">Markdown version</a></p>
+<div class="answer-box"><strong>100% client-side, zero dependencies:</strong> Enter your total portfolio, the maximum share of it you are willing to lose on one bot, the grid range, the start price, the stop-loss price, the number of levels, and exit costs. The calculator models a spot grid that fills its buy levels on the way down and is closed at the stop, then computes the <strong>worst-case loss as a fraction of bot capital</strong>, the <strong>maximum bot allocation</strong> that keeps that loss within your risk budget, the <strong>per-level order size</strong>, the worst-case drawdown in portfolio terms, and a smaller <strong>paper-test size</strong>. Every figure is arithmetic on your inputs, not a forecast.</div>
+
+<div class="presets" aria-label="Presets"><span>Presets:</span>
+  <button type="button" data-preset="sol">SOL/USDC arithmetic grid</button>
+  <button type="button" data-preset="sol_geo">SOL/USDC geometric grid</button>
+  <button type="button" data-preset="btc">BTC/USDC, wider stop</button>
+  <button type="button" data-preset="meme">Long-tail SPL token, deep stop</button>
+  <button type="button" data-preset="small">Small portfolio, 1% risk</button>
+</div>
+
+<section class="grid-ui" aria-label="Calculator inputs">
+  <label>Total portfolio (quote)<input id="portfolio" type="number" step="any" value="10000"><span class="hint">Capital available across all positions</span></label>
+  <label>Max risk per bot (%)<input id="risk" type="number" step="any" value="2"><span class="hint">Largest portfolio loss accepted if the stop is hit</span></label>
+  <label>Grid spacing<select id="spacing"><option value="arithmetic">Arithmetic (equal price steps)</option><option value="geometric">Geometric (equal percentage steps)</option></select></label>
+  <label>Lower bound<input id="lower" type="number" step="any" value="130"><span class="hint">Bottom of the grid range</span></label>
+  <label>Upper bound<input id="upper" type="number" step="any" value="170"><span class="hint">Top of the grid range</span></label>
+  <label>Start price<input id="price" type="number" step="any" value="150"><span class="hint">Price when the grid starts</span></label>
+  <label>Stop-loss price<input id="stop" type="number" step="any" value="124"><span class="hint">At or below the lower bound</span></label>
+  <label>Grid levels<input id="levels" type="number" step="1" value="11"><span class="hint">Price levels, 3&ndash;200</span></label>
+  <label>Exit cost at stop (%)<input id="exit" type="number" step="any" value="0.3"><span class="hint">Swap fee, slippage, and network fees to close base at the stop</span></label>
+  <label>Paper-test share (%)<input id="paper" type="number" step="any" value="10"><span class="hint">Share of the max allocation to rehearse on paper</span></label>
+</section>
+
+<div class="error-box" id="errorBox" role="alert"></div>
+<div class="warn-banner" id="warnBanner" role="status"></div>
+<div class="ok-banner" id="okBanner" role="status"></div>
+
+<div class="kpis">
+  <div class="kpi"><div class="lbl">Risk budget</div><div class="val" id="kBudget">&ndash;</div><div class="sub" id="kBudgetSub">Portfolio &times; max risk</div></div>
+  <div class="kpi"><div class="lbl">Worst-case loss at stop</div><div class="val" id="kLoss">&ndash;</div><div class="sub" id="kLossSub">% of bot capital, incl. exit cost</div></div>
+  <div class="kpi"><div class="lbl">Max safe bot allocation</div><div class="val" id="kAlloc">&ndash;</div><div class="sub" id="kAllocSub">Capped at total portfolio</div></div>
+  <div class="kpi"><div class="lbl">Per-level order size</div><div class="val" id="kPer">&ndash;</div><div class="sub" id="kPerSub">Allocation &divide; intervals</div></div>
+  <div class="kpi"><div class="lbl">Worst-case drawdown</div><div class="val" id="kDD">&ndash;</div><div class="sub" id="kDDSub">Loss at stop as % of portfolio</div></div>
+  <div class="kpi"><div class="lbl">Paper-test allocation</div><div class="val" id="kPaper">&ndash;</div><div class="sub" id="kPaperSub">Paper-test share &times; allocation</div></div>
+</div>
+
+<h2>Position breakdown at the max allocation</h2>
+<div class="tablewrap"><table id="posTable"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody id="posBody"></tbody></table></div>
+
+<h2>Value path: start, lower bound, and stop</h2>
+<div class="tablewrap"><table id="pathTable"><thead><tr><th>Point</th><th>Price</th><th>Base held</th><th>Quote held</th><th>Grid value</th><th>Change vs start</th><th>Change % of allocation</th></tr></thead><tbody id="pathBody"></tbody></table></div>
+
+<h2>Stop distance sensitivity</h2>
+<p>Same grid and allocation, with the stop placed at different distances below the lower bound.</p>
+<div class="tablewrap"><table id="sensTable"><thead><tr><th>Stop below lower bound</th><th>Stop price</th><th>Loss % of bot capital</th><th>Max allocation for risk budget</th><th>Per-level order size</th></tr></thead><tbody id="sensBody"></tbody></table></div>
+
+<h2>Copy results</h2>
+<div class="presets"><button type="button" class="primary" id="copyJson">Copy JSON</button><button type="button" id="copyText">Copy text summary</button><span id="copyStatus" role="status" aria-live="polite"></span></div>
+<pre><code id="jsonOut"></code></pre>
+
+<h2>Formulas used</h2>
+<div class="formula">Arithmetic levels: L + i &times; (U &minus; L) &divide; (levels &minus; 1); geometric levels: L &times; (U &divide; L) ^ (i &divide; (levels &minus; 1))<br>Per-interval capital c = allocation &divide; intervals<br>Buy levels = levels below the start price; sell levels = levels above it<br>Start quote = c &times; buy levels; start base = c &times; sell levels &divide; start price<br>Base at lower bound = start base + sum over buy levels of c &divide; level price<br>Value at stop = base at lower bound &times; stop &times; (1 &minus; exit cost)<br>Loss fraction f = 1 &minus; value at stop &divide; allocation<br>Max bot allocation = min(portfolio, portfolio &times; max risk % &divide; f)<br>Per-level order size = allocation &divide; intervals<br>Paper-test allocation = allocation &times; paper-test share</div>
+
+<h2>How to read the result</h2>
+<ul>
+<li><strong>Loss fraction at the stop</strong> includes the inventory drop to the lower bound plus the further drop from the lower bound to the stop, plus exit costs.</li>
+<li><strong>Allocation capped at portfolio:</strong> if the loss fraction is smaller than the risk budget share, the risk rule alone would allow more than the whole portfolio, so the allocation is capped.</li>
+<li><strong>Stops can fill below the stop price</strong> in fast markets, so realized losses can exceed the modelled loss.</li>
+<li><strong>Paper-test size</strong> is a smaller allocation for rehearsing the configuration; paper results do not reproduce every live execution effect.</li>
+</ul>
+
+<h2>Test the sizing on paper</h2>
+<p>You can run a grid with the planned range and level count against live Solana prices using OpenGrid's free Solana paper trading grid bots (<a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a>). Background: <a href="../articles/123-grid-bot-stop-loss-take-profit-trailing-grid-bounds-breakouts.html">stop-loss, take-profit, and trailing grid bounds</a>. Other tools: <a href="grid-range-volatility-planner.html">grid range and volatility planner</a> and <a href="correlated-pair-grid-calculator.html">stablecoin and LST pair grid calculator</a>.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How is the maximum safe bot allocation calculated?</h3>
+<p>The calculator finds the worst-case loss as a fraction of bot capital if the grid fills its buy levels down to the lower bound and is closed at the stop, including exit costs. It then divides the portfolio risk budget by that fraction and caps the result at the total portfolio.</p>
+<h3>Why must the stop-loss be at or below the lower bound?</h3>
+<p>A stop inside the range would trigger while the grid is still active and only partly filled. Placing it at or below the lower bound models the common case of stopping after price leaves the range downward.</p>
+<h3>How is the per-level order size computed?</h3>
+<p>The maximum bot allocation is divided equally across the grid intervals, where intervals equal levels minus one.</p>
+<h3>Does the worst-case loss include fees?</h3>
+<p>It includes the exit cost entered for closing the base position at the stop. Fees paid on earlier grid fills are not included.</p>
+<h3>Can I paper test the sized grid first?</h3>
+<p>Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, so the range, levels, and sizing can be rehearsed before live signing.</p>
+<footer><p>OpenGrid Content Hub &middot; <a href="https://opengrid.us">opengrid.us</a> &middot; <a href="https://opengrid.us/paper-trading">Free Paper Trading</a> &middot; <a href="https://opengrid.us/agent">Scoped Agent API</a> &middot; <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a></p><p>Educational calculator only, not financial advice. Results are arithmetic on your inputs and do not predict prices, fills, or returns. Stops can execute below the stop price. Content licensed under <a href="../LICENSE">CC BY 4.0</a>.</p></footer>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = ["portfolio", "risk", "spacing", "lower", "upper", "price", "stop", "levels", "exit", "paper"];
+  var presets = {
+    sol:     {portfolio: 10000, risk: 2, spacing: "arithmetic", lower: 130, upper: 170, price: 150, stop: 124, levels: 11, exit: 0.3, paper: 10},
+    sol_geo: {portfolio: 10000, risk: 2, spacing: "geometric", lower: 130, upper: 170, price: 150, stop: 124, levels: 11, exit: 0.3, paper: 10},
+    btc:     {portfolio: 25000, risk: 3, spacing: "geometric", lower: 80000, upper: 105000, price: 95000, stop: 74000, levels: 21, exit: 0.25, paper: 10},
+    meme:    {portfolio: 5000, risk: 1.5, spacing: "geometric", lower: 0.0018, upper: 0.0035, price: 0.0025, stop: 0.0012, levels: 15, exit: 1.5, paper: 20},
+    small:   {portfolio: 1000, risk: 1, spacing: "arithmetic", lower: 130, upper: 170, price: 150, stop: 120, levels: 11, exit: 0.3, paper: 10}
+  };
+  var SENS = [0, 2, 5, 10, 20];
+  var last = null;
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function r(x, d) { var m = Math.pow(10, d); return Math.round(x * m) / m; }
+  function fmtQ(x) { if (!isFinite(x)) return "\u2013"; var s = x < 0 ? "-" : ""; var a = Math.abs(x); return s + a.toLocaleString("en-US", {minimumFractionDigits: a < 1 && a > 0 ? 4 : 2, maximumFractionDigits: a < 1 && a > 0 ? 6 : 2}); }
+  function fmtP(x) { if (!isFinite(x)) return "\u2013"; if (x >= 1) return x.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 4}); return x.toPrecision(5); }
+  function fmtB(x) { if (!isFinite(x)) return "\u2013"; return x.toLocaleString("en-US", {maximumFractionDigits: 6}); }
+
+  function gridLevels(L, U, N, spacing) {
+    var lv = [];
+    for (var i = 0; i < N; i++) lv.push(spacing === "geometric" ? L * Math.pow(U / L, i / (N - 1)) : L + i * (U - L) / (N - 1));
+    lv[N - 1] = U;
+    return lv;
+  }
+  // per unit of allocation
+  function model(lv, P, S, exitPct) {
+    var M = lv.length - 1;
+    var c = 1 / M;
+    var buys = lv.filter(function (l) { return l < P * (1 - 1e-12); });
+    var sells = lv.filter(function (l) { return l > P * (1 + 1e-12); });
+    var quoteStart = c * buys.length;
+    var baseStart = c * sells.length / P;
+    var bought = buys.reduce(function (a, l) { return a + c / l; }, 0);
+    var baseLow = baseStart + bought;
+    var valLow = baseLow * lv[0];
+    var valStop = baseLow * S * (1 - exitPct / 100);
+    return {M: M, buys: buys.length, sells: sells.length, quoteStart: quoteStart, baseStart: baseStart, baseLow: baseLow,
+      valLow: valLow, valStop: valStop, lossFrac: 1 - valStop, capitalUsed: quoteStart + baseStart * P};
+  }
+
+  function calc() {
+    var err = $("errorBox"); err.style.display = "none";
+    var PF = num("portfolio"), risk = num("risk"), spacing = $("spacing").value, L = num("lower"), U = num("upper"), P = num("price"), S = num("stop"), N = num("levels"), exit = num("exit"), paper = num("paper");
+    var problems = [];
+    if (!(PF > 0)) problems.push("Total portfolio must be greater than 0.");
+    if (!(risk > 0 && risk <= 100)) problems.push("Max risk per bot must be greater than 0 and at most 100%.");
+    if (!(L > 0)) problems.push("Lower bound must be greater than 0.");
+    if (!(U > L)) problems.push("Upper bound must be greater than the lower bound.");
+    if (L > 0 && U > L && !(L < P && P < U)) problems.push("Start price must be between the lower and upper bounds.");
+    if (!(S > 0)) problems.push("Stop-loss price must be greater than 0.");
+    else if (L > 0 && S > L) problems.push("Stop-loss price must be at or below the lower bound.");
+    if (!(N >= 3 && N <= 200 && Math.floor(N) === N)) problems.push("Grid levels must be a whole number from 3 to 200.");
+    if (!(exit >= 0 && exit < 100)) problems.push("Exit cost must be between 0 and 100%.");
+    if (!(paper > 0 && paper <= 100)) problems.push("Paper-test share must be greater than 0 and at most 100%.");
+    var kpi = ["kBudget", "kLoss", "kAlloc", "kPer", "kDD", "kPaper"];
+    if (problems.length) {
+      err.textContent = problems.join(" "); err.style.display = "block";
+      $("warnBanner").style.display = "none"; $("okBanner").style.display = "none";
+      kpi.forEach(function (id) { $(id).textContent = "\u2013"; });
+      ["posBody", "pathBody", "sensBody"].forEach(function (id) { $(id).innerHTML = ""; });
+      $("jsonOut").textContent = JSON.stringify({ok: false, errors: problems}, null, 2);
+      last = null; return;
+    }
+    var lv = gridLevels(L, U, N, spacing);
+    var m = model(lv, P, S, exit);
+    var budget = PF * risk / 100;
+    var f = m.lossFrac;
+    var rawAlloc = f > 0 ? budget / f : Infinity;
+    var alloc = Math.min(PF, rawAlloc);
+    var capped = rawAlloc > PF;
+    var per = alloc / m.M;
+    var lossAtStop = alloc * f;
+    var ddPct = lossAtStop / PF * 100;
+    var paperAlloc = alloc * paper / 100;
+    var paperPer = paperAlloc / m.M;
+
+    var warns = [];
+    if (capped) warns.push("The risk budget alone would allow more than the total portfolio, so the allocation is capped at the portfolio.");
+    if (S === L) warns.push("The stop equals the lower bound; a stop slightly below the bound avoids stopping on a touch of the bound.");
+    if ((L - S) / L > 0.25) warns.push("The stop is more than 25% below the lower bound, so the loss at the stop is large relative to the grid.");
+    if (m.buys === 0 || m.sells === 0) warns.push("All levels are on one side of the start price; check the range.");
+    if (exit >= 1) warns.push("Exit cost is 1% or more, which is typical only for thin tokens.");
+    var wb = $("warnBanner"), ob = $("okBanner");
+    if (warns.length) { wb.textContent = warns.join(" "); wb.style.display = "block"; ob.style.display = "none"; }
+    else { ob.textContent = "Allocation sized so the modelled loss at the stop stays within the risk budget."; ob.style.display = "block"; wb.style.display = "none"; }
+
+    $("kBudget").textContent = fmtQ(budget);
+    $("kBudgetSub").textContent = fmtQ(PF) + " \u00d7 " + risk + "%";
+    $("kLoss").textContent = (f * 100).toFixed(2) + "%";
+    $("kLossSub").textContent = fmtQ(lossAtStop) + " at this allocation, incl. exit cost";
+    $("kAlloc").textContent = fmtQ(alloc);
+    $("kAllocSub").textContent = capped ? "Capped at total portfolio" : (alloc / PF * 100).toFixed(2) + "% of portfolio";
+    $("kPer").textContent = fmtQ(per);
+    $("kPerSub").textContent = m.M + " intervals (" + spacing + ")";
+    $("kDD").textContent = ddPct.toFixed(2) + "%";
+    $("kDDSub").textContent = fmtQ(lossAtStop) + " of " + fmtQ(PF);
+    $("kPaper").textContent = fmtQ(paperAlloc);
+    $("kPaperSub").textContent = fmtQ(paperPer) + " per level, " + paper + "% of allocation";
+
+    var pos = [
+      ["Grid spacing", spacing],
+      ["Intervals", m.M],
+      ["Buy levels below start", m.buys],
+      ["Sell levels above start", m.sells],
+      ["Quote reserved for buys", fmtQ(alloc * m.quoteStart)],
+      ["Base held at start", fmtB(alloc * m.baseStart)],
+      ["Base held at lower bound", fmtB(alloc * m.baseLow)],
+      ["Stop distance below lower bound", ((L - S) / L * 100).toFixed(2) + "%"],
+      ["Worst-case loss at stop", fmtQ(lossAtStop)],
+      ["Paper-test allocation", fmtQ(paperAlloc)],
+      ["Paper-test per-level size", fmtQ(paperPer)]
+    ];
+    $("posBody").innerHTML = pos.map(function (p) { return "<tr><td>" + p[0] + "</td><td>" + p[1] + "</td></tr>"; }).join("");
+
+    var path = [
+      ["Start", P, alloc * m.baseStart, alloc * m.quoteStart, alloc],
+      ["Lower bound", L, alloc * m.baseLow, 0, alloc * m.valLow],
+      ["Stop (after exit cost)", S, 0, alloc * m.valStop, alloc * m.valStop]
+    ];
+    $("pathBody").innerHTML = path.map(function (p) {
+      var ch = p[4] - alloc;
+      return "<tr><td>" + p[0] + "</td><td>" + fmtP(p[1]) + "</td><td>" + fmtB(p[2]) + "</td><td>" + fmtQ(p[3]) + "</td><td>" + fmtQ(p[4]) + "</td><td>" + fmtQ(ch) + "</td><td>" + (ch / alloc * 100).toFixed(2) + "%</td></tr>";
+    }).join("");
+
+    var sens = SENS.map(function (d) {
+      var sp = L * (1 - d / 100);
+      var mm = model(lv, P, sp, exit);
+      var ff = mm.lossFrac;
+      var a = Math.min(PF, ff > 0 ? budget / ff : Infinity);
+      return {stop_below_lower_pct: d, stop_price: sp, loss_pct_of_capital: ff * 100, max_allocation: a, per_level: a / mm.M};
+    });
+    $("sensBody").innerHTML = sens.map(function (s) {
+      return "<tr><td>" + s.stop_below_lower_pct + "%</td><td>" + fmtP(s.stop_price) + "</td><td>" + s.loss_pct_of_capital.toFixed(2) + "%</td><td>" + fmtQ(s.max_allocation) + "</td><td>" + fmtQ(s.per_level) + "</td></tr>";
+    }).join("");
+
+    last = {
+      ok: true, tool: "Crypto Grid Capital & Stop-Loss Sizing Calculator",
+      inputs: {total_portfolio: PF, max_risk_pct: risk, spacing: spacing, lower_bound: L, upper_bound: U, start_price: P, stop_loss_price: S, grid_levels: N, exit_cost_pct: exit, paper_test_share_pct: paper},
+      risk_budget: r(budget, 6),
+      worst_case_loss_fraction_pct: r(f * 100, 4),
+      max_safe_bot_allocation: r(alloc, 6),
+      allocation_capped_at_portfolio: capped,
+      allocation_pct_of_portfolio: r(alloc / PF * 100, 4),
+      intervals: m.M,
+      per_level_order_size: r(per, 6),
+      worst_case_drawdown_quote: r(lossAtStop, 6),
+      worst_case_drawdown_pct_of_portfolio: r(ddPct, 4),
+      paper_test_allocation: r(paperAlloc, 6),
+      paper_test_per_level_size: r(paperPer, 6),
+      buy_levels: m.buys, sell_levels: m.sells,
+      quote_reserved_for_buys: r(alloc * m.quoteStart, 6),
+      base_at_start: r(alloc * m.baseStart, 8),
+      base_at_lower_bound: r(alloc * m.baseLow, 8),
+      value_at_lower_bound: r(alloc * m.valLow, 6),
+      value_at_stop_after_exit_cost: r(alloc * m.valStop, 6),
+      levels: lv.map(function (l) { return r(l, 10); }),
+      stop_sensitivity: sens.map(function (s) { return {stop_below_lower_pct: s.stop_below_lower_pct, stop_price: r(s.stop_price, 10), loss_pct_of_capital: r(s.loss_pct_of_capital, 4), max_allocation: r(s.max_allocation, 6), per_level: r(s.per_level, 6)}; }),
+      warnings: warns,
+      note: "Arithmetic on the inputs only; stops can execute below the stop price. Not a forecast or financial advice."
+    };
+    $("jsonOut").textContent = JSON.stringify(last, null, 2);
+  }
+
+  function textSummary() {
+    if (!last) return $("jsonOut").textContent;
+    var lines = ["Crypto Grid Capital & Stop-Loss Sizing Calculator",
+      "Portfolio " + last.inputs.total_portfolio + ", risk " + last.inputs.max_risk_pct + "%, " + last.inputs.spacing + " grid " + last.inputs.lower_bound + " - " + last.inputs.upper_bound + ", start " + last.inputs.start_price + ", stop " + last.inputs.stop_loss_price + ", " + last.inputs.grid_levels + " levels",
+      "Risk budget " + last.risk_budget + " | worst-case loss at stop " + last.worst_case_loss_fraction_pct + "% of bot capital",
+      "Max safe bot allocation " + last.max_safe_bot_allocation + " | per-level order size " + last.per_level_order_size,
+      "Worst-case drawdown " + last.worst_case_drawdown_quote + " (" + last.worst_case_drawdown_pct_of_portfolio + "% of portfolio)",
+      "Paper-test allocation " + last.paper_test_allocation + " | paper-test per level " + last.paper_test_per_level_size,
+      last.note];
+    return lines.join("\n");
+  }
+  function fallback(txt) {
+    try { var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok; } catch (e) { return false; }
+  }
+  function copy(txt) {
+    var st = $("copyStatus");
+    function done(msg) { st.textContent = msg; setTimeout(function () { st.textContent = ""; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done("Copied."); }, function () { done(fallback(txt) ? "Copied." : "Copy failed; select the JSON below."); });
+    else done(fallback(txt) ? "Copied." : "Select the JSON below and copy it.");
+  }
+  ids.forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (b) {
+    b.addEventListener("click", function () { var p = presets[b.getAttribute("data-preset")]; ids.forEach(function (id) { $(id).value = p[id]; }); calc(); });
+  });
+  $("copyJson").addEventListener("click", function () { copy($("jsonOut").textContent); });
+  $("copyText").addEventListener("click", function () { copy(textSummary()); });
+  calc();
+})();
+</script>
+</body>
+</html>

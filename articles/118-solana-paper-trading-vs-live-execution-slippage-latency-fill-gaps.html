@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Paper Trading vs Live Execution: Slippage and Fills</title>
+<meta name="description" content="Why Solana paper trading fills differ from live Jupiter fills: price sources, touch rules, latency, failures, and how to measure and calibrate the gap.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solana Paper Trading vs Live Execution: Slippage and Fills">
+<meta property="og:description" content="Why Solana paper trading fills differ from live Jupiter fills: price sources, touch rules, latency, failures, and how to measure and calibrate the gap.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Paper Trading vs Live Execution: Slippage and Fills">
+<meta name="twitter:description" content="Why Solana paper trading fills differ from live Jupiter fills: price sources, touch rules, latency, failures, and how to measure and calibrate the gap.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Solana Paper Trading vs Live Execution: Slippage and Fills", "description": "Why Solana paper trading fills differ from live Jupiter fills: price sources, touch rules, latency, failures, and how to measure and calibrate the gap.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html", "url": "https://docs.opengrid.us/articles/118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "solana paper trading vs live, paper trading slippage, paper trading fill model, crypto paper trading bot, solana paper trading grid bot, paper leverage"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do paper trading fills differ from live Solana fills?", "acceptedAnswer": {"@type": "Answer", "text": "Paper engines fill using a model based on a price source, touch rules, and assumed costs and timing. Live swaps execute through real routes after a delay, pay price impact and fees, and can fail if slippage tolerance is exceeded."}}, {"@type": "Question", "name": "What is the quote gap?", "acceptedAnswer": {"@type": "Answer", "text": "The quote gap is the difference between the price a paper engine assumed for a fill and the output a live quote gives for the same pair and size at the same moment."}}, {"@type": "Question", "name": "What is the landing gap?", "acceptedAnswer": {"@type": "Answer", "text": "The landing gap is the difference between a quote and the actual execution, caused by price movement between requesting the quote and the transaction landing. It is limited by the slippage tolerance, beyond which the swap fails."}}, {"@type": "Question", "name": "How do I calibrate a paper grid bot?", "acceptedAnswer": {"@type": "Answer", "text": "Log paper fills, compare them with live quotes for the same size, sample executed fills if live trading is intended, count failed transactions, and raise the paper cost assumption to the measured values."}}, {"@type": "Question", "name": "Is there a free Solana paper trading grid bot?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, and free Solana Paper Leverage on a Jupiter Perps devnet simulator."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Solana Paper Trading vs Live Execution: Slippage and Fills", "item": "https://docs.opengrid.us/articles/118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Solana Paper Trading vs Live Execution: Slippage, Latency, and Fill-Model Gaps</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> A paper trading engine decides whether an order "filled" using a model: a price source, a rule for when a level counts as touched, and assumptions about slippage, fees, and timing. Live execution on Solana sends a real swap, usually through an aggregator such as Jupiter, and the result depends on the route quoted at that moment, price movement before the transaction lands, pool depth, and whether the transaction lands at all. The gap between the two is mostly a fill-model gap, not a strategy gap. Paper results are most useful when you know what the paper model assumes, measure the difference against small live or quoted fills, and calibrate costs upward where the model is optimistic. All numbers below are illustrative worked examples, not results from any live or paper strategy.</div>
+<h2>1. What a paper fill model is</h2>
+<p>Every paper trading system has to answer four questions for each order:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Typical paper answer</th>
+<th>Live reality on Solana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What price is used?</td>
+<td>Last trade, mid price, or a quote snapshot</td>
+<td>The executed route price after price impact, at the moment the transaction lands</td>
+</tr>
+<tr>
+<td>When does a level fill?</td>
+<td>Price touches or crosses the level</td>
+<td>The bot detects the crossing, requests a quote, builds and signs a transaction, and the transaction lands a slot or more later</td>
+</tr>
+<tr>
+<td>What does the fill cost?</td>
+<td>A fixed fee percentage, sometimes fixed slippage</td>
+<td>Swap fee, price impact, priority fee, and possibly a failed transaction that still costs fees</td>
+</tr>
+<tr>
+<td>How much fills?</td>
+<td>Full size</td>
+<td>Full size for small orders on deep pools; partial or failed execution is possible when slippage tolerance is exceeded</td>
+</tr>
+</tbody>
+</table></div>
+<p>A paper model that answers these generously will report more round trips and better prices than live execution. A conservative model can understate results. Either way, the difference is systematic and can be measured.</p>
+<h2>2. Where paper and live fills diverge</h2>
+<h3>Price source</h3>
+<p>If the paper engine fills at the last traded price or a mid price, it ignores the spread and the price impact of the order itself. A live swap pays the route's effective price, which is worse than mid by roughly the price impact plus fees. For small orders on SOL/USDC this difference is small; for larger orders or thin tokens it can exceed the grid step.</p>
+<h3>Touch rules</h3>
+<p>A common paper rule fills a buy level when the observed price is at or below it. Live, the bot may check prices on an interval, so a brief wick between checks can be missed, or it can be detected late and executed at a different price. Conversely, if the paper engine uses candle lows and highs, it may count touches that a polling bot never saw.</p>
+<h3>Latency</h3>
+<p>On Solana, a transaction is submitted, forwarded, and included in a slot. Between the price check and landing, other trades can move the pool. The slippage tolerance caps how much worse the execution can be; if the move exceeds it, the swap fails instead of filling. A paper model usually fills instantly at the decision price, so it does not reproduce late fills or failures.</p>
+<h3>Failed transactions</h3>
+<p>A failed swap still pays the base fee and any priority fee. Paper engines rarely simulate failures. Over many fills, a failure rate of even a few percent adds a cost that paper results do not show.</p>
+<h3>Fees and priority</h3>
+<p>Network fees on Solana are small per transaction but scale with the number of fills. Priority fees vary with congestion. A paper model with a fixed fee per fill can be off in either direction depending on the conditions during the test.</p>
+<h2>3. Measuring the gap</h2>
+<p>The gap can be estimated without committing much capital:</p>
+<ol>
+<li><strong>Log every paper fill</strong> with timestamp, level, side, size, assumed fill price, and assumed cost.</li>
+<li><strong>Request a live quote</strong> for the same pair and size at the same moment, without executing. The difference between the paper fill price and the quoted output is the quote gap.</li>
+<li><strong>For a small sample of live fills,</strong> if live trading is intended, record the executed amount, the transaction signature, and whether it failed. The difference between the quote and the execution is the landing gap.</li>
+<li><strong>Compare counts:</strong> number of paper fills versus number of level crossings a live bot would have acted on, and the number of failed transactions.</li>
+</ol>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Gap component</th>
+<th>How to measure</th>
+<th>Sign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quote gap</td>
+<td>Paper fill price vs quoted output for the same size</td>
+<td>Usually worse live</td>
+</tr>
+<tr>
+<td>Landing gap</td>
+<td>Quote vs executed output</td>
+<td>Worse when price moves against the swap; capped by slippage tolerance</td>
+</tr>
+<tr>
+<td>Missed touches</td>
+<td>Level crossings in price data vs fills recorded by the bot</td>
+<td>Fewer live fills</td>
+</tr>
+<tr>
+<td>Failures</td>
+<td>Failed transactions divided by submitted transactions</td>
+<td>Extra cost live</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Worked example: calibrating a grid's cost assumption</h2>
+<p>Inputs (illustrative): a SOL/USDC grid with a 1.00% geometric step, 50 USDC per level, and a paper model that assumes 0.10% cost per fill.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Paper model</th>
+<th>Measured sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Swap fee and price impact per fill</td>
+<td>0.10%</td>
+<td>0.14% (quote gap)</td>
+</tr>
+<tr>
+<td>Landing gap per fill</td>
+<td>0</td>
+<td>0.03%</td>
+</tr>
+<tr>
+<td>Network and priority fee per fill</td>
+<td>included</td>
+<td>0.004 USDC, about 0.008%</td>
+</tr>
+<tr>
+<td>Failed transactions</td>
+<td>0</td>
+<td>3 of 100 submissions</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cost per successful fill, measured: 0.14% + 0.03% + 0.008% = 0.178%, plus failures. If 3 of 100 submissions fail, each costs roughly the priority fee, which is small, but the missed fill can also mean a missed round trip.</p>
+<p>Round-trip cost: about 2 × 0.178% = 0.356%. Net per round trip on a 1.00% step: 1.00% − 0.356% = 0.644% of the level size, before inventory effects. With the paper assumption of 0.10% per fill, the paper net would be 0.80%. The paper model overstates net round-trip profit by about 0.156 percentage points per round trip, or roughly 0.078 USDC on a 50 USDC level.</p>
+<p>Calibration step: rerun the paper configuration with 0.18% cost per fill and compare. If the strategy only looks acceptable under the optimistic assumption, the edge is thinner than it appears.</p>
+<h2>5. Calibrating a paper bot</h2>
+<ul>
+<li><strong>Raise cost assumptions to measured values.</strong> Use the quote gap plus a landing allowance rather than a venue's headline fee.</li>
+<li><strong>Match the polling interval.</strong> If the live bot checks prices every few seconds, the paper engine should evaluate prices on the same cadence.</li>
+<li><strong>Model slippage tolerance failures.</strong> Treat a move beyond tolerance between decision and landing as a failed or retried order.</li>
+<li><strong>Separate strategy checks from execution checks.</strong> Paper trading is good at showing whether levels, ranges, and inventory behave as intended. Execution quality needs quotes and real fills.</li>
+<li><strong>Re-measure when conditions change.</strong> Congestion, volatility, and liquidity change the landing gap and failure rate.</li>
+</ul>
+<h2>6. Paper grids and paper leverage</h2>
+<p>Spot grids and leveraged perpetuals have different gap sources. A spot grid's gap is mostly execution: route price, impact, landing, and failures. A perpetual position's paper result also depends on how the simulator models oracle prices, borrow fees, and liquidation. <a href="103-jupiter-perps-paper-trading-vs-live-perps-guide.html">Jupiter perps paper trading vs live perps</a> covers the leverage side.</p>
+<p>For strategy behaviour over time, a forward paper test avoids the look-ahead problems of backtests; <a href="112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html">how to backtest a Solana grid bot</a> covers the historical side and its biases.</p>
+<h2>7. Where OpenGrid fits</h2>
+<p>OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, and free Solana Paper Leverage reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily faucet of 10,000 test USDC or 100 test SOL. Live Solana grids route through Jupiter, and transactions are signed in the user's own AWS Policy Signer. Agents can read one row per simulated fill from a paper grid through the Agent API endpoint described in the <a href="97-ai-agent-paper-grid-replay-api-solana.html">paper grid replay guide</a>, and request Jupiter quotes with the keyed <code>jupiter_quote</code> MCP tool, which makes the quote-gap comparison above possible from an agent loop.</p>
+<h2>Related references</h2>
+<ul>
+<li><a href="06-paper-trading-first.html">Paper trading first: free Solana paper trading grid bot</a></li>
+<li><a href="106-solana-grid-bot-fees-slippage-priority-fee-math.html">Solana grid bot fees, slippage, and priority fee math</a></li>
+<li><a href="113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html">Solana transaction landing for bots</a></li>
+<li><a href="../tools/grid-fee-breakeven-calculator.html">Grid fee break-even calculator</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>Why do paper trading fills differ from live Solana fills?</h3>
+<p>Paper engines fill using a model based on a price source, touch rules, and assumed costs and timing. Live swaps execute through real routes after a delay, pay price impact and fees, and can fail if slippage tolerance is exceeded.</p>
+<h3>What is the quote gap?</h3>
+<p>The quote gap is the difference between the price a paper engine assumed for a fill and the output a live quote gives for the same pair and size at the same moment.</p>
+<h3>What is the landing gap?</h3>
+<p>The landing gap is the difference between a quote and the actual execution, caused by price movement between requesting the quote and the transaction landing. It is limited by the slippage tolerance, beyond which the swap fails.</p>
+<h3>How do I calibrate a paper grid bot?</h3>
+<p>Log paper fills, compare them with live quotes for the same size, sample executed fills if live trading is intended, count failed transactions, and raise the paper cost assumption to the measured values.</p>
+<h3>Is there a free Solana paper trading grid bot?</h3>
+<p>Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, and free Solana Paper Leverage on a Jupiter Perps devnet simulator.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

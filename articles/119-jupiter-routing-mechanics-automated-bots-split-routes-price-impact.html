@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupiter Routing for Bots: Split Routes and Price Impact</title>
+<meta name="description" content="How Jupiter routing affects automated Solana grid and volume bots: split routes, price impact by order size, slippage tolerance, and transaction size limits.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jupiter Routing for Bots: Split Routes and Price Impact">
+<meta property="og:description" content="How Jupiter routing affects automated Solana grid and volume bots: split routes, price impact by order size, slippage tolerance, and transaction size limits.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jupiter Routing for Bots: Split Routes and Price Impact">
+<meta name="twitter:description" content="How Jupiter routing affects automated Solana grid and volume bots: split routes, price impact by order size, slippage tolerance, and transaction size limits.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Jupiter Routing for Bots: Split Routes and Price Impact", "description": "How Jupiter routing affects automated Solana grid and volume bots: split routes, price impact by order size, slippage tolerance, and transaction size limits.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html", "url": "https://docs.opengrid.us/articles/119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "jupiter routing, jupiter split routes, jupiter price impact, jupiter swap api bots, jupiter trading bot, automated jupiter swaps"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a split route on Jupiter?", "acceptedAnswer": {"@type": "Answer", "text": "A split route divides one swap across more than one pool or path. It can reduce price impact for larger orders, but it produces a larger transaction with more accounts and instructions."}}, {"@type": "Question", "name": "How does price impact affect grid bots?", "acceptedAnswer": {"@type": "Answer", "text": "Price impact is paid on every fill. If the order size causes impact that, together with fees, approaches half the grid step, round trips can cost more than they earn."}}, {"@type": "Question", "name": "Why do routed swaps fail with transaction size errors?", "acceptedAnswer": {"@type": "Answer", "text": "Solana transactions have a maximum size and account limits. Routes with many hops or splits can exceed them. Restricting route complexity or reducing order size can help."}}, {"@type": "Question", "name": "What slippage tolerance should a bot use?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the pair's depth and volatility. Tight tolerances cause more failed swaps during fast moves; loose tolerances allow worse execution. Per-pair settings based on observed movement are more reliable than one default."}}, {"@type": "Question", "name": "Does OpenGrid use Jupiter for Solana trades?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid's live Solana grid trading routes through Jupiter, with transactions signed in the user's own AWS Policy Signer."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Jupiter Routing for Bots: Split Routes and Price Impact", "item": "https://docs.opengrid.us/articles/119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Jupiter Routing Mechanics for Automated Bots: Split Routes, Price Impact, and Account Limits</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> Jupiter's Swap API quotes a route between two tokens and returns a transaction that a bot can sign and send. The route can be a single pool or a split across several pools and intermediate tokens, and the quote reports the expected output, the minimum output after slippage tolerance, and a price impact figure. For automated grid and volume execution, three routing details matter most: how much price impact each order causes at its size, whether the route still fits inside Solana's transaction size and account limits, and how the slippage tolerance interacts with price movement before landing. Sizing orders so that price impact stays well below the grid step, and keeping routes compact, reduces failed swaps and eroded spreads. All numbers below are illustrative worked examples, not live quotes.</div>
+<h2>1. The quote and swap flow</h2>
+<p>A typical automated swap through Jupiter has these steps:</p>
+<ol>
+<li><strong>Quote:</strong> request a route for an input mint, output mint, amount, and slippage tolerance (in basis points). The response describes the route plan, expected output amount, minimum output amount, and price impact.</li>
+<li><strong>Build:</strong> request a swap transaction for that quote and the user's wallet.</li>
+<li><strong>Sign:</strong> sign the transaction with the user's key or signer.</li>
+<li><strong>Send and confirm:</strong> submit the transaction and wait for confirmation, handling expiry and failure.</li>
+</ol>
+<p>Bots repeat this flow for every fill. A grid bot does it when price crosses a level; a volume bot does it for each leg of a cycle.</p>
+<h2>2. Split routes</h2>
+<p>A split route divides the input across more than one path. For example, 60% of a SOL to USDC order might go through one pool and 40% through another, or part might pass through an intermediate token.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Route type</th>
+<th>When it tends to appear</th>
+<th>Effect on a bot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single pool, direct</td>
+<td>Small orders on deep pairs</td>
+<td>Simple transaction, few accounts, predictable compute</td>
+</tr>
+<tr>
+<td>Split across pools</td>
+<td>Larger orders, or liquidity spread across venues</td>
+<td>Better output, more accounts and instructions</td>
+</tr>
+<tr>
+<td>Multi-hop through an intermediate token</td>
+<td>No deep direct pool, or better pricing through another asset</td>
+<td>More accounts, more price impact sources</td>
+</tr>
+<tr>
+<td>Split and multi-hop combined</td>
+<td>Large orders on less liquid pairs</td>
+<td>Largest transactions, most likely to hit size or account limits</td>
+</tr>
+</tbody>
+</table></div>
+<p>Splitting helps because price impact grows with the share of a pool's liquidity an order takes. Sending part of the order to a second pool can reduce total impact. The trade-off is a larger transaction.</p>
+<h2>3. Price impact and order size</h2>
+<p>Price impact is the difference between the market price and the average execution price caused by the order itself. On a constant-product pool, the impact of a trade is roughly proportional to the trade size divided by the pool's reserves, for small trades.</p>
+<p>For automated grids, price impact is paid on every fill. A useful rule:</p>
+<div class="formula">Net step per round trip = grid step − 2 × (swap fee + price impact + slippage allowance) − network fees as % of order size</div>
+
+<h3>Worked example</h3>
+<p>Inputs (illustrative): a grid with a 1.20% step. Swap fee 0.25% per fill.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Order size</th>
+<th>Price impact per fill</th>
+<th>Cost per fill (fee + impact)</th>
+<th>Round-trip cost</th>
+<th>Net per round trip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50 USDC</td>
+<td>0.02%</td>
+<td>0.27%</td>
+<td>0.54%</td>
+<td>0.66%</td>
+</tr>
+<tr>
+<td>500 USDC</td>
+<td>0.15%</td>
+<td>0.40%</td>
+<td>0.80%</td>
+<td>0.40%</td>
+</tr>
+<tr>
+<td>2,000 USDC</td>
+<td>0.60%</td>
+<td>0.85%</td>
+<td>1.70%</td>
+<td>−0.50%</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 2,000 USDC per level, the round trip costs more than the step. Splitting the order across grid levels, or reducing level size, keeps impact small. For long-tail tokens the same effect appears at much smaller sizes; see <a href="116-long-tail-spl-token-grid-liquidity-depth-range-sizing.html">long-tail SPL token grids</a>.</p>
+<h2>4. Slippage tolerance</h2>
+<p>Slippage tolerance sets the minimum output the swap will accept. The quote's minimum output is the expected output reduced by the tolerance.</p>
+<ul>
+<li><strong>Too tight:</strong> normal price movement between quote and landing causes the swap to fail. The bot pays fees and must retry.</li>
+<li><strong>Too loose:</strong> the swap can execute at a much worse price, and on public routes a loose tolerance leaves more room for adverse execution.</li>
+<li><strong>Per pair:</strong> deep pairs such as SOL/USDC usually tolerate tighter settings than thin tokens.</li>
+</ul>
+<p>Slippage tolerance is a limit, not a prediction. Realized slippage is usually smaller, but a bot should budget for the tolerance in worst-case checks. <a href="106-solana-grid-bot-fees-slippage-priority-fee-math.html">Solana grid bot fees, slippage, and priority fee math</a> covers the cost side in detail.</p>
+<h2>5. Transaction size, account limits, and compute</h2>
+<p>A Solana transaction has a maximum size (1,232 bytes) and limits on compute units and accounts. Routes that touch many pools, token accounts, or programs use more accounts and compute.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>What a bot can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transaction too large</td>
+<td>Route with many hops or splits</td>
+<td>Restrict the route, for example by limiting hops or excluding some venues, or reduce size</td>
+</tr>
+<tr>
+<td>Compute budget exceeded</td>
+<td>Complex route uses more compute than requested</td>
+<td>Set a compute unit limit based on simulation</td>
+</tr>
+<tr>
+<td>Missing token account</td>
+<td>Output token account does not exist</td>
+<td>Include account creation; budget the rent deposit</td>
+</tr>
+<tr>
+<td>Slippage error</td>
+<td>Price moved beyond tolerance</td>
+<td>Retry with a fresh quote, within a retry limit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Routing options in the quote request can limit route complexity. Exact parameter names and defaults change between API versions, so check the current Jupiter developer documentation before relying on them.</p>
+<h2>6. Routing for volume cycles</h2>
+<p>A volume bot swaps back and forth. Each cycle pays routing costs twice, and price impact on the way back can differ if liquidity changed. The cycle cost is approximately:</p>
+<div class="formula">Cycle cost ≈ buy leg (fee + impact) + sell leg (fee + impact) + network fees for both legs</div>
+
+<p>If the two legs use different routes, their impacts can differ. Atomic cycles that combine both legs in one transaction face tighter size and compute limits than sequential cycles. See <a href="109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html">Solana volume bot mechanics</a> and the <a href="../tools/volume-bot-cost-estimator.html">volume bot cost estimator</a>.</p>
+<h2>7. A routing checklist for bots</h2>
+<ol>
+<li>Quote with the actual order size, not a unit size.</li>
+<li>Record price impact and route plan for each quote.</li>
+<li>Keep price impact well below half the grid step.</li>
+<li>Set slippage tolerance per pair from observed movement and depth.</li>
+<li>Simulate the transaction to estimate compute and catch size errors.</li>
+<li>Limit retries and re-quote before each retry.</li>
+<li>Log failed swaps and their error codes.</li>
+</ol>
+<h2>8. Where OpenGrid fits</h2>
+<p>OpenGrid's live Solana grids route swaps through Jupiter, and each transaction is signed in the user's own AWS Policy Signer, so private keys stay in the user's account. Its non-custodial Solana Volume Bot is a live-trading tool, not a paper feature. Agents can request quotes through the keyed <code>jupiter_quote</code> MCP tool and preview swaps with <code>execute_swap</code> using <code>dryRun</code>, and can test grid configurations first with free Solana paper trading grid bots.</p>
+<h2>Related references</h2>
+<ul>
+<li><a href="31-jupiter-aggregator-execution-and-automation.html">Jupiter aggregator execution and automation</a></li>
+<li><a href="21-solana-dex-aggregation-for-automated-grid-strategies.html">Solana DEX aggregation for automated grid strategies</a></li>
+<li><a href="113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html">Solana transaction landing for bots</a></li>
+<li><a href="58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html">Jupiter grid trading bot and aggregator alternatives</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>What is a split route on Jupiter?</h3>
+<p>A split route divides one swap across more than one pool or path. It can reduce price impact for larger orders, but it produces a larger transaction with more accounts and instructions.</p>
+<h3>How does price impact affect grid bots?</h3>
+<p>Price impact is paid on every fill. If the order size causes impact that, together with fees, approaches half the grid step, round trips can cost more than they earn.</p>
+<h3>Why do routed swaps fail with transaction size errors?</h3>
+<p>Solana transactions have a maximum size and account limits. Routes with many hops or splits can exceed them. Restricting route complexity or reducing order size can help.</p>
+<h3>What slippage tolerance should a bot use?</h3>
+<p>It depends on the pair's depth and volatility. Tight tolerances cause more failed swaps during fast moves; loose tolerances allow worse execution. Per-pair settings based on observed movement are more reliable than one default.</p>
+<h3>Does OpenGrid use Jupiter for Solana trades?</h3>
+<p>Yes. OpenGrid's live Solana grid trading routes through Jupiter, with transactions signed in the user's own AWS Policy Signer.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

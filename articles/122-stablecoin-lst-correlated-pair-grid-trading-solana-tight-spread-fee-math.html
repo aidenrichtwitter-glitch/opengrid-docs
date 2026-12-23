@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stablecoin and LST Pair Grids on Solana: Tight Spreads</title>
+<meta name="description" content="Grid trading correlated Solana pairs like USDC/USDT, SOL/JitoSOL and SOL/mSOL: tight-spread net bps fee math, round trips per day, depeg and LST trend risk.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/122-stablecoin-lst-correlated-pair-grid-trading-solana-tight-spread-fee-math.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stablecoin and LST Pair Grids on Solana: Tight Spreads">
+<meta property="og:description" content="Grid trading correlated Solana pairs like USDC/USDT, SOL/JitoSOL and SOL/mSOL: tight-spread net bps fee math, round trips per day, depeg and LST trend risk.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/122-stablecoin-lst-correlated-pair-grid-trading-solana-tight-spread-fee-math.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stablecoin and LST Pair Grids on Solana: Tight Spreads">
+<meta name="twitter:description" content="Grid trading correlated Solana pairs like USDC/USDT, SOL/JitoSOL and SOL/mSOL: tight-spread net bps fee math, round trips per day, depeg and LST trend risk.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Stablecoin and LST Pair Grids on Solana: Tight Spreads", "description": "Grid trading correlated Solana pairs like USDC/USDT, SOL/JitoSOL and SOL/mSOL: tight-spread net bps fee math, round trips per day, depeg and LST trend risk.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/122-stablecoin-lst-correlated-pair-grid-trading-solana-tight-spread-fee-math.html", "url": "https://docs.opengrid.us/articles/122-stablecoin-lst-correlated-pair-grid-trading-solana-tight-spread-fee-math.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "stablecoin grid trading, usdc usdt grid bot, jitosol grid, msol sol grid, correlated pair grid trading, tight spread grid fees"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/122-stablecoin-lst-correlated-pair-grid-trading-solana-tight-spread-fee-math.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you grid trade stablecoin pairs like USDC/USDT?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but the steps are very small, so fees and slippage take a large share of each round trip. Depegs are the main downside risk."}}, {"@type": "Question", "name": "Why do tight-spread grids need fee math?", "acceptedAnswer": {"@type": "Answer", "text": "With steps of 0.05% to 0.50%, a round-trip cost of a few basis points can consume most or all of the gross spread. Net basis points per round trip show whether a step clears costs."}}, {"@type": "Question", "name": "How are LST pairs like SOL/JitoSOL different from stablecoin pairs?", "acceptedAnswer": {"@type": "Answer", "text": "LST exchange rates in SOL tend to rise gradually as staking rewards accrue, and LSTs can trade at a discount to redemption value when liquidity is thin, unlike a stablecoin peg that oscillates around 1."}}, {"@type": "Question", "name": "What happens to a stablecoin grid during a depeg?", "acceptedAnswer": {"@type": "Answer", "text": "As the weaker stablecoin falls, the grid buys it at each buy level and can end up holding mostly that stablecoin below the range, with losses much larger than accumulated round-trip gains."}}, {"@type": "Question", "name": "Can correlated-pair grids be tested without real funds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Stablecoin and LST Pair Grids on Solana: Tight Spreads", "item": "https://docs.opengrid.us/articles/122-stablecoin-lst-correlated-pair-grid-trading-solana-tight-spread-fee-math.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Stablecoin and Correlated-Pair Grid Trading on Solana: Tight-Spread Fee Math</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="122-stablecoin-lst-correlated-pair-grid-trading-solana-tight-spread-fee-math.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> Grids on correlated pairs such as USDC/USDT, SOL/JitoSOL, or SOL/mSOL work on small price moves, so the grid step is often between 0.05% and 0.50%. At that scale, swap fees, price impact, and network fees take a large share of each round trip, and a step that looks profitable before costs can be negative after them. Stablecoin pairs oscillate around a peg and can depeg sharply. Liquid staking token (LST) pairs such as JitoSOL or mSOL priced in SOL tend to rise gradually over time as staking rewards accrue, which changes how inventory builds up. All numbers below are illustrative worked examples, not live quotes or results.</div>
+<h2>1. What makes correlated pairs different</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Pair type</th>
+<th>Examples</th>
+<th>Typical movement</th>
+<th>Main risk for a grid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stablecoin vs stablecoin</td>
+<td>USDC/USDT</td>
+<td>Small oscillations around 1.00</td>
+<td>Depeg of one stablecoin; fees larger than the step</td>
+</tr>
+<tr>
+<td>LST vs SOL</td>
+<td>JitoSOL/SOL, mSOL/SOL</td>
+<td>Slow upward rise in the exchange rate, small deviations</td>
+<td>The upward trend turning the grid into a directional position; LST discount to redemption value</td>
+</tr>
+<tr>
+<td>Volatile vs stablecoin</td>
+<td>SOL/USDC</td>
+<td>Large moves</td>
+<td>Out-of-range trends</td>
+</tr>
+</tbody>
+</table></div>
+<p>A SOL/USDC grid might use steps of 1% or more. A correlated-pair grid uses much smaller steps, so costs that are negligible on SOL/USDC become decisive.</p>
+<h2>2. Net basis points per round trip</h2>
+<p>Express everything in basis points (bps), where 1 bp = 0.01%.</p>
+<div class="formula">Net bps per round trip = step (bps) − 2 × swap fee (bps) − 2 × price impact and slippage (bps) − network fees (bps of order size)</div>
+
+<h3>Worked example: USDC/USDT</h3>
+<p>Inputs (illustrative): 1,000 USDC per level, swap fee 1 bp per fill (stable pools often charge low fees), price impact and slippage 0.5 bp per fill, network and priority fees 0.003 USDC per fill, which is 0.03 bp on 1,000 USDC.</p>
+<p>Round-trip cost = 2 × 1 + 2 × 0.5 + 2 × 0.03 = 3.06 bps.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Gross per round trip</th>
+<th>Cost per round trip</th>
+<th>Net per round trip</th>
+<th>Net on 1,000 USDC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.05% (5 bps)</td>
+<td>5 bps</td>
+<td>3.06 bps</td>
+<td>1.94 bps</td>
+<td>0.194 USDC</td>
+</tr>
+<tr>
+<td>0.10% (10 bps)</td>
+<td>10 bps</td>
+<td>3.06 bps</td>
+<td>6.94 bps</td>
+<td>0.694 USDC</td>
+</tr>
+<tr>
+<td>0.20% (20 bps)</td>
+<td>20 bps</td>
+<td>3.06 bps</td>
+<td>16.94 bps</td>
+<td>1.694 USDC</td>
+</tr>
+</tbody>
+</table></div>
+<p>At a 5 bp step, most of the gross spread goes to costs. Small changes in fee tier or slippage can turn it negative.</p>
+<h3>Worked example: JitoSOL/SOL</h3>
+<p>Inputs (illustrative): 10 SOL per level, swap fee 4 bps per fill, impact and slippage 1 bp per fill, network fees about 0.1 bp per fill.</p>
+<p>Round-trip cost = 2 × 4 + 2 × 1 + 2 × 0.1 = 10.2 bps. A 0.10% step loses about 0.2 bps per round trip; a 0.20% step nets about 9.8 bps.</p>
+<h2>3. Daily round trips needed</h2>
+<p>If there is a target amount to cover, or simply to understand how active the pair must be:</p>
+<div class="formula">Round trips per day needed = target per day ÷ net per round trip</div>
+
+<p>For the USDC/USDT example at a 0.10% step, net is 0.694 USDC per round trip. Covering 5 USDC per day would need about 7.2 round trips per day. At a 0.05% step, it would need about 25.8. Whether a pair oscillates that often is a question for historical data, not an assumption.</p>
+<h2>4. Stablecoin depeg risk</h2>
+<p>A stablecoin grid holds more of the asset that fell as its price drops. If USDT trades at 0.97 USDC and the grid's lower bound is 0.995, the grid has bought USDT at every buy level and holds USDT below the range.</p>
+<p>Depeg downside estimate for a grid fully converted into the weaker stablecoin:</p>
+<div class="formula">Loss ≈ inventory value × (average buy price − depeg price) ÷ average buy price</div>
+
+<p>For example, if a grid holds 10,000 USDT bought at an average of 0.9985, and USDT trades at 0.95, the marked loss is about 10,000 × (0.9985 − 0.95) ÷ 0.9985 ≈ 486 USDT-equivalent, far larger than many days of tight-spread round trips. Depegs have happened to major stablecoins before, and recovery is not guaranteed.</p>
+<h2>5. LST exchange-rate rise</h2>
+<p>JitoSOL and mSOL represent staked SOL plus accrued rewards, so their value in SOL tends to rise over time. A grid on the LST/SOL exchange rate is therefore trading around a slowly rising line rather than a fixed peg.</p>
+<ul>
+<li>If the grid is set on a fixed range, the upward movement can push the rate toward or above the upper bound, where the grid has sold the LST for SOL.</li>
+<li>Deviations below the redemption rate can occur when LST liquidity is thin, which is a form of discount or depeg relative to redemption value.</li>
+<li>Validator, protocol, or liquidity events can widen those deviations.</li>
+</ul>
+<p>A slowly rising rate means fewer clean oscillations than a stablecoin peg, so round-trip counts from stablecoin pairs should not be assumed for LST pairs.</p>
+<h2>6. Practical checks for tight-spread grids</h2>
+<ol>
+<li>Use the actual fee tier of the pools the route uses.</li>
+<li>Quote the actual order size to measure price impact.</li>
+<li>Compute net bps per round trip; reject steps where net is small compared with costs.</li>
+<li>Estimate how often the pair moved by one step historically.</li>
+<li>Model a depeg or discount scenario and compare it with expected round-trip gains.</li>
+<li>For LST pairs, account for exchange-rate rise.</li>
+<li>Test the configuration on paper before live use.</li>
+</ol>
+<p>The <a href="../tools/correlated-pair-grid-calculator.html">stablecoin and LST pair grid calculator</a> computes net bps, round trips needed, and depeg scenarios from these inputs.</p>
+<h2>7. Where OpenGrid fits</h2>
+<p>OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, which can be used to watch how a tight-spread configuration behaves on a correlated pair. Live Solana grids route through Jupiter and are signed in the user's own AWS Policy Signer.</p>
+<h2>Related references</h2>
+<ul>
+<li><a href="106-solana-grid-bot-fees-slippage-priority-fee-math.html">Solana grid bot fees, slippage, and priority fee math</a></li>
+<li><a href="100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html">SOL/USDC grid trading bot spacing strategy</a></li>
+<li><a href="80-crypto-range-trading-sideways-market-bot.html">Crypto range trading and sideways markets</a></li>
+<li><a href="../tools/grid-fee-breakeven-calculator.html">Grid fee break-even calculator</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>Can you grid trade stablecoin pairs like USDC/USDT?</h3>
+<p>Yes, but the steps are very small, so fees and slippage take a large share of each round trip. Depegs are the main downside risk.</p>
+<h3>Why do tight-spread grids need fee math?</h3>
+<p>With steps of 0.05% to 0.50%, a round-trip cost of a few basis points can consume most or all of the gross spread. Net basis points per round trip show whether a step clears costs.</p>
+<h3>How are LST pairs like SOL/JitoSOL different from stablecoin pairs?</h3>
+<p>LST exchange rates in SOL tend to rise gradually as staking rewards accrue, and LSTs can trade at a discount to redemption value when liquidity is thin, unlike a stablecoin peg that oscillates around 1.</p>
+<h3>What happens to a stablecoin grid during a depeg?</h3>
+<p>As the weaker stablecoin falls, the grid buys it at each buy level and can end up holding mostly that stablecoin below the range, with losses much larger than accumulated round-trip gains.</p>
+<h3>Can correlated-pair grids be tested without real funds?</h3>
+<p>Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

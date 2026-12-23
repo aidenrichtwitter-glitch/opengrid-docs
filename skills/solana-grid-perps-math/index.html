@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Grid and Perps Math Skill: SKILL.md for AI Agents</title>
+<meta name="description" content="Open SKILL.md agent skill for Claude Code, Cursor, Codex and Gemini CLI: offline grid spacing, break-even, sizing and liquidation calculator with install steps.">
+<link rel="canonical" href="https://docs.opengrid.us/skills/solana-grid-perps-math/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solana Grid and Perps Math Skill: SKILL.md for AI Agents">
+<meta property="og:description" content="Open SKILL.md agent skill for Claude Code, Cursor, Codex and Gemini CLI: offline grid spacing, break-even, sizing and liquidation calculator with install steps.">
+<meta property="og:url" content="https://docs.opengrid.us/skills/solana-grid-perps-math/">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Grid and Perps Math Skill: SKILL.md for AI Agents">
+<meta name="twitter:description" content="Open SKILL.md agent skill for Claude Code, Cursor, Codex and Gemini CLI: offline grid spacing, break-even, sizing and liquidation calculator with install steps.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Solana Grid and Perps Math Skill: SKILL.md for AI Agents", "description": "Open SKILL.md agent skill for Claude Code, Cursor, Codex and Gemini CLI: offline grid spacing, break-even, sizing and liquidation calculator with install steps.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/skills/solana-grid-perps-math/", "url": "https://docs.opengrid.us/skills/solana-grid-perps-math/", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "agent skill, SKILL.md, claude code skills, cursor skills, codex skills, gemini cli skills, solana grid trading skill"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/skills/solana-grid-perps-math/", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an agent skill?", "acceptedAnswer": {"@type": "Answer", "text": "An agent skill is a folder with a SKILL.md file that tells an AI agent when and how to do a task, optionally with scripts and reference files. Compatible agents load it when a request matches its description."}}, {"@type": "Question", "name": "Does the skill need network access?", "acceptedAnswer": {"@type": "Answer", "text": "No. The bundled calculator makes no network calls and needs no API key, wallet, or account. Only the optional MCP connection section contacts a server, and only if the user asks."}}, {"@type": "Question", "name": "Which agents can use this SKILL.md?", "acceptedAnswer": {"@type": "Answer", "text": "Agents that support the SKILL.md format, including Claude Code, Codex, Cursor, and Gemini CLI, can load it from their skill folders. Other tools can read the file directly from its URL."}}, {"@type": "Question", "name": "Is the skill free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is published openly under CC BY 4.0."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Skills", "item": "https://docs.opengrid.us/skills/solana-grid-perps-math/"}, {"@type": "ListItem", "position": 3, "name": "Solana Grid and Perps Math Skill: SKILL.md for AI Agents", "item": "https://docs.opengrid.us/skills/solana-grid-perps-math/"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../../index.html">← OpenGrid Docs Hub</a> · <a href="../../compare.html">Comparison Matrix</a> · <a href="../../mcp-quickstart.html">MCP Quickstart</a> · <a href="../../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Solana Grid Trading and Perps Math Skill (SKILL.md) for AI Coding Agents</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="SKILL.md">SKILL.md</a> · <a href="scripts/grid_perps_math.py">grid_perps_math.py</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> This page publishes the open <code>solana-grid-perps-math</code> agent skill: a <code>SKILL.md</code> instruction file, an offline Python calculator, a formula reference, and a fill-in grid plan. Claude Code, Cursor, Codex, Gemini CLI, and other agents that read the Agent Skills <code>SKILL.md</code> format can load it to plan grid spacing, check whether a grid step clears costs, size capital per level, and estimate perpetual liquidation risk. The bundled script uses only the Python standard library and makes no network calls. Everything is free to download under CC BY 4.0.</div>
+<h2>Files</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>Direct link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SKILL.md</code></td>
+<td>Skill instructions and frontmatter</td>
+<td><a href="https://docs.opengrid.us/skills/solana-grid-perps-math/SKILL.md">SKILL.md</a></td>
+</tr>
+<tr>
+<td><code>scripts/grid_perps_math.py</code></td>
+<td>Offline calculator (Python 3.8+, standard library)</td>
+<td><a href="https://docs.opengrid.us/skills/solana-grid-perps-math/scripts/grid_perps_math.py">grid_perps_math.py</a></td>
+</tr>
+<tr>
+<td><code>references/formulas.md</code></td>
+<td>Formula details</td>
+<td><a href="https://docs.opengrid.us/skills/solana-grid-perps-math/references/formulas.md">formulas.md</a></td>
+</tr>
+<tr>
+<td><code>templates/grid-plan.md</code></td>
+<td>Fill-in grid plan</td>
+<td><a href="https://docs.opengrid.us/skills/solana-grid-perps-math/templates/grid-plan.md">grid-plan.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>What the skill computes</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Subcommand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arithmetic vs geometric grid levels</td>
+<td><code>levels</code></td>
+</tr>
+<tr>
+<td>Break-even step and net spread after costs</td>
+<td><code>breakeven</code></td>
+</tr>
+<tr>
+<td>Capital per level and base/quote split</td>
+<td><code>sizing</code></td>
+</tr>
+<tr>
+<td>Inventory after a price move</td>
+<td><code>inventory</code></td>
+</tr>
+<tr>
+<td>Liquidation price, distance, margin buffer</td>
+<td><code>liquidation</code></td>
+</tr>
+<tr>
+<td>Cost of buy/sell volume cycles</td>
+<td><code>cyclecost</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Install for Claude Code</h2>
+<p>Personal skills live in <code>~/.claude/skills/</code>. Download the four files into the same folder structure:</p>
+<pre><code class="language-bash">mkdir -p ~/.claude/skills/solana-grid-perps-math/scripts ~/.claude/skills/solana-grid-perps-math/references ~/.claude/skills/solana-grid-perps-math/templates
+cd ~/.claude/skills/solana-grid-perps-math
+curl -fsSLO https://docs.opengrid.us/skills/solana-grid-perps-math/SKILL.md
+curl -fsSL -o scripts/grid_perps_math.py https://docs.opengrid.us/skills/solana-grid-perps-math/scripts/grid_perps_math.py
+curl -fsSL -o references/formulas.md https://docs.opengrid.us/skills/solana-grid-perps-math/references/formulas.md
+curl -fsSL -o templates/grid-plan.md https://docs.opengrid.us/skills/solana-grid-perps-math/templates/grid-plan.md
+python3 scripts/grid_perps_math.py selftest
+</code></pre>
+<p>For one project only, use <code>.claude/skills/solana-grid-perps-math/</code> inside the project instead.</p>
+<h2>Install for Codex</h2>
+<p>Codex reads user skills from <code>$HOME/.agents/skills/</code> and repository skills from <code>.agents/skills/</code> folders. Use the same commands as above with that folder, for example <code>~/.agents/skills/solana-grid-perps-math/</code>.</p>
+<h2>Install for Cursor</h2>
+<p>Cursor picks up skills from <code>.cursor/skills/</code> or <code>.agents/skills/</code> folders in a project. Place the folder at <code>.cursor/skills/solana-grid-perps-math/</code>.</p>
+<h2>Install for Gemini CLI</h2>
+<p>Gemini CLI discovers skills in <code>.gemini/skills/</code> or <code>.agents/skills/</code> in a workspace, and <code>~/.gemini/skills/</code> or <code>~/.agents/skills/</code> for a user. Place the folder there.</p>
+<p>Skill folder locations can change between client versions; check your client's current documentation if a folder is not picked up. Any agent can also read <code>SKILL.md</code> directly from the link above.</p>
+<h2>Try the calculator</h2>
+<pre><code class="language-bash">python3 scripts/grid_perps_math.py levels --lower 120 --upper 180 --levels 11
+python3 scripts/grid_perps_math.py selftest
+</code></pre>
+<h2>Optional MCP connection</h2>
+<p>The skill's last section is optional and only used if the user asks to connect an agent to a trading platform. It describes OpenGrid's hosted MCP server at <code>https://mcp.opengrid.us/mcp</code>. On 2026-12-22 that server identified itself as OpenGrid-MCP v1.3.0 and listed 40 tools: 3 execute without a key (<code>opengrid_start_here</code>, <code>agent_search</code>, <code>agent_signup_challenge</code>) and 37 require an API key in the <code>X-API-Key</code> header. Private keys stay in the user's own AWS Policy Signer. Grid and leverage setups can be rehearsed with free Solana paper trading grid bots and free Solana Paper Leverage.</p>
+<h2>Related references</h2>
+<ul>
+<li><a href="../../tools/grid-and-perps-formula-cheat-sheet.html">Grid and perps formula cheat sheet</a></li>
+<li><a href="../../tools/solana-grid-notebook.html">Solana grid and perps math notebook</a></li>
+<li><a href="../../mcp-quickstart.html">MCP quickstart</a></li>
+<li><a href="../../articles/121-autonomous-solana-trading-workflow-mcp-scheduled-agent-loops.html">Autonomous Solana trading workflow with MCP and scheduled agent loops</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>What is an agent skill?</h3>
+<p>An agent skill is a folder with a SKILL.md file that tells an AI agent when and how to do a task, optionally with scripts and reference files. Compatible agents load it when a request matches its description.</p>
+<h3>Does the skill need network access?</h3>
+<p>No. The bundled calculator makes no network calls and needs no API key, wallet, or account. Only the optional MCP connection section contacts a server, and only if the user asks.</p>
+<h3>Which agents can use this SKILL.md?</h3>
+<p>Agents that support the SKILL.md format, including Claude Code, Codex, Cursor, and Gemini CLI, can load it from their skill folders. Other tools can read the file directly from its URL.</p>
+<h3>Is the skill free?</h3>
+<p>Yes. It is published openly under CC BY 4.0.</p>
+<footer>Content licensed under <a href="../../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Grid Bot Tax Basics: Cost Basis and Fill Logs</title>
+<meta name="description" content="Neutral primer on crypto grid bot taxes and accounting: cost basis, FIFO and HIFO lot tracking, fee treatment, and CSV or JSON fill logs. Not tax advice.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/120-crypto-grid-bot-tax-accounting-cost-basis-lot-tracking-fill-logs.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Crypto Grid Bot Tax Basics: Cost Basis and Fill Logs">
+<meta property="og:description" content="Neutral primer on crypto grid bot taxes and accounting: cost basis, FIFO and HIFO lot tracking, fee treatment, and CSV or JSON fill logs. Not tax advice.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/120-crypto-grid-bot-tax-accounting-cost-basis-lot-tracking-fill-logs.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Crypto Grid Bot Tax Basics: Cost Basis and Fill Logs">
+<meta name="twitter:description" content="Neutral primer on crypto grid bot taxes and accounting: cost basis, FIFO and HIFO lot tracking, fee treatment, and CSV or JSON fill logs. Not tax advice.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Crypto Grid Bot Tax Basics: Cost Basis and Fill Logs", "description": "Neutral primer on crypto grid bot taxes and accounting: cost basis, FIFO and HIFO lot tracking, fee treatment, and CSV or JSON fill logs. Not tax advice.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/120-crypto-grid-bot-tax-accounting-cost-basis-lot-tracking-fill-logs.html", "url": "https://docs.opengrid.us/articles/120-crypto-grid-bot-tax-accounting-cost-basis-lot-tracking-fill-logs.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "crypto grid bot taxes, grid bot cost basis, fifo vs hifo crypto, lot tracking crypto bot, grid bot fill log, crypto trading bot accounting"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/120-crypto-grid-bot-tax-accounting-cost-basis-lot-tracking-fill-logs.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this tax advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is a neutral educational primer on record-keeping for grid bot fills. Tax rules differ by jurisdiction and change, so confirm them with a qualified tax professional."}}, {"@type": "Question", "name": "What is cost basis for a grid bot?", "acceptedAnswer": {"@type": "Answer", "text": "Cost basis is generally what was paid to acquire a unit, often including acquisition fees. Each buy creates a lot, and each sell disposes of units from one or more lots."}}, {"@type": "Question", "name": "What is the difference between FIFO and HIFO?", "acceptedAnswer": {"@type": "Answer", "text": "FIFO matches a sale to the oldest lots first. HIFO matches it to the highest-basis lots first. The choice can change gains realized in a given period and the basis of remaining inventory."}}, {"@type": "Question", "name": "What should a grid bot fill log include?", "acceptedAnswer": {"@type": "Answer", "text": "One row per fill with timestamp and time zone, transaction ID, pair, side, input and output tokens and amounts, fees, reporting-currency value, strategy ID, and a paper or live flag."}}, {"@type": "Question", "name": "Do paper trading fills count as taxable trades?", "acceptedAnswer": {"@type": "Answer", "text": "Paper fills are simulated and do not move real assets, so they are not real disposals. They can still be used to practise exporting and reconciling fill records."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Crypto Grid Bot Tax Basics: Cost Basis and Fill Logs", "item": "https://docs.opengrid.us/articles/120-crypto-grid-bot-tax-accounting-cost-basis-lot-tracking-fill-logs.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Crypto Grid Bot Tax and Accounting Basics: Cost Basis, Lot Tracking, and Fill Logs</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="120-crypto-grid-bot-tax-accounting-cost-basis-lot-tracking-fill-logs.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> A grid bot can produce hundreds or thousands of small buys and sells. For accounting, each buy generally creates a lot with a cost basis, and each sell disposes of units from one or more lots. Which lots a sell uses depends on the lot identification method, such as FIFO (first in, first out) or HIFO (highest in, first out), and on the rules that apply in the user's jurisdiction. Fees change the basis and the proceeds. Clean records need a fill log with one row per fill, consistent timestamps, amounts in both tokens, fees, and transaction identifiers. This page is a neutral educational primer, <strong>not tax advice</strong>. Rules differ by country and change over time; confirm them with a qualified tax professional. All numbers below are illustrative.</div>
+<h2>1. Why grids create accounting work</h2>
+<p>A manual trader might make a few trades a month. A grid bot trades whenever price crosses a level. In a volatile week, a narrow grid can complete dozens of round trips, and each one is a disposal of previously acquired units.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Grid behaviour</th>
+<th>Accounting consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Many small buys</td>
+<td>Many lots, each with its own basis and acquisition time</td>
+</tr>
+<tr>
+<td>Many small sells</td>
+<td>Many disposals, each matched to lots</td>
+</tr>
+<tr>
+<td>Fees paid in SOL or deducted from output</td>
+<td>Basis and proceeds adjustments, and possible disposals of the fee token</td>
+</tr>
+<tr>
+<td>Inventory left at the end</td>
+<td>Open lots that remain held</td>
+</tr>
+<tr>
+<td>Swaps between two crypto assets</td>
+<td>Often treated as disposing of one asset and acquiring another</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. Cost basis and proceeds</h2>
+<ul>
+<li><strong>Cost basis</strong> of a lot is generally what was paid to acquire it, often including acquisition fees.</li>
+<li><strong>Proceeds</strong> from a disposal are generally what was received, often reduced by disposal fees.</li>
+<li><strong>Gain or loss</strong> on a disposal is proceeds minus the basis of the units disposed.</li>
+</ul>
+<p>For a swap of SOL into USDC, the USDC received (valued in the reporting currency) is the proceeds of the SOL disposed. For a swap of USDC into SOL, the SOL acquired gets a basis equal to the value given up.</p>
+<h2>3. Lot identification methods</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Which lots a sell uses</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO</td>
+<td>Oldest lots first</td>
+<td>Simple and widely used as a default</td>
+</tr>
+<tr>
+<td>LIFO</td>
+<td>Newest lots first</td>
+<td>May or may not be permitted; depends on rules</td>
+</tr>
+<tr>
+<td>HIFO</td>
+<td>Highest-basis lots first</td>
+<td>Requires specific identification support</td>
+</tr>
+<tr>
+<td>Specific identification</td>
+<td>Lots chosen and documented per disposal</td>
+<td>Requires records that identify the lots</td>
+</tr>
+<tr>
+<td>Average cost</td>
+<td>Pooled average</td>
+<td>Used in some jurisdictions, not others</td>
+</tr>
+</tbody>
+</table></div>
+<p>The method affects which gains are realized and when, not the total gain over the life of all lots once everything is sold. For a grid that keeps inventory, the choice can change results in a given period.</p>
+<h3>Worked example</h3>
+<p>Illustrative fills for a SOL/USDC grid, ignoring fees:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Side</th>
+<th>SOL amount</th>
+<th>Price (USDC)</th>
+<th>USDC amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Buy</td>
+<td>1.0</td>
+<td>140</td>
+<td>140</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Buy</td>
+<td>1.0</td>
+<td>136</td>
+<td>136</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sell</td>
+<td>1.0</td>
+<td>144</td>
+<td>144</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>FIFO:</strong> the sell uses lot 1 (basis 140). Gain = 144 − 140 = 4 USDC.</li>
+<li><strong>HIFO:</strong> the sell uses lot 2 (basis 136), the higher basis. Gain = 144 − 136 = 8 USDC.</li>
+</ul>
+<p>The remaining inventory differs too: FIFO leaves lot 2 (basis 136), HIFO leaves lot 1 (basis 140).</p>
+<h2>4. Fees</h2>
+<p>Fees matter more for grids because there are many fills.</p>
+<ul>
+<li><strong>Fee deducted from output:</strong> reduces the amount received, which can reduce proceeds or the quantity acquired.</li>
+<li><strong>Fee paid in SOL:</strong> if SOL is used to pay network fees, spending SOL can itself be a disposal of SOL in some jurisdictions.</li>
+<li><strong>Priority fees:</strong> small per transaction but numerous.</li>
+</ul>
+<h3>Fees in the example</h3>
+<p>If each fill pays 0.30 USDC equivalent in fees, the FIFO gain above becomes 144 − 0.30 − (140 + 0.30) = 3.40 USDC, if fees are added to basis and subtracted from proceeds. Exact treatment depends on the rules.</p>
+<h2>5. What an exportable fill log should contain</h2>
+<p>A fill log is the raw material for lot tracking. One row per fill, with:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Why it is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Timestamp with time zone</td>
+<td>Ordering lots and disposals; converting to the reporting time zone</td>
+</tr>
+<tr>
+<td>Transaction signature or ID</td>
+<td>Verification on-chain and deduplication</td>
+</tr>
+<tr>
+<td>Pair and side</td>
+<td>Identifies which asset was disposed and which acquired</td>
+</tr>
+<tr>
+<td>Input token and amount</td>
+<td>What was given up</td>
+</tr>
+<tr>
+<td>Output token and amount</td>
+<td>What was received</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>Cross-check</td>
+</tr>
+<tr>
+<td>Fee token and amount</td>
+<td>Basis and proceeds adjustments</td>
+</tr>
+<tr>
+<td>Value in reporting currency</td>
+<td>Required for reporting in most jurisdictions</td>
+</tr>
+<tr>
+<td>Strategy or bot ID</td>
+<td>Separating bots and paper from live</td>
+</tr>
+<tr>
+<td>Paper or live flag</td>
+<td>Paper fills are simulated and are not real disposals</td>
+</tr>
+</tbody>
+</table></div>
+<p>CSV is convenient for spreadsheets and tax software imports; JSON keeps types and nested fields intact. Keep the raw export unchanged and do transformations on copies.</p>
+<h2>6. Reconciliation</h2>
+<ol>
+<li>Export the fill log for the period.</li>
+<li>Compare the number of fills and token totals with on-chain transaction history for the wallet.</li>
+<li>Check for missing rows around failed transactions, manual transfers, and deposits or withdrawals.</li>
+<li>Separate paper fills from live fills.</li>
+<li>Apply one lot method consistently, as the rules require.</li>
+<li>Keep the export, the reconciliation notes, and the lot report.</li>
+</ol>
+<h2>7. Where OpenGrid fits</h2>
+<p>OpenGrid keeps private keys in the user's own AWS Policy Signer and routes live Solana grids through Jupiter, so live fills are on-chain transactions from the user's wallet and can be checked against on-chain history. For simulated grids, the Agent API provides paper grid fill history with one row per simulated fill (<code>GET /api/agent/paper/grids/:id/fills</code>, described in the <a href="97-ai-agent-paper-grid-replay-api-solana.html">paper grid replay guide</a>), and <code>get_strategy</code> returns a strategy together with its orders. Those records can be saved as JSON and converted to CSV for lot tracking. Paper fills are simulated and are not taxable disposals; they are useful for rehearsing the record-keeping process.</p>
+<h2>Related references</h2>
+<ul>
+<li><a href="02-how-a-solana-grid-bot-works.html">How a Solana grid bot works</a></li>
+<li><a href="106-solana-grid-bot-fees-slippage-priority-fee-math.html">Solana grid bot fees, slippage, and priority fee math</a></li>
+<li><a href="97-ai-agent-paper-grid-replay-api-solana.html">AI agent paper grid replay and self-signup API</a></li>
+<li><a href="../tools/grid-fee-breakeven-calculator.html">Grid fee break-even calculator</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>Is this tax advice?</h3>
+<p>No. This is a neutral educational primer on record-keeping for grid bot fills. Tax rules differ by jurisdiction and change, so confirm them with a qualified tax professional.</p>
+<h3>What is cost basis for a grid bot?</h3>
+<p>Cost basis is generally what was paid to acquire a unit, often including acquisition fees. Each buy creates a lot, and each sell disposes of units from one or more lots.</p>
+<h3>What is the difference between FIFO and HIFO?</h3>
+<p>FIFO matches a sale to the oldest lots first. HIFO matches it to the highest-basis lots first. The choice can change gains realized in a given period and the basis of remaining inventory.</p>
+<h3>What should a grid bot fill log include?</h3>
+<p>One row per fill with timestamp and time zone, transaction ID, pair, side, input and output tokens and amounts, fees, reporting-currency value, strategy ID, and a paper or live flag.</p>
+<h3>Do paper trading fills count as taxable trades?</h3>
+<p>Paper fills are simulated and do not move real assets, so they are not real disposals. They can still be used to practise exporting and reconciling fill records.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Nothing here is tax, legal, or financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

@@ -137,4 +137,13 @@
   <url><loc>https://docs.opengrid.us/articles/117-grid-bot-vs-dca-vs-twap-solana-dex-decision-matrix.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://docs.opengrid.us/tools/grid-range-volatility-planner.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/120-crypto-grid-bot-tax-accounting-cost-basis-lot-tracking-fill-logs.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/121-autonomous-solana-trading-workflow-mcp-scheduled-agent-loops.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/122-stablecoin-lst-correlated-pair-grid-trading-solana-tight-spread-fee-math.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/123-grid-bot-stop-loss-take-profit-trailing-grid-bounds-breakouts.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/tools/correlated-pair-grid-calculator.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/tools/grid-position-sizing-calculator.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/skills/solana-grid-perps-math/</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
