@@ -98,6 +98,13 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html): copy-ready curl, Python, and Node.js snippets for keyless discovery, proof-of-work self-signup, and authenticated calls.
 
+## Free Solana paper trading grid bot: related guides and tools
+
+- [Free Solana paper trading grid bot: how to practise without funds or a wallet](128-free-solana-paper-trading-grid-bot-practice-without-funds.html)
+- [Solana paper trading vs live execution](118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html)
+- [SOL grid trading bot: SOL/USDC setup, spacing, and costs](129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html)
+- [How to run a non-custodial grid bot](127-how-to-run-a-non-custodial-grid-bot-step-by-step.html)
+
 ## Frequently Asked Questions: Free Solana Paper Trading Grid Bot
 
 ### Is there a free Solana paper trading grid bot?
@@ -123,6 +130,10 @@ Live Solana grids execute through Jupiter, and transactions are signed in the us
 ### Can AI agents use OpenGrid paper trading?
 
 Yes. Agents can use the Scoped Agent API and hosted MCP server, which includes paper-grid tools such as list_paper_grids and paper_grid_replay, with scoped API keys and no access to private keys.
+
+### How do I practise with a free Solana paper trading grid bot?
+
+Choose a liquid pair such as SOL/USDC, set lower and upper bounds, pick levels and arithmetic or geometric spacing, set size per level, include realistic cost assumptions, then watch fills and inventory and change one setting at a time between runs.
 
 ## Official OpenGrid Resources
 

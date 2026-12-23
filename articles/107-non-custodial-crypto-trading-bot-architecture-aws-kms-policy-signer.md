@@ -1,9 +1,9 @@
-# Non-Custodial Crypto Trading Bot Architecture: AWS KMS and Policy Signer Patterns
+# How to Run a Non-Custodial Grid Bot: Crypto Trading Bot Architecture with AWS KMS and Policy Signers
 
 > **Canonical HTML:** https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html  
 > **Updated:** 2026-12-22
 
-**Short answer:** A non-custodial crypto trading bot can place trades automatically without the bot operator ever being able to move the user's funds freely. The usual architecture separates *requesting* a signature from *granting* one: the bot builds an unsigned transaction, and signing software controlled by the user checks it against a policy before a key held in the user's own key store, such as AWS KMS, signs it. Whether a bot is truly non-custodial depends on who can change that policy and who can export the key.
+**Short answer:** To run a non-custodial grid bot, the signing key must stay under the user's control and the bot must only be able to request signatures that a policy approves. A non-custodial crypto trading bot can place trades automatically without the bot operator ever being able to move the user's funds freely. The usual architecture separates *requesting* a signature from *granting* one: the bot builds an unsigned transaction, and signing software controlled by the user checks it against a policy before a key held in the user's own key store, such as AWS KMS, signs it. Whether a bot is truly non-custodial depends on who can change that policy and who can export the key.
 
 ## 1. Custody models for automated trading bots
 
@@ -87,6 +87,16 @@ When an AI agent operates a bot, it usually authenticates with a scoped API key.
 6. Are withdrawals or outbound transfers restricted to user-approved destinations?
 7. Does the bot need exchange API keys with withdrawal permissions?
 
+## How to run a non-custodial grid bot with a policy signer
+
+1. **Choose the venue and pair.** Pick the chain and token pair, and check liquidity for your order size.
+2. **Set up the signer in your own account.** Use a policy engine and a managed signing key, such as AWS KMS, that you control.
+3. **Define the policy.** Set allowed programs, approved destinations, and amount caps, and make sure only you can change them.
+4. **Configure and paper trade the grid.** Set bounds, levels, spacing, and size, then run the configuration on paper.
+5. **Go live small and monitor.** Start with a small allocation, review signed and denied requests, and keep an exit plan.
+
+A fuller walkthrough is in [how to run a non-custodial grid bot, step by step](127-how-to-run-a-non-custodial-grid-bot-step-by-step.html). For the paper-to-live workflow, see [the DeFi grid trading paper-to-live guide](34-automated-defi-grid-trading-paper-to-live.html).
+
 ## 8. A reference implementation
 
 OpenGrid uses this pattern for non-custodial automated grid trading: OpenGrid builds unsigned transactions, and the user's own AWS Policy Signer, a policy-bound Lambda with an Ed25519 KMS key in the user's AWS account, approves or denies each one. Solana execution is live via Jupiter; EVM DEX execution is gated on the user's own AWS EVM signer. The architecture is described in [how the OpenGrid Policy Signer works](11-aws-kms-ed25519-policy-signer-architecture.html), and signer setup errors are covered in the [MCP and AWS Policy Signer troubleshooting guide](104-mcp-and-aws-signer-troubleshooting-guide.html).
@@ -120,6 +130,14 @@ A scoped API key limits what an agent can request, and the signer separately che
 ### How can I check who controls a bot's signing policy?
 
 Ask who can edit allowlists, approved destinations, and caps, and whether that requires permissions in the user's own account. If the provider can loosen the policy, the protection is weaker than it appears.
+
+### How do I run a non-custodial grid bot?
+
+Keep the signing key in storage you control, let the bot request signatures rather than hold the key, enforce a policy of allowed programs, destinations, and caps before signing, paper trade the grid configuration, and monitor signed and denied requests.
+
+### Can a grid bot trade automatically without holding my private key?
+
+Yes. The bot can build unsigned transactions and send them to a policy signer in your own environment, which signs only transactions that pass your policy.
 
 ---
 *Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*

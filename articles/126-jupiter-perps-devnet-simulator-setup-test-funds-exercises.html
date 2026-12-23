@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupiter Perps Devnet Simulator: Setup, Test Funds &amp; Exercises</title>
+<meta name="description" content="Jupiter perps devnet simulator guide: devnet vs mainnet, what a perps simulator should model, liquidation distance by leverage, setup steps, and five practice exercises.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jupiter Perps Devnet Simulator: Setup, Test Funds &amp; Exercises">
+<meta property="og:description" content="Jupiter perps devnet simulator guide: devnet vs mainnet, what a perps simulator should model, liquidation distance by leverage, setup steps, and five practice exercises.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jupiter Perps Devnet Simulator: Setup, Test Funds &amp; Exercises">
+<meta name="twitter:description" content="Jupiter perps devnet simulator guide: devnet vs mainnet, what a perps simulator should model, liquidation distance by leverage, setup steps, and five practice exercises.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Jupiter Perps Devnet Simulator: Setup, Test Funds & Exercises", "description": "Jupiter perps devnet simulator guide: devnet vs mainnet, what a perps simulator should model, liquidation distance by leverage, setup steps, and five practice exercises.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html", "url": "https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "jupiter perps devnet simulator, solana devnet perps, jupiter perps simulator, paper leverage devnet, perps liquidation distance"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a Jupiter perps devnet simulator?", "acceptedAnswer": {"@type": "Answer", "text": "It is a practice environment that reproduces Jupiter Perps position mechanics, such as leverage, fees, borrow costs, and liquidation, using test funds on Solana devnet instead of real money."}}, {"@type": "Question", "name": "Is there a free Jupiter perps devnet simulator?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of up to 10,000 test USDC or 100 test SOL."}}, {"@type": "Question", "name": "Do devnet tokens have real value?", "acceptedAnswer": {"@type": "Answer", "text": "No. Devnet is Solana's public test network, and devnet SOL and tokens have no real-world value."}}, {"@type": "Question", "name": "Why does liquidation get closer at higher leverage?", "acceptedAnswer": {"@type": "Answer", "text": "Higher leverage means a larger position relative to collateral, so a smaller adverse price move is enough for losses to consume the margin that keeps the position open."}}, {"@type": "Question", "name": "What should I practise first on a perps simulator?", "acceptedAnswer": {"@type": "Answer", "text": "Start with low leverage, record the liquidation price and fees shown before opening, add stop-loss and take-profit brackets, and compare planned and actual outcomes in the position history."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Jupiter Perps Devnet Simulator: Setup, Test Funds, and Liquidation Exercises", "description": "Jupiter perps devnet simulator guide: devnet vs mainnet, what a perps simulator should model, liquidation distance by leverage, setup steps, and five practice exercises.", "step": [{"@type": "HowToStep", "position": 1, "name": "Open the simulator and confirm it uses test funds, not mainnet assets", "text": "Open the simulator and confirm it uses test funds, not mainnet assets."}, {"@type": "HowToStep", "position": 2, "name": "Get test funds", "text": "Get test funds. Use the simulator's faucet or a devnet faucet."}, {"@type": "HowToStep", "position": 3, "name": "Choose market and side", "text": "Choose market and side. Start with a liquid market such as SOL, and a long or short."}, {"@type": "HowToStep", "position": 4, "name": "Set modest leverage for the first positions, such as 2x to 5x", "text": "Set modest leverage for the first positions, such as 2x to 5x."}, {"@type": "HowToStep", "position": 5, "name": "Read the quote preview", "text": "Read the quote preview. Note size, liquidation price, open fee, and borrow per hour."}, {"@type": "HowToStep", "position": 6, "name": "Add take-profit and stop-loss, then open the position", "text": "Add take-profit and stop-loss, then open the position."}, {"@type": "HowToStep", "position": 7, "name": "Review history after closing and compare planned and actual results", "text": "Review history after closing and compare planned and actual results."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Jupiter Perps Devnet Simulator: Setup, Test Funds & Exercises", "item": "https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Jupiter Perps Devnet Simulator: Setup, Test Funds, and Liquidation Exercises</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> A Jupiter perps devnet simulator is a practice environment that reproduces Jupiter Perps position mechanics, such as leverage, mark-price PnL, open and close fees, hourly borrow fees, and liquidation, without real funds. Solana devnet is Solana's public test network, where SOL and tokens have no real-world value, so mistakes cost nothing. A good simulator marks positions to live prices, shows liquidation price and fees before opening, and gives you test funds to work with. This guide explains what devnet is, what a perps simulator should model, and a set of exercises. All numbers are illustrative.</div>
+<h2>1. Devnet, testnet, and mainnet</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Network</th>
+<th>Purpose</th>
+<th>Tokens have value?</th>
+<th>Typical use for trading tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mainnet-beta</td>
+<td>Production Solana network</td>
+<td>Yes</td>
+<td>Live trading</td>
+</tr>
+<tr>
+<td>Devnet</td>
+<td>Public test network for developers and experiments</td>
+<td>No</td>
+<td>Testing programs, integrations, and simulations</td>
+</tr>
+<tr>
+<td>Testnet</td>
+<td>Network used mainly for validator and stress testing</td>
+<td>No</td>
+<td>Infrastructure testing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Because devnet assets have no value, a simulator can let users open large or highly leveraged positions to study mechanics. That freedom is also a reason not to treat devnet outcomes as evidence of live performance.</p>
+<h2>2. What a Jupiter perps simulator should model</h2>
+<ol>
+<li><strong>Mark price.</strong> Positions should be valued with a current market price so paper PnL follows real moves.</li>
+<li><strong>Leverage and position size.</strong> Size = collateral × leverage, for longs and shorts.</li>
+<li><strong>Fees on position size.</strong> Open and close fees scale with size, so higher leverage pays more fees relative to collateral.</li>
+<li><strong>Hourly borrow fees.</strong> Jupiter Perps charges borrow fees rather than funding-rate payments between longs and shorts; borrow accrues over time and reduces remaining collateral.</li>
+<li><strong>Liquidation price.</strong> Shown before opening, and updated as costs accrue.</li>
+<li><strong>Exit controls.</strong> Take-profit and stop-loss brackets.</li>
+<li><strong>History.</strong> A record of closed positions for review.</li>
+</ol>
+<div class="formula">Long liquidation ≈ entry × (1 − 1 ÷ effective leverage + maintenance margin rate)<br>Short liquidation ≈ entry × (1 + 1 ÷ effective leverage − maintenance margin rate)<br>effective leverage = position size ÷ (collateral − open fee)<br>Borrow cost = position size × hourly borrow rate × hours held</div>
+
+<h2>3. Liquidation distance by leverage (illustrative)</h2>
+<p>Assuming an open fee of 0.06% and a maintenance margin rate of 0.2%:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Leverage</th>
+<th>Effective leverage after open fee</th>
+<th>Approx. adverse move to liquidation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2x</td>
+<td>2.00x</td>
+<td>~49.8%</td>
+</tr>
+<tr>
+<td>5x</td>
+<td>5.02x</td>
+<td>~19.7%</td>
+</tr>
+<tr>
+<td>10x</td>
+<td>10.06x</td>
+<td>~9.7%</td>
+</tr>
+<tr>
+<td>25x</td>
+<td>25.38x</td>
+<td>~3.7%</td>
+</tr>
+<tr>
+<td>50x</td>
+<td>51.55x</td>
+<td>~1.7%</td>
+</tr>
+<tr>
+<td>100x</td>
+<td>106.38x</td>
+<td>~0.74%</td>
+</tr>
+<tr>
+<td>500x</td>
+<td>714.29x</td>
+<td>~0% (at or just beyond entry after fees)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table shows why high leverage leaves very little room: at 100x, a move of well under 1% against the position can reach liquidation, before counting borrow accrued over time. Compute your own values with the <a href="../tools/jupiter-perps-paper-position-simulator.html">Jupiter perps paper position and liquidation simulator</a>.</p>
+<h2>4. Setup: starting on a devnet perps simulator</h2>
+<ol>
+<li><strong>Open the simulator</strong> and confirm it uses test funds, not mainnet assets.</li>
+<li><strong>Get test funds.</strong> Use the simulator's faucet or a devnet faucet.</li>
+<li><strong>Choose market and side.</strong> Start with a liquid market such as SOL, and a long or short.</li>
+<li><strong>Set modest leverage</strong> for the first positions, such as 2x to 5x.</li>
+<li><strong>Read the quote preview.</strong> Note size, liquidation price, open fee, and borrow per hour.</li>
+<li><strong>Add take-profit and stop-loss</strong>, then open the position.</li>
+<li><strong>Review history</strong> after closing and compare planned and actual results.</li>
+</ol>
+<h2>5. Exercises</h2>
+<h3>Exercise 1: liquidation distance vs leverage</h3>
+<p>Open positions with the same collateral at 2x, 10x, and 50x. Record the liquidation distance for each and compare with the table above.</p>
+<h3>Exercise 2: long vs short symmetry</h3>
+<p>Open a long and a short with the same collateral and leverage. Check that the short's liquidation price sits above entry by roughly the same percentage that the long's sits below, with small differences from fees.</p>
+<h3>Exercise 3: borrow cost over time</h3>
+<p>Hold a moderate-leverage position for several hours and a high-leverage position for the same time. Compare borrow as a percentage of collateral. The <a href="../tools/perps-funding-borrow-simulator.html">perps borrow rate simulator</a> models hold-time cost.</p>
+<h3>Exercise 4: stop-loss placement</h3>
+<p>Place a stop-loss inside the liquidation price and observe how much collateral remains if the stop triggers, compared with being liquidated.</p>
+<h3>Exercise 5: brackets and reversals</h3>
+<p>Open a position with take-profit and stop-loss, then watch how price moves toward each. Record which exit happened and why.</p>
+<h2>6. OpenGrid's Jupiter Perps devnet simulator</h2>
+<p>OpenGrid offers free Solana Paper Leverage, a paper leverage system reverse-engineered from Jupiter Perps on Solana devnet. It supports SOL, ETH, and BTC longs and shorts up to 500x, marks positions to the live price, uses Jupiter's fee schedule on devnet, and supports take-profit/stop-loss brackets and paper leverage grids. A daily devnet faucet provides up to 10,000 test USDC or 100 test SOL. It runs at <a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a> on desktop and <code>opengrid.us/mobile/app/leverage</code> on mobile. Agents can use the paper leverage endpoints of the Agent API with a <code>write:paper</code> key.</p>
+<h2>7. Limits of any simulator</h2>
+<ul>
+<li>Simulated fills and fees may differ from live execution.</li>
+<li>Devnet infrastructure and liquidity differ from mainnet.</li>
+<li>Paper results do not predict live results.</li>
+</ul>
+<h2>Related references</h2>
+<ul>
+<li><a href="92-free-solana-paper-leverage-jupiter-perps-devnet.html">Free Solana paper leverage: Jupiter Perps devnet</a></li>
+<li><a href="125-jupiter-perps-paper-trading-perpetuals-practice-devnet.html">Jupiter perps paper trading: practise with test funds</a></li>
+<li><a href="103-jupiter-perps-paper-trading-vs-live-perps-guide.html">Jupiter Perps paper trading vs live perps</a></li>
+<li><a href="108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.html">Jupiter Perps borrow fees, funding, and liquidation</a></li>
+<li><a href="../tools/perps-liquidation-calculator.html">Solana perps and paper leverage liquidation calculator</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>What is a Jupiter perps devnet simulator?</h3>
+<p>It is a practice environment that reproduces Jupiter Perps position mechanics, such as leverage, fees, borrow costs, and liquidation, using test funds on Solana devnet instead of real money.</p>
+<h3>Is there a free Jupiter perps devnet simulator?</h3>
+<p>Yes. OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of up to 10,000 test USDC or 100 test SOL.</p>
+<h3>Do devnet tokens have real value?</h3>
+<p>No. Devnet is Solana's public test network, and devnet SOL and tokens have no real-world value.</p>
+<h3>Why does liquidation get closer at higher leverage?</h3>
+<p>Higher leverage means a larger position relative to collateral, so a smaller adverse price move is enough for losses to consume the margin that keeps the position open.</p>
+<h3>What should I practise first on a perps simulator?</h3>
+<p>Start with low leverage, record the liquidation price and fees shown before opening, add stop-loss and take-profit brackets, and compare planned and actual outcomes in the position history.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

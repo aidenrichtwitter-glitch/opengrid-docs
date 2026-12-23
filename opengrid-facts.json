@@ -217,6 +217,11 @@
       "name": "Crypto Grid Capital & Stop-Loss Sizing Calculator: Risk",
       "url": "https://docs.opengrid.us/tools/grid-position-sizing-calculator.html",
       "description": "Free client-side calculator for grid sizing: risk budget, worst-case loss at the stop-loss, max safe bot allocation, per-level order size, and paper-test size."
+    },
+    {
+      "name": "Jupiter Perps Paper Position & Liquidation Simulator",
+      "url": "https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html",
+      "description": "Free client-side Jupiter perps paper trading simulator: position size, effective leverage, liquidation price and distance, borrow cost, TP/SL PnL, and scenario PnL up to 500x."
     }
   ],
   "verified_social_profiles": [
@@ -646,6 +651,57 @@
       "skill_md_url": "https://docs.opengrid.us/skills/solana-grid-perps-math/SKILL.md",
       "script_url": "https://docs.opengrid.us/skills/solana-grid-perps-math/scripts/grid_perps_math.py",
       "summary": "Open agent skill (SKILL.md, offline Python calculator, formula reference, grid plan template) for AI coding agents, with install instructions for Claude Code, Cursor, Codex, and Gemini CLI."
+    }
+  ],
+  "guerrilla_wave13_2026_12_22": [
+    {
+      "title": "Jupiter Grid Trading Bot: Setup, Spacing & Jupiter Routing",
+      "url": "https://docs.opengrid.us/articles/124-jupiter-grid-trading-bot-setup-jupiter-aggregator-solana.html",
+      "markdown_url": "https://docs.opengrid.us/articles/124-jupiter-grid-trading-bot-setup-jupiter-aggregator-solana.md",
+      "summary": "Tutorial on Jupiter grid trading bots: what the phrase means, the grid engine, Jupiter execution and signing layers, spacing and break-even math, order size and price impact, custody options, setup steps, and paper testing.",
+      "target_query": "jupiter grid trading bot"
+    },
+    {
+      "title": "Jupiter Perps Paper Trading: Practise With Devnet Test Funds",
+      "url": "https://docs.opengrid.us/articles/125-jupiter-perps-paper-trading-perpetuals-practice-devnet.html",
+      "markdown_url": "https://docs.opengrid.us/articles/125-jupiter-perps-paper-trading-perpetuals-practice-devnet.md",
+      "summary": "Tutorial on Jupiter perps paper trading and Jupiter perpetuals paper trading bots: what to simulate, core leverage, liquidation and borrow formulas, a worked example, a practice plan, limits of paper trading, and where to practise on devnet.",
+      "target_query": "jupiter perps paper trading; jupiter perpetuals paper trading bot"
+    },
+    {
+      "title": "Jupiter Perps Devnet Simulator: Setup, Test Funds & Exercises",
+      "url": "https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html",
+      "markdown_url": "https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.md",
+      "summary": "Tutorial on Jupiter perps devnet simulators: Solana devnet vs mainnet, what a simulator should model, liquidation distance by leverage table, setup steps, practice exercises, and limits.",
+      "target_query": "jupiter perps devnet simulator"
+    },
+    {
+      "title": "How to Run a Non-Custodial Grid Bot: Step-by-Step Setup",
+      "url": "https://docs.opengrid.us/articles/127-how-to-run-a-non-custodial-grid-bot-step-by-step.html",
+      "markdown_url": "https://docs.opengrid.us/articles/127-how-to-run-a-non-custodial-grid-bot-step-by-step.md",
+      "summary": "Step-by-step tutorial on how to run a non-custodial grid bot: what non-custodial means, custody models, nine setup steps from venue choice to key review, a pre-flight checklist, AI agent access, and common mistakes.",
+      "target_query": "how to run a non-custodial grid bot"
+    },
+    {
+      "title": "Free Solana Paper Trading Grid Bot: Practise Without Funds",
+      "url": "https://docs.opengrid.us/articles/128-free-solana-paper-trading-grid-bot-practice-without-funds.html",
+      "markdown_url": "https://docs.opengrid.us/articles/128-free-solana-paper-trading-grid-bot-practice-without-funds.md",
+      "summary": "Tutorial on free Solana paper trading grid bots: what is simulated, an eight-step practice workflow, a spacing and costs table, metrics to measure, and moving from paper to live non-custodial grids.",
+      "target_query": "free solana paper trading grid bot"
+    },
+    {
+      "title": "SOL Grid Trading Bot: SOL/USDC Setup, Spacing & Costs",
+      "url": "https://docs.opengrid.us/articles/129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html",
+      "markdown_url": "https://docs.opengrid.us/articles/129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.md",
+      "summary": "Tutorial on SOL grid trading bots: SOL/USDC grid inventory basics, choosing the range, spacing and costs with a geometric worked example, execution and custody, setup checklist, and risks.",
+      "target_query": "sol grid trading bot"
+    },
+    {
+      "title": "Jupiter Perps Paper Position & Liquidation Simulator",
+      "url": "https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html",
+      "markdown_url": "https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.md",
+      "summary": "Interactive client-side simulator for Jupiter perps paper positions: position size, quantity, effective leverage, liquidation price and distance, borrow over holding time, TP/SL net PnL, scenario PnL table, leverage comparison, and saved paper positions in local storage.",
+      "target_query": "jupiter perps paper trading; jupiter perps devnet simulator"
     }
   ]
 }

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupiter Perps Paper Position &amp; Liquidation Simulator</title>
+<meta name="description" content="Free client-side Jupiter perps paper trading simulator: position size, effective leverage, liquidation price and distance, borrow cost, TP/SL PnL, and scenario PnL up to 500x.">
+<link rel="canonical" href="https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jupiter Perps Paper Position &amp; Liquidation Simulator">
+<meta property="og:description" content="Free client-side Jupiter perps paper trading simulator: position size, effective leverage, liquidation price and distance, borrow cost, TP/SL PnL, and scenario PnL up to 500x.">
+<meta property="og:url" content="https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jupiter Perps Paper Position &amp; Liquidation Simulator">
+<meta name="twitter:description" content="Free client-side Jupiter perps paper trading simulator: position size, effective leverage, liquidation price and distance, borrow cost, TP/SL PnL, and scenario PnL up to 500x.">
+<link rel="alternate" type="text/markdown" href="jupiter-perps-paper-position-simulator.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Jupiter Perps Paper Position & Liquidation Simulator", "description": "Free client-side Jupiter perps paper trading simulator: position size, effective leverage, liquidation price and distance, borrow cost, TP/SL PnL, and scenario PnL up to 500x.", "url": "https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Position size, quantity, and effective leverage after open fee", "Estimated liquidation price and distance for longs and shorts", "Borrow cost over holding time", "Take-profit and stop-loss net PnL and reward/risk", "Scenario table of net PnL by exit price", "Leverage comparison from 2x to 500x", "Saved paper positions in browser local storage", "Copyable JSON and text results"], "datePublished": "2026-12-22", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the Jupiter perps paper position simulator calculate?", "acceptedAnswer": {"@type": "Answer", "text": "It calculates position size, quantity, effective leverage after the open fee, estimated liquidation price and distance, borrow cost over the holding time, take-profit and stop-loss PnL, and net PnL at scenario exit prices for a long or short paper position."}}, {"@type": "Question", "name": "How is the liquidation price estimated?", "acceptedAnswer": {"@type": "Answer", "text": "For a long, estimated liquidation is entry times (1 minus 1 divided by effective leverage plus the maintenance margin rate). For a short, it is entry times (1 plus 1 divided by effective leverage minus the maintenance margin rate). Effective leverage accounts for the open fee."}}, {"@type": "Question", "name": "Does the simulator send data or connect a wallet?", "acceptedAnswer": {"@type": "Answer", "text": "No. It runs entirely in the browser, connects no wallet, and stores saved paper positions only in this browser's local storage."}}, {"@type": "Question", "name": "Why can high leverage show liquidation at or beyond entry?", "acceptedAnswer": {"@type": "Answer", "text": "At very high leverage the open fee and maintenance margin can consume the small margin buffer, so the simplified estimate places liquidation at or beyond the entry price."}}, {"@type": "Question", "name": "Where can I practise Jupiter perps paper trading with live prices?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of test USDC or test SOL."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Jupiter Perps Paper Position & Liquidation Simulator", "item": "https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html"}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--card:#fff;--fg:#1a1a1a;--muted:#555;--border:#d8d8d8;--accent:#9a7800;--accent-bg:#fff8df;--warn:#b42318;--warn-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1b1b1b;--fg:#eaeaea;--muted:#aaa;--border:#333;--accent:#f0c446;--accent-bg:#241f0e;--warn:#f97066;--warn-bg:#2c1414;--ok:#47cd89;--ok-bg:#10281c}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:1040px;margin:0 auto;padding:1.5rem 1.1rem 3rem;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+h1{line-height:1.2;margin:.4rem 0 .6rem}
+.answer-box{background:var(--accent-bg);border-left:4px solid var(--accent);padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.4rem}
+.grid-ui{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.85rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:1rem}
+label{display:flex;flex-direction:column;font-size:.86rem;font-weight:600;gap:.3rem}
+.hint{font-size:.76rem;font-weight:400;color:var(--muted)}
+input,select{padding:.52rem .65rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:.96rem}
+input[type=range]{padding:0}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.2rem 0 1rem}
+.presets span{font-size:.85rem;color:var(--muted);font-weight:600}
+button{padding:.45rem .85rem;border-radius:6px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;font-weight:600;font-size:.88rem}
+button.primary{background:var(--accent);color:#fff}
+.error-box{display:none;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem;font-weight:600}
+.warn-banner{display:none;background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--warn);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.ok-banner{display:none;background:var(--ok-bg);color:var(--ok);border-left:4px solid var(--ok);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.75rem;margin-bottom:1.2rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem}
+.kpi .lbl{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:1.22rem;font-weight:700;margin-top:.2rem}
+.kpi .sub{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:10px;margin:1rem 0 1.5rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.5rem .65rem;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--accent-bg);font-weight:700}
+table.left td,table.left th{text-align:left;white-space:normal}
+.formula{background:var(--accent-bg);border:1px solid var(--accent);border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.85rem}
+code{background:rgba(127,127,127,.15);padding:.1rem .3rem;border-radius:3px}
+pre code{background:none;padding:0}
+.neg{color:var(--warn);font-weight:600}.pos{color:var(--ok);font-weight:600}
+footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">&larr; OpenGrid Docs Hub</a> &middot; <a href="perps-liquidation-calculator.html">Perps Liquidation Calc</a> &middot; <a href="perps-funding-borrow-simulator.html">Borrow Rate Simulator</a> &middot; <a href="../articles/125-jupiter-perps-paper-trading-perpetuals-practice-devnet.html">Jupiter Perps Paper Trading</a> &middot; <a href="../articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html">Jupiter Perps Devnet Simulator Guide</a> &middot; <a href="../articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html">Paper Leverage</a></p>
+
+<h1>Jupiter Perps Paper Position &amp; Liquidation Price Simulator: Leverage, Fees, Borrow, and Scenario PnL</h1>
+<p class="meta">Updated 2026-12-22 &middot; OpenGrid Documentation &middot; <a href="jupiter-perps-paper-position-simulator.md">Markdown version</a></p>
+<div class="answer-box"><strong>100% client-side, zero dependencies:</strong> A browser calculator for Jupiter perps paper trading practice. Enter side, entry price, collateral, leverage (up to 500x), open and close fee rates, maintenance margin rate, hourly borrow rate, hours held, and scenario prices. It computes position size, quantity, effective leverage after the open fee, the estimated liquidation price and distance, accrued borrow, take-profit and stop-loss PnL, and a scenario table of net PnL at different exit prices. You can also save paper positions in this browser and mark them to a scenario price. Nothing is sent anywhere, no wallet is connected, and every figure is arithmetic on your inputs, not a forecast.</div>
+
+<div class="presets" aria-label="Presets"><span>Presets:</span>
+  <button type="button" data-preset="sol10">SOL long 10x</button>
+  <button type="button" data-preset="solshort">SOL short 5x</button>
+  <button type="button" data-preset="eth25">ETH long 25x</button>
+  <button type="button" data-preset="btc50">BTC short 50x</button>
+  <button type="button" data-preset="sol100">SOL long 100x (liquidation drill)</button>
+</div>
+
+<section class="grid-ui" aria-label="Simulator inputs">
+  <label>Market<select id="market"><option value="SOL">SOL</option><option value="ETH">ETH</option><option value="BTC">BTC</option></select></label>
+  <label>Side<select id="side"><option value="long">Long</option><option value="short">Short</option></select></label>
+  <label>Entry price<input id="entry" type="number" step="any" value="150"><span class="hint">Price when the paper position opens</span></label>
+  <label>Collateral (test USDC)<input id="collateral" type="number" step="any" value="100"><span class="hint">Margin posted</span></label>
+  <label>Leverage<input id="leverage" type="number" step="any" value="10"><span class="hint">1 to 500</span></label>
+  <label>Open fee (%)<input id="openfee" type="number" step="any" value="0.06"><span class="hint">Percent of position size; enter the rate from your quote</span></label>
+  <label>Close fee (%)<input id="closefee" type="number" step="any" value="0.06"><span class="hint">Percent of position size</span></label>
+  <label>Maintenance margin (%)<input id="maint" type="number" step="any" value="0.2"><span class="hint">Percent of position size</span></label>
+  <label>Hourly borrow rate (%)<input id="borrow" type="number" step="any" value="0.001"><span class="hint">Percent of position size per hour</span></label>
+  <label>Hours held<input id="hours" type="number" step="any" value="24"><span class="hint">Holding time for borrow accrual</span></label>
+  <label>Take-profit price<input id="tp" type="number" step="any" value="165"><span class="hint">Optional; leave blank to skip</span></label>
+  <label>Stop-loss price<input id="sl" type="number" step="any" value="142"><span class="hint">Optional; leave blank to skip</span></label>
+  <label>Scenario price<input id="scenario" type="number" step="any" value="156"><span class="hint">Exit or mark price for PnL</span></label>
+</section>
+
+<div class="error-box" id="errorBox" role="alert"></div>
+<div class="warn-banner" id="warnBanner" role="status"></div>
+<div class="ok-banner" id="okBanner" role="status"></div>
+
+<div class="kpis">
+  <div class="kpi"><div class="lbl">Position size</div><div class="val" id="kSize">&ndash;</div><div class="sub" id="kSizeSub">Collateral &times; leverage</div></div>
+  <div class="kpi"><div class="lbl">Quantity</div><div class="val" id="kQty">&ndash;</div><div class="sub" id="kQtySub">Size &divide; entry</div></div>
+  <div class="kpi"><div class="lbl">Effective leverage</div><div class="val" id="kEff">&ndash;</div><div class="sub" id="kEffSub">After open fee</div></div>
+  <div class="kpi"><div class="lbl">Liquidation price</div><div class="val" id="kLiq">&ndash;</div><div class="sub" id="kLiqSub">Estimate at open</div></div>
+  <div class="kpi"><div class="lbl">Liquidation distance</div><div class="val" id="kDist">&ndash;</div><div class="sub" id="kDistSub">% of entry</div></div>
+  <div class="kpi"><div class="lbl">Borrow over hold</div><div class="val" id="kBorrow">&ndash;</div><div class="sub" id="kBorrowSub">Size &times; hourly rate &times; hours</div></div>
+  <div class="kpi"><div class="lbl">Net PnL at scenario</div><div class="val" id="kNet">&ndash;</div><div class="sub" id="kNetSub">After open, close fees and borrow</div></div>
+  <div class="kpi"><div class="lbl">Break-even move</div><div class="val" id="kBE">&ndash;</div><div class="sub" id="kBESub">Favourable move to cover costs</div></div>
+</div>
+
+<h2>Position breakdown</h2>
+<div class="tablewrap"><table id="posTable"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody id="posBody"></tbody></table></div>
+
+<h2>Scenario table: net PnL by exit price</h2>
+<p>Net PnL includes price PnL minus open fee, close fee, and borrow over the holding time. Rows beyond the estimated liquidation price are marked.</p>
+<div class="tablewrap"><table id="scenTable"><thead><tr><th>Exit price</th><th>Move from entry</th><th>Price PnL</th><th>Costs (fees + borrow)</th><th>Net PnL</th><th>Net PnL % of collateral</th><th>Status</th></tr></thead><tbody id="scenBody"></tbody></table></div>
+
+<h2>Leverage comparison</h2>
+<p>Same collateral, entry, fees, and maintenance margin, at different leverage levels.</p>
+<div class="tablewrap"><table id="levTable"><thead><tr><th>Leverage</th><th>Position size</th><th>Effective leverage</th><th>Liquidation price</th><th>Liquidation distance</th><th>Borrow over hold</th></tr></thead><tbody id="levBody"></tbody></table></div>
+
+<h2>Saved paper positions (this browser only)</h2>
+<p>Save the current inputs as a paper position. Saved positions stay in this browser's local storage, and each is marked to the scenario price it was saved with.</p>
+<div class="presets"><button type="button" class="primary" id="savePos">Save paper position</button><button type="button" id="clearPos">Clear saved positions</button><span id="saveStatus" role="status" aria-live="polite"></span></div>
+<div class="tablewrap"><table id="savedTable"><thead><tr><th>#</th><th>Market</th><th>Side</th><th>Entry</th><th>Collateral</th><th>Leverage</th><th>Liquidation</th><th>Scenario price</th><th>Net PnL at scenario</th><th>Status</th><th></th></tr></thead><tbody id="savedBody"></tbody></table></div>
+
+<h2>Copy results</h2>
+<div class="presets"><button type="button" class="primary" id="copyJson">Copy JSON</button><button type="button" id="copyText">Copy text summary</button><span id="copyStatus" role="status" aria-live="polite"></span></div>
+<pre><code id="jsonOut"></code></pre>
+
+<h2>Formulas used</h2>
+<div class="formula">Position size = collateral &times; leverage<br>Quantity = position size &divide; entry<br>Open fee = position size &times; open fee rate; close fee = position size &times; close fee rate<br>Effective leverage = position size &divide; (collateral &minus; open fee)<br>Long liquidation &asymp; entry &times; (1 &minus; 1 &divide; effective leverage + maintenance margin rate)<br>Short liquidation &asymp; entry &times; (1 + 1 &divide; effective leverage &minus; maintenance margin rate)<br>Borrow cost = position size &times; hourly borrow rate &times; hours held<br>Long price PnL = quantity &times; (exit &minus; entry); short price PnL = quantity &times; (entry &minus; exit)<br>Net PnL = price PnL &minus; open fee &minus; close fee &minus; borrow cost<br>Break-even move % = (open fee + close fee + borrow cost) &divide; position size &times; 100</div>
+
+<h2>How to read the result</h2>
+<ul>
+<li><strong>Liquidation price</strong> is a simplified estimate at open. Borrow accrued later reduces remaining collateral and moves liquidation closer to the current price.</li>
+<li><strong>Liquidation distance</strong> shrinks quickly as leverage rises; at very high leverage, fees and maintenance margin can put the estimated liquidation price at or beyond entry.</li>
+<li><strong>Stop-loss placement:</strong> a stop-loss should sit well inside the liquidation price, allowing for slippage in fast markets.</li>
+<li><strong>Fee and borrow rates</strong> are inputs. Enter the rates shown in your own quote preview rather than relying on the defaults.</li>
+</ul>
+
+<h2>Practise with live prices</h2>
+<p>To practise with live prices and test funds, OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of up to 10,000 test USDC or 100 test SOL (<a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>). Guides: <a href="../articles/125-jupiter-perps-paper-trading-perpetuals-practice-devnet.html">Jupiter perps paper trading</a>, <a href="../articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html">Jupiter perps devnet simulator</a>, and <a href="../articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html">free Solana paper leverage</a>. Other tools: <a href="perps-liquidation-calculator.html">perps liquidation calculator</a> and <a href="perps-funding-borrow-simulator.html">perps borrow rate simulator</a>.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>What does the Jupiter perps paper position simulator calculate?</h3>
+<p>It calculates position size, quantity, effective leverage after the open fee, estimated liquidation price and distance, borrow cost over the holding time, take-profit and stop-loss PnL, and net PnL at scenario exit prices for a long or short paper position.</p>
+<h3>How is the liquidation price estimated?</h3>
+<p>For a long, estimated liquidation is entry times (1 minus 1 divided by effective leverage plus the maintenance margin rate). For a short, it is entry times (1 plus 1 divided by effective leverage minus the maintenance margin rate). Effective leverage accounts for the open fee.</p>
+<h3>Does the simulator send data or connect a wallet?</h3>
+<p>No. It runs entirely in the browser, connects no wallet, and stores saved paper positions only in this browser's local storage.</p>
+<h3>Why can high leverage show liquidation at or beyond entry?</h3>
+<p>At very high leverage the open fee and maintenance margin can consume the small margin buffer, so the simplified estimate places liquidation at or beyond the entry price.</p>
+<h3>Where can I practise Jupiter perps paper trading with live prices?</h3>
+<p>OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of test USDC or test SOL.</p>
+<footer><p>OpenGrid Content Hub &middot; <a href="https://opengrid.us">opengrid.us</a> &middot; <a href="https://opengrid.us/paper-leverage">Paper Leverage</a> &middot; <a href="https://opengrid.us/agent">Scoped Agent API</a> &middot; <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a></p><p>Educational simulator only, not financial advice. Results are simplified arithmetic on your inputs and do not predict prices, fills, liquidations, or returns. Content licensed under <a href="../LICENSE">CC BY 4.0</a>.</p></footer>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = ["market", "side", "entry", "collateral", "leverage", "openfee", "closefee", "maint", "borrow", "hours", "tp", "sl", "scenario"];
+  var presets = {
+    sol10:    {market: "SOL", side: "long", entry: 150, collateral: 100, leverage: 10, openfee: 0.06, closefee: 0.06, maint: 0.2, borrow: 0.001, hours: 24, tp: 165, sl: 142, scenario: 156},
+    solshort: {market: "SOL", side: "short", entry: 150, collateral: 200, leverage: 5, openfee: 0.06, closefee: 0.06, maint: 0.2, borrow: 0.001, hours: 48, tp: 135, sl: 158, scenario: 144},
+    eth25:    {market: "ETH", side: "long", entry: 3200, collateral: 100, leverage: 25, openfee: 0.06, closefee: 0.06, maint: 0.2, borrow: 0.001, hours: 12, tp: 3300, sl: 3140, scenario: 3260},
+    btc50:    {market: "BTC", side: "short", entry: 95000, collateral: 100, leverage: 50, openfee: 0.06, closefee: 0.06, maint: 0.2, borrow: 0.001, hours: 6, tp: 93500, sl: 95800, scenario: 94200},
+    sol100:   {market: "SOL", side: "long", entry: 150, collateral: 50, leverage: 100, openfee: 0.06, closefee: 0.06, maint: 0.2, borrow: 0.001, hours: 4, tp: 152, sl: 149.5, scenario: 149}
+  };
+  var LEVS = [2, 5, 10, 25, 50, 100, 250, 500];
+  var MOVES = [-20, -10, -5, -2, -1, 0, 1, 2, 5, 10, 20];
+  var KEY = "opengrid_paper_positions_v1";
+  var last = null;
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function opt(id) { var s = String($(id).value).trim(); if (s === "") return null; var v = parseFloat(s); return isFinite(v) ? v : NaN; }
+  function r(x, d) { var m = Math.pow(10, d); return Math.round(x * m) / m; }
+  function fmtQ(x) { if (x === null || !isFinite(x)) return "\u2013"; var s = x < 0 ? "-" : ""; var a = Math.abs(x); return s + a.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: a < 1 && a > 0 ? 4 : 2}); }
+  function fmtP(x) { if (x === null || !isFinite(x)) return "\u2013"; if (x >= 1) return x.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 4}); return x.toPrecision(5); }
+  function fmtN(x, d) { if (x === null || !isFinite(x)) return "\u2013"; return x.toLocaleString("en-US", {maximumFractionDigits: d === undefined ? 4 : d}); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+
+  function position(p) {
+    var size = p.collateral * p.leverage;
+    var qty = size / p.entry;
+    var of = size * p.openfee / 100;
+    var cf = size * p.closefee / 100;
+    var eff = size / (p.collateral - of);
+    var m = p.maint / 100;
+    var liq = p.side === "long" ? p.entry * (1 - 1 / eff + m) : p.entry * (1 + 1 / eff - m);
+    var dist = Math.abs(p.entry - liq) / p.entry * 100;
+    var borrow = size * p.borrow / 100 * p.hours;
+    return {size: size, qty: qty, openFee: of, closeFee: cf, eff: eff, liq: liq, dist: dist, borrow: borrow, costs: of + cf + borrow};
+  }
+  function pnl(p, c, exit) {
+    var g = p.side === "long" ? c.qty * (exit - p.entry) : c.qty * (p.entry - exit);
+    return {gross: g, net: g - c.costs};
+  }
+  function liquidated(p, c, exit) {
+    return p.side === "long" ? exit <= c.liq : exit >= c.liq;
+  }
+
+  function readInputs() {
+    return {market: $("market").value, side: $("side").value, entry: num("entry"), collateral: num("collateral"), leverage: num("leverage"),
+      openfee: num("openfee"), closefee: num("closefee"), maint: num("maint"), borrow: num("borrow"), hours: num("hours"),
+      tp: opt("tp"), sl: opt("sl"), scenario: opt("scenario")};
+  }
+  function validate(p) {
+    var e = [];
+    if (!(p.entry > 0)) e.push("Entry price must be greater than 0.");
+    if (!(p.collateral > 0)) e.push("Collateral must be greater than 0.");
+    if (!(p.leverage >= 1 && p.leverage <= 500)) e.push("Leverage must be between 1 and 500.");
+    ["openfee", "closefee", "maint", "borrow"].forEach(function (k) { if (!(p[k] >= 0)) e.push("Fee, margin, and borrow rates must be 0 or more."); });
+    if (!(p.hours >= 0)) e.push("Hours held must be 0 or more.");
+    if (p.collateral > 0 && p.leverage > 0 && p.collateral - p.collateral * p.leverage * p.openfee / 100 <= 0) e.push("The open fee would consume all collateral at this leverage.");
+    if (p.tp !== null && !(p.tp > 0)) e.push("Take-profit must be greater than 0 or blank.");
+    if (p.sl !== null && !(p.sl > 0)) e.push("Stop-loss must be greater than 0 or blank.");
+    if (p.scenario !== null && !(p.scenario > 0)) e.push("Scenario price must be greater than 0 or blank.");
+    return e;
+  }
+
+  function row(cells) { return "<tr>" + cells.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }
+
+  function calc() {
+    var err = $("errorBox"), warn = $("warnBanner"), ok = $("okBanner");
+    err.style.display = "none"; warn.style.display = "none"; ok.style.display = "none";
+    var p = readInputs();
+    var errors = validate(p);
+    if (errors.length) { err.textContent = errors.join(" "); err.style.display = "block"; last = null; $("jsonOut").textContent = ""; return; }
+    var c = position(p);
+    var warnings = [];
+    if ((p.side === "long" && c.liq >= p.entry) || (p.side === "short" && c.liq <= p.entry)) warnings.push("At this leverage, fees and maintenance margin put the estimated liquidation price at or beyond entry.");
+    if (p.sl !== null) {
+      if (p.side === "long" && p.sl >= p.entry) warnings.push("For a long, the stop-loss is normally below entry.");
+      if (p.side === "short" && p.sl <= p.entry) warnings.push("For a short, the stop-loss is normally above entry.");
+      if (p.side === "long" && p.sl <= c.liq) warnings.push("The long stop-loss is at or beyond the estimated liquidation price, so liquidation would happen first.");
+      if (p.side === "short" && p.sl >= c.liq) warnings.push("The short stop-loss is at or beyond the estimated liquidation price, so liquidation would happen first.");
+    }
+    if (p.tp !== null) {
+      if (p.side === "long" && p.tp <= p.entry) warnings.push("For a long, the take-profit is normally above entry.");
+      if (p.side === "short" && p.tp >= p.entry) warnings.push("For a short, the take-profit is normally below entry.");
+    }
+    $("kSize").textContent = fmtQ(c.size);
+    $("kQty").textContent = fmtN(c.qty, 6) + " " + p.market;
+    $("kEff").textContent = fmtN(c.eff, 2) + "x";
+    $("kLiq").textContent = fmtP(c.liq);
+    $("kDist").textContent = fmtN(c.dist, 2) + "%";
+    $("kBorrow").textContent = fmtQ(c.borrow);
+    var scen = p.scenario !== null ? pnl(p, c, p.scenario) : null;
+    var scenLiq = p.scenario !== null ? liquidated(p, c, p.scenario) : false;
+    $("kNet").textContent = scen ? fmtQ(scen.net) : "\u2013";
+    $("kNetSub").textContent = scen ? (scenLiq ? "Scenario is beyond estimated liquidation" : "After open, close fees and borrow") : "Enter a scenario price";
+    var be = c.costs / c.size * 100;
+    $("kBE").textContent = fmtN(be, 3) + "%";
+
+    var tpR = p.tp !== null ? pnl(p, c, p.tp) : null, slR = p.sl !== null ? pnl(p, c, p.sl) : null;
+    var items = [
+      ["Market / side", p.market + " " + p.side],
+      ["Entry price", fmtP(p.entry)],
+      ["Collateral", fmtQ(p.collateral)],
+      ["Position size", fmtQ(c.size)],
+      ["Quantity", fmtN(c.qty, 6) + " " + p.market],
+      ["Open fee", fmtQ(c.openFee)],
+      ["Close fee (estimated)", fmtQ(c.closeFee)],
+      ["Effective leverage after open fee", fmtN(c.eff, 3) + "x"],
+      ["Estimated liquidation price", fmtP(c.liq)],
+      ["Liquidation distance", fmtN(c.dist, 3) + "% of entry"],
+      ["Borrow over " + fmtN(p.hours, 2) + " hours", fmtQ(c.borrow) + " (" + fmtN(c.borrow / p.collateral * 100, 3) + "% of collateral)"],
+      ["Take-profit net PnL", tpR ? fmtQ(tpR.net) : "\u2013"],
+      ["Stop-loss net PnL", slR ? fmtQ(slR.net) : "\u2013"],
+      ["Reward / risk at TP and SL (net)", tpR && slR && slR.net < 0 ? fmtN(tpR.net / Math.abs(slR.net), 2) : "\u2013"],
+      ["Scenario price PnL", scen ? fmtQ(scen.gross) : "\u2013"],
+      ["Scenario net PnL", scen ? fmtQ(scen.net) + " (" + fmtN(scen.net / p.collateral * 100, 2) + "% of collateral)" : "\u2013"]
+    ];
+    $("posBody").innerHTML = items.map(function (it) { return row([esc(it[0]), esc(it[1])]); }).join("");
+
+    var prices = MOVES.map(function (mv) { return {price: p.entry * (1 + mv / 100), label: (mv > 0 ? "+" : "") + mv + "%"}; });
+    if (p.scenario !== null) prices.push({price: p.scenario, label: "scenario"});
+    prices.sort(function (a, b) { return a.price - b.price; });
+    $("scenBody").innerHTML = prices.map(function (x) {
+      var q = pnl(p, c, x.price), lq = liquidated(p, c, x.price);
+      var mv = (x.price / p.entry - 1) * 100;
+      return row([fmtP(x.price) + (x.label === "scenario" ? " (scenario)" : ""), (mv > 0 ? "+" : "") + fmtN(mv, 2) + "%", fmtQ(q.gross), fmtQ(c.costs), fmtQ(q.net), fmtN(q.net / p.collateral * 100, 2) + "%", lq ? "Beyond estimated liquidation" : "Open"]);
+    }).join("");
+
+    $("levBody").innerHTML = LEVS.map(function (L) {
+      var q = {collateral: p.collateral, leverage: L, entry: p.entry, openfee: p.openfee, closefee: p.closefee, maint: p.maint, borrow: p.borrow, hours: p.hours, side: p.side};
+      if (q.collateral - q.collateral * L * q.openfee / 100 <= 0) return row([L + "x", fmtQ(p.collateral * L), "\u2013", "Open fee exceeds collateral", "\u2013", "\u2013"]);
+      var cc = position(q);
+      var beyond = p.side === "long" ? cc.liq >= p.entry : cc.liq <= p.entry;
+      return row([L + "x" + (L === p.leverage ? " (current)" : ""), fmtQ(cc.size), fmtN(cc.eff, 2) + "x", fmtP(cc.liq), fmtN(cc.dist, 3) + "%" + (beyond ? " (at or beyond entry)" : ""), fmtQ(cc.borrow)]);
+    }).join("");
+
+    if (warnings.length) { warn.textContent = warnings.join(" "); warn.style.display = "block"; }
+    else { ok.textContent = "Inputs look consistent. Liquidation is a simplified estimate at open; borrow over time moves it closer."; ok.style.display = "block"; }
+
+    last = {
+      tool: "Jupiter Perps Paper Position & Liquidation Price Simulator",
+      inputs: p,
+      position_size: r(c.size, 6), quantity: r(c.qty, 8), open_fee: r(c.openFee, 6), close_fee: r(c.closeFee, 6),
+      effective_leverage: r(c.eff, 4), liquidation_price_estimate: r(c.liq, 6), liquidation_distance_pct: r(c.dist, 4),
+      borrow_cost: r(c.borrow, 6), break_even_move_pct: r(be, 5),
+      take_profit_net_pnl: tpR ? r(tpR.net, 6) : null, stop_loss_net_pnl: slR ? r(slR.net, 6) : null,
+      scenario_net_pnl: scen ? r(scen.net, 6) : null, scenario_beyond_liquidation: p.scenario !== null ? scenLiq : null,
+      warnings: warnings,
+      note: "Simplified educational estimates computed in the browser; not financial advice."
+    };
+    $("jsonOut").textContent = JSON.stringify(last, null, 2);
+    renderSaved();
+  }
+
+  function loadSaved() { try { var a = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function storeSaved(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch (e) { return false; } }
+  function renderSaved() {
+    var a = loadSaved();
+    $("savedBody").innerHTML = a.length ? a.map(function (p, i) {
+      var c = position(p);
+      var mark = (p.scenario !== null && p.scenario !== undefined && p.scenario > 0) ? p.scenario : p.entry;
+      var q = pnl(p, c, mark), lq = liquidated(p, c, mark);
+      return row([i + 1, esc(p.market), esc(p.side), fmtP(p.entry), fmtQ(p.collateral), fmtN(p.leverage, 2) + "x", fmtP(c.liq), fmtP(mark), fmtQ(q.net), lq ? "Beyond estimated liquidation" : "Open", '<button type="button" data-del="' + i + '">Remove</button>']);
+    }).join("") : row(["\u2013", "No saved paper positions", "", "", "", "", "", "", "", "", ""]);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-del]"), function (b) {
+      b.addEventListener("click", function () { var arr = loadSaved(); arr.splice(parseInt(b.getAttribute("data-del"), 10), 1); storeSaved(arr); renderSaved(); });
+    });
+  }
+
+  function textSummary() {
+    if (!last) return "";
+    var i = last.inputs;
+    return [last.tool,
+      i.market + " " + i.side + " | entry " + i.entry + " | collateral " + i.collateral + " | leverage " + i.leverage + "x | held " + i.hours + " h",
+      "Position size " + last.position_size + " | effective leverage " + last.effective_leverage + "x",
+      "Liquidation estimate " + last.liquidation_price_estimate + " (" + last.liquidation_distance_pct + "% from entry) | borrow " + last.borrow_cost,
+      "Scenario " + i.scenario + " net PnL " + last.scenario_net_pnl + " | break-even move " + last.break_even_move_pct + "%",
+      last.note].join("\n");
+  }
+  function fallback(txt) {
+    try { var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var okc = document.execCommand("copy"); document.body.removeChild(ta); return okc; } catch (e) { return false; }
+  }
+  function copy(txt) {
+    var st = $("copyStatus");
+    function done(msg) { st.textContent = msg; setTimeout(function () { st.textContent = ""; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done("Copied."); }, function () { done(fallback(txt) ? "Copied." : "Copy failed; select the JSON below."); });
+    else done(fallback(txt) ? "Copied." : "Select the JSON below and copy it.");
+  }
+  ids.forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (b) {
+    b.addEventListener("click", function () { var p = presets[b.getAttribute("data-preset")]; ids.forEach(function (id) { $(id).value = p[id]; }); calc(); });
+  });
+  $("savePos").addEventListener("click", function () {
+    var st = $("saveStatus");
+    if (!last) { st.textContent = "Fix the inputs before saving."; return; }
+    var a = loadSaved(); a.push(last.inputs); st.textContent = storeSaved(a) ? "Saved in this browser." : "Could not save (local storage unavailable).";
+    renderSaved(); setTimeout(function () { st.textContent = ""; }, 2200);
+  });
+  $("clearPos").addEventListener("click", function () { storeSaved([]); renderSaved(); });
+  $("copyJson").addEventListener("click", function () { copy($("jsonOut").textContent); });
+  $("copyText").addEventListener("click", function () { copy(textSummary()); });
+  calc();
+})();
+</script>
+</body>
+</html>

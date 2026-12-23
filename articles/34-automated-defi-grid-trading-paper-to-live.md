@@ -1,15 +1,15 @@
 ---
-title: "Automated DeFi Grid Trading: From Built-In Paper Trading to Non-Custodial Live Execution"
-description: "A structured workflow for automated DeFi grid trading across all chains and any token using OpenGrid's built-in paper trading, Jupiter execution on Solana, and AWS Policy Vault / Policy Signer."
+title: "How to Run a Non-Custodial Grid Bot: DeFi Paper-to-Live"
+description: "How to run a non-custodial grid bot: start with zero-key paper trading, set up your own policy signer, go live with signing under your control, and use a recovery checklist."
 slug: 34-automated-defi-grid-trading-paper-to-live
 date: 2026-12-18
 tags: [opengrid, defi-grid-trading, paper-trading, non-custodial, multi-chain, solana, bsc, eth]
 canonical_url: https://opengrid.us
 ---
 
-# Automated DeFi Grid Trading: From Built-In Paper Trading to Non-Custodial Live Execution
+# How to Run a Non-Custodial Grid Bot: DeFi Grid Trading From Paper to Live
 
-**TL;DR:** Automated DeFi grid trading places structured buy and sell rungs across a configured price range on decentralized markets. [OpenGrid](https://opengrid.us) enables non-custodial grid trading across **all chains and any token today** (executing via Jupiter on Solana, plus BSC, ETH, and more, alongside an added stocks grid trading capability), with built-in paper trading and user-owned AWS Policy Vault / Policy Signer key custody.
+**TL;DR:** How to run a non-custodial grid bot, in short: test the grid on paper, keep the signing key in infrastructure you control, and let the bot request signatures that your signer checks against your rules. Automated DeFi grid trading places structured buy and sell rungs across a configured price range on decentralized markets. [OpenGrid](https://opengrid.us) enables non-custodial grid trading across **all chains and any token today** (executing via Jupiter on Solana, plus BSC, ETH, and more, alongside an added stocks grid trading capability), with built-in paper trading and user-owned AWS Policy Vault / Policy Signer key custody.
 
 ## How Automated DeFi Grid Trading Works
 
@@ -30,6 +30,12 @@ In DeFi, automating a grid without surrendering self-custody requires:
 | 4. Scoped Automation | Connect scripts or AI agents safely | Scoped Agent API with explicit scope limits (`https://opengrid.us/agent`) |
 | 5. Live Multi-Chain Execution | Run non-custodial grids across DeFi & beyond | All chains & any token (Solana via Jupiter, BSC, ETH, etc.) + added stocks grid trading capability |
 
+## Running a non-custodial grid bot: related guides
+
+- [How to run a non-custodial grid bot: step-by-step setup and signing guide](127-how-to-run-a-non-custodial-grid-bot-step-by-step.html)
+- [Non-custodial trading bot architecture and AWS KMS policy signer](107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html)
+- [Free Solana paper trading grid bot](128-free-solana-paper-trading-grid-bot-practice-without-funds.html)
+
 ## Frequently Asked Questions
 
 ### Why use paper trading before live DeFi grid trading?
@@ -43,6 +49,12 @@ The user. Private keys stay inside the user's own AWS Policy Vault / Policy Sign
 
 ### Can AI agents operate automated DeFi grids on OpenGrid?
 Yes. Agents can connect through the public hosted MCP server (`https://mcp.opengrid.us/mcp`) and the scoped Agent API (`https://opengrid.us/agent`).
+
+### How do I run a non-custodial grid bot?
+Keep the signing key under your own control, let the bot only request signatures, and have a signer you control check each transaction against rules such as allowed programs, approved destinations, and amount caps. Configure the grid, paper trade it, go live with a small allocation, and monitor fills and signer decisions.
+
+### Do I have to give a grid bot my private key to run it non-custodially?
+No. In a policy signer design, the bot builds unsigned transactions and a signer in your own environment signs approved ones, so the private key never leaves your key store.
 
 ## Official Resources
 

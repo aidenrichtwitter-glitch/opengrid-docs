@@ -55,6 +55,10 @@ Borrow-only liquidation hours = (collateral − open fee − maintenance) / (pos
 - [Perps liquidation calculator](https://docs.opengrid.us/tools/perps-liquidation-calculator.html)
 - [Free Solana paper leverage](https://opengrid.us/paper-leverage)
 
+## Jupiter perps paper trading and liquidation price
+
+Borrow cost is one part of planning a leveraged paper position. To estimate position size, effective leverage, liquidation price and distance, and scenario PnL together, use the [Jupiter perps paper position and liquidation price simulator](https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html). Guides: [Jupiter perps paper trading](https://docs.opengrid.us/articles/125-jupiter-perps-paper-trading-perpetuals-practice-devnet.html), [Jupiter perps devnet simulator](https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html), and [Jupiter perps paper trading on a free devnet simulator](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html).
+
 ## Frequently Asked Questions
 
 ### How is cumulative borrow cost calculated?
@@ -76,6 +80,10 @@ It is the holding time after which accrued borrow alone would reduce remaining m
 ### Can I test leveraged positions without real funds?
 
 Yes. OpenGrid offers free Solana paper leverage reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of test funds.
+
+### How can I estimate the liquidation price of a Jupiter perps paper position?
+
+A simplified estimate is entry times (1 minus 1 divided by effective leverage plus the maintenance margin rate) for a long, mirrored for a short. The Jupiter perps paper position and liquidation price simulator computes this along with fees, borrow, and scenario PnL.
 
 ---
 *Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*

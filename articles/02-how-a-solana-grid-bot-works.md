@@ -1,16 +1,16 @@
 ---
-title: "Solana Grid Bot: Non-Custodial Jupiter Grid Trading"
+title: "SOL Grid Trading Bot: Non-Custodial Solana Grid Bot Guide"
 slug: "02-how-a-solana-grid-bot-works"
-description: "Solana grid bot guide: how a non-custodial grid bot trades ranges with Jupiter execution, AWS Policy Signer self-custody, free paper trading, and setup steps."
+description: "SOL grid trading bot guide: how a non-custodial Solana grid bot trades ranges with Jupiter execution, AWS Policy Signer self-custody, free paper trading, and setup steps."
 date: "2026-12-21"
 canonical: "https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html"
 ---
 
-# Solana Grid Bot: Non-Custodial Jupiter Grid Trading
+# SOL Grid Trading Bot: How a Non-Custodial Solana Grid Bot Works with Jupiter
 
 Direct answer: A Solana grid bot automatically buys and sells a Solana token at preset price levels inside a chosen range, aiming to trade repeated swings. OpenGrid runs Solana grid bots non-custodially: swaps execute through Jupiter, private keys stay in your own AWS Policy Vault / Policy Signer, and a free Solana paper trading grid bot lets you test settings before going live. OpenGrid also supports all chains and any token.
 
-This guide explains how a Solana grid bot works, how non-custodial Jupiter execution differs from custodial Telegram bots, how to configure range and spacing, and how to move from paper trading to live signing.
+A SOL grid trading bot is the common case: it buys and sells SOL, usually against USDC, at preset levels inside a range. This guide explains how a Solana grid bot works, how non-custodial Jupiter execution differs from custodial Telegram bots, how to configure range and spacing, and how to move from paper trading to live signing.
 
 ## How a Solana Grid Bot Works
 
@@ -100,6 +100,12 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html): copy-ready curl, Python, and Node.js snippets for keyless discovery, proof-of-work self-signup, and authenticated calls.
 
+## SOL grid trading bot: related guides and tools
+
+- [SOL grid trading bot: SOL/USDC setup, spacing, and costs](129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html)
+- [Jupiter grid trading bot: setup, spacing, and Jupiter routing](124-jupiter-grid-trading-bot-setup-jupiter-aggregator-solana.html)
+- [Free Solana paper trading grid bot](128-free-solana-paper-trading-grid-bot-practice-without-funds.html)
+
 ## Frequently Asked Questions: Solana Grid Bot
 
 ### What is a Solana grid bot?
@@ -125,6 +131,14 @@ Arithmetic spacing uses equal price steps and suits stable ranges; geometric spa
 ### Does OpenGrid only support Solana?
 
 No. OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism.
+
+### What is a SOL grid trading bot?
+
+A SOL grid trading bot buys and sells SOL, usually against USDC, at preset price levels inside a chosen range, aiming to trade repeated swings.
+
+### How should I space a SOL/USDC grid?
+
+Choose arithmetic spacing for equal price steps or geometric spacing for equal percentage steps, and keep the percentage step wider than round-trip costs such as swap fees, slippage, and Solana network fees.
 
 ## Official OpenGrid Resources
 

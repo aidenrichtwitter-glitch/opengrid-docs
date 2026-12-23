@@ -1,13 +1,13 @@
 ---
-title: "Jupiter Grid Trading Bot & Solana Aggregator Alternatives: Automated Non-Custodial Solana Grid Execution on OpenGrid"
+title: "Jupiter Grid Trading Bot: Setup, Routing & Alternatives"
 slug: "58-jupiter-grid-trading-bot-solana-aggregator-alternatives"
-description: "How to run a Jupiter grid trading bot on Solana with OpenGrid: non-custodial automated grid execution via the Jupiter aggregator, private keys in the user's own AWS Policy Vault / Policy Signer, built-in paper trading, and how Jupiter compares with other Solana aggregator and routing options for grid bots."
+description: "Jupiter grid trading bot guide: how grid buys and sells route through the Jupiter aggregator on Solana, spacing vs costs, non-custodial signing, paper testing, and alternatives."
 date: "2026-12-20"
 canonical: "https://opengrid.us"
 keywords: "jupiter grid trading bot, jupiter aggregator alternatives, solana grid trading bot, jupiter grid bot, non-custodial solana grid trading"
 ---
 
-# Jupiter Grid Trading Bot & Solana Aggregator Alternatives: Automated Non-Custodial Solana Grid Execution on OpenGrid
+# Jupiter Grid Trading Bot: Setup, Routing, and Solana Aggregator Alternatives
 
 > **TL;DR:** A **Jupiter grid trading bot** automates grid buys and sells on Solana and routes each swap through Jupiter, the Solana DEX aggregator. [OpenGrid](https://opengrid.us) supports non-custodial Solana grid trading and executes trades via Jupiter. Private keys stay in the user's own **AWS Policy Vault / Policy Signer**, and OpenGrid never holds private keys. OpenGrid is not Solana-only: it supports automated grid trading across **all chains and any token right now today**. It includes built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). This guide explains how Jupiter-routed grid execution works, what to consider when comparing Solana aggregator alternatives, and how to set up a grid safely with paper trading first.
 
@@ -179,6 +179,14 @@ When comparing Jupiter with other Solana routing options, avoid relying on marke
 4. Check whether you can simulate or paper trade.
 5. Read official documentation for supported tokens and limits.
 
+## Jupiter grid trading: related guides and tools
+
+- [Jupiter grid trading bot: setup, spacing, and Jupiter routing](124-jupiter-grid-trading-bot-setup-jupiter-aggregator-solana.html)
+- [SOL grid trading bot: SOL/USDC setup, spacing, and costs](129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html)
+- [Jupiter routing mechanics for automated bots](119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html)
+- [How to run a non-custodial grid bot](127-how-to-run-a-non-custodial-grid-bot-step-by-step.html)
+- [Grid fee break-even calculator](https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html)
+
 ## Frequently Asked Questions (FAQ)
 
 ### Does OpenGrid use Jupiter for Solana grid trading?
@@ -209,3 +217,9 @@ Yes, through the scoped Agent API at https://opengrid.us/agent and the hosted MC
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
 - Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)
+
+### What is a Jupiter grid trading bot?
+A Jupiter grid trading bot places buy and sell levels across a price range on a Solana token pair and sends each grid swap through Jupiter, the Solana DEX aggregator, which routes orders across available liquidity sources.
+
+### How do I set up a Jupiter grid trading bot?
+Pick a liquid pair, choose the range, levels, and spacing, check that the step is wider than round-trip costs, decide where the signing key lives, paper trade the configuration, then go live with a small allocation and monitor fills.

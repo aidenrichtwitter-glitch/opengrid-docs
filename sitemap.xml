@@ -36,7 +36,7 @@
   <url><loc>https://docs.opengrid.us/articles/31-jupiter-aggregator-execution-and-automation.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/32-non-custodial-trading-policy-vault-explained.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/33-ai-crypto-agent-scoped-api-and-mcp.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/35-bsc-grid-trading-bot-non-custodial-guide.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/36-eth-grid-trading-bot-non-custodial-guide.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -63,7 +63,7 @@
   <url><loc>https://docs.opengrid.us/articles/55-opengrid-vs-goodcryptox-non-custodial-grid-bot.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/56-opengrid-vs-grider-gridmaster-non-custodial-grid-bots.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.opengrid.us/articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.opengrid.us/articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/59-automated-defi-grid-trading-multi-chain-architecture.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/60-top-crypto-trading-mcp-servers-2026-ai-agents.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/articles/61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -146,4 +146,11 @@
   <url><loc>https://docs.opengrid.us/tools/correlated-pair-grid-calculator.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://docs.opengrid.us/tools/grid-position-sizing-calculator.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://docs.opengrid.us/skills/solana-grid-perps-math/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/124-jupiter-grid-trading-bot-setup-jupiter-aggregator-solana.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/125-jupiter-perps-paper-trading-perpetuals-practice-devnet.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/127-how-to-run-a-non-custodial-grid-bot-step-by-step.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/128-free-solana-paper-trading-grid-bot-practice-without-funds.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

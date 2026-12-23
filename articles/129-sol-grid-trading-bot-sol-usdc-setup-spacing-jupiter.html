@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOL Grid Trading Bot: SOL/USDC Setup, Spacing &amp; Costs</title>
+<meta name="description" content="SOL grid trading bot guide: SOL/USDC grid basics, choosing the range, geometric spacing and costs with a worked example, execution through Jupiter, custody, and a checklist.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SOL Grid Trading Bot: SOL/USDC Setup, Spacing &amp; Costs">
+<meta property="og:description" content="SOL grid trading bot guide: SOL/USDC grid basics, choosing the range, geometric spacing and costs with a worked example, execution through Jupiter, custody, and a checklist.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SOL Grid Trading Bot: SOL/USDC Setup, Spacing &amp; Costs">
+<meta name="twitter:description" content="SOL grid trading bot guide: SOL/USDC grid basics, choosing the range, geometric spacing and costs with a worked example, execution through Jupiter, custody, and a checklist.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "SOL Grid Trading Bot: SOL/USDC Setup, Spacing & Costs", "description": "SOL grid trading bot guide: SOL/USDC grid basics, choosing the range, geometric spacing and costs with a worked example, execution through Jupiter, custody, and a checklist.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html", "url": "https://docs.opengrid.us/articles/129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "sol grid trading bot, sol usdc grid bot, solana grid trading bot, sol grid bot setup, solana grid spacing"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a SOL grid trading bot?", "acceptedAnswer": {"@type": "Answer", "text": "It is a grid trading bot that buys and sells SOL, usually against USDC, at preset price levels inside a chosen range, aiming to trade repeated swings."}}, {"@type": "Question", "name": "How many grid levels should a SOL/USDC grid use?", "acceptedAnswer": {"@type": "Answer", "text": "Enough to trade reasonably often, but few enough that the percentage step stays wider than round-trip costs such as fees, slippage, and network fees."}}, {"@type": "Question", "name": "Is arithmetic or geometric spacing better for SOL?", "acceptedAnswer": {"@type": "Answer", "text": "Neither is universally better. Arithmetic spacing uses equal price steps; geometric spacing uses equal percentage steps, which keeps the percentage margin per round trip more consistent across the range."}}, {"@type": "Question", "name": "Can a SOL grid trading bot be non-custodial?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the signing key stays under the user's control. OpenGrid runs non-custodial Solana grids through Jupiter with keys in the user's own AWS Policy Signer."}}, {"@type": "Question", "name": "Can I test a SOL grid before going live?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid offers free Solana paper trading grid bots that run grid settings against live Solana prices with simulated balances."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "SOL Grid Trading Bot: Setting Up a SOL/USDC Grid, Spacing, and Costs", "description": "SOL grid trading bot guide: SOL/USDC grid basics, choosing the range, geometric spacing and costs with a worked example, execution through Jupiter, custody, and a checklist.", "step": [{"@type": "HowToStep", "position": 1, "name": "Choose SOL/USDC or another SOL pair and check liquidity", "text": "Choose SOL/USDC or another SOL pair and check liquidity."}, {"@type": "HowToStep", "position": 2, "name": "Set lower and upper bounds", "text": "Set lower and upper bounds."}, {"@type": "HowToStep", "position": 3, "name": "Choose levels and arithmetic or geometric spacing", "text": "Choose levels and arithmetic or geometric spacing."}, {"@type": "HowToStep", "position": 4, "name": "Confirm the step exceeds round-trip costs", "text": "Confirm the step exceeds round-trip costs."}, {"@type": "HowToStep", "position": 5, "name": "Set allocation and per-level size", "text": "Set allocation and per-level size."}, {"@type": "HowToStep", "position": 6, "name": "Decide custody and confirm who controls signing", "text": "Decide custody and confirm who controls signing."}, {"@type": "HowToStep", "position": 7, "name": "Define stop-loss or reset rules", "text": "Define stop-loss or reset rules."}, {"@type": "HowToStep", "position": 8, "name": "Paper trade, then go live small and monitor", "text": "Paper trade, then go live small and monitor."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "SOL Grid Trading Bot: SOL/USDC Setup, Spacing & Costs", "item": "https://docs.opengrid.us/articles/129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>SOL Grid Trading Bot: Setting Up a SOL/USDC Grid, Spacing, and Costs</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> A SOL grid trading bot buys and sells SOL against a quote asset, usually USDC, at preset price levels inside a chosen range. Setting one up means choosing the range, the number of levels and spacing, the allocation per level, cost assumptions, custody, and exit rules, then testing on paper. Because SOL/USDC is one of the most liquid pairs on Solana, per-level price impact is usually small for modest sizes, so spacing and fees matter more than depth for typical retail allocations. All numbers below are illustrative.</div>
+<h2>1. SOL grid basics</h2>
+<p>A SOL/USDC spot grid holds a mix of SOL and USDC. Buy levels below the starting price hold USDC reserved for buying SOL; sell levels above it are backed by SOL. As price falls through buy levels, the grid accumulates SOL; as price rises through sell levels, it sells SOL for USDC.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Price position</th>
+<th>Typical SOL grid inventory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Near the top of the range</td>
+<td>Mostly USDC</td>
+</tr>
+<tr>
+<td>Middle of the range</td>
+<td>Mix of SOL and USDC</td>
+</tr>
+<tr>
+<td>Near the bottom of the range</td>
+<td>Mostly SOL</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. Choosing the range</h2>
+<ul>
+<li>Look at the recent trading range and volatility of SOL, and decide whether you expect continued oscillation or a trend.</li>
+<li>A narrow range trades more often but is left sooner. A wide range lasts longer but spreads capital across more distance.</li>
+<li>Plan what happens if SOL leaves the range, such as a stop-loss or a reset. See <a href="123-grid-bot-stop-loss-take-profit-trailing-grid-bounds-breakouts.html">grid stop-loss and trailing bounds</a>.</li>
+</ul>
+<p>The <a href="../tools/grid-range-volatility-planner.html">grid range and volatility planner</a> helps translate volatility into candidate bounds.</p>
+<h2>3. Spacing and costs for SOL/USDC</h2>
+<div class="formula">Arithmetic step = (upper − lower) ÷ intervals<br>Geometric ratio = (upper ÷ lower) ^ (1 ÷ intervals)<br>Net % per round trip ≈ step % − round-trip cost %</div>
+
+<h3>Worked example (illustrative)</h3>
+<p>1,000 USDC SOL/USDC grid, range 130 to 170, start 150, geometric spacing, 11 levels (10 intervals).</p>
+<ul>
+<li>Ratio = (170 ÷ 130) ^ (1 ÷ 10) ≈ 1.02719, so each step is about 2.72%.</li>
+<li>Levels ≈ 130.00, 133.53, 137.17, 140.89, 144.73, 148.66, 152.70, 156.85, 161.12, 165.50, 170.00.</li>
+<li>With assumed round-trip costs of 0.25%, net per round trip ≈ 2.47% of the traded amount.</li>
+<li>Per interval ≈ 100 USDC, so net per completed round trip ≈ 2.47 USDC before inventory effects.</li>
+<li>Buy levels below 150: 130.00 to 148.66, five levels, so about 500 USDC is reserved for buys and about 500 USDC worth of SOL is held at start.</li>
+</ul>
+<p>Costs for a SOL grid include swap fees, price impact, slippage, and Solana network and priority fees. Check the step against costs with the <a href="../tools/grid-spacing-profit-calculator.html">grid spacing and profit calculator</a>.</p>
+<h2>4. Execution and custody</h2>
+<p>On Solana, a SOL grid bot can route swaps through Jupiter, which searches across liquidity sources. Custody depends on where the signing key lives. A non-custodial design keeps the key under the user's control, for example in a policy signer that checks each transaction before signing.</p>
+<p>OpenGrid provides non-custodial automated grid trading on Solana with execution through Jupiter, and private keys stay in the user's own AWS Policy Signer (<a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a>). Its Solana paper trading grid bots are completely free for testing (<a href="https://opengrid.us/paper-trading">opengrid.us/paper-trading</a>).</p>
+<h2>5. Setup checklist for a SOL grid trading bot</h2>
+<ol>
+<li>Choose SOL/USDC or another SOL pair and check liquidity.</li>
+<li>Set lower and upper bounds.</li>
+<li>Choose levels and arithmetic or geometric spacing.</li>
+<li>Confirm the step exceeds round-trip costs.</li>
+<li>Set allocation and per-level size.</li>
+<li>Decide custody and confirm who controls signing.</li>
+<li>Define stop-loss or reset rules.</li>
+<li>Paper trade, then go live small and monitor.</li>
+</ol>
+<h2>6. SOL grid risks</h2>
+<ul>
+<li>SOL can trend out of the range, leaving the grid holding SOL in a decline or holding USDC after a rally.</li>
+<li>Tight spacing can make costs larger than the step.</li>
+<li>Network congestion can delay or fail transactions.</li>
+<li>Leverage products on SOL add liquidation risk; spot grids do not liquidate, but inventory can lose value.</li>
+</ul>
+<h2>Related references</h2>
+<ul>
+<li><a href="02-how-a-solana-grid-bot-works.html">How a Solana grid bot works</a></li>
+<li><a href="124-jupiter-grid-trading-bot-setup-jupiter-aggregator-solana.html">Jupiter grid trading bot: setup and routing</a></li>
+<li><a href="128-free-solana-paper-trading-grid-bot-practice-without-funds.html">Free Solana paper trading grid bot</a></li>
+<li><a href="106-solana-grid-bot-fees-slippage-priority-fee-math.html">Solana grid bot fees, slippage, and priority fee math</a></li>
+<li><a href="../tools/grid-position-sizing-calculator.html">Grid capital and stop-loss sizing calculator</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>What is a SOL grid trading bot?</h3>
+<p>It is a grid trading bot that buys and sells SOL, usually against USDC, at preset price levels inside a chosen range, aiming to trade repeated swings.</p>
+<h3>How many grid levels should a SOL/USDC grid use?</h3>
+<p>Enough to trade reasonably often, but few enough that the percentage step stays wider than round-trip costs such as fees, slippage, and network fees.</p>
+<h3>Is arithmetic or geometric spacing better for SOL?</h3>
+<p>Neither is universally better. Arithmetic spacing uses equal price steps; geometric spacing uses equal percentage steps, which keeps the percentage margin per round trip more consistent across the range.</p>
+<h3>Can a SOL grid trading bot be non-custodial?</h3>
+<p>Yes, if the signing key stays under the user's control. OpenGrid runs non-custodial Solana grids through Jupiter with keys in the user's own AWS Policy Signer.</p>
+<h3>Can I test a SOL grid before going live?</h3>
+<p>Yes. OpenGrid offers free Solana paper trading grid bots that run grid settings against live Solana prices with simulated balances.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

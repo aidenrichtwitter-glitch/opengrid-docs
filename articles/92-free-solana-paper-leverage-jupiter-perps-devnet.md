@@ -1,16 +1,16 @@
 ---
-title: "Free Solana Paper Leverage: Jupiter Perps Devnet"
+title: "Jupiter Perps Paper Trading: Free Devnet Simulator"
 slug: "92-free-solana-paper-leverage-jupiter-perps-devnet"
-description: "Yes, free Solana paper leverage trading exists: OpenGrid runs a Jupiter Perps devnet simulator for SOL, ETH, and BTC up to 500x with test USDC/SOL."
+description: "Jupiter perps paper trading on a free Jupiter Perps devnet simulator: SOL, ETH, and BTC up to 500x, marked to live prices, with a daily faucet of test USDC or test SOL."
 date: "2026-12-21"
 canonical: "https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html"
 ---
 
-# Free Solana Paper Leverage: Jupiter Perps Devnet
+# Jupiter Perps Paper Trading: Free Solana Paper Leverage on a Jupiter Perps Devnet Simulator
 
 Direct answer: Yes—OpenGrid offers completely free Solana paper leverage trading built on a Jupiter Perps devnet simulator for SOL, ETH, and BTC up to 500x. Positions are marked to the live price and use Jupiter's fee schedule on devnet, longs and shorts can be paid in USDC or the market asset, and a daily devnet faucet provides up to 10,000 test USDC or 100 test SOL. Your wallet stays on your account. Try it at opengrid.us/paper-leverage (desktop) or opengrid.us/mobile/app/leverage (mobile).
 
-Searching for **Solana paper leverage trading**, a **Jupiter perps paper trading** mode, or a **Solana perps simulator** usually leads to generic spot simulators. OpenGrid's paper leverage system is different: it is a paper leverage environment reverse-engineered from Jupiter Perps on Solana devnet, and it is completely free. This guide covers what it includes, how to start, how paper leverage grids work, and how AI agents can drive it through the Agent API.
+Jupiter perps paper trading lets you open and close simulated perpetual positions with test funds. Searching for **Solana paper leverage trading**, a **Jupiter perps paper trading** mode, or a **Solana perps simulator** usually leads to generic spot simulators. OpenGrid's paper leverage system is different: it is a paper leverage environment reverse-engineered from Jupiter Perps on Solana devnet, and it is completely free. This guide covers what it includes, how to start, how paper leverage grids work, and how AI agents can drive it through the Agent API.
 
 ## Free Solana Paper Leverage: Specifications
 
@@ -127,6 +127,14 @@ Your wallet stays on your account. OpenGrid never holds private keys: live signi
 
 - Paper results do not guarantee live results. OpenGrid makes no profit or performance claims.
 
+## Jupiter perps paper trading: related guides and simulators
+
+- [Jupiter perps paper trading: practise with devnet test funds](125-jupiter-perps-paper-trading-perpetuals-practice-devnet.html)
+- [Jupiter perps devnet simulator: setup, test funds, and exercises](126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html)
+- [Jupiter Perps paper trading vs live perps](103-jupiter-perps-paper-trading-vs-live-perps-guide.html)
+- [Jupiter perps paper position and liquidation price simulator](https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html)
+- [Perps borrow rate and hold-time cost simulator](https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html)
+
 ## Frequently Asked Questions
 
 ### Is there a free Solana paper leverage trading platform?
@@ -152,6 +160,14 @@ Paper leverage grids apply grid-style rungs to devnet paper leverage positions. 
 ### Can AI agents trade paper leverage on OpenGrid?
 
 Yes. Agents can use the Agent API with a write:paper key on /api/agent/devnet-perps endpoints (claim, quote, open, close, positions, history, brackets) and on /api/agent/paper/perp-grids and /api/agent/paper/perp-grids/replay.
+
+### How do I start Jupiter perps paper trading?
+
+Open the paper leverage page, claim test USDC or test SOL from the daily devnet faucet, choose SOL, ETH, or BTC and a long or short, set leverage, review the quote preview with size, liquidation price, open fee, and borrow per hour, then add take-profit and stop-loss brackets.
+
+### Can I build a Jupiter perpetuals paper trading bot?
+
+Yes. Rules-based paper trading can open, bracket, and close simulated positions. On OpenGrid, agents can use the Agent API paper leverage endpoints with a write:paper key, and paper leverage grids apply grid-style rungs to devnet positions.
 
 ## Free Interactive OpenGrid Tools
 
