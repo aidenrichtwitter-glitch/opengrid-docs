@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-Leverage Perps in Choppy Markets: Borrow &amp; Liquidation</title>
+<meta name="description" content="Why 50x to 500x perps fail in choppy markets: effective leverage after fees, borrow fees moving liquidation closer over time, price impact, and worked examples.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="High-Leverage Perps in Choppy Markets: Borrow &amp; Liquidation">
+<meta property="og:description" content="Why 50x to 500x perps fail in choppy markets: effective leverage after fees, borrow fees moving liquidation closer over time, price impact, and worked examples.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="High-Leverage Perps in Choppy Markets: Borrow &amp; Liquidation">
+<meta name="twitter:description" content="Why 50x to 500x perps fail in choppy markets: effective leverage after fees, borrow fees moving liquidation closer over time, price impact, and worked examples.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "High-Leverage Perps in Choppy Markets: Borrow & Liquidation", "description": "Why 50x to 500x perps fail in choppy markets: effective leverage after fees, borrow fees moving liquidation closer over time, price impact, and worked examples.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.html", "url": "https://docs.opengrid.us/articles/114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "high leverage perps, jupiter perps borrow fee, choppy market liquidation, 100x leverage liquidation, solana paper leverage, perps hold cost"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is high leverage risky in a choppy market?", "acceptedAnswer": {"@type": "Answer", "text": "High leverage leaves a very small distance to liquidation. Choppy markets produce frequent swings in both directions, so an interim move can reach liquidation even if price later moves in the intended direction."}}, {"@type": "Question", "name": "How do borrow fees affect liquidation on Jupiter Perps?", "acceptedAnswer": {"@type": "Answer", "text": "Borrow fees accrue hourly on position size and reduce the remaining collateral. As collateral shrinks, the liquidation price moves closer to the current price, so a smaller adverse move can liquidate the position."}}, {"@type": "Question", "name": "What price move covers open and close fees?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the open fee plus the close fee, and any accrued borrow, by position size. With illustrative 0.06% fees on each side, open and close fees alone require a 0.12% move."}}, {"@type": "Question", "name": "Can a stop-loss prevent liquidation at high leverage?", "acceptedAnswer": {"@type": "Answer", "text": "A stop-loss can close a position before liquidation, but at very high leverage the distance between a stop and liquidation is tiny, and fast moves can fill a stop beyond its trigger price."}}, {"@type": "Question", "name": "Can high leverage be tested without real funds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid's free Solana paper leverage, reverse-engineered from Jupiter Perps on Solana devnet, supports SOL, ETH, and BTC up to 500x and marks positions to the live price."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "High-Leverage Perps in Choppy Markets: Borrow & Liquidation", "item": "https://docs.opengrid.us/articles/114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>High-Leverage Perps in Choppy Markets: Borrow, Fees &amp; Liquidation</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> At 50x to 500x, a perpetual position is liquidated by a very small adverse move, and in a choppy market small moves in both directions are normal. On pool-based venues such as Jupiter Perps, the position also pays an open fee, a close fee, price impact, and an hourly borrow fee on position size. Those costs raise effective leverage at entry and keep reducing the remaining margin while the position is open, so the liquidation price moves closer over time. A position can therefore be liquidated by a routine swing even when the eventual direction is favourable. The numbers on this page are illustrative worked examples, not trading results.</div>
+<h2>1. Why chop is hard for high leverage</h2>
+<p>A choppy market moves back and forth without a sustained trend. For a spot grid, that movement can create round trips. For a leveraged position, each swing is a test of the distance to liquidation, and high leverage leaves very little distance.</p>
+<p>Three effects combine at high leverage:</p>
+<ol>
+<li><strong>Small liquidation distance:</strong> the adverse move that liquidates the position shrinks roughly in proportion to 1 ÷ leverage.</li>
+<li><strong>Fees as a share of collateral:</strong> open and close fees are charged on position size, so at high leverage they consume a large part of the collateral.</li>
+<li><strong>Borrow accrual:</strong> hourly borrow fees on position size reduce remaining collateral over time, moving liquidation closer.</li>
+</ol>
+<h2>2. Effective leverage after the open fee</h2>
+<pre><code>position size = collateral × leverage
+open fee = position size × open fee rate
+effective leverage = position size ÷ (collateral − open fee)
+</code></pre>
+<p>Illustrative inputs used throughout: collateral $1,000, entry $150, open fee 0.06% of size, close fee 0.06% of size, maintenance margin ratio 0.2% of size, hourly borrow rate 0.001% of size.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Selected leverage</th>
+<th>Position size</th>
+<th>Open fee</th>
+<th>Effective leverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10x</td>
+<td>$10,000</td>
+<td>$6.00</td>
+<td>10.06x</td>
+</tr>
+<tr>
+<td>50x</td>
+<td>$50,000</td>
+<td>$30.00</td>
+<td>51.55x</td>
+</tr>
+<tr>
+<td>100x</td>
+<td>$100,000</td>
+<td>$60.00</td>
+<td>106.38x</td>
+</tr>
+<tr>
+<td>250x</td>
+<td>$250,000</td>
+<td>$150.00</td>
+<td>294.12x</td>
+</tr>
+<tr>
+<td>500x</td>
+<td>$500,000</td>
+<td>$300.00</td>
+<td>714.29x</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. Liquidation distance at entry</h2>
+<pre><code>Long liquidation price ≈ entry × (1 − (collateral − open fee − maintenance) ÷ position size)
+where maintenance = position size × maintenance margin ratio
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Leverage</th>
+<th>Long liquidation price at entry</th>
+<th>Distance from entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10x</td>
+<td>$135.39</td>
+<td>9.74%</td>
+</tr>
+<tr>
+<td>50x</td>
+<td>$147.39</td>
+<td>1.74%</td>
+</tr>
+<tr>
+<td>100x</td>
+<td>$148.89</td>
+<td>0.74%</td>
+</tr>
+<tr>
+<td>250x</td>
+<td>$149.79</td>
+<td>0.14%</td>
+</tr>
+<tr>
+<td>500x</td>
+<td>$150.09</td>
+<td>None: already past liquidation at entry</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 500x the open fee uses 30% of collateral, and the 0.2% maintenance margin ($1,000 on a $500,000 position) exceeds the remaining $700. The formula therefore places the liquidation price above entry, which means that with these illustrative parameters the position is already liquidatable when opened. Always read the liquidation price from a quote preview.</p>
+<h2>4. Borrow fees move liquidation closer over time</h2>
+<pre><code>borrow accrued = position size × hourly borrow rate × hours held
+remaining margin = collateral − open fee − borrow accrued
+Long liquidation price ≈ entry × (1 − (remaining margin − maintenance) ÷ position size)
+</code></pre>
+<p>Worked example, 50x long, $1,000 collateral, $50,000 size:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hours held</th>
+<th>Borrow accrued</th>
+<th>Remaining margin</th>
+<th>Long liquidation price</th>
+<th>Distance from entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>$0.00</td>
+<td>$970.00</td>
+<td>$147.39</td>
+<td>1.74%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>$3.00</td>
+<td>$967.00</td>
+<td>$147.40</td>
+<td>1.73%</td>
+</tr>
+<tr>
+<td>24</td>
+<td>$12.00</td>
+<td>$958.00</td>
+<td>$147.43</td>
+<td>1.72%</td>
+</tr>
+<tr>
+<td>72</td>
+<td>$36.00</td>
+<td>$934.00</td>
+<td>$147.50</td>
+<td>1.67%</td>
+</tr>
+<tr>
+<td>168 (7 days)</td>
+<td>$84.00</td>
+<td>$886.00</td>
+<td>$147.64</td>
+<td>1.57%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The change is small in percentage points, but at 50x the whole buffer is only about 1.7%, so a week of borrow removes roughly a tenth of it. At 100x the same borrow rate removes the same dollar amount from a buffer half as large relative to price.</p>
+<h2>5. Price impact and fees at open and close</h2>
+<p>Price impact depends on position size relative to available liquidity on the venue. It is charged when opening and when closing, and it grows with size. A large high-leverage position can therefore start with a worse effective entry price, which reduces the distance to liquidation further.</p>
+<p>Total cost to open and close, before borrow and price impact:</p>
+<pre><code>open + close fees = position size × (open fee rate + close fee rate)
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Leverage</th>
+<th>Position size</th>
+<th>Open + close fees</th>
+<th>As % of collateral</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10x</td>
+<td>$10,000</td>
+<td>$12.00</td>
+<td>1.2%</td>
+</tr>
+<tr>
+<td>50x</td>
+<td>$50,000</td>
+<td>$60.00</td>
+<td>6.0%</td>
+</tr>
+<tr>
+<td>100x</td>
+<td>$100,000</td>
+<td>$120.00</td>
+<td>12.0%</td>
+</tr>
+<tr>
+<td>250x</td>
+<td>$250,000</td>
+<td>$300.00</td>
+<td>30.0%</td>
+</tr>
+<tr>
+<td>500x</td>
+<td>$500,000</td>
+<td>$600.00</td>
+<td>60.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The price move needed just to cover open and close fees, before borrow:</p>
+<pre><code>break-even move (%) = (open fee rate + close fee rate) × 100
+</code></pre>
+<p>With 0.06% on each side, that is 0.12% of price. At 100x, a 0.12% move is a meaningful part of the roughly 0.74% liquidation distance.</p>
+<h2>6. A choppy path, step by step</h2>
+<p>Illustrative path for a 100x long opened at $150 with $1,000 collateral. Liquidation distance at entry is about 0.74%, so liquidation is near $148.89.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hour</th>
+<th>Price</th>
+<th>Move from entry</th>
+<th>Borrow accrued</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>$150.00</td>
+<td>0.00%</td>
+<td>$0.00</td>
+<td>Position opened; $60 open fee paid from collateral</td>
+</tr>
+<tr>
+<td>1</td>
+<td>$150.60</td>
+<td>+0.40%</td>
+<td>$1.00</td>
+<td>Unrealized gain about $400 on $100,000 size</td>
+</tr>
+<tr>
+<td>2</td>
+<td>$149.70</td>
+<td>−0.20%</td>
+<td>$2.00</td>
+<td>Pullback; still above liquidation</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$150.30</td>
+<td>+0.20%</td>
+<td>$3.00</td>
+<td>Rebound</td>
+</tr>
+<tr>
+<td>4</td>
+<td>$148.95</td>
+<td>−0.70%</td>
+<td>$4.00</td>
+<td>Swing reaches close to liquidation</td>
+</tr>
+<tr>
+<td>4.5</td>
+<td>$148.85</td>
+<td>−0.77%</td>
+<td>$4.50</td>
+<td>Liquidation triggered</td>
+</tr>
+<tr>
+<td>8</td>
+<td>$152.00</td>
+<td>+1.33%</td>
+<td>–</td>
+<td>Price later moves in the intended direction, but the position is already closed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The path ends higher than entry, yet the position was liquidated by an ordinary swing along the way. This is the core risk of high leverage in chop: the final direction does not matter if an interim move reaches liquidation first.</p>
+<h3>Stops do not remove the problem</h3>
+<p>A stop-loss can close a position before liquidation, but in fast markets the stop may fill after the trigger price, and at very high leverage the gap between a sensible stop and liquidation is tiny. Stops also pay close fees and price impact.</p>
+<h2>7. Leverage compared with typical swings</h2>
+<p>If a market's typical hourly range is known, compare it with the liquidation distance:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Leverage</th>
+<th>Liquidation distance</th>
+<th>Typical hourly range 0.5%</th>
+<th>Typical hourly range 1.0%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10x</td>
+<td>9.74%</td>
+<td>Much smaller than distance</td>
+<td>Much smaller than distance</td>
+</tr>
+<tr>
+<td>50x</td>
+<td>1.74%</td>
+<td>Smaller than distance</td>
+<td>Smaller than distance</td>
+</tr>
+<tr>
+<td>100x</td>
+<td>0.74%</td>
+<td>Comparable</td>
+<td>Larger than distance</td>
+</tr>
+<tr>
+<td>250x</td>
+<td>0.14%</td>
+<td>Larger than distance</td>
+<td>Larger than distance</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the typical swing is comparable to or larger than the liquidation distance, liquidation during normal chop becomes likely. The ranges here are illustrative; measure them from recent candles for the market in question.</p>
+<h2>8. Break-even hold cost</h2>
+<p>Over a holding period, borrow adds to the move needed to break even:</p>
+<pre><code>break-even move (%) = (open fee + close fee + borrow accrued) ÷ position size × 100
+</code></pre>
+<p>For a 50x position of $50,000 held 24 hours: ($30 + $30 + $12) ÷ $50,000 = 0.144%. The <a href="../tools/perps-funding-borrow-simulator.html">perps borrow rate and hold-time cost simulator</a> computes borrow drag, the liquidation price over time, and the break-even move from your inputs.</p>
+<h2>9. Testing high leverage without real funds</h2>
+<p>Because liquidation at high leverage depends on fees, borrow, and the exact path, it is useful to observe it on paper first:</p>
+<ol>
+<li>Open the same direction at several leverage levels and record each liquidation price from the quote.</li>
+<li>Leave positions open through a choppy period and watch how accrued borrow changes PnL and liquidation.</li>
+<li>Compare positions that were liquidated with the interim swings on the chart.</li>
+<li>Test stop-loss placement and see how close a stop can sit to liquidation.</li>
+</ol>
+<p>OpenGrid offers free Solana paper leverage on a paper leverage system reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of up to 10,000 test USDC or 100 test SOL (<a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>). Positions are marked to the live price, so interim swings behave like the live market's. The underlying mechanics are covered in <a href="108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.html">Jupiter Perps borrow fees, funding, and liquidation mechanics</a>.</p>
+<h2>10. Limits</h2>
+<ul>
+<li>Fee rates, borrow rates, maintenance margin, and price impact are set by the venue and change with utilization and liquidity.</li>
+<li>The liquidation formulas here are approximations; the venue's quote is authoritative.</li>
+<li>Paper environments do not reproduce every mainnet execution condition.</li>
+</ul>
+<h2>Related references</h2>
+<ul>
+<li><a href="92-free-solana-paper-leverage-jupiter-perps-devnet.html">Free Solana paper leverage: Jupiter Perps devnet</a></li>
+<li><a href="103-jupiter-perps-paper-trading-vs-live-perps-guide.html">Jupiter Perps paper trading vs live perps</a></li>
+<li><a href="../tools/perps-liquidation-calculator.html">Perps liquidation calculator</a></li>
+<li><a href="../tools/grid-and-perps-formula-cheat-sheet.html">Grid and perps formula cheat sheet</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>Why is high leverage risky in a choppy market?</h3>
+<p>High leverage leaves a very small distance to liquidation. Choppy markets produce frequent swings in both directions, so an interim move can reach liquidation even if price later moves in the intended direction.</p>
+<h3>How do borrow fees affect liquidation on Jupiter Perps?</h3>
+<p>Borrow fees accrue hourly on position size and reduce the remaining collateral. As collateral shrinks, the liquidation price moves closer to the current price, so a smaller adverse move can liquidate the position.</p>
+<h3>What price move covers open and close fees?</h3>
+<p>Divide the open fee plus the close fee, and any accrued borrow, by position size. With illustrative 0.06% fees on each side, open and close fees alone require a 0.12% move.</p>
+<h3>Can a stop-loss prevent liquidation at high leverage?</h3>
+<p>A stop-loss can close a position before liquidation, but at very high leverage the distance between a stop and liquidation is tiny, and fast moves can fill a stop beyond its trigger price.</p>
+<h3>Can high leverage be tested without real funds?</h3>
+<p>Yes. OpenGrid's free Solana paper leverage, reverse-engineered from Jupiter Perps on Solana devnet, supports SOL, ETH, and BTC up to 500x and marks positions to the live price.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

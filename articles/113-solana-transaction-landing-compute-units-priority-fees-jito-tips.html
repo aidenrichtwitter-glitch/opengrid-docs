@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Tx Landing for Bots: Compute Units, Fees &amp; Jito Tips</title>
+<meta name="description" content="How Solana transaction landing costs affect trading bots: compute unit limits, priority fee math, Jito tips and bundles, failed transactions, and retries.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solana Tx Landing for Bots: Compute Units, Fees &amp; Jito Tips">
+<meta property="og:description" content="How Solana transaction landing costs affect trading bots: compute unit limits, priority fee math, Jito tips and bundles, failed transactions, and retries.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Tx Landing for Bots: Compute Units, Fees &amp; Jito Tips">
+<meta name="twitter:description" content="How Solana transaction landing costs affect trading bots: compute unit limits, priority fee math, Jito tips and bundles, failed transactions, and retries.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Solana Tx Landing for Bots: Compute Units, Fees & Jito Tips", "description": "How Solana transaction landing costs affect trading bots: compute unit limits, priority fee math, Jito tips and bundles, failed transactions, and retries.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html", "url": "https://docs.opengrid.us/articles/113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "solana priority fee, compute units solana, jito tips, solana failed transaction cost, solana transaction landing, solana trading bot fees"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a Solana priority fee calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The priority fee in lamports equals the compute unit price in micro-lamports multiplied by the compute unit limit, divided by 1,000,000. It is charged on the requested limit, not on the compute actually used."}}, {"@type": "Question", "name": "Do failed Solana transactions pay fees?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A transaction that lands on-chain and fails still pays the base fee and the priority fee. Transactions that expire or are dropped before inclusion do not pay fees, but they delay execution and usually lead to retries."}}, {"@type": "Question", "name": "What is a Jito tip?", "acceptedAnswer": {"@type": "Answer", "text": "A Jito tip is an optional SOL transfer to a designated tip account included with a bundle sent to the Jito block engine. Bundles execute atomically and in order, and tips compete for inclusion. The tip is paid when the bundle lands."}}, {"@type": "Question", "name": "Why should a bot set its own compute unit limit?", "acceptedAnswer": {"@type": "Answer", "text": "Because the priority fee is based on the requested compute unit limit. An oversized limit raises the fee, while a limit below actual usage makes the transaction fail. Simulating first and adding a margin avoids both."}}, {"@type": "Question", "name": "How do failed attempts change the cost per fill?", "acceptedAnswer": {"@type": "Answer", "text": "If only some landed attempts succeed, the expected fee per successful fill equals the fee per landed attempt divided by the success rate. At an 80% success rate, each success effectively pays for 1.25 landed attempts."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Solana Tx Landing for Bots: Compute Units, Fees & Jito Tips", "item": "https://docs.opengrid.us/articles/113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Solana Transaction Landing for Bots: Compute Units, Fees &amp; Jito Tips</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="113-solana-transaction-landing-compute-units-priority-fees-jito-tips.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> An automated Solana bot does not only pay swap fees. Every transaction it sends pays a base fee per signature and, usually, a priority fee set by the compute unit price and the compute units requested. Some bots also pay a tip to reach a block engine. Transactions that fail on-chain still pay their fees, and transactions that never land cost time and retries. The total landing cost per attempt depends on how tightly the compute budget is set, how the priority fee is priced, and how often attempts fail or expire. The numbers below are illustrative worked examples, not measurements of current network conditions.</div>
+<h2>1. The pieces of a Solana transaction cost</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it is</th>
+<th>How it is set</th>
+<th>Paid when the transaction fails on-chain?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base fee</td>
+<td>5,000 lamports per signature</td>
+<td>Fixed by the protocol</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Priority fee</td>
+<td>Compute unit price × compute unit limit</td>
+<td>Set by the sender through Compute Budget instructions</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Block engine tip</td>
+<td>Optional transfer to a tip account, used by services such as Jito</td>
+<td>Set by the sender</td>
+<td>Only if the bundle or transaction lands; bundles are designed to be atomic</td>
+</tr>
+<tr>
+<td>Rent for new accounts</td>
+<td>Deposit to create a token account that does not exist yet</td>
+<td>Protocol rent rules</td>
+<td>Not charged if the transaction fails</td>
+</tr>
+<tr>
+<td>Swap fee and price impact</td>
+<td>Charged by the DEX or route on the swap itself</td>
+<td>Pool and route</td>
+<td>No, the swap does not execute</td>
+</tr>
+</tbody>
+</table></div>
+<p>The base and priority fees are charged for execution regardless of whether the program instructions succeed. That is why failed transactions are a real cost for bots that retry often.</p>
+<h2>2. Compute units and the priority fee</h2>
+<p>Solana meters execution in compute units (CU). Each transaction has a compute unit limit, and the default depends on the number of instructions. A swap routed through an aggregator can request more compute than a simple transfer.</p>
+<pre><code>priority fee (lamports) = compute unit price (micro-lamports per CU) × compute unit limit ÷ 1,000,000
+</code></pre>
+<p>Two Compute Budget instructions control this:</p>
+<ul>
+<li><code>SetComputeUnitLimit</code> sets the maximum compute units the transaction may use.</li>
+<li><code>SetComputeUnitPrice</code> sets the price per compute unit in micro-lamports.</li>
+</ul>
+<h3>Why the compute unit limit matters</h3>
+<p>The priority fee is charged on the <strong>requested</strong> compute unit limit, not on the compute actually used. Requesting far more compute than the swap needs raises the fee without improving execution. Requesting too little makes the transaction fail with a compute budget exceeded error, and the fee is still charged.</p>
+<p>Illustrative example: a routed swap uses about 180,000 CU.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Compute unit limit requested</th>
+<th>Compute unit price (micro-lamports)</th>
+<th>Priority fee (lamports)</th>
+<th>Priority fee (SOL)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200,000</td>
+<td>50,000</td>
+<td>10,000</td>
+<td>0.00001</td>
+</tr>
+<tr>
+<td>400,000</td>
+<td>50,000</td>
+<td>20,000</td>
+<td>0.00002</td>
+</tr>
+<tr>
+<td>1,400,000 (default-like overestimate)</td>
+<td>50,000</td>
+<td>70,000</td>
+<td>0.00007</td>
+</tr>
+<tr>
+<td>200,000</td>
+<td>500,000</td>
+<td>100,000</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>200,000</td>
+<td>5,000,000</td>
+<td>1,000,000</td>
+<td>0.001</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>200,000 × 50,000 ÷ 1,000,000 = 10,000 lamports
+1,400,000 × 50,000 ÷ 1,000,000 = 70,000 lamports
+</code></pre>
+<p>At the same price, overestimating the limit sevenfold costs seven times the priority fee. A common practice is to simulate the transaction first, read the compute units consumed, and set the limit slightly above that with a margin.</p>
+<h2>3. Priority fees, congestion, and landing</h2>
+<p>Priority fees influence ordering. During congestion, transactions with higher priority fees per compute unit are more likely to be included quickly. Priority fees are local to the accounts a transaction writes to, so congestion on popular pools can raise the fee needed there even when the rest of the network is quiet.</p>
+<p>Bots usually choose the priority fee in one of these ways:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How it works</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed fee</td>
+<td>Same priority fee on every transaction</td>
+<td>Simple, but overpays when quiet and underpays when busy</td>
+</tr>
+<tr>
+<td>Percentile of recent fees</td>
+<td>Reads recent prioritization fees for the accounts involved and picks a percentile</td>
+<td>Adapts to conditions; depends on the quality of the fee data</td>
+</tr>
+<tr>
+<td>Escalating retries</td>
+<td>Starts low and raises the fee on each retry</td>
+<td>Saves fees on easy transactions; adds latency on hard ones</td>
+</tr>
+<tr>
+<td>Capped dynamic fee</td>
+<td>Dynamic fee with a hard maximum per transaction</td>
+<td>Limits cost spikes</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Jito tips and bundles</h2>
+<p>Jito runs a block engine that accepts bundles: groups of transactions that execute together, in order, and atomically. A bundle includes a tip, a SOL transfer to one of the designated tip accounts. Bundles compete on tips, and tips are paid only when the bundle lands.</p>
+<p>For trading bots, bundles are used for reasons such as:</p>
+<ul>
+<li><strong>Atomicity:</strong> if any transaction in the bundle fails, none are applied, which avoids partial execution.</li>
+<li><strong>Ordering:</strong> transactions in a bundle execute in sequence.</li>
+<li><strong>Separate bidding channel:</strong> tips compete in the block engine auction rather than only through the priority fee.</li>
+</ul>
+<p>A tip is an extra cost on top of base and priority fees. Whether it improves landing depends on network conditions and the tip level relative to competing bundles. Tip levels change quickly, so read current guidance and recent tip data rather than relying on a fixed number.</p>
+<h2>5. Failed, expired, and dropped transactions</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>What happened</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landed and succeeded</td>
+<td>Included in a block, instructions succeeded</td>
+<td>Base + priority fee (+ tip if used), plus swap costs</td>
+</tr>
+<tr>
+<td>Landed and failed</td>
+<td>Included in a block, an instruction failed (for example slippage exceeded or compute exceeded)</td>
+<td>Base + priority fee</td>
+</tr>
+<tr>
+<td>Expired</td>
+<td>Blockhash older than the validity window (about 150 blocks) before inclusion</td>
+<td>No fee, but the bot must rebuild and resend</td>
+</tr>
+<tr>
+<td>Dropped</td>
+<td>Not forwarded or not included</td>
+<td>No fee, but the bot must detect and retry</td>
+</tr>
+</tbody>
+</table></div>
+<p>Expired and dropped transactions do not cost fees, but they delay execution. For a grid bot, a delayed fill can mean the price has moved past the level by the time the swap lands.</p>
+<h3>Common failure reasons for swaps</h3>
+<ul>
+<li>Slippage tolerance exceeded because the price moved or the pool was thinner than expected.</li>
+<li>Compute budget exceeded because the limit was set too low.</li>
+<li>Insufficient funds for the swap amount, fees, or a new token account.</li>
+<li>Token account missing or wrong token program for tokens that use extensions.</li>
+</ul>
+<h2>6. Expected landing cost per successful fill</h2>
+<p>If some attempts fail on-chain, the cost per successful fill is higher than the cost of one successful transaction.</p>
+<pre><code>expected fee cost per success = (fee per landed attempt) × (landed attempts per success)
+landed attempts per success = 1 ÷ success rate among landed attempts
+</code></pre>
+<p>Illustrative example: base fee 5,000 lamports, priority fee 20,000 lamports, so 25,000 lamports per landed attempt. SOL at $150.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Share of landed attempts that succeed</th>
+<th>Landed attempts per success</th>
+<th>Fee cost per success (lamports)</th>
+<th>Fee cost per success (USD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100%</td>
+<td>1.00</td>
+<td>25,000</td>
+<td>$0.00375</td>
+</tr>
+<tr>
+<td>95%</td>
+<td>1.05</td>
+<td>26,316</td>
+<td>$0.00395</td>
+</tr>
+<tr>
+<td>80%</td>
+<td>1.25</td>
+<td>31,250</td>
+<td>$0.00469</td>
+</tr>
+<tr>
+<td>60%</td>
+<td>1.67</td>
+<td>41,667</td>
+<td>$0.00625</td>
+</tr>
+<tr>
+<td>40%</td>
+<td>2.50</td>
+<td>62,500</td>
+<td>$0.00938</td>
+</tr>
+</tbody>
+</table></div>
+<p>These per-fill amounts are small, but a grid that makes hundreds of fills, or a bot with small fills, accumulates them. Failed attempts also consume retry time.</p>
+<h3>Effect on grid economics</h3>
+<p>For a grid, landing costs are fixed per transaction, so they matter most for small fills. Adding them to the break-even step:</p>
+<pre><code>network cost per fill (%) = expected fee cost per success ÷ value per fill × 100
+</code></pre>
+<p>At $0.00395 per successful fill, a $10 fill pays about 0.0395% per side in network costs, while a $500 fill pays about 0.0008%. The <a href="../tools/grid-fee-breakeven-calculator.html">grid fee break-even calculator</a> includes base and priority fees in its break-even step.</p>
+<h2>7. Retries, blockhashes, and confirmation</h2>
+<ul>
+<li><strong>Blockhash lifetime:</strong> a transaction is valid while its recent blockhash is within the validity window. After that it cannot land.</li>
+<li><strong>Resending:</strong> resending the same signed transaction is safe in the sense that a signature can only be processed once. Building a new transaction for the same intent can cause a duplicate fill if the first one lands later.</li>
+<li><strong>Confirmation level:</strong> <code>processed</code>, <code>confirmed</code>, and <code>finalized</code> describe increasing certainty. A bot that acts on <code>processed</code> reacts faster but can see a transaction dropped later.</li>
+<li><strong>Preflight simulation:</strong> RPC nodes can simulate a transaction before sending and reject it if it would fail, which avoids some on-chain failures but not all, because state can change before inclusion.</li>
+</ul>
+<h2>8. A landing checklist for bot builders</h2>
+<ol>
+<li>Simulate each swap and set the compute unit limit from the simulated usage plus a margin.</li>
+<li>Choose a priority fee method and set a maximum fee per transaction.</li>
+<li>Decide whether tips or bundles are needed, and cap the tip.</li>
+<li>Set slippage tolerance from pool depth and expected volatility, not a single default.</li>
+<li>Track landed failures, expiries, and retries separately, with their fees.</li>
+<li>Make retries idempotent so a late-landing transaction cannot be duplicated by a rebuilt one.</li>
+<li>Log confirmation levels and time to land to see whether fees are buying faster inclusion.</li>
+</ol>
+<h2>9. Where this fits in a trading setup</h2>
+<p>Execution settings such as slippage and priority fees are part of the strategy's cost, alongside swap fees. Testing them without real funds helps show how often fills are delayed or fail. OpenGrid's free Solana paper trading grid bots run against live Solana prices (<a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a>), and live Solana execution on OpenGrid routes through Jupiter, with private keys kept in the user's own AWS Policy Signer. Agents can explore the OpenGrid surface through the hosted MCP server at <code>https://mcp.opengrid.us/mcp</code>, which on 2026-12-22 reported <code>OpenGrid-MCP</code> v1.3.0 and 40 tools, 3 of them keyless and 37 requiring an <code>X-API-Key</code>.</p>
+<h2>10. Limits</h2>
+<ul>
+<li>Fee markets, congestion, and tip levels change constantly; the values here are illustrative.</li>
+<li>Landing depends on validators, RPC providers, and network conditions outside a bot's control.</li>
+<li>Lower fees can mean slower or less reliable landing, and higher fees do not guarantee inclusion.</li>
+</ul>
+<h2>Related references</h2>
+<ul>
+<li><a href="106-solana-grid-bot-fees-slippage-priority-fee-math.html">Solana grid bot fees, slippage, and priority fee math</a></li>
+<li><a href="04-jupiter-execution.html">Jupiter execution</a></li>
+<li><a href="21-solana-dex-aggregation-for-automated-grid-strategies.html">Solana DEX aggregation for automated grid strategies</a></li>
+<li><a href="24-idempotency-keys-in-automated-trading-apis.html">Idempotency keys in automated trading APIs</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>How is a Solana priority fee calculated?</h3>
+<p>The priority fee in lamports equals the compute unit price in micro-lamports multiplied by the compute unit limit, divided by 1,000,000. It is charged on the requested limit, not on the compute actually used.</p>
+<h3>Do failed Solana transactions pay fees?</h3>
+<p>Yes. A transaction that lands on-chain and fails still pays the base fee and the priority fee. Transactions that expire or are dropped before inclusion do not pay fees, but they delay execution and usually lead to retries.</p>
+<h3>What is a Jito tip?</h3>
+<p>A Jito tip is an optional SOL transfer to a designated tip account included with a bundle sent to the Jito block engine. Bundles execute atomically and in order, and tips compete for inclusion. The tip is paid when the bundle lands.</p>
+<h3>Why should a bot set its own compute unit limit?</h3>
+<p>Because the priority fee is based on the requested compute unit limit. An oversized limit raises the fee, while a limit below actual usage makes the transaction fail. Simulating first and adding a margin avoids both.</p>
+<h3>How do failed attempts change the cost per fill?</h3>
+<p>If only some landed attempts succeed, the expected fee per successful fill equals the fee per landed attempt divided by the success rate. At an 80% success rate, each success effectively pays for 1.25 landed attempts.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtest a Solana Grid Bot: Candles &amp; Volatility Regimes</title>
+<meta name="description" content="How to backtest a Solana grid bot on historical candles: candle resolution, intra-candle paths, costs per fill, ATR ranges, volatility regimes, and overfitting.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Backtest a Solana Grid Bot: Candles &amp; Volatility Regimes">
+<meta property="og:description" content="How to backtest a Solana grid bot on historical candles: candle resolution, intra-candle paths, costs per fill, ATR ranges, volatility regimes, and overfitting.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Backtest a Solana Grid Bot: Candles &amp; Volatility Regimes">
+<meta name="twitter:description" content="How to backtest a Solana grid bot on historical candles: candle resolution, intra-candle paths, costs per fill, ATR ranges, volatility regimes, and overfitting.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Backtest a Solana Grid Bot: Candles & Volatility Regimes", "description": "How to backtest a Solana grid bot on historical candles: candle resolution, intra-candle paths, costs per fill, ATR ranges, volatility regimes, and overfitting.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html", "url": "https://docs.opengrid.us/articles/112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "backtest solana grid bot, grid bot backtesting, historical candles grid trading, volatility regimes, atr grid range, crypto trading bot backtesting"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What candle resolution should a grid bot backtest use?", "acceptedAnswer": {"@type": "Answer", "text": "Use a resolution where the typical candle range is smaller than the grid step, so most level crossings are visible. Daily candles can hide many crossings of a narrow grid, while 1-minute candles show them but still miss movement between trades."}}, {"@type": "Question", "name": "Why does the path inside a candle matter?", "acceptedAnswer": {"@type": "Answer", "text": "A candle does not record whether its high or low came first. Assuming open, low, high, close completes down-then-up round trips, so it can favour a grid. Reporting both ordered paths shows how sensitive the result is to that assumption."}}, {"@type": "Question", "name": "How do I choose a grid range from volatility?", "acceptedAnswer": {"@type": "Answer", "text": "Estimate daily volatility or ATR %, scale it to the intended horizon by multiplying by the square root of the number of days, and set bounds at a chosen multiple such as 1, 1.5, or 2 horizon volatilities around the starting price."}}, {"@type": "Question", "name": "What is regime-based backtesting?", "acceptedAnswer": {"@type": "Answer", "text": "It splits historical data into conditions such as low-volatility ranges, high-volatility ranges, trends, and breakouts, then reports grid results separately for each, so one favourable period does not hide weak behaviour in others."}}, {"@type": "Question", "name": "Is a grid backtest the same as paper trading?", "acceptedAnswer": {"@type": "Answer", "text": "No. A backtest replays past candles with assumed execution. A paper test runs the configuration forward against live prices without real funds, which avoids look-ahead and shows live quoting behaviour."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Backtest a Solana Grid Bot: Candles & Volatility Regimes", "item": "https://docs.opengrid.us/articles/112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>How to Backtest a Solana Grid Bot with Candles and Volatility Regimes</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="112-backtest-solana-grid-bot-historical-candles-volatility-regimes.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> A grid backtest replays historical candles through a simulated grid and records fills, fees, inventory, and the value of the grid at each step. Its usefulness depends less on the headline return and more on how the test was built: candle resolution and the assumed path inside each candle, fees and slippage on every fill, separation between the data used to pick parameters and the data used to judge them, and results split by market regime. A backtest is evidence about how a configuration behaved on past data, not a forecast. All numbers below are illustrative worked examples, not results from any live or paper strategy.</div>
+<h2>1. What a grid backtest measures</h2>
+<p>A spot grid places buy orders below the current price and sell orders above it. When price crosses a level, the order at that level fills, and the opposite order one step away becomes active. A backtest reproduces that process on historical prices and should report more than a single profit figure:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completed round trips</td>
+<td>Shows how often the grid actually cycled, which depends on spacing and volatility</td>
+</tr>
+<tr>
+<td>Realized round-trip profit after costs</td>
+<td>Shows whether spacing cleared swap fees, slippage, and network fees</td>
+</tr>
+<tr>
+<td>Inventory at the end</td>
+<td>Shows how much base the grid accumulated or sold</td>
+</tr>
+<tr>
+<td>Mark-to-market grid value</td>
+<td>Realized profit plus the current value of inventory</td>
+</tr>
+<tr>
+<td>Comparison with buy-and-hold</td>
+<td>Shows whether the grid beat simply holding the starting inventory</td>
+</tr>
+<tr>
+<td>Time and share of bars outside the range</td>
+<td>Shows how exposed the grid was to out-of-range moves</td>
+</tr>
+<tr>
+<td>Maximum mark-to-market drawdown</td>
+<td>Shows the worst point for capital during the test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Realized round-trip profit alone can look good while the grid's total value trails holding, because inventory shift moves value against the grid when price trends.</p>
+<h2>2. Choosing and checking candle data</h2>
+<h3>Resolution</h3>
+<p>A candle records open, high, low, and close for a time window. Inside that window the order of the high and the low is unknown. With daily candles, a grid with 1% steps may have been crossed many times in one candle, and the backtest cannot see those crossings. With 1-minute candles, most crossings of a moderately spaced grid are visible, but the data is larger and small gaps between trades still hide some movement.</p>
+<p>A practical rule: choose a resolution where the typical candle range (high minus low) is smaller than the grid step. If a typical candle spans several steps, the simulation has to guess how many levels were crossed and in what order.</p>
+<h3>Data quality checks</h3>
+<ul>
+<li><strong>Gaps:</strong> missing candles around outages or low-activity periods. Decide whether to skip them or treat them as flat, and record the choice.</li>
+<li><strong>Outliers:</strong> bad prints, such as a single wick far outside neighbouring prices, can trigger fills that never happened at an executable price.</li>
+<li><strong>Source consistency:</strong> prices from a centralized exchange, a DEX pool, and an aggregator can differ. Use a source close to where the bot would execute.</li>
+<li><strong>Thin tokens:</strong> for long-tail SPL tokens, candle prices may come from very small trades, so simulated fills can be optimistic.</li>
+</ul>
+<h2>3. The path inside a candle</h2>
+<p>Because the candle does not say whether the high or the low came first, a backtest needs a convention. Common choices:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Convention</th>
+<th>Assumed path</th>
+<th>Bias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open → low → high → close</td>
+<td>Price fell first, then rose</td>
+<td>Tends to favour grids, because it completes down-then-up round trips</td>
+</tr>
+<tr>
+<td>Open → high → low → close</td>
+<td>Price rose first, then fell</td>
+<td>Also completes round trips, in the opposite order</td>
+</tr>
+<tr>
+<td>Pick the path that is worse for the grid</td>
+<td>Conservative</td>
+<td>Understates results</td>
+</tr>
+<tr>
+<td>Close-only</td>
+<td>Ignores high and low</td>
+<td>Understates fills when candles are wide relative to the step</td>
+</tr>
+</tbody>
+</table></div>
+<p>Report which convention was used. Running both ordered conventions and showing the range between them is more informative than a single number.</p>
+<h3>Fill assumptions</h3>
+<ul>
+<li><strong>Fill price:</strong> assume the fill happens at the grid level, or at a worse price by the expected slippage.</li>
+<li><strong>Partial fills:</strong> most simple backtests assume full fills. For large orders on thin pools, this overstates results.</li>
+<li><strong>Order type:</strong> a grid that swaps when price crosses a level behaves like a market order triggered by price, so it pays taker-style swap fees and price impact rather than resting as a limit order.</li>
+</ul>
+<h2>4. Costs on every fill</h2>
+<p>Apply costs to each simulated fill, not only to completed round trips:</p>
+<pre><code>cost per fill = fill value × (swap fee % + slippage %) ÷ 100 + base fee + priority fee
+</code></pre>
+<p>Illustrative example: fill value $50, swap fee 0.10%, slippage 0.05%, base fee 0.000005 SOL, priority fee 0.0001 SOL, SOL at $150.</p>
+<pre><code>percentage cost = 50 × 0.0015 = $0.075
+network cost = (0.000005 + 0.0001) × 150 = $0.01575
+cost per fill = $0.09075, or about 0.1815% of fill value
+</code></pre>
+<p>A round trip pays this twice, so the step has to exceed roughly 0.363% before it clears costs at these inputs. The <a href="../tools/grid-fee-breakeven-calculator.html">grid fee break-even calculator</a> works through this for arithmetic and geometric grids.</p>
+<h2>5. Setting the range and spacing from volatility</h2>
+<h3>ATR and realized volatility</h3>
+<p>Two common volatility measures:</p>
+<pre><code>True range = max(high − low, |high − previous close|, |low − previous close|)
+ATR(n) = average true range over n periods
+ATR % = ATR ÷ close × 100
+
+Realized daily volatility = standard deviation of daily log returns × 100
+</code></pre>
+<p>ATR % measures the typical bar range; realized volatility measures the dispersion of closes. They are related but not equal, so state which one a range rule uses.</p>
+<h3>Range from volatility and horizon</h3>
+<p>If volatility scales roughly with the square root of time, the expected move over a horizon of D days is about:</p>
+<pre><code>horizon volatility (%) = daily volatility (%) × √D
+</code></pre>
+<p>A range of ±k horizon volatilities around the starting price covers a wider band for longer horizons and more volatile tokens. The <a href="../tools/grid-range-volatility-planner.html">grid range and volatility planner</a> computes 1σ, 1.5σ, and 2σ bounds, a suggested grid count, and capital per level from these inputs.</p>
+<h3>Spacing</h3>
+<ul>
+<li>Too narrow: many fills, but each round trip may not clear costs.</li>
+<li>Too wide: few fills, so the grid spends long periods idle.</li>
+<li>Geometric spacing keeps the percentage step constant across the range, which matters for volatile tokens.</li>
+</ul>
+<h2>6. Splitting results by volatility regime</h2>
+<p>A single backtest over a long period mixes very different conditions. Splitting the test into regimes shows where a configuration works and where it does not.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Regime</th>
+<th>How to label it (example rule)</th>
+<th>What a grid tends to experience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low-volatility range</td>
+<td>ATR % in the bottom third of the sample, price inside range</td>
+<td>Few fills; costs matter less because there are fewer trades, but idle capital earns nothing from cycling</td>
+</tr>
+<tr>
+<td>High-volatility range</td>
+<td>ATR % in the top third, price mostly inside range</td>
+<td>Many round trips; fees and slippage accumulate</td>
+</tr>
+<tr>
+<td>Uptrend</td>
+<td>Close ends well above the start, higher highs</td>
+<td>Grid sells base on the way up and may end holding mostly quote, trailing hold</td>
+</tr>
+<tr>
+<td>Downtrend</td>
+<td>Close ends well below the start, lower lows</td>
+<td>Grid buys base on the way down and may end holding mostly base below the range</td>
+</tr>
+<tr>
+<td>Breakout or crash</td>
+<td>Large single-direction move beyond the range</td>
+<td>Grid goes fully to one side and stops cycling</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example labelling: compute a 14-period ATR %, rank periods, and mark trend periods where the absolute price change over the window exceeds two horizon volatilities. The thresholds are choices; write them down so the test can be repeated.</p>
+<h2>7. Out-of-range risk</h2>
+<p>When price leaves the range:</p>
+<ul>
+<li><strong>Below the lower bound:</strong> every buy level has filled, and the grid holds base bought at prices above the current price. No sell fills happen until price returns into the range.</li>
+<li><strong>Above the upper bound:</strong> every sell level has filled, and the grid holds quote. The grid misses further upside that holding the base would have captured.</li>
+</ul>
+<p>In a backtest, record for each configuration:</p>
+<pre><code>out-of-range share = bars with price outside [lower, upper] ÷ total bars
+worst out-of-range excursion = largest move beyond a bound, as % of that bound
+</code></pre>
+<p>A configuration with many round trips but long out-of-range periods can still trail buy-and-hold.</p>
+<h2>8. Avoiding overfitting</h2>
+<p>Testing many ranges and level counts on the same data and picking the best one finds the parameters that fit that particular history, including its noise.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Practice</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In-sample / out-of-sample split</td>
+<td>Choose parameters on an earlier period, then evaluate unchanged on a later period</td>
+</tr>
+<tr>
+<td>Walk-forward testing</td>
+<td>Repeat the split across several consecutive windows</td>
+</tr>
+<tr>
+<td>Parameter sensitivity</td>
+<td>Check neighbouring parameters; a result that collapses with a small change is fragile</td>
+</tr>
+<tr>
+<td>Regime holdout</td>
+<td>Evaluate on a regime that was rare in the selection period</td>
+</tr>
+<tr>
+<td>Report all runs</td>
+<td>Showing only the best run hides how many configurations failed</td>
+</tr>
+</tbody>
+</table></div>
+<h2>9. Common backtest biases</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Bias</th>
+<th>How it enters</th>
+<th>How to reduce it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Look-ahead</td>
+<td>Using the full sample to set the range, including future highs and lows</td>
+<td>Set the range only from data available at the start</td>
+</tr>
+<tr>
+<td>Survivorship</td>
+<td>Testing only tokens that still trade today</td>
+<td>Include tokens that lost liquidity or failed, where data exists</td>
+</tr>
+<tr>
+<td>Optimistic fills</td>
+<td>Assuming fills at the level with zero slippage on thin pools</td>
+<td>Add slippage that grows with order size relative to pool depth</td>
+</tr>
+<tr>
+<td>Ignored failed transactions</td>
+<td>Assuming every triggered swap lands</td>
+<td>Include a failed-transaction rate and its fees</td>
+</tr>
+<tr>
+<td>Path convention</td>
+<td>Always using the path that completes the most round trips</td>
+<td>Report both conventions</td>
+</tr>
+</tbody>
+</table></div>
+<h2>10. From backtest to paper test</h2>
+<p>A backtest uses historical prices and assumed execution. A forward paper test runs the configuration against live prices as they arrive, which removes look-ahead and reveals live quoting and routing behaviour, while still using no real funds.</p>
+<p>A simple sequence:</p>
+<ol>
+<li>Backtest a small set of configurations on in-sample data, with costs on every fill.</li>
+<li>Evaluate the chosen configuration unchanged on out-of-sample data and by regime.</li>
+<li>Run the same configuration as a forward paper grid for a period that covers different conditions.</li>
+<li>Compare paper fills, costs, and inventory with the backtest assumptions, and note differences.</li>
+<li>Only then decide whether any live capital is appropriate, and size it with the out-of-range exposure in mind.</li>
+</ol>
+<p>OpenGrid offers free Solana paper trading grid bots that run against live Solana prices (<a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a>), which fits step 3. AI agents can reach the same surface through the hosted MCP server at <code>https://mcp.opengrid.us/mcp</code>: on 2026-12-22 it reported <code>OpenGrid-MCP</code> v1.3.0 with 40 tools in <code>tools/list</code>, of which 3 (<code>opengrid_start_here</code>, <code>agent_search</code>, <code>agent_signup_challenge</code>) work without a key and 37 require an <code>X-API-Key</code>. For replaying historical grid behaviour through an API, see the <a href="97-ai-agent-paper-grid-replay-api-solana.html">paper grid replay guide</a>.</p>
+<h2>11. Limits of backtesting</h2>
+<ul>
+<li>Historical candles do not include the order book or pool state at each moment, so execution costs are estimates.</li>
+<li>Past volatility regimes do not guarantee similar future regimes.</li>
+<li>A backtest cannot capture how a trader reacts to losses, such as widening a range or adding capital after a breakdown.</li>
+<li>Results are specific to the data, costs, and conventions used.</li>
+</ul>
+<h2>Related references</h2>
+<ul>
+<li><a href="80-crypto-range-trading-sideways-market-bot.html">Crypto range trading and sideways market grid strategy</a></li>
+<li><a href="106-solana-grid-bot-fees-slippage-priority-fee-math.html">Solana grid bot fees, slippage, and priority fee math</a></li>
+<li><a href="13-grid-spacing-rungs-and-batch-settlement-on-solana.html">Grid spacing, rungs, and batch settlement on Solana</a></li>
+<li><a href="../tools/grid-spacing-profit-calculator.html">Grid spacing and profit simulator</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>What candle resolution should a grid bot backtest use?</h3>
+<p>Use a resolution where the typical candle range is smaller than the grid step, so most level crossings are visible. Daily candles can hide many crossings of a narrow grid, while 1-minute candles show them but still miss movement between trades.</p>
+<h3>Why does the path inside a candle matter?</h3>
+<p>A candle does not record whether its high or low came first. Assuming open, low, high, close completes down-then-up round trips, so it can favour a grid. Reporting both ordered paths shows how sensitive the result is to that assumption.</p>
+<h3>How do I choose a grid range from volatility?</h3>
+<p>Estimate daily volatility or ATR %, scale it to the intended horizon by multiplying by the square root of the number of days, and set bounds at a chosen multiple such as 1, 1.5, or 2 horizon volatilities around the starting price.</p>
+<h3>What is regime-based backtesting?</h3>
+<p>It splits historical data into conditions such as low-volatility ranges, high-volatility ranges, trends, and breakouts, then reports grid results separately for each, so one favourable period does not hide weak behaviour in others.</p>
+<h3>Is a grid backtest the same as paper trading?</h3>
+<p>No. A backtest replays past candles with assumed execution. A paper test runs the configuration forward against live prices without real funds, which avoids look-ahead and shows live quoting behaviour.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

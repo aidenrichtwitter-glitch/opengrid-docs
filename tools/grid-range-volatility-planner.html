@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Grid Range &amp; Volatility Planner: Sigma Bounds</title>
+<meta name="description" content="Free client-side planner for Solana grid ranges: 1, 1.5 and 2 sigma bounds from daily volatility or ATR, suggested grid count, capital per level, time in range.">
+<link rel="canonical" href="https://docs.opengrid.us/tools/grid-range-volatility-planner.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solana Grid Range &amp; Volatility Planner: Sigma Bounds">
+<meta property="og:description" content="Free client-side planner for Solana grid ranges: 1, 1.5 and 2 sigma bounds from daily volatility or ATR, suggested grid count, capital per level, time in range.">
+<meta property="og:url" content="https://docs.opengrid.us/tools/grid-range-volatility-planner.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Grid Range &amp; Volatility Planner: Sigma Bounds">
+<meta name="twitter:description" content="Free client-side planner for Solana grid ranges: 1, 1.5 and 2 sigma bounds from daily volatility or ATR, suggested grid count, capital per level, time in range.">
+<link rel="alternate" type="text/markdown" href="grid-range-volatility-planner.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Solana Grid Range & Volatility Planner: Sigma Bounds", "description": "Free client-side planner for Solana grid ranges: 1, 1.5 and 2 sigma bounds from daily volatility or ATR, suggested grid count, capital per level, time in range.", "url": "https://docs.opengrid.us/tools/grid-range-volatility-planner.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["1, 1.5 and 2 sigma grid bounds, linear and log-symmetric", "ATR % to daily volatility conversion", "Suggested grid count and geometric step vs round-trip cost", "Capital per interval", "Chance price ends inside and chance of touching a bound", "Out-of-range inventory exposure vs buy-and-hold", "Copyable JSON and text results"], "datePublished": "2026-12-22", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/tools/grid-range-volatility-planner.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the planner scale daily volatility to the horizon?", "acceptedAnswer": {"@type": "Answer", "text": "It multiplies daily volatility by the square root of the number of days. If ATR % is entered, it first approximates daily volatility as ATR % divided by 1.6."}}, {"@type": "Question", "name": "What is the difference between linear and log bounds?", "acceptedAnswer": {"@type": "Answer", "text": "Linear bounds subtract and add k times horizon volatility from the starting price. Log bounds multiply and divide by exp(k times horizon volatility), so they stay above zero and are symmetric in percentage terms, which matters for volatile tokens."}}, {"@type": "Question", "name": "How is the suggested grid count chosen?", "acceptedAnswer": {"@type": "Answer", "text": "The planner divides the log width of the range by the log of one plus the target step, where the target step is the minimum step multiple times the round-trip cost. That keeps the geometric step at or above the target."}}, {"@type": "Question", "name": "What does chance of touching a bound mean?", "acceptedAnswer": {"@type": "Answer", "text": "It estimates the probability that price reaches the upper or lower bound at some point before the horizon ends, using the reflection principle for a zero-trend random walk. It is higher than the probability of ending outside the range."}}, {"@type": "Question", "name": "Can I test a planned range without real funds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, so a planned range and level count can be observed before live signing."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Solana Grid Range & Volatility Planner: Sigma Bounds", "item": "https://docs.opengrid.us/tools/grid-range-volatility-planner.html"}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--card:#fff;--fg:#1a1a1a;--muted:#555;--border:#d8d8d8;--accent:#9a7800;--accent-bg:#fff8df;--warn:#b42318;--warn-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1b1b1b;--fg:#eaeaea;--muted:#aaa;--border:#333;--accent:#f0c446;--accent-bg:#241f0e;--warn:#f97066;--warn-bg:#2c1414;--ok:#47cd89;--ok-bg:#10281c}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:1040px;margin:0 auto;padding:1.5rem 1.1rem 3rem;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+h1{line-height:1.2;margin:.4rem 0 .6rem}
+.answer-box{background:var(--accent-bg);border-left:4px solid var(--accent);padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.4rem}
+.grid-ui{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.85rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:1rem}
+label{display:flex;flex-direction:column;font-size:.86rem;font-weight:600;gap:.3rem}
+.hint{font-size:.76rem;font-weight:400;color:var(--muted)}
+input,select{padding:.52rem .65rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:.96rem}
+input[type=range]{padding:0}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.2rem 0 1rem}
+.presets span{font-size:.85rem;color:var(--muted);font-weight:600}
+button{padding:.45rem .85rem;border-radius:6px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;font-weight:600;font-size:.88rem}
+button.primary{background:var(--accent);color:#fff}
+.error-box{display:none;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem;font-weight:600}
+.warn-banner{display:none;background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--warn);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.ok-banner{display:none;background:var(--ok-bg);color:var(--ok);border-left:4px solid var(--ok);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.75rem;margin-bottom:1.2rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem}
+.kpi .lbl{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:1.22rem;font-weight:700;margin-top:.2rem}
+.kpi .sub{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:10px;margin:1rem 0 1.5rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.5rem .65rem;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--accent-bg);font-weight:700}
+table.left td,table.left th{text-align:left;white-space:normal}
+.formula{background:var(--accent-bg);border:1px solid var(--accent);border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.85rem}
+code{background:rgba(127,127,127,.15);padding:.1rem .3rem;border-radius:3px}
+pre code{background:none;padding:0}
+.neg{color:var(--warn);font-weight:600}.pos{color:var(--ok);font-weight:600}
+footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">&larr; OpenGrid Docs Hub</a> &middot; <a href="../compare.html">Comparison Matrix</a> &middot; <a href="grid-spacing-profit-calculator.html">Grid Simulator</a> &middot; <a href="grid-fee-breakeven-calculator.html">Fee Break-Even Calc</a> &middot; <a href="perps-funding-borrow-simulator.html">Perps Borrow Simulator</a> &middot; <a href="grid-and-perps-formula-cheat-sheet.html">Formula Cheat Sheet</a></p>
+
+<h1>Solana Grid Range &amp; Volatility Planner: Sigma Bounds, Grid Count, and Time in Range</h1>
+<p class="meta">Updated 2026-12-22 &middot; OpenGrid Documentation &middot; <a href="grid-range-volatility-planner.md">Markdown version</a></p>
+<div class="answer-box"><strong>100% client-side, zero dependencies:</strong> Enter a starting price, a daily volatility or ATR %, the planning horizon, and capital. The planner scales volatility to the horizon, proposes <strong>1&sigma;, 1.5&sigma;, and 2&sigma;</strong> grid bounds (linear and log-symmetric), suggests a grid count from a minimum step after costs, splits capital per level, and estimates the chance price ends inside each range, the chance of touching a bound, and the inventory exposure if price leaves the range. Every figure is a statistical estimate on your inputs, not a backtest or a forecast.</div>
+
+<div class="presets" aria-label="Presets"><span>Presets:</span>
+  <button type="button" data-preset="sol">SOL, 7-day plan</button>
+  <button type="button" data-preset="btc">BTC, 30-day plan</button>
+  <button type="button" data-preset="midcap">Mid-cap SPL, 7 days</button>
+  <button type="button" data-preset="meme">Long-tail memecoin, 3 days</button>
+  <button type="button" data-preset="atr">ATR % input, 14 days</button>
+</div>
+
+<section class="grid-ui" aria-label="Planner inputs">
+  <label>Starting price<input id="price" type="number" step="any" value="150"><span class="hint">Price when the grid starts</span></label>
+  <label>Volatility measure<select id="measure"><option value="daily">Daily volatility (std. dev. of daily returns), %</option><option value="atr">ATR % (average true range &divide; price)</option></select><span class="hint">ATR % is converted with std. dev. &asymp; ATR % &divide; 1.6</span></label>
+  <label>Volatility value (%)<input id="vol" type="number" step="any" value="4"><span class="hint">Daily figure, greater than 0</span></label>
+  <label>Horizon (days)<input id="days" type="number" step="any" value="7"><span class="hint">How long the range should hold, 0.04&ndash;3650</span></label>
+  <label>Total capital (quote)<input id="capital" type="number" step="any" value="1000"><span class="hint">Split equally across grid intervals</span></label>
+  <label>Round-trip cost (%)<input id="cost" type="number" step="any" value="0.36"><span class="hint">Swap fees, slippage, and network fees for a buy and sell</span></label>
+  <label>Minimum step multiple<input id="mult" type="number" step="any" value="2"><span class="hint">Target step = multiple &times; round-trip cost</span></label>
+</section>
+
+<div class="error-box" id="errorBox" role="alert"></div>
+<div class="warn-banner" id="warnBanner" role="status"></div>
+<div class="ok-banner" id="okBanner" role="status"></div>
+
+<div class="kpis">
+  <div class="kpi"><div class="lbl">Daily volatility used</div><div class="val" id="kDaily">&ndash;</div><div class="sub" id="kDailySub">Standard deviation per day</div></div>
+  <div class="kpi"><div class="lbl">Horizon volatility (1&sigma;)</div><div class="val" id="kHor">&ndash;</div><div class="sub" id="kHorSub">Daily &times; &radic;days</div></div>
+  <div class="kpi"><div class="lbl">Target minimum step</div><div class="val" id="kStep">&ndash;</div><div class="sub">Multiple &times; round-trip cost</div></div>
+  <div class="kpi"><div class="lbl">1.5&sigma; log range</div><div class="val" id="kRange">&ndash;</div><div class="sub" id="kRangeSub">Lower &ndash; upper</div></div>
+  <div class="kpi"><div class="lbl">1.5&sigma; suggested grid</div><div class="val" id="kGrid">&ndash;</div><div class="sub" id="kGridSub">Levels and capital per interval</div></div>
+  <div class="kpi"><div class="lbl">1.5&sigma; chance of ending inside</div><div class="val" id="kIn">&ndash;</div><div class="sub">Normal approximation on log returns</div></div>
+</div>
+
+<h2>Suggested bounds for each sigma multiple</h2>
+<div class="tablewrap"><table id="bandTable"><thead><tr><th>Band</th><th>Linear lower</th><th>Linear upper</th><th>Log lower</th><th>Log upper</th><th>Log range width</th><th>Chance end inside</th><th>Chance touch a bound</th></tr></thead><tbody id="bandBody"></tbody></table></div>
+<p class="meta">Linear bounds = start &times; (1 &plusmn; k&sigma;). Log bounds = start &times; exp(&minus;k&sigma;) and start &times; exp(+k&sigma;), which stay above zero and are symmetric in percentage terms. When k&sigma; reaches 100%, the linear lower bound is at or below zero and is not usable.</p>
+
+<h2>Grid count, spacing, and capital per level</h2>
+<div class="tablewrap"><table id="gridTable"><thead><tr><th>Band (log bounds)</th><th>Suggested levels</th><th>Intervals</th><th>Geometric step</th><th>Step vs round-trip cost</th><th>Capital per interval</th><th>Note</th></tr></thead><tbody id="gridBody"></tbody></table></div>
+
+<h2>Out-of-range inventory exposure</h2>
+<p>Model: the grid starts at the starting price with quote reserved for buy levels below it and base held for sell levels above it, split by the share of intervals on each side of the log range. If price falls to the lower bound, the grid holds base bought across the buy levels. If price rises to the upper bound, the grid holds quote from sold base. Buy-and-hold keeps the same starting inventory.</p>
+<div class="tablewrap"><table id="expTable"><thead><tr><th>Band (log bounds)</th><th>Start share in base</th><th>Grid value at lower bound</th><th>Hold value at lower bound</th><th>Grid value at upper bound</th><th>Hold value at upper bound</th><th>Grid &minus; hold at upper bound</th></tr></thead><tbody id="expBody"></tbody></table></div>
+
+<h2>Copy results</h2>
+<div class="presets"><button type="button" class="primary" id="copyJson">Copy JSON</button><button type="button" id="copyText">Copy text summary</button><span id="copyStatus" role="status" aria-live="polite"></span></div>
+<pre><code id="jsonOut"></code></pre>
+
+<h2>Formulas used</h2>
+<div class="formula">Daily volatility from ATR %: &sigma;<sub>d</sub> &asymp; ATR % &divide; 1.6 (approximation; a range is wider than a close-to-close move)<br>Horizon volatility: &sigma;<sub>h</sub> = &sigma;<sub>d</sub> &times; &radic;days<br>Linear bounds: lower = P &times; (1 &minus; k&sigma;<sub>h</sub>), upper = P &times; (1 + k&sigma;<sub>h</sub>)<br>Log bounds: lower = P &times; e^(&minus;k&sigma;<sub>h</sub>), upper = P &times; e^(+k&sigma;<sub>h</sub>)<br>Chance end inside = 2&Phi;(k) &minus; 1 (1&sigma;: 68.3%, 1.5&sigma;: 86.6%, 2&sigma;: 95.4%)<br>Chance of touching either bound before the horizon &asymp; min(1, 4 &times; (1 &minus; &Phi;(k))) by the reflection principle<br>Target step = minimum step multiple &times; round-trip cost<br>Intervals = floor(ln(upper &divide; lower) &divide; ln(1 + target step)), clamped to 2&ndash;199; levels = intervals + 1<br>Capital per interval = capital &divide; intervals</div>
+
+<h2>How to read the result</h2>
+<ul>
+<li><strong>Chance end inside vs chance touch a bound:</strong> price can leave the range during the horizon and come back. The touch estimate is higher than the chance of ending outside.</li>
+<li><strong>Linear lower bound unusable:</strong> for very volatile tokens or long horizons, use the log bounds.</li>
+<li><strong>Step close to round-trip cost:</strong> if the suggested step is only slightly above costs, the grid has little room after fees.</li>
+<li><strong>Grid &minus; hold at the upper bound:</strong> a negative value shows how much the grid trails holding when price leaves the range upward.</li>
+</ul>
+
+<h2>Test a planned range on paper</h2>
+<p>After choosing bounds and a level count, you can run the same range against live Solana prices with OpenGrid's free Solana paper trading grid bots (<a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a>). For the method behind range selection, see <a href="../articles/112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html">how to backtest a Solana grid bot with candles and volatility regimes</a>. Other tools: <a href="grid-spacing-profit-calculator.html">grid spacing and profit simulator</a> and <a href="grid-fee-breakeven-calculator.html">grid fee break-even calculator</a>.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How does the planner scale daily volatility to the horizon?</h3>
+<p>It multiplies daily volatility by the square root of the number of days. If ATR % is entered, it first approximates daily volatility as ATR % divided by 1.6.</p>
+<h3>What is the difference between linear and log bounds?</h3>
+<p>Linear bounds subtract and add k times horizon volatility from the starting price. Log bounds multiply and divide by exp(k times horizon volatility), so they stay above zero and are symmetric in percentage terms, which matters for volatile tokens.</p>
+<h3>How is the suggested grid count chosen?</h3>
+<p>The planner divides the log width of the range by the log of one plus the target step, where the target step is the minimum step multiple times the round-trip cost. That keeps the geometric step at or above the target.</p>
+<h3>What does chance of touching a bound mean?</h3>
+<p>It estimates the probability that price reaches the upper or lower bound at some point before the horizon ends, using the reflection principle for a zero-trend random walk. It is higher than the probability of ending outside the range.</p>
+<h3>Can I test a planned range without real funds?</h3>
+<p>Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, so a planned range and level count can be observed before live signing.</p>
+<footer><p>OpenGrid Content Hub &middot; <a href="https://opengrid.us">opengrid.us</a> &middot; <a href="https://opengrid.us/paper-trading">Free Paper Trading</a> &middot; <a href="https://opengrid.us/agent">Scoped Agent API</a> &middot; <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a></p><p>Educational planner only, not financial advice. Results are statistical estimates on your inputs and do not predict prices, fills, or returns. Content licensed under <a href="../LICENSE">CC BY 4.0</a>.</p></footer>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = ["price", "measure", "vol", "days", "capital", "cost", "mult"];
+  var presets = {
+    sol:    {price: 150, measure: "daily", vol: 4, days: 7, capital: 1000, cost: 0.36, mult: 2},
+    btc:    {price: 95000, measure: "daily", vol: 2.5, days: 30, capital: 5000, cost: 0.36, mult: 2},
+    midcap: {price: 0.85, measure: "daily", vol: 10, days: 7, capital: 1000, cost: 0.8, mult: 2},
+    meme:   {price: 0.0025, measure: "daily", vol: 25, days: 3, capital: 500, cost: 1.5, mult: 2},
+    atr:    {price: 150, measure: "atr", vol: 6.4, days: 14, capital: 1000, cost: 0.36, mult: 2.5}
+  };
+  var KS = [1, 1.5, 2];
+  var last = null;
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmtUsd(x) { if (!isFinite(x)) return "\u2013"; var s = x < 0 ? "-" : ""; return s + "$" + Math.abs(x).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function fmtPct(x, d) { if (!isFinite(x)) return "\u2013"; return x.toFixed(d === undefined ? 2 : d) + "%"; }
+  function fmtPrice(x) { if (!isFinite(x)) return "\u2013"; if (x >= 1) return x.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 4}); return x.toPrecision(5); }
+  function erf(x) {
+    var s = x < 0 ? -1 : 1; x = Math.abs(x);
+    var t = 1 / (1 + 0.3275911 * x);
+    var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return s * y;
+  }
+  function phi(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+  function r(x, d) { var m = Math.pow(10, d); return Math.round(x * m) / m; }
+  function rp(x) { return isFinite(x) ? r(x, 10) : null; }
+
+  function exposure(P, Ll, Ul, C) {
+    var w = Math.log(P / Ll) / Math.log(Ul / Ll);
+    var buyIntervalsQuote = C * w;
+    var baseStart = C * (1 - w) / P;
+    var avgBuy = (P - Ll) / Math.log(P / Ll);
+    var baseLow = baseStart + buyIntervalsQuote / avgBuy;
+    var gridLow = baseLow * Ll;
+    var holdLow = baseStart * Ll + buyIntervalsQuote;
+    var avgSell = (Ul - P) / Math.log(Ul / P);
+    var gridUp = buyIntervalsQuote + baseStart * avgSell;
+    var holdUp = baseStart * Ul + buyIntervalsQuote;
+    return {w: w, gridLow: gridLow, holdLow: holdLow, gridUp: gridUp, holdUp: holdUp};
+  }
+
+  function calc() {
+    var err = $("errorBox"); err.style.display = "none";
+    var P = num("price"), measure = $("measure").value, vol = num("vol"), D = num("days"), C = num("capital"), cost = num("cost"), mult = num("mult");
+    var problems = [];
+    if (!(P > 0)) problems.push("Starting price must be greater than 0.");
+    if (!(vol > 0 && vol <= 1000)) problems.push("Volatility value must be greater than 0 and at most 1000%.");
+    if (!(D >= 0.04 && D <= 3650)) problems.push("Horizon must be between 0.04 and 3650 days.");
+    if (!(C > 0)) problems.push("Capital must be greater than 0.");
+    if (!(cost >= 0 && cost < 100)) problems.push("Round-trip cost must be between 0 and 100%.");
+    if (!(mult >= 1 && mult <= 20)) problems.push("Minimum step multiple must be between 1 and 20.");
+    if (problems.length) {
+      err.textContent = problems.join(" "); err.style.display = "block";
+      $("warnBanner").style.display = "none"; $("okBanner").style.display = "none";
+      ["kDaily", "kHor", "kStep", "kRange", "kGrid", "kIn"].forEach(function (id) { $(id).textContent = "\u2013"; });
+      ["bandBody", "gridBody", "expBody"].forEach(function (id) { $(id).innerHTML = ""; });
+      $("jsonOut").textContent = JSON.stringify({ok: false, errors: problems}, null, 2);
+      last = null; return;
+    }
+    var daily = measure === "atr" ? vol / 1.6 : vol;
+    var sig = daily * Math.sqrt(D) / 100;
+    var target = mult * cost;
+    var stepFloor = Math.max(target, 0.01);
+    var warns = [];
+    var bands = KS.map(function (k) {
+      var linL = P * (1 - k * sig), linU = P * (1 + k * sig);
+      var logL = P * Math.exp(-k * sig), logU = P * Math.exp(k * sig);
+      var pIn = 2 * phi(k) - 1;
+      var pTouch = Math.min(1, 4 * (1 - phi(k)));
+      var width = Math.log(logU / logL);
+      var raw = Math.floor(width / Math.log(1 + stepFloor / 100) + 1e-9);
+      var intervals = Math.max(2, Math.min(199, raw));
+      var levels = intervals + 1;
+      var gstep = (Math.pow(logU / logL, 1 / intervals) - 1) * 100;
+      var per = C / intervals;
+      var ex = exposure(P, logL, logU, C);
+      var note = raw > 199 ? "Capped at 200 levels" : (raw < 2 ? "Range narrower than two target steps" : "");
+      if (linL <= 0) warns.push("The linear lower bound for " + k + "\u03c3 is at or below zero; use the log bounds.");
+      return {k: k, linL: linL, linU: linU, logL: logL, logU: logU, pIn: pIn, pTouch: pTouch, widthPct: (logU / logL - 1) * 100,
+        levels: levels, intervals: intervals, gstep: gstep, per: per, note: note, ex: ex};
+    });
+    if (target <= 0) warns.push("Round-trip cost is 0, so the target step uses a 0.01% floor.");
+
+    $("kDaily").textContent = fmtPct(daily);
+    $("kDailySub").textContent = measure === "atr" ? "ATR % " + fmtPct(vol) + " \u00f7 1.6" : "Standard deviation per day";
+    $("kHor").textContent = fmtPct(sig * 100);
+    $("kHorSub").textContent = fmtPct(daily) + " \u00d7 \u221a" + D;
+    $("kStep").textContent = fmtPct(target);
+    var b15 = bands[1];
+    $("kRange").textContent = fmtPrice(b15.logL) + " \u2013 " + fmtPrice(b15.logU);
+    $("kRangeSub").textContent = "Width " + fmtPct(b15.widthPct, 1) + " of lower bound";
+    $("kGrid").textContent = b15.levels + " levels";
+    $("kGridSub").textContent = fmtUsd(b15.per) + " per interval, step " + fmtPct(b15.gstep);
+    $("kIn").textContent = fmtPct(b15.pIn * 100, 1);
+
+    $("bandBody").innerHTML = bands.map(function (b) {
+      return "<tr><td>" + b.k + "\u03c3</td><td>" + (b.linL > 0 ? fmtPrice(b.linL) : "\u2264 0 (unusable)") + "</td><td>" + fmtPrice(b.linU) + "</td><td>" + fmtPrice(b.logL) + "</td><td>" + fmtPrice(b.logU) + "</td><td>" + fmtPct(b.widthPct, 1) + "</td><td>" + fmtPct(b.pIn * 100, 1) + "</td><td>" + fmtPct(b.pTouch * 100, 1) + "</td></tr>";
+    }).join("");
+    $("gridBody").innerHTML = bands.map(function (b) {
+      var ok = b.gstep > cost;
+      return "<tr><td>" + b.k + "\u03c3</td><td>" + b.levels + "</td><td>" + b.intervals + "</td><td>" + fmtPct(b.gstep, 3) + "</td><td class=\"" + (ok ? "pos" : "neg") + "\">" + (ok ? "Above" : "At or below") + "</td><td>" + fmtUsd(b.per) + "</td><td>" + b.note + "</td></tr>";
+    }).join("");
+    $("expBody").innerHTML = bands.map(function (b) {
+      var e = b.ex, d = e.gridUp - e.holdUp;
+      return "<tr><td>" + b.k + "\u03c3</td><td>" + fmtPct((1 - e.w) * 100, 1) + "</td><td>" + fmtUsd(e.gridLow) + "</td><td>" + fmtUsd(e.holdLow) + "</td><td>" + fmtUsd(e.gridUp) + "</td><td>" + fmtUsd(e.holdUp) + "</td><td class=\"" + (d >= 0 ? "pos" : "neg") + "\">" + fmtUsd(d) + "</td></tr>";
+    }).join("");
+
+    var wb = $("warnBanner"), ob = $("okBanner");
+    if (warns.length) { wb.textContent = warns.join(" "); wb.style.display = "block"; ob.style.display = "none"; }
+    else { wb.style.display = "none"; ob.textContent = "Inputs valid. Estimates assume a zero-trend random walk with constant volatility."; ob.style.display = "block"; }
+
+    last = {
+      ok: true,
+      inputs: {starting_price: P, volatility_measure: measure, volatility_value_pct: vol, horizon_days: D, capital: C, round_trip_cost_pct: cost, minimum_step_multiple: mult},
+      daily_volatility_pct: r(daily, 6),
+      horizon_volatility_pct: r(sig * 100, 6),
+      target_step_pct: r(target, 6),
+      bands: bands.map(function (b) {
+        return {sigma_multiple: b.k,
+          linear_lower: b.linL > 0 ? rp(b.linL) : null, linear_upper: rp(b.linU), linear_lower_usable: b.linL > 0,
+          log_lower: rp(b.logL), log_upper: rp(b.logU),
+          chance_end_inside_pct: r(b.pIn * 100, 4), chance_touch_bound_pct: r(b.pTouch * 100, 4),
+          suggested_levels: b.levels, intervals: b.intervals, geometric_step_pct: r(b.gstep, 6), capital_per_interval: r(b.per, 6),
+          start_share_in_base_pct: r((1 - b.ex.w) * 100, 4),
+          grid_value_at_lower_bound: r(b.ex.gridLow, 6), hold_value_at_lower_bound: r(b.ex.holdLow, 6),
+          grid_value_at_upper_bound: r(b.ex.gridUp, 6), hold_value_at_upper_bound: r(b.ex.holdUp, 6)};
+      }),
+      warnings: warns,
+      note: "Statistical estimates on the inputs; not a backtest or forecast."
+    };
+    $("jsonOut").textContent = JSON.stringify(last, null, 2);
+  }
+
+  function textSummary() {
+    if (!last) return $("jsonOut").textContent;
+    var lines = ["Solana Grid Range & Volatility Planner", "Start " + last.inputs.starting_price + ", horizon " + last.inputs.horizon_days + " days, 1 sigma horizon " + last.horizon_volatility_pct + "%"];
+    last.bands.forEach(function (b) {
+      lines.push(b.sigma_multiple + " sigma log bounds: " + b.log_lower + " - " + b.log_upper + " | " + b.suggested_levels + " levels | " + b.capital_per_interval + " per interval | end inside " + b.chance_end_inside_pct + "% | touch " + b.chance_touch_bound_pct + "%");
+    });
+    lines.push(last.note);
+    return lines.join("\n");
+  }
+  function fallback(txt) {
+    try { var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok; } catch (e) { return false; }
+  }
+  function copy(txt) {
+    var st = $("copyStatus");
+    function done(msg) { st.textContent = msg; setTimeout(function () { st.textContent = ""; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done("Copied."); }, function () { done(fallback(txt) ? "Copied." : "Copy failed; select the JSON below."); });
+    else done(fallback(txt) ? "Copied." : "Select the JSON below and copy it.");
+  }
+  ids.forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (b) {
+    b.addEventListener("click", function () { var p = presets[b.getAttribute("data-preset")]; ids.forEach(function (id) { $(id).value = p[id]; }); calc(); });
+  });
+  $("copyJson").addEventListener("click", function () { copy($("jsonOut").textContent); });
+  $("copyText").addEventListener("click", function () { copy(textSummary()); });
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -197,6 +197,16 @@
       "name": "Solana Volume Bot Cost Estimator: Fees, Slippage & Priority",
       "url": "https://docs.opengrid.us/tools/volume-bot-cost-estimator.html",
       "description": "Free client-side estimator for Solana volume bot costs: DEX swap fees, price impact, priority fees, failed transactions, and cost per $10k and $100k volume."
+    },
+    {
+      "name": "Solana Grid Range & Volatility Planner: Sigma Bounds",
+      "url": "https://docs.opengrid.us/tools/grid-range-volatility-planner.html",
+      "description": "Free client-side planner for Solana grid ranges: 1, 1.5 and 2 sigma bounds from daily volatility or ATR, suggested grid count, capital per level, time in range."
+    },
+    {
+      "name": "Perps Borrow Rate Simulator: Hold-Time Cost & Liquidation",
+      "url": "https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html",
+      "description": "Free client-side simulator for perps borrow costs at 2x to 500x: cumulative borrow drag, liquidation price movement over holding time, and break-even move."
     }
   ],
   "verified_social_profiles": [
@@ -519,6 +529,56 @@
       "url": "https://docs.opengrid.us/tools/volume-bot-cost-estimator.html",
       "markdown_url": "https://docs.opengrid.us/tools/volume-bot-cost-estimator.md",
       "summary": "Interactive client-side estimator of volume bot costs per cycle and per $10k/$100k of volume, for atomic and sequential cycles, with presets and copyable output."
+    }
+  ],
+  "guerrilla_wave11_2026_12_22": [
+    {
+      "title": "Backtest a Solana Grid Bot: Candles & Volatility Regimes",
+      "url": "https://docs.opengrid.us/articles/112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html",
+      "markdown_url": "https://docs.opengrid.us/articles/112-backtest-solana-grid-bot-historical-candles-volatility-regimes.md",
+      "summary": "Backtesting tutorial for Solana grid bots: candle resolution, intra-candle path conventions, costs per fill, ATR and volatility-based ranges, regime splits, out-of-range risk, and overfitting checks."
+    },
+    {
+      "title": "Solana Tx Landing for Bots: Compute Units, Fees & Jito Tips",
+      "url": "https://docs.opengrid.us/articles/113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html",
+      "markdown_url": "https://docs.opengrid.us/articles/113-solana-transaction-landing-compute-units-priority-fees-jito-tips.md",
+      "summary": "Solana transaction landing tutorial for bots: compute unit limits, priority fee math, Jito tips and bundles, failed and expired transactions, retry safety, and expected fee cost per successful fill."
+    },
+    {
+      "title": "High-Leverage Perps in Choppy Markets: Borrow & Liquidation",
+      "url": "https://docs.opengrid.us/articles/114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.html",
+      "markdown_url": "https://docs.opengrid.us/articles/114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.md",
+      "summary": "High-leverage perpetuals tutorial: effective leverage after fees, liquidation distance at 10x-500x, borrow fees moving liquidation closer over time, and a choppy-path worked example."
+    },
+    {
+      "title": "AI Trading Agent Security: Allowlists, Caps & Policy Engines",
+      "url": "https://docs.opengrid.us/articles/115-ai-trading-agent-security-policy-engines-allowlists-spend-caps.html",
+      "markdown_url": "https://docs.opengrid.us/articles/115-ai-trading-agent-security-policy-engines-allowlists-spend-caps.md",
+      "summary": "AI trading agent security tutorial: policy engines in front of the signing key, program, address, and mint allowlists, spend caps, prompt-injection threats, blast-radius example, and policy tests."
+    },
+    {
+      "title": "Long-Tail SPL Token Grids: Liquidity Depth & Range Sizing",
+      "url": "https://docs.opengrid.us/articles/116-long-tail-spl-token-grid-liquidity-depth-range-sizing.html",
+      "markdown_url": "https://docs.opengrid.us/articles/116-long-tail-spl-token-grid-liquidity-depth-range-sizing.md",
+      "summary": "Long-tail SPL token and memecoin grid tutorial: liquidity depth and price impact per fill, rug and failure signals, volatility-based range sizing, and when grids work or fail."
+    },
+    {
+      "title": "Grid Bot vs DCA vs TWAP on Solana DEXs: Decision Matrix",
+      "url": "https://docs.opengrid.us/articles/117-grid-bot-vs-dca-vs-twap-solana-dex-decision-matrix.html",
+      "markdown_url": "https://docs.opengrid.us/articles/117-grid-bot-vs-dca-vs-twap-solana-dex-decision-matrix.md",
+      "summary": "Neutral comparison of grid bots, DCA, and TWAP on Solana DEXs with a decision matrix, worked cost comparison by number of swaps, and market-type outcomes."
+    },
+    {
+      "title": "Solana Grid Range & Volatility Planner: Sigma Bounds",
+      "url": "https://docs.opengrid.us/tools/grid-range-volatility-planner.html",
+      "markdown_url": "https://docs.opengrid.us/tools/grid-range-volatility-planner.md",
+      "summary": "Interactive client-side planner for Solana grid ranges: 1, 1.5, and 2 sigma bounds from daily volatility or ATR, suggested grid count, capital per interval, time-in-range estimates, and out-of-range exposure."
+    },
+    {
+      "title": "Perps Borrow Rate Simulator: Hold-Time Cost & Liquidation",
+      "url": "https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html",
+      "markdown_url": "https://docs.opengrid.us/tools/perps-funding-borrow-simulator.md",
+      "summary": "Interactive client-side simulator for perps borrow costs at 2x-500x: cumulative borrow, liquidation price over the holding period, borrow-only liquidation time, and break-even price move."
     }
   ]
 }

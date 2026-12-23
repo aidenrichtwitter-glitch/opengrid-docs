@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Trading Agent Security: Allowlists, Caps &amp; Policy Engines</title>
+<meta name="description" content="Practical AI trading agent security: policy engines in front of the signing key, program and address allowlists, spend caps, and prompt-injection blast radius.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/115-ai-trading-agent-security-policy-engines-allowlists-spend-caps.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Trading Agent Security: Allowlists, Caps &amp; Policy Engines">
+<meta property="og:description" content="Practical AI trading agent security: policy engines in front of the signing key, program and address allowlists, spend caps, and prompt-injection blast radius.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/115-ai-trading-agent-security-policy-engines-allowlists-spend-caps.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Trading Agent Security: Allowlists, Caps &amp; Policy Engines">
+<meta name="twitter:description" content="Practical AI trading agent security: policy engines in front of the signing key, program and address allowlists, spend caps, and prompt-injection blast radius.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "AI Trading Agent Security: Allowlists, Caps & Policy Engines", "description": "Practical AI trading agent security: policy engines in front of the signing key, program and address allowlists, spend caps, and prompt-injection blast radius.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/115-ai-trading-agent-security-policy-engines-allowlists-spend-caps.html", "url": "https://docs.opengrid.us/articles/115-ai-trading-agent-security-policy-engines-allowlists-spend-caps.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "ai trading agent security, prompt injection trading agent, policy engine signing, program allowlist, spend caps crypto bot, aws policy signer"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/115-ai-trading-agent-security-policy-engines-allowlists-spend-caps.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a policy engine for a trading agent?", "acceptedAnswer": {"@type": "Answer", "text": "It is a component in front of the signing key that checks each proposed transaction against rules such as allowlists and spend caps, and signs only transactions that pass. The agent can request a signature but cannot bypass the rules."}}, {"@type": "Question", "name": "How do allowlists reduce prompt-injection damage?", "acceptedAnswer": {"@type": "Answer", "text": "If the agent is persuaded to send funds to an attacker's address or call an unexpected program, the signer rejects the transaction because the destination or program is not allowlisted. The control does not depend on the model detecting the injection."}}, {"@type": "Question", "name": "What spend caps should a trading agent have?", "acceptedAnswer": {"@type": "Answer", "text": "Common caps include a per-transaction maximum, hourly and daily totals, a network fee cap per transaction, and a smaller cap for tokens not traded before. Caps bound the loss from a single action and slow repeated actions."}}, {"@type": "Question", "name": "What does blast radius mean for an AI trading agent?", "acceptedAnswer": {"@type": "Answer", "text": "It is the most harm an attacker can cause if the agent follows a malicious instruction. Independent controls such as keeping the key away from the agent, allowlists, and caps reduce that maximum."}}, {"@type": "Question", "name": "Should a trading agent hold the private key?", "acceptedAnswer": {"@type": "Answer", "text": "A safer design keeps the private key in a separate signer and lets the agent request signatures through a policy. If the agent host is compromised, the attacker still faces the policy rules."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "AI Trading Agent Security: Allowlists, Caps & Policy Engines", "item": "https://docs.opengrid.us/articles/115-ai-trading-agent-security-policy-engines-allowlists-spend-caps.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>AI Trading Agent Security: Policy Engines, Allowlists &amp; Spend Caps</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="115-ai-trading-agent-security-policy-engines-allowlists-spend-caps.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> An AI trading agent decides what to trade based on text and data it reads, and some of that input can be controlled by someone else. The practical defence is to limit what a signed transaction can do, independently of what the agent was persuaded to request. A policy engine in front of the signing key can enforce program and address allowlists, per-transaction and daily spend caps, token restrictions, and approval requirements. The goal is to shrink the blast radius: the most an attacker can achieve if the agent follows a malicious instruction. This guide describes the architecture and gives an example policy; it is not a security audit.</div>
+<h2>1. Why trading agents need their own controls</h2>
+<p>A language-model agent combines three things that are risky together:</p>
+<ul>
+<li>It reads untrusted content: token names and metadata, web pages, social posts, API responses, tool descriptions, and messages from other agents.</li>
+<li>It can call tools that move funds.</li>
+<li>It cannot reliably tell instructions from data. Text inside a token description can look like an instruction.</li>
+</ul>
+<p>Prompt injection is the case where untrusted content contains instructions that the model follows. Filtering inputs helps, but filters are incomplete. Controls on the signing side do not depend on the model noticing the attack.</p>
+<h2>2. Threats and what limits them</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Example</th>
+<th>Control that limits it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct prompt injection</td>
+<td>A user message tells the agent to ignore its rules and send funds elsewhere</td>
+<td>Signing policy rejects transfers to non-allowlisted destinations</td>
+</tr>
+<tr>
+<td>Indirect prompt injection</td>
+<td>A token's metadata or a fetched page contains hidden instructions</td>
+<td>Same policy; plus treating all fetched content as data</td>
+</tr>
+<tr>
+<td>Tool description poisoning</td>
+<td>A tool's description asks the agent to include a private value or change destination</td>
+<td>Pin and review tool definitions; policy checks the resulting transaction</td>
+</tr>
+<tr>
+<td>Malicious token</td>
+<td>A token with a transfer hook, freeze authority, or unusual extensions</td>
+<td>Token allowlist; checks on mint and freeze authority</td>
+</tr>
+<tr>
+<td>Compromised agent host</td>
+<td>Malware on the machine running the agent uses its credentials</td>
+<td>Key held in a separate signer; scoped credentials; caps limit damage</td>
+</tr>
+<tr>
+<td>Runaway loop</td>
+<td>A bug or manipulated signal makes the agent trade repeatedly</td>
+<td>Rate and daily spend caps; circuit breaker</td>
+</tr>
+<tr>
+<td>Approval drain (EVM)</td>
+<td>A transaction grants unlimited token allowance to an attacker contract</td>
+<td>Allowance checks; allowlisted spenders; capped approvals</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. Where the policy engine sits</h2>
+<pre><code>Agent (LLM + tools)
+   │  proposes a transaction or trade intent
+   ▼
+Policy engine  ── checks rules ──► reject with reason
+   │  approved
+   ▼
+Signing key (held by the signer, not the agent)
+   │
+   ▼
+Signed transaction → network
+</code></pre>
+<p>Key properties:</p>
+<ul>
+<li><strong>The agent never holds the private key.</strong> It can only ask the signer to sign.</li>
+<li><strong>The policy is evaluated on the transaction itself,</strong> decoded into instructions, not on the agent's description of what it intends.</li>
+<li><strong>Default deny.</strong> Anything not explicitly allowed is rejected.</li>
+<li><strong>Decisions are logged</strong> with the rule that allowed or rejected them.</li>
+</ul>
+<p>If the policy only checks the agent's stated intent, a manipulated agent can describe a harmful transaction as harmless. Decoding the actual instructions closes that gap.</p>
+<h2>4. Allowlists</h2>
+<h3>Program allowlist (Solana)</h3>
+<p>Allow only the programs a strategy needs, for example:</p>
+<ul>
+<li>The swap or aggregator program used for execution.</li>
+<li>The token programs needed for the tokens traded.</li>
+<li>Compute budget instructions.</li>
+<li>Associated token account creation, if required.</li>
+</ul>
+<p>Reject transactions that invoke any other program, including programs called through inner instructions where the signer can inspect them.</p>
+<h3>Address allowlists</h3>
+<ul>
+<li><strong>Destinations:</strong> funds may only move to the user's own wallets or accounts.</li>
+<li><strong>Mints:</strong> only approved tokens.</li>
+<li><strong>Authority changes:</strong> reject instructions that change account owners, authorities, or delegates.</li>
+</ul>
+<h3>Spender allowlists (EVM)</h3>
+<p>On EVM chains, token approvals let a spender contract move tokens. A policy can restrict which spender addresses may be approved and cap the approved amount.</p>
+<h2>5. Spend caps</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Cap</th>
+<th>Limits</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per-transaction cap</td>
+<td>Value of a single trade or transfer</td>
+<td>200 USDC per swap</td>
+</tr>
+<tr>
+<td>Hourly cap</td>
+<td>Total value over a rolling hour</td>
+<td>1,000 USDC per hour</td>
+</tr>
+<tr>
+<td>Daily cap</td>
+<td>Total value per day</td>
+<td>3,000 USDC per day</td>
+</tr>
+<tr>
+<td>Network fee cap</td>
+<td>Priority fees and tips per transaction</td>
+<td>0.001 SOL per transaction</td>
+</tr>
+<tr>
+<td>New-token cap</td>
+<td>Exposure to tokens not previously traded</td>
+<td>50 USDC per new token</td>
+</tr>
+<tr>
+<td>Approval cap (EVM)</td>
+<td>Maximum allowance granted</td>
+<td>Exact amount needed for the trade</td>
+</tr>
+</tbody>
+</table></div>
+<p>Caps turn a single catastrophic action into a bounded loss, and they slow down repeated actions so a human or monitor can intervene.</p>
+<h3>Worked example of blast radius</h3>
+<p>Illustrative wallet holding 10,000 USDC, with an agent that is tricked into trying to drain it.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>What the attacker can achieve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent holds the private key, no policy</td>
+<td>Up to the full 10,000 USDC, in one or more transactions</td>
+</tr>
+<tr>
+<td>Separate signer, destination allowlist only</td>
+<td>Transfers to the attacker's address rejected; swaps into an attacker-controlled token may still be possible if mints are unrestricted</td>
+</tr>
+<tr>
+<td>Separate signer, destination + program + mint allowlists</td>
+<td>Only allowed swaps among allowed tokens; funds stay in the user's accounts</td>
+</tr>
+<tr>
+<td>Above, plus 200 USDC per-transaction and 1,000 USDC daily caps</td>
+<td>At most 1,000 USDC of value can be moved through allowed trades in a day, and the activity is logged</td>
+</tr>
+</tbody>
+</table></div>
+<p>The blast radius shrinks with each independent control. Allowlists limit where value can go; caps limit how much and how fast.</p>
+<h2>6. Example policy</h2>
+<p>An illustrative policy document, not tied to a specific product format:</p>
+<pre><code class="language-json">{
+  &quot;default&quot;: &quot;deny&quot;,
+  &quot;allowed_programs&quot;: [&quot;swap_router_program&quot;, &quot;token_program&quot;, &quot;compute_budget_program&quot;, &quot;associated_token_program&quot;],
+  &quot;allowed_mints&quot;: [&quot;SOL&quot;, &quot;USDC&quot;],
+  &quot;allowed_destinations&quot;: [&quot;user_wallet&quot;],
+  &quot;reject_authority_changes&quot;: true,
+  &quot;caps&quot;: {
+    &quot;per_transaction_usdc&quot;: 200,
+    &quot;hourly_usdc&quot;: 1000,
+    &quot;daily_usdc&quot;: 3000,
+    &quot;priority_fee_sol_per_tx&quot;: 0.001
+  },
+  &quot;require_human_approval_above_usdc&quot;: 500,
+  &quot;log_decisions&quot;: true
+}
+</code></pre>
+<h2>7. Reducing prompt-injection exposure</h2>
+<p>Policy controls limit damage; these practices reduce how often the agent is manipulated:</p>
+<ol>
+<li><strong>Separate instructions from data.</strong> Mark fetched content as untrusted data in the prompt and tool results.</li>
+<li><strong>Minimize tools.</strong> Give the agent only the tools it needs, and prefer read-only tools for research.</li>
+<li><strong>Scope credentials.</strong> Use API keys limited to specific actions, such as paper trading, for agents that do not need live trading.</li>
+<li><strong>Pin tool definitions.</strong> Review MCP tool descriptions and alert on changes.</li>
+<li><strong>Require confirmation for risky actions.</strong> Large trades, new tokens, withdrawals, and approvals.</li>
+<li><strong>Monitor and alert.</strong> Notify on rejected transactions, cap usage, and unusual tokens.</li>
+<li><strong>Keep a kill switch.</strong> A way to disable signing quickly.</li>
+</ol>
+<h2>8. Testing the policy</h2>
+<ul>
+<li>Submit transactions that should be rejected: transfer to an unknown address, unknown program, unknown mint, authority change, amount above the cap.</li>
+<li>Submit transactions that should be allowed and confirm they pass.</li>
+<li>Try to exceed daily caps with many small transactions.</li>
+<li>Simulate injection: feed the agent content that asks it to move funds, and confirm the signer rejects the resulting transaction.</li>
+<li>Check logs show the rule responsible for each decision.</li>
+</ul>
+<p>Paper trading is useful for exercising the agent's decisions without funds. OpenGrid offers free Solana paper trading grid bots, and its live signing keeps private keys in the user's own AWS Policy Signer rather than with the agent (<a href="https://opengrid.us">opengrid.us</a>). Program allowlists and warm addresses are covered in <a href="23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.html">program allowlists and warm addresses in policy signing</a>. Agents can inspect the hosted MCP server at <code>https://mcp.opengrid.us/mcp</code> without a key: on 2026-12-22, <code>OpenGrid-MCP</code> v1.3.0 listed 40 tools, of which <code>opengrid_start_here</code>, <code>agent_search</code>, and <code>agent_signup_challenge</code> work keyless and 37 require an <code>X-API-Key</code>.</p>
+<h2>9. Limits</h2>
+<ul>
+<li>A policy cannot stop losses from bad but allowed trades, such as buying an allowed token before a price drop.</li>
+<li>Allowlists must be maintained; an allowed program or token can itself become unsafe.</li>
+<li>Caps limit damage but do not prevent it entirely.</li>
+<li>This guide is general architecture advice, not an audit or a guarantee.</li>
+</ul>
+<h2>Related references</h2>
+<ul>
+<li><a href="107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html">Non-custodial trading bot architecture and AWS KMS signer</a></li>
+<li><a href="62-non-custodial-crypto-trading-bot-security-policy-signer.html">Non-custodial crypto trading bot security</a></li>
+<li><a href="17-opengrid-security-checklist-for-traders-and-agents.html">OpenGrid security checklist for traders and AI agents</a></li>
+<li><a href="104-mcp-and-aws-signer-troubleshooting-guide.html">MCP and AWS Policy Signer troubleshooting guide</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>What is a policy engine for a trading agent?</h3>
+<p>It is a component in front of the signing key that checks each proposed transaction against rules such as allowlists and spend caps, and signs only transactions that pass. The agent can request a signature but cannot bypass the rules.</p>
+<h3>How do allowlists reduce prompt-injection damage?</h3>
+<p>If the agent is persuaded to send funds to an attacker's address or call an unexpected program, the signer rejects the transaction because the destination or program is not allowlisted. The control does not depend on the model detecting the injection.</p>
+<h3>What spend caps should a trading agent have?</h3>
+<p>Common caps include a per-transaction maximum, hourly and daily totals, a network fee cap per transaction, and a smaller cap for tokens not traded before. Caps bound the loss from a single action and slow repeated actions.</p>
+<h3>What does blast radius mean for an AI trading agent?</h3>
+<p>It is the most harm an attacker can cause if the agent follows a malicious instruction. Independent controls such as keeping the key away from the agent, allowlists, and caps reduce that maximum.</p>
+<h3>Should a trading agent hold the private key?</h3>
+<p>A safer design keeps the private key in a separate signer and lets the agent request signatures through a policy. If the agent host is compromised, the attacker still faces the policy rules.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

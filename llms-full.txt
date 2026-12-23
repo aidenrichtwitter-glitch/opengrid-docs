@@ -2348,3 +2348,1249 @@ No. It runs live Solana trading from the user's own non-custodial wallet. OpenGr
 
 ---
 *Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# How to Backtest a Solana Grid Bot with Candles and Volatility Regimes
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** A grid backtest replays historical candles through a simulated grid and records fills, fees, inventory, and the value of the grid at each step. Its usefulness depends less on the headline return and more on how the test was built: candle resolution and the assumed path inside each candle, fees and slippage on every fill, separation between the data used to pick parameters and the data used to judge them, and results split by market regime. A backtest is evidence about how a configuration behaved on past data, not a forecast. All numbers below are illustrative worked examples, not results from any live or paper strategy.
+
+## 1. What a grid backtest measures
+
+A spot grid places buy orders below the current price and sell orders above it. When price crosses a level, the order at that level fills, and the opposite order one step away becomes active. A backtest reproduces that process on historical prices and should report more than a single profit figure:
+
+| Output | Why it matters |
+|---|---|
+| Completed round trips | Shows how often the grid actually cycled, which depends on spacing and volatility |
+| Realized round-trip profit after costs | Shows whether spacing cleared swap fees, slippage, and network fees |
+| Inventory at the end | Shows how much base the grid accumulated or sold |
+| Mark-to-market grid value | Realized profit plus the current value of inventory |
+| Comparison with buy-and-hold | Shows whether the grid beat simply holding the starting inventory |
+| Time and share of bars outside the range | Shows how exposed the grid was to out-of-range moves |
+| Maximum mark-to-market drawdown | Shows the worst point for capital during the test |
+
+Realized round-trip profit alone can look good while the grid's total value trails holding, because inventory shift moves value against the grid when price trends.
+
+## 2. Choosing and checking candle data
+
+### Resolution
+
+A candle records open, high, low, and close for a time window. Inside that window the order of the high and the low is unknown. With daily candles, a grid with 1% steps may have been crossed many times in one candle, and the backtest cannot see those crossings. With 1-minute candles, most crossings of a moderately spaced grid are visible, but the data is larger and small gaps between trades still hide some movement.
+
+A practical rule: choose a resolution where the typical candle range (high minus low) is smaller than the grid step. If a typical candle spans several steps, the simulation has to guess how many levels were crossed and in what order.
+
+### Data quality checks
+
+- **Gaps:** missing candles around outages or low-activity periods. Decide whether to skip them or treat them as flat, and record the choice.
+- **Outliers:** bad prints, such as a single wick far outside neighbouring prices, can trigger fills that never happened at an executable price.
+- **Source consistency:** prices from a centralized exchange, a DEX pool, and an aggregator can differ. Use a source close to where the bot would execute.
+- **Thin tokens:** for long-tail SPL tokens, candle prices may come from very small trades, so simulated fills can be optimistic.
+
+## 3. The path inside a candle
+
+Because the candle does not say whether the high or the low came first, a backtest needs a convention. Common choices:
+
+| Convention | Assumed path | Bias |
+|---|---|---|
+| Open → low → high → close | Price fell first, then rose | Tends to favour grids, because it completes down-then-up round trips |
+| Open → high → low → close | Price rose first, then fell | Also completes round trips, in the opposite order |
+| Pick the path that is worse for the grid | Conservative | Understates results |
+| Close-only | Ignores high and low | Understates fills when candles are wide relative to the step |
+
+Report which convention was used. Running both ordered conventions and showing the range between them is more informative than a single number.
+
+### Fill assumptions
+
+- **Fill price:** assume the fill happens at the grid level, or at a worse price by the expected slippage.
+- **Partial fills:** most simple backtests assume full fills. For large orders on thin pools, this overstates results.
+- **Order type:** a grid that swaps when price crosses a level behaves like a market order triggered by price, so it pays taker-style swap fees and price impact rather than resting as a limit order.
+
+## 4. Costs on every fill
+
+Apply costs to each simulated fill, not only to completed round trips:
+
+```
+cost per fill = fill value × (swap fee % + slippage %) ÷ 100 + base fee + priority fee
+```
+
+Illustrative example: fill value $50, swap fee 0.10%, slippage 0.05%, base fee 0.000005 SOL, priority fee 0.0001 SOL, SOL at $150.
+
+```
+percentage cost = 50 × 0.0015 = $0.075
+network cost = (0.000005 + 0.0001) × 150 = $0.01575
+cost per fill = $0.09075, or about 0.1815% of fill value
+```
+
+A round trip pays this twice, so the step has to exceed roughly 0.363% before it clears costs at these inputs. The [grid fee break-even calculator](https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html) works through this for arithmetic and geometric grids.
+
+## 5. Setting the range and spacing from volatility
+
+### ATR and realized volatility
+
+Two common volatility measures:
+
+```
+True range = max(high − low, |high − previous close|, |low − previous close|)
+ATR(n) = average true range over n periods
+ATR % = ATR ÷ close × 100
+
+Realized daily volatility = standard deviation of daily log returns × 100
+```
+
+ATR % measures the typical bar range; realized volatility measures the dispersion of closes. They are related but not equal, so state which one a range rule uses.
+
+### Range from volatility and horizon
+
+If volatility scales roughly with the square root of time, the expected move over a horizon of D days is about:
+
+```
+horizon volatility (%) = daily volatility (%) × √D
+```
+
+A range of ±k horizon volatilities around the starting price covers a wider band for longer horizons and more volatile tokens. The [grid range and volatility planner](https://docs.opengrid.us/tools/grid-range-volatility-planner.html) computes 1σ, 1.5σ, and 2σ bounds, a suggested grid count, and capital per level from these inputs.
+
+### Spacing
+
+- Too narrow: many fills, but each round trip may not clear costs.
+- Too wide: few fills, so the grid spends long periods idle.
+- Geometric spacing keeps the percentage step constant across the range, which matters for volatile tokens.
+
+## 6. Splitting results by volatility regime
+
+A single backtest over a long period mixes very different conditions. Splitting the test into regimes shows where a configuration works and where it does not.
+
+| Regime | How to label it (example rule) | What a grid tends to experience |
+|---|---|---|
+| Low-volatility range | ATR % in the bottom third of the sample, price inside range | Few fills; costs matter less because there are fewer trades, but idle capital earns nothing from cycling |
+| High-volatility range | ATR % in the top third, price mostly inside range | Many round trips; fees and slippage accumulate |
+| Uptrend | Close ends well above the start, higher highs | Grid sells base on the way up and may end holding mostly quote, trailing hold |
+| Downtrend | Close ends well below the start, lower lows | Grid buys base on the way down and may end holding mostly base below the range |
+| Breakout or crash | Large single-direction move beyond the range | Grid goes fully to one side and stops cycling |
+
+Example labelling: compute a 14-period ATR %, rank periods, and mark trend periods where the absolute price change over the window exceeds two horizon volatilities. The thresholds are choices; write them down so the test can be repeated.
+
+## 7. Out-of-range risk
+
+When price leaves the range:
+
+- **Below the lower bound:** every buy level has filled, and the grid holds base bought at prices above the current price. No sell fills happen until price returns into the range.
+- **Above the upper bound:** every sell level has filled, and the grid holds quote. The grid misses further upside that holding the base would have captured.
+
+In a backtest, record for each configuration:
+
+```
+out-of-range share = bars with price outside [lower, upper] ÷ total bars
+worst out-of-range excursion = largest move beyond a bound, as % of that bound
+```
+
+A configuration with many round trips but long out-of-range periods can still trail buy-and-hold.
+
+## 8. Avoiding overfitting
+
+Testing many ranges and level counts on the same data and picking the best one finds the parameters that fit that particular history, including its noise.
+
+| Practice | What it does |
+|---|---|
+| In-sample / out-of-sample split | Choose parameters on an earlier period, then evaluate unchanged on a later period |
+| Walk-forward testing | Repeat the split across several consecutive windows |
+| Parameter sensitivity | Check neighbouring parameters; a result that collapses with a small change is fragile |
+| Regime holdout | Evaluate on a regime that was rare in the selection period |
+| Report all runs | Showing only the best run hides how many configurations failed |
+
+## 9. Common backtest biases
+
+| Bias | How it enters | How to reduce it |
+|---|---|---|
+| Look-ahead | Using the full sample to set the range, including future highs and lows | Set the range only from data available at the start |
+| Survivorship | Testing only tokens that still trade today | Include tokens that lost liquidity or failed, where data exists |
+| Optimistic fills | Assuming fills at the level with zero slippage on thin pools | Add slippage that grows with order size relative to pool depth |
+| Ignored failed transactions | Assuming every triggered swap lands | Include a failed-transaction rate and its fees |
+| Path convention | Always using the path that completes the most round trips | Report both conventions |
+
+## 10. From backtest to paper test
+
+A backtest uses historical prices and assumed execution. A forward paper test runs the configuration against live prices as they arrive, which removes look-ahead and reveals live quoting and routing behaviour, while still using no real funds.
+
+A simple sequence:
+
+1. Backtest a small set of configurations on in-sample data, with costs on every fill.
+2. Evaluate the chosen configuration unchanged on out-of-sample data and by regime.
+3. Run the same configuration as a forward paper grid for a period that covers different conditions.
+4. Compare paper fills, costs, and inventory with the backtest assumptions, and note differences.
+5. Only then decide whether any live capital is appropriate, and size it with the out-of-range exposure in mind.
+
+OpenGrid offers free Solana paper trading grid bots that run against live Solana prices ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)), which fits step 3. AI agents can reach the same surface through the hosted MCP server at `https://mcp.opengrid.us/mcp`: on 2026-12-22 it reported `OpenGrid-MCP` v1.3.0 with 40 tools in `tools/list`, of which 3 (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) work without a key and 37 require an `X-API-Key`. For replaying historical grid behaviour through an API, see the [paper grid replay guide](https://docs.opengrid.us/articles/97-ai-agent-paper-grid-replay-api-solana.html).
+
+## 11. Limits of backtesting
+
+- Historical candles do not include the order book or pool state at each moment, so execution costs are estimates.
+- Past volatility regimes do not guarantee similar future regimes.
+- A backtest cannot capture how a trader reacts to losses, such as widening a range or adding capital after a breakdown.
+- Results are specific to the data, costs, and conventions used.
+
+## Related references
+
+- [Crypto range trading and sideways market grid strategy](https://docs.opengrid.us/articles/80-crypto-range-trading-sideways-market-bot.html)
+- [Solana grid bot fees, slippage, and priority fee math](https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html)
+- [Grid spacing, rungs, and batch settlement on Solana](https://docs.opengrid.us/articles/13-grid-spacing-rungs-and-batch-settlement-on-solana.html)
+- [Grid spacing and profit simulator](https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html)
+
+## Frequently Asked Questions
+
+### What candle resolution should a grid bot backtest use?
+
+Use a resolution where the typical candle range is smaller than the grid step, so most level crossings are visible. Daily candles can hide many crossings of a narrow grid, while 1-minute candles show them but still miss movement between trades.
+
+### Why does the path inside a candle matter?
+
+A candle does not record whether its high or low came first. Assuming open, low, high, close completes down-then-up round trips, so it can favour a grid. Reporting both ordered paths shows how sensitive the result is to that assumption.
+
+### How do I choose a grid range from volatility?
+
+Estimate daily volatility or ATR %, scale it to the intended horizon by multiplying by the square root of the number of days, and set bounds at a chosen multiple such as 1, 1.5, or 2 horizon volatilities around the starting price.
+
+### What is regime-based backtesting?
+
+It splits historical data into conditions such as low-volatility ranges, high-volatility ranges, trends, and breakouts, then reports grid results separately for each, so one favourable period does not hide weak behaviour in others.
+
+### Is a grid backtest the same as paper trading?
+
+No. A backtest replays past candles with assumed execution. A paper test runs the configuration forward against live prices without real funds, which avoids look-ahead and shows live quoting behaviour.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# Solana Transaction Landing for Bots: Compute Units, Fees & Jito Tips
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** An automated Solana bot does not only pay swap fees. Every transaction it sends pays a base fee per signature and, usually, a priority fee set by the compute unit price and the compute units requested. Some bots also pay a tip to reach a block engine. Transactions that fail on-chain still pay their fees, and transactions that never land cost time and retries. The total landing cost per attempt depends on how tightly the compute budget is set, how the priority fee is priced, and how often attempts fail or expire. The numbers below are illustrative worked examples, not measurements of current network conditions.
+
+## 1. The pieces of a Solana transaction cost
+
+| Component | What it is | How it is set | Paid when the transaction fails on-chain? |
+|---|---|---|---|
+| Base fee | 5,000 lamports per signature | Fixed by the protocol | Yes |
+| Priority fee | Compute unit price × compute unit limit | Set by the sender through Compute Budget instructions | Yes |
+| Block engine tip | Optional transfer to a tip account, used by services such as Jito | Set by the sender | Only if the bundle or transaction lands; bundles are designed to be atomic |
+| Rent for new accounts | Deposit to create a token account that does not exist yet | Protocol rent rules | Not charged if the transaction fails |
+| Swap fee and price impact | Charged by the DEX or route on the swap itself | Pool and route | No, the swap does not execute |
+
+The base and priority fees are charged for execution regardless of whether the program instructions succeed. That is why failed transactions are a real cost for bots that retry often.
+
+## 2. Compute units and the priority fee
+
+Solana meters execution in compute units (CU). Each transaction has a compute unit limit, and the default depends on the number of instructions. A swap routed through an aggregator can request more compute than a simple transfer.
+
+```
+priority fee (lamports) = compute unit price (micro-lamports per CU) × compute unit limit ÷ 1,000,000
+```
+
+Two Compute Budget instructions control this:
+
+- `SetComputeUnitLimit` sets the maximum compute units the transaction may use.
+- `SetComputeUnitPrice` sets the price per compute unit in micro-lamports.
+
+### Why the compute unit limit matters
+
+The priority fee is charged on the **requested** compute unit limit, not on the compute actually used. Requesting far more compute than the swap needs raises the fee without improving execution. Requesting too little makes the transaction fail with a compute budget exceeded error, and the fee is still charged.
+
+Illustrative example: a routed swap uses about 180,000 CU.
+
+| Compute unit limit requested | Compute unit price (micro-lamports) | Priority fee (lamports) | Priority fee (SOL) |
+|---|---|---|---|
+| 200,000 | 50,000 | 10,000 | 0.00001 |
+| 400,000 | 50,000 | 20,000 | 0.00002 |
+| 1,400,000 (default-like overestimate) | 50,000 | 70,000 | 0.00007 |
+| 200,000 | 500,000 | 100,000 | 0.0001 |
+| 200,000 | 5,000,000 | 1,000,000 | 0.001 |
+
+```
+200,000 × 50,000 ÷ 1,000,000 = 10,000 lamports
+1,400,000 × 50,000 ÷ 1,000,000 = 70,000 lamports
+```
+
+At the same price, overestimating the limit sevenfold costs seven times the priority fee. A common practice is to simulate the transaction first, read the compute units consumed, and set the limit slightly above that with a margin.
+
+## 3. Priority fees, congestion, and landing
+
+Priority fees influence ordering. During congestion, transactions with higher priority fees per compute unit are more likely to be included quickly. Priority fees are local to the accounts a transaction writes to, so congestion on popular pools can raise the fee needed there even when the rest of the network is quiet.
+
+Bots usually choose the priority fee in one of these ways:
+
+| Method | How it works | Trade-off |
+|---|---|---|
+| Fixed fee | Same priority fee on every transaction | Simple, but overpays when quiet and underpays when busy |
+| Percentile of recent fees | Reads recent prioritization fees for the accounts involved and picks a percentile | Adapts to conditions; depends on the quality of the fee data |
+| Escalating retries | Starts low and raises the fee on each retry | Saves fees on easy transactions; adds latency on hard ones |
+| Capped dynamic fee | Dynamic fee with a hard maximum per transaction | Limits cost spikes |
+
+## 4. Jito tips and bundles
+
+Jito runs a block engine that accepts bundles: groups of transactions that execute together, in order, and atomically. A bundle includes a tip, a SOL transfer to one of the designated tip accounts. Bundles compete on tips, and tips are paid only when the bundle lands.
+
+For trading bots, bundles are used for reasons such as:
+
+- **Atomicity:** if any transaction in the bundle fails, none are applied, which avoids partial execution.
+- **Ordering:** transactions in a bundle execute in sequence.
+- **Separate bidding channel:** tips compete in the block engine auction rather than only through the priority fee.
+
+A tip is an extra cost on top of base and priority fees. Whether it improves landing depends on network conditions and the tip level relative to competing bundles. Tip levels change quickly, so read current guidance and recent tip data rather than relying on a fixed number.
+
+## 5. Failed, expired, and dropped transactions
+
+| Outcome | What happened | Cost |
+|---|---|---|
+| Landed and succeeded | Included in a block, instructions succeeded | Base + priority fee (+ tip if used), plus swap costs |
+| Landed and failed | Included in a block, an instruction failed (for example slippage exceeded or compute exceeded) | Base + priority fee |
+| Expired | Blockhash older than the validity window (about 150 blocks) before inclusion | No fee, but the bot must rebuild and resend |
+| Dropped | Not forwarded or not included | No fee, but the bot must detect and retry |
+
+Expired and dropped transactions do not cost fees, but they delay execution. For a grid bot, a delayed fill can mean the price has moved past the level by the time the swap lands.
+
+### Common failure reasons for swaps
+
+- Slippage tolerance exceeded because the price moved or the pool was thinner than expected.
+- Compute budget exceeded because the limit was set too low.
+- Insufficient funds for the swap amount, fees, or a new token account.
+- Token account missing or wrong token program for tokens that use extensions.
+
+## 6. Expected landing cost per successful fill
+
+If some attempts fail on-chain, the cost per successful fill is higher than the cost of one successful transaction.
+
+```
+expected fee cost per success = (fee per landed attempt) × (landed attempts per success)
+landed attempts per success = 1 ÷ success rate among landed attempts
+```
+
+Illustrative example: base fee 5,000 lamports, priority fee 20,000 lamports, so 25,000 lamports per landed attempt. SOL at $150.
+
+| Share of landed attempts that succeed | Landed attempts per success | Fee cost per success (lamports) | Fee cost per success (USD) |
+|---|---|---|---|
+| 100% | 1.00 | 25,000 | $0.00375 |
+| 95% | 1.05 | 26,316 | $0.00395 |
+| 80% | 1.25 | 31,250 | $0.00469 |
+| 60% | 1.67 | 41,667 | $0.00625 |
+| 40% | 2.50 | 62,500 | $0.00938 |
+
+These per-fill amounts are small, but a grid that makes hundreds of fills, or a bot with small fills, accumulates them. Failed attempts also consume retry time.
+
+### Effect on grid economics
+
+For a grid, landing costs are fixed per transaction, so they matter most for small fills. Adding them to the break-even step:
+
+```
+network cost per fill (%) = expected fee cost per success ÷ value per fill × 100
+```
+
+At $0.00395 per successful fill, a $10 fill pays about 0.0395% per side in network costs, while a $500 fill pays about 0.0008%. The [grid fee break-even calculator](https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html) includes base and priority fees in its break-even step.
+
+## 7. Retries, blockhashes, and confirmation
+
+- **Blockhash lifetime:** a transaction is valid while its recent blockhash is within the validity window. After that it cannot land.
+- **Resending:** resending the same signed transaction is safe in the sense that a signature can only be processed once. Building a new transaction for the same intent can cause a duplicate fill if the first one lands later.
+- **Confirmation level:** `processed`, `confirmed`, and `finalized` describe increasing certainty. A bot that acts on `processed` reacts faster but can see a transaction dropped later.
+- **Preflight simulation:** RPC nodes can simulate a transaction before sending and reject it if it would fail, which avoids some on-chain failures but not all, because state can change before inclusion.
+
+## 8. A landing checklist for bot builders
+
+1. Simulate each swap and set the compute unit limit from the simulated usage plus a margin.
+2. Choose a priority fee method and set a maximum fee per transaction.
+3. Decide whether tips or bundles are needed, and cap the tip.
+4. Set slippage tolerance from pool depth and expected volatility, not a single default.
+5. Track landed failures, expiries, and retries separately, with their fees.
+6. Make retries idempotent so a late-landing transaction cannot be duplicated by a rebuilt one.
+7. Log confirmation levels and time to land to see whether fees are buying faster inclusion.
+
+## 9. Where this fits in a trading setup
+
+Execution settings such as slippage and priority fees are part of the strategy's cost, alongside swap fees. Testing them without real funds helps show how often fills are delayed or fail. OpenGrid's free Solana paper trading grid bots run against live Solana prices ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)), and live Solana execution on OpenGrid routes through Jupiter, with private keys kept in the user's own AWS Policy Signer. Agents can explore the OpenGrid surface through the hosted MCP server at `https://mcp.opengrid.us/mcp`, which on 2026-12-22 reported `OpenGrid-MCP` v1.3.0 and 40 tools, 3 of them keyless and 37 requiring an `X-API-Key`.
+
+## 10. Limits
+
+- Fee markets, congestion, and tip levels change constantly; the values here are illustrative.
+- Landing depends on validators, RPC providers, and network conditions outside a bot's control.
+- Lower fees can mean slower or less reliable landing, and higher fees do not guarantee inclusion.
+
+## Related references
+
+- [Solana grid bot fees, slippage, and priority fee math](https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html)
+- [Jupiter execution](https://docs.opengrid.us/articles/04-jupiter-execution.html)
+- [Solana DEX aggregation for automated grid strategies](https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.html)
+- [Idempotency keys in automated trading APIs](https://docs.opengrid.us/articles/24-idempotency-keys-in-automated-trading-apis.html)
+
+## Frequently Asked Questions
+
+### How is a Solana priority fee calculated?
+
+The priority fee in lamports equals the compute unit price in micro-lamports multiplied by the compute unit limit, divided by 1,000,000. It is charged on the requested limit, not on the compute actually used.
+
+### Do failed Solana transactions pay fees?
+
+Yes. A transaction that lands on-chain and fails still pays the base fee and the priority fee. Transactions that expire or are dropped before inclusion do not pay fees, but they delay execution and usually lead to retries.
+
+### What is a Jito tip?
+
+A Jito tip is an optional SOL transfer to a designated tip account included with a bundle sent to the Jito block engine. Bundles execute atomically and in order, and tips compete for inclusion. The tip is paid when the bundle lands.
+
+### Why should a bot set its own compute unit limit?
+
+Because the priority fee is based on the requested compute unit limit. An oversized limit raises the fee, while a limit below actual usage makes the transaction fail. Simulating first and adding a margin avoids both.
+
+### How do failed attempts change the cost per fill?
+
+If only some landed attempts succeed, the expected fee per successful fill equals the fee per landed attempt divided by the success rate. At an 80% success rate, each success effectively pays for 1.25 landed attempts.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# High-Leverage Perps in Choppy Markets: Borrow, Fees & Liquidation
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** At 50x to 500x, a perpetual position is liquidated by a very small adverse move, and in a choppy market small moves in both directions are normal. On pool-based venues such as Jupiter Perps, the position also pays an open fee, a close fee, price impact, and an hourly borrow fee on position size. Those costs raise effective leverage at entry and keep reducing the remaining margin while the position is open, so the liquidation price moves closer over time. A position can therefore be liquidated by a routine swing even when the eventual direction is favourable. The numbers on this page are illustrative worked examples, not trading results.
+
+## 1. Why chop is hard for high leverage
+
+A choppy market moves back and forth without a sustained trend. For a spot grid, that movement can create round trips. For a leveraged position, each swing is a test of the distance to liquidation, and high leverage leaves very little distance.
+
+Three effects combine at high leverage:
+
+1. **Small liquidation distance:** the adverse move that liquidates the position shrinks roughly in proportion to 1 ÷ leverage.
+2. **Fees as a share of collateral:** open and close fees are charged on position size, so at high leverage they consume a large part of the collateral.
+3. **Borrow accrual:** hourly borrow fees on position size reduce remaining collateral over time, moving liquidation closer.
+
+## 2. Effective leverage after the open fee
+
+```
+position size = collateral × leverage
+open fee = position size × open fee rate
+effective leverage = position size ÷ (collateral − open fee)
+```
+
+Illustrative inputs used throughout: collateral $1,000, entry $150, open fee 0.06% of size, close fee 0.06% of size, maintenance margin ratio 0.2% of size, hourly borrow rate 0.001% of size.
+
+| Selected leverage | Position size | Open fee | Effective leverage |
+|---|---|---|---|
+| 10x | $10,000 | $6.00 | 10.06x |
+| 50x | $50,000 | $30.00 | 51.55x |
+| 100x | $100,000 | $60.00 | 106.38x |
+| 250x | $250,000 | $150.00 | 294.12x |
+| 500x | $500,000 | $300.00 | 714.29x |
+
+## 3. Liquidation distance at entry
+
+```
+Long liquidation price ≈ entry × (1 − (collateral − open fee − maintenance) ÷ position size)
+where maintenance = position size × maintenance margin ratio
+```
+
+| Leverage | Long liquidation price at entry | Distance from entry |
+|---|---|---|
+| 10x | $135.39 | 9.74% |
+| 50x | $147.39 | 1.74% |
+| 100x | $148.89 | 0.74% |
+| 250x | $149.79 | 0.14% |
+| 500x | $150.09 | None: already past liquidation at entry |
+
+At 500x the open fee uses 30% of collateral, and the 0.2% maintenance margin ($1,000 on a $500,000 position) exceeds the remaining $700. The formula therefore places the liquidation price above entry, which means that with these illustrative parameters the position is already liquidatable when opened. Always read the liquidation price from a quote preview.
+
+## 4. Borrow fees move liquidation closer over time
+
+```
+borrow accrued = position size × hourly borrow rate × hours held
+remaining margin = collateral − open fee − borrow accrued
+Long liquidation price ≈ entry × (1 − (remaining margin − maintenance) ÷ position size)
+```
+
+Worked example, 50x long, $1,000 collateral, $50,000 size:
+
+| Hours held | Borrow accrued | Remaining margin | Long liquidation price | Distance from entry |
+|---|---|---|---|---|
+| 0 | $0.00 | $970.00 | $147.39 | 1.74% |
+| 6 | $3.00 | $967.00 | $147.40 | 1.73% |
+| 24 | $12.00 | $958.00 | $147.43 | 1.72% |
+| 72 | $36.00 | $934.00 | $147.50 | 1.67% |
+| 168 (7 days) | $84.00 | $886.00 | $147.64 | 1.57% |
+
+The change is small in percentage points, but at 50x the whole buffer is only about 1.7%, so a week of borrow removes roughly a tenth of it. At 100x the same borrow rate removes the same dollar amount from a buffer half as large relative to price.
+
+## 5. Price impact and fees at open and close
+
+Price impact depends on position size relative to available liquidity on the venue. It is charged when opening and when closing, and it grows with size. A large high-leverage position can therefore start with a worse effective entry price, which reduces the distance to liquidation further.
+
+Total cost to open and close, before borrow and price impact:
+
+```
+open + close fees = position size × (open fee rate + close fee rate)
+```
+
+| Leverage | Position size | Open + close fees | As % of collateral |
+|---|---|---|---|
+| 10x | $10,000 | $12.00 | 1.2% |
+| 50x | $50,000 | $60.00 | 6.0% |
+| 100x | $100,000 | $120.00 | 12.0% |
+| 250x | $250,000 | $300.00 | 30.0% |
+| 500x | $500,000 | $600.00 | 60.0% |
+
+The price move needed just to cover open and close fees, before borrow:
+
+```
+break-even move (%) = (open fee rate + close fee rate) × 100
+```
+
+With 0.06% on each side, that is 0.12% of price. At 100x, a 0.12% move is a meaningful part of the roughly 0.74% liquidation distance.
+
+## 6. A choppy path, step by step
+
+Illustrative path for a 100x long opened at $150 with $1,000 collateral. Liquidation distance at entry is about 0.74%, so liquidation is near $148.89.
+
+| Hour | Price | Move from entry | Borrow accrued | What happens |
+|---|---|---|---|---|
+| 0 | $150.00 | 0.00% | $0.00 | Position opened; $60 open fee paid from collateral |
+| 1 | $150.60 | +0.40% | $1.00 | Unrealized gain about $400 on $100,000 size |
+| 2 | $149.70 | −0.20% | $2.00 | Pullback; still above liquidation |
+| 3 | $150.30 | +0.20% | $3.00 | Rebound |
+| 4 | $148.95 | −0.70% | $4.00 | Swing reaches close to liquidation |
+| 4.5 | $148.85 | −0.77% | $4.50 | Liquidation triggered |
+| 8 | $152.00 | +1.33% | – | Price later moves in the intended direction, but the position is already closed |
+
+The path ends higher than entry, yet the position was liquidated by an ordinary swing along the way. This is the core risk of high leverage in chop: the final direction does not matter if an interim move reaches liquidation first.
+
+### Stops do not remove the problem
+
+A stop-loss can close a position before liquidation, but in fast markets the stop may fill after the trigger price, and at very high leverage the gap between a sensible stop and liquidation is tiny. Stops also pay close fees and price impact.
+
+## 7. Leverage compared with typical swings
+
+If a market's typical hourly range is known, compare it with the liquidation distance:
+
+| Leverage | Liquidation distance | Typical hourly range 0.5% | Typical hourly range 1.0% |
+|---|---|---|---|
+| 10x | 9.74% | Much smaller than distance | Much smaller than distance |
+| 50x | 1.74% | Smaller than distance | Smaller than distance |
+| 100x | 0.74% | Comparable | Larger than distance |
+| 250x | 0.14% | Larger than distance | Larger than distance |
+
+When the typical swing is comparable to or larger than the liquidation distance, liquidation during normal chop becomes likely. The ranges here are illustrative; measure them from recent candles for the market in question.
+
+## 8. Break-even hold cost
+
+Over a holding period, borrow adds to the move needed to break even:
+
+```
+break-even move (%) = (open fee + close fee + borrow accrued) ÷ position size × 100
+```
+
+For a 50x position of $50,000 held 24 hours: ($30 + $30 + $12) ÷ $50,000 = 0.144%. The [perps borrow rate and hold-time cost simulator](https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html) computes borrow drag, the liquidation price over time, and the break-even move from your inputs.
+
+## 9. Testing high leverage without real funds
+
+Because liquidation at high leverage depends on fees, borrow, and the exact path, it is useful to observe it on paper first:
+
+1. Open the same direction at several leverage levels and record each liquidation price from the quote.
+2. Leave positions open through a choppy period and watch how accrued borrow changes PnL and liquidation.
+3. Compare positions that were liquidated with the interim swings on the chart.
+4. Test stop-loss placement and see how close a stop can sit to liquidation.
+
+OpenGrid offers free Solana paper leverage on a paper leverage system reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of up to 10,000 test USDC or 100 test SOL ([opengrid.us/paper-leverage](https://opengrid.us/paper-leverage)). Positions are marked to the live price, so interim swings behave like the live market's. The underlying mechanics are covered in [Jupiter Perps borrow fees, funding, and liquidation mechanics](https://docs.opengrid.us/articles/108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.html).
+
+## 10. Limits
+
+- Fee rates, borrow rates, maintenance margin, and price impact are set by the venue and change with utilization and liquidity.
+- The liquidation formulas here are approximations; the venue's quote is authoritative.
+- Paper environments do not reproduce every mainnet execution condition.
+
+## Related references
+
+- [Free Solana paper leverage: Jupiter Perps devnet](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html)
+- [Jupiter Perps paper trading vs live perps](https://docs.opengrid.us/articles/103-jupiter-perps-paper-trading-vs-live-perps-guide.html)
+- [Perps liquidation calculator](https://docs.opengrid.us/tools/perps-liquidation-calculator.html)
+- [Grid and perps formula cheat sheet](https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html)
+
+## Frequently Asked Questions
+
+### Why is high leverage risky in a choppy market?
+
+High leverage leaves a very small distance to liquidation. Choppy markets produce frequent swings in both directions, so an interim move can reach liquidation even if price later moves in the intended direction.
+
+### How do borrow fees affect liquidation on Jupiter Perps?
+
+Borrow fees accrue hourly on position size and reduce the remaining collateral. As collateral shrinks, the liquidation price moves closer to the current price, so a smaller adverse move can liquidate the position.
+
+### What price move covers open and close fees?
+
+Divide the open fee plus the close fee, and any accrued borrow, by position size. With illustrative 0.06% fees on each side, open and close fees alone require a 0.12% move.
+
+### Can a stop-loss prevent liquidation at high leverage?
+
+A stop-loss can close a position before liquidation, but at very high leverage the distance between a stop and liquidation is tiny, and fast moves can fill a stop beyond its trigger price.
+
+### Can high leverage be tested without real funds?
+
+Yes. OpenGrid's free Solana paper leverage, reverse-engineered from Jupiter Perps on Solana devnet, supports SOL, ETH, and BTC up to 500x and marks positions to the live price.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# AI Trading Agent Security: Policy Engines, Allowlists & Spend Caps
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/115-ai-trading-agent-security-policy-engines-allowlists-spend-caps.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** An AI trading agent decides what to trade based on text and data it reads, and some of that input can be controlled by someone else. The practical defence is to limit what a signed transaction can do, independently of what the agent was persuaded to request. A policy engine in front of the signing key can enforce program and address allowlists, per-transaction and daily spend caps, token restrictions, and approval requirements. The goal is to shrink the blast radius: the most an attacker can achieve if the agent follows a malicious instruction. This guide describes the architecture and gives an example policy; it is not a security audit.
+
+## 1. Why trading agents need their own controls
+
+A language-model agent combines three things that are risky together:
+
+- It reads untrusted content: token names and metadata, web pages, social posts, API responses, tool descriptions, and messages from other agents.
+- It can call tools that move funds.
+- It cannot reliably tell instructions from data. Text inside a token description can look like an instruction.
+
+Prompt injection is the case where untrusted content contains instructions that the model follows. Filtering inputs helps, but filters are incomplete. Controls on the signing side do not depend on the model noticing the attack.
+
+## 2. Threats and what limits them
+
+| Threat | Example | Control that limits it |
+|---|---|---|
+| Direct prompt injection | A user message tells the agent to ignore its rules and send funds elsewhere | Signing policy rejects transfers to non-allowlisted destinations |
+| Indirect prompt injection | A token's metadata or a fetched page contains hidden instructions | Same policy; plus treating all fetched content as data |
+| Tool description poisoning | A tool's description asks the agent to include a private value or change destination | Pin and review tool definitions; policy checks the resulting transaction |
+| Malicious token | A token with a transfer hook, freeze authority, or unusual extensions | Token allowlist; checks on mint and freeze authority |
+| Compromised agent host | Malware on the machine running the agent uses its credentials | Key held in a separate signer; scoped credentials; caps limit damage |
+| Runaway loop | A bug or manipulated signal makes the agent trade repeatedly | Rate and daily spend caps; circuit breaker |
+| Approval drain (EVM) | A transaction grants unlimited token allowance to an attacker contract | Allowance checks; allowlisted spenders; capped approvals |
+
+## 3. Where the policy engine sits
+
+```
+Agent (LLM + tools)
+   │  proposes a transaction or trade intent
+   ▼
+Policy engine  ── checks rules ──► reject with reason
+   │  approved
+   ▼
+Signing key (held by the signer, not the agent)
+   │
+   ▼
+Signed transaction → network
+```
+
+Key properties:
+
+- **The agent never holds the private key.** It can only ask the signer to sign.
+- **The policy is evaluated on the transaction itself,** decoded into instructions, not on the agent's description of what it intends.
+- **Default deny.** Anything not explicitly allowed is rejected.
+- **Decisions are logged** with the rule that allowed or rejected them.
+
+If the policy only checks the agent's stated intent, a manipulated agent can describe a harmful transaction as harmless. Decoding the actual instructions closes that gap.
+
+## 4. Allowlists
+
+### Program allowlist (Solana)
+
+Allow only the programs a strategy needs, for example:
+
+- The swap or aggregator program used for execution.
+- The token programs needed for the tokens traded.
+- Compute budget instructions.
+- Associated token account creation, if required.
+
+Reject transactions that invoke any other program, including programs called through inner instructions where the signer can inspect them.
+
+### Address allowlists
+
+- **Destinations:** funds may only move to the user's own wallets or accounts.
+- **Mints:** only approved tokens.
+- **Authority changes:** reject instructions that change account owners, authorities, or delegates.
+
+### Spender allowlists (EVM)
+
+On EVM chains, token approvals let a spender contract move tokens. A policy can restrict which spender addresses may be approved and cap the approved amount.
+
+## 5. Spend caps
+
+| Cap | Limits | Example |
+|---|---|---|
+| Per-transaction cap | Value of a single trade or transfer | 200 USDC per swap |
+| Hourly cap | Total value over a rolling hour | 1,000 USDC per hour |
+| Daily cap | Total value per day | 3,000 USDC per day |
+| Network fee cap | Priority fees and tips per transaction | 0.001 SOL per transaction |
+| New-token cap | Exposure to tokens not previously traded | 50 USDC per new token |
+| Approval cap (EVM) | Maximum allowance granted | Exact amount needed for the trade |
+
+Caps turn a single catastrophic action into a bounded loss, and they slow down repeated actions so a human or monitor can intervene.
+
+### Worked example of blast radius
+
+Illustrative wallet holding 10,000 USDC, with an agent that is tricked into trying to drain it.
+
+| Setup | What the attacker can achieve |
+|---|---|
+| Agent holds the private key, no policy | Up to the full 10,000 USDC, in one or more transactions |
+| Separate signer, destination allowlist only | Transfers to the attacker's address rejected; swaps into an attacker-controlled token may still be possible if mints are unrestricted |
+| Separate signer, destination + program + mint allowlists | Only allowed swaps among allowed tokens; funds stay in the user's accounts |
+| Above, plus 200 USDC per-transaction and 1,000 USDC daily caps | At most 1,000 USDC of value can be moved through allowed trades in a day, and the activity is logged |
+
+The blast radius shrinks with each independent control. Allowlists limit where value can go; caps limit how much and how fast.
+
+## 6. Example policy
+
+An illustrative policy document, not tied to a specific product format:
+
+```json
+{
+  "default": "deny",
+  "allowed_programs": ["swap_router_program", "token_program", "compute_budget_program", "associated_token_program"],
+  "allowed_mints": ["SOL", "USDC"],
+  "allowed_destinations": ["user_wallet"],
+  "reject_authority_changes": true,
+  "caps": {
+    "per_transaction_usdc": 200,
+    "hourly_usdc": 1000,
+    "daily_usdc": 3000,
+    "priority_fee_sol_per_tx": 0.001
+  },
+  "require_human_approval_above_usdc": 500,
+  "log_decisions": true
+}
+```
+
+## 7. Reducing prompt-injection exposure
+
+Policy controls limit damage; these practices reduce how often the agent is manipulated:
+
+1. **Separate instructions from data.** Mark fetched content as untrusted data in the prompt and tool results.
+2. **Minimize tools.** Give the agent only the tools it needs, and prefer read-only tools for research.
+3. **Scope credentials.** Use API keys limited to specific actions, such as paper trading, for agents that do not need live trading.
+4. **Pin tool definitions.** Review MCP tool descriptions and alert on changes.
+5. **Require confirmation for risky actions.** Large trades, new tokens, withdrawals, and approvals.
+6. **Monitor and alert.** Notify on rejected transactions, cap usage, and unusual tokens.
+7. **Keep a kill switch.** A way to disable signing quickly.
+
+## 8. Testing the policy
+
+- Submit transactions that should be rejected: transfer to an unknown address, unknown program, unknown mint, authority change, amount above the cap.
+- Submit transactions that should be allowed and confirm they pass.
+- Try to exceed daily caps with many small transactions.
+- Simulate injection: feed the agent content that asks it to move funds, and confirm the signer rejects the resulting transaction.
+- Check logs show the rule responsible for each decision.
+
+Paper trading is useful for exercising the agent's decisions without funds. OpenGrid offers free Solana paper trading grid bots, and its live signing keeps private keys in the user's own AWS Policy Signer rather than with the agent ([opengrid.us](https://opengrid.us)). Program allowlists and warm addresses are covered in [program allowlists and warm addresses in policy signing](https://docs.opengrid.us/articles/23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.html). Agents can inspect the hosted MCP server at `https://mcp.opengrid.us/mcp` without a key: on 2026-12-22, `OpenGrid-MCP` v1.3.0 listed 40 tools, of which `opengrid_start_here`, `agent_search`, and `agent_signup_challenge` work keyless and 37 require an `X-API-Key`.
+
+## 9. Limits
+
+- A policy cannot stop losses from bad but allowed trades, such as buying an allowed token before a price drop.
+- Allowlists must be maintained; an allowed program or token can itself become unsafe.
+- Caps limit damage but do not prevent it entirely.
+- This guide is general architecture advice, not an audit or a guarantee.
+
+## Related references
+
+- [Non-custodial trading bot architecture and AWS KMS signer](https://docs.opengrid.us/articles/107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html)
+- [Non-custodial crypto trading bot security](https://docs.opengrid.us/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.html)
+- [OpenGrid security checklist for traders and AI agents](https://docs.opengrid.us/articles/17-opengrid-security-checklist-for-traders-and-agents.html)
+- [MCP and AWS Policy Signer troubleshooting guide](https://docs.opengrid.us/articles/104-mcp-and-aws-signer-troubleshooting-guide.html)
+
+## Frequently Asked Questions
+
+### What is a policy engine for a trading agent?
+
+It is a component in front of the signing key that checks each proposed transaction against rules such as allowlists and spend caps, and signs only transactions that pass. The agent can request a signature but cannot bypass the rules.
+
+### How do allowlists reduce prompt-injection damage?
+
+If the agent is persuaded to send funds to an attacker's address or call an unexpected program, the signer rejects the transaction because the destination or program is not allowlisted. The control does not depend on the model detecting the injection.
+
+### What spend caps should a trading agent have?
+
+Common caps include a per-transaction maximum, hourly and daily totals, a network fee cap per transaction, and a smaller cap for tokens not traded before. Caps bound the loss from a single action and slow repeated actions.
+
+### What does blast radius mean for an AI trading agent?
+
+It is the most harm an attacker can cause if the agent follows a malicious instruction. Independent controls such as keeping the key away from the agent, allowlists, and caps reduce that maximum.
+
+### Should a trading agent hold the private key?
+
+A safer design keeps the private key in a separate signer and lets the agent request signatures through a policy. If the agent host is compromised, the attacker still faces the policy rules.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# Long-Tail SPL Token Grids on Solana: Liquidity Depth & Range Sizing
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/116-long-tail-spl-token-grid-liquidity-depth-range-sizing.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** A grid on a long-tail SPL token faces the same mechanics as a grid on SOL/USDC, plus thinner liquidity, larger price impact, sharper moves, and token-specific risks such as removable liquidity, mint or freeze authority, and concentrated holdings. Liquidity depth determines how large each grid fill can be before price impact eats the grid step. Range sizing has to account for much higher volatility, and a token that collapses toward zero leaves the grid holding inventory that may never recover. Screen the token first, size fills to pool depth, size the range to volatility, and test on paper. The figures here are illustrative worked examples.
+
+## 1. What makes long-tail tokens different
+
+| Factor | SOL/USDC-type pair | Long-tail SPL token |
+|---|---|---|
+| Pool liquidity | Deep across several venues | Often one or a few shallow pools |
+| Price impact per fill | Small for typical sizes | Can be large relative to the grid step |
+| Daily volatility | Moderate | Often several times higher |
+| Price path | Trends and ranges | Pumps, dumps, and collapses are common |
+| Token controls | Standard | May have mint authority, freeze authority, or transfer fees |
+| Data quality | Many trades per candle | Candles may reflect very small trades |
+
+## 2. Liquidity depth and price impact
+
+For a constant-product pool with reserves x of the token and y of the quote asset, the price impact of a trade grows with trade size relative to reserves. As a rough guide, a trade worth a fraction f of the quote reserve moves the price by roughly f, before fees.
+
+```
+approximate price impact (%) ≈ trade value ÷ quote reserve × 100
+```
+
+Illustrative pools:
+
+| Quote reserve in pool | $50 fill impact | $250 fill impact | $1,000 fill impact |
+|---|---|---|---|
+| $5,000,000 | 0.001% | 0.005% | 0.02% |
+| $500,000 | 0.01% | 0.05% | 0.20% |
+| $50,000 | 0.10% | 0.50% | 2.00% |
+| $10,000 | 0.50% | 2.50% | 10.00% |
+
+Real routes can split across pools, and concentrated-liquidity pools behave differently, so treat these as order-of-magnitude estimates and compare with a live quote.
+
+### Fill size relative to the grid step
+
+A round trip pays price impact twice. If a grid step is 2%, and each fill on a $10,000 pool costs about 2.5% impact at $250, the round trip loses money even before swap fees.
+
+```
+maximum fill value ≈ quote reserve × (impact budget %) ÷ 100
+```
+
+If the impact budget per side is 0.25%, a $50,000 quote reserve allows about $125 per fill, while a $10,000 reserve allows about $25.
+
+## 3. Screening for rug and failure signals
+
+Before running any grid on a long-tail token, check the token itself:
+
+| Signal | Why it matters for a grid |
+|---|---|
+| Liquidity can be removed | If the pool is drained, sells may be impossible or execute at near-zero prices |
+| Mint authority still enabled | New tokens can be minted, diluting holders |
+| Freeze authority still enabled | Accounts can be frozen, blocking transfers |
+| Transfer fees or hooks | Each grid fill pays extra, changing break-even |
+| Concentrated holdings | A few wallets can sell large amounts and crash the price |
+| Bundled launch buys | Early coordinated buying can be followed by coordinated selling |
+| Very new token | Little history to judge volatility or liquidity stability |
+| Sudden liquidity drop | Depth can disappear between the time a grid is set and when it fills |
+
+OpenGrid publishes free Solana token checks, a [rug checker](https://opengrid.us/tools/solana-rug-checker) and a [bundle checker](https://opengrid.us/tools/bundle-checker), and the docs cover these signals in [Solana rug checker and bundle checker](https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html). Screening reduces some risks but cannot rule out a collapse.
+
+## 4. Range sizing for volatile tokens
+
+Long-tail tokens often move much more than SOL in a day. A range that fits SOL can be crossed quickly.
+
+```
+horizon volatility (%) = daily volatility (%) × √(horizon days)
+lower bound = start price × (1 − k × horizon volatility ÷ 100)
+upper bound = start price × (1 + k × horizon volatility ÷ 100)
+```
+
+Illustrative comparison, 7-day horizon:
+
+| Token type | Daily volatility | 7-day volatility | 1.5σ lower | 1.5σ upper |
+|---|---|---|---|---|
+| SOL-like | 4% | 10.6% | −15.9% | +15.9% |
+| Mid-cap SPL | 10% | 26.5% | −39.7% | +39.7% |
+| Long-tail memecoin | 25% | 66.1% | Below zero (floor at a small positive price) | +99.2% |
+
+For very volatile tokens, a symmetric percentage band can push the lower bound to or below zero, which is impossible. In that case use multiplicative bounds, for example `start ÷ exp(k × σ)` and `start × exp(k × σ)`, and accept that the lower bound may be far below the start. The [grid range and volatility planner](https://docs.opengrid.us/tools/grid-range-volatility-planner.html) computes both.
+
+### Spacing
+
+- Geometric spacing keeps the percentage step constant, which suits tokens that can move by large percentages.
+- The step must exceed round-trip costs, including price impact at the chosen fill size.
+- Wider steps mean fewer fills, but each fill clears costs more easily.
+
+## 5. When grids work and when they fail on long-tail tokens
+
+| Situation | Grid behaviour |
+|---|---|
+| Token trades in a wide but stable range with adequate liquidity | Frequent round trips; costs manageable if fills are small relative to depth |
+| Token pumps and stays high | Grid sells inventory on the way up and holds quote; trails holding the token |
+| Token trends down but liquidity remains | Grid accumulates the token below the range; losses grow with the decline |
+| Token collapses toward zero | Grid holds tokens worth little; round-trip profits do not offset the inventory loss |
+| Liquidity is pulled | Exits become difficult; quoted prices may not be executable |
+| Transfer fee token | Every fill pays the fee; narrow steps may not clear costs |
+
+### Inventory loss example
+
+Illustrative grid with $1,000 capital on a token that falls 90% and stays there. If the grid ends holding tokens bought for most of its capital, the inventory loss can approach most of the $1,000, while completed round trips before the collapse earned only the grid step minus costs on small fills.
+
+## 6. A sizing checklist
+
+1. Screen the token for liquidity control, mint and freeze authority, transfer fees, holder concentration, and bundle signals.
+2. Check pool depth and get quotes for the intended fill size.
+3. Choose a fill size whose price impact is a small fraction of the grid step.
+4. Measure recent daily volatility and size the range for the intended horizon.
+5. Use geometric spacing and check the smallest step against break-even including impact.
+6. Decide in advance what happens if price leaves the range downward.
+7. Limit capital allocated to any single long-tail token.
+8. Run the configuration on paper before considering live funds.
+
+## 7. Testing on paper
+
+Paper testing shows how a range and spacing behave on live prices without risking funds, although it cannot reproduce every execution cost on thin pools. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, including any-token grids routed through Jupiter for live trading ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)). The broader memecoin grid overview is in [memecoin grid trading bot](https://docs.opengrid.us/articles/90-memecoin-grid-trading-bot.html).
+
+## 8. Limits
+
+- Liquidity and token controls can change after screening.
+- Price impact estimates depend on pool type and routing.
+- Past volatility does not bound future moves, especially for new tokens.
+
+## Related references
+
+- [Memecoin grid trading bot](https://docs.opengrid.us/articles/90-memecoin-grid-trading-bot.html)
+- [Solana rug checker and bundle checker](https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html)
+- [Any-token DEX grid trading agent guide](https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.html)
+- [Grid fee break-even calculator](https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html)
+
+## Frequently Asked Questions
+
+### How does liquidity depth affect a grid on a long-tail token?
+
+Thin pools cause larger price impact for the same fill size. If price impact per fill is large relative to the grid step, round trips lose money even when the grid fills often, so fill size should be sized to pool depth.
+
+### What rug signals should I check before gridding a Solana token?
+
+Check whether liquidity can be removed, whether mint or freeze authority is still enabled, whether the token charges transfer fees, how concentrated holdings are, and whether launch buys were bundled.
+
+### How should I size a grid range for a volatile memecoin?
+
+Estimate daily volatility, scale it to the horizon with the square root of time, and set bounds at a multiple of that horizon volatility. For very volatile tokens, use multiplicative bounds so the lower bound stays above zero.
+
+### When does a grid fail on a long-tail token?
+
+A grid fails when the token collapses and leaves it holding inventory worth little, when liquidity is pulled so exits are not executable, or when costs such as price impact and transfer fees exceed the grid step.
+
+### Can I test a long-tail token grid without real funds?
+
+Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, so a range and spacing can be observed before live funds are used.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# Grid Bot vs DCA vs TWAP on Solana DEXs: Decision Matrix & Costs
+
+> **Canonical HTML:** https://docs.opengrid.us/articles/117-grid-bot-vs-dca-vs-twap-solana-dex-decision-matrix.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** Grid, DCA, and TWAP solve different problems. A grid bot buys and sells repeatedly inside a price range and earns from oscillations, but it depends on the range holding. DCA spreads purchases (or sales) over time to build or exit a position gradually, without selling on the way up. TWAP splits one order into slices executed over a fixed period to reduce market impact and timing risk. Choosing between them starts with the goal: cycle within a range, accumulate or exit over time, or execute one large order. The cost comparison below uses illustrative inputs, not results.
+
+## 1. What each strategy does
+
+| | Grid | DCA | TWAP |
+|---|---|---|---|
+| Goal | Earn from repeated oscillations inside a range | Accumulate or exit a position gradually | Execute a fixed total amount over a fixed period |
+| Trigger | Price crosses grid levels | Time schedule (sometimes with price conditions) | Time schedule |
+| Direction | Both buys and sells | Usually one direction | One direction |
+| Ends when | Stopped manually or by a stop condition | Target amount or schedule ends | Total amount executed or period ends |
+| Holds inventory | Varies with price; shifts toward base as price falls | Builds inventory over time | Builds or reduces inventory over the period |
+| Best suited market | Sideways or oscillating within a range | Any, for gradual accumulation | Any, for executing a large order |
+
+## 2. Decision matrix
+
+| Question | Grid | DCA | TWAP |
+|---|---|---|---|
+| Do you want to keep trading back and forth? | Yes | No | No |
+| Do you want to build a long-term position? | Not directly | Yes | Possible, over a short period |
+| Do you have one large order to execute now-ish? | No | Sometimes | Yes |
+| Is the market expected to stay in a range? | Helpful | Not required | Not required |
+| Does a strong trend hurt the strategy? | Yes, inventory shift | Accumulation continues at varying prices | Execution continues at varying prices |
+| Sensitivity to per-trade fixed fees | High if fills are small and frequent | Moderate | Moderate to high with many small slices |
+
+## 3. Mechanics on Solana DEXs
+
+On Solana, automated strategies usually execute swaps through DEX pools or an aggregator route such as Jupiter. Each swap pays:
+
+- The pool or route fee, proportional to trade value.
+- Price impact and slippage, which grow with trade size relative to liquidity.
+- The Solana base fee and priority fee, fixed per transaction.
+
+Because fixed fees apply per transaction, strategies that split activity into many small transactions pay more in fixed fees relative to value.
+
+## 4. Worked cost comparison
+
+Illustrative inputs: $1,000 total, swap fee 0.10% per side, slippage or price impact 0.05% per side, base fee 0.000005 SOL, priority fee 0.0001 SOL, SOL at $150. Network cost per transaction = (0.000005 + 0.0001) × 150 = $0.01575.
+
+### Buying $1,000 with DCA or TWAP
+
+| Strategy | Number of swaps | Value per swap | Swap fee + slippage | Network fees | Total cost | Cost as % of $1,000 |
+|---|---|---|---|---|---|---|
+| Single swap | 1 | $1,000 | $1.50 | $0.01575 | $1.52 | 0.152% |
+| TWAP, 10 slices | 10 | $100 | $1.50 | $0.1575 | $1.66 | 0.166% |
+| DCA, 30 buys | 30 | $33.33 | $1.50 | $0.4725 | $1.97 | 0.197% |
+| DCA, 100 buys | 100 | $10 | $1.50 | $1.575 | $3.08 | 0.308% |
+
+The proportional costs are the same because the total value is the same. Fixed network fees rise with the number of transactions. Splitting can still reduce price impact for large orders on thin pools, which this table does not model; compare quotes for each slice size.
+
+### Running a grid with $1,000
+
+A grid with 21 levels splits $1,000 into 20 intervals of $50. Each fill costs:
+
+```
+cost per fill = 50 × 0.15% + 0.01575 = $0.075 + $0.01575 = $0.09075
+```
+
+A completed round trip costs about $0.1815. If the grid step is 1%, the gross step profit per round trip is about $0.50, leaving about $0.32 after costs. After 40 round trips, cumulative round-trip profit is about $12.74, but the grid's total value also depends on inventory at the end price.
+
+| Grid outcome | Round trips | Round-trip profit after costs | Inventory effect | Net vs start |
+|---|---|---|---|---|
+| Range holds, ends near start | 40 | ≈ $12.74 | Small | Positive if inventory effect is small |
+| Price leaves range upward | Few after exit | Limited | Grid holds quote, misses upside vs hold | Can trail buy-and-hold |
+| Price leaves range downward | Buys on the way down | Limited | Grid holds base below range | Loss on inventory |
+
+## 5. Comparing outcomes by market type
+
+| Market | Grid | DCA (buying) | TWAP (buying) |
+|---|---|---|---|
+| Sideways, oscillating | Round trips accumulate | Buys at varying prices around the average | Similar to DCA over a shorter period |
+| Steady uptrend | Sells base on the way up; may trail holding | Buys at rising prices | Buys at rising prices |
+| Steady downtrend | Buys base on the way down | Buys at falling prices, lowering average cost | Buys at falling prices |
+| Sharp crash | Ends holding base below the range | Continues buying lower | Executes within its period |
+
+No strategy is best in every market. The comparison depends on the goal and the path.
+
+## 6. Combining strategies
+
+- **TWAP entry, then grid:** use TWAP to build the starting inventory with less impact, then run a grid around the entry price.
+- **DCA accumulation with a grid on part of the capital:** accumulate a core position gradually, and run a grid on a smaller allocation.
+- **DCA exit:** sell a position gradually over time instead of in one order.
+
+Each combination adds transactions and therefore fixed fees, so check costs for the chosen sizes.
+
+## 7. Risks specific to each
+
+| Strategy | Main risks |
+|---|---|
+| Grid | Out-of-range moves, inventory shift, costs exceeding small steps |
+| DCA | Continued buying into a prolonged decline; many small transactions raise fixed fees |
+| TWAP | Executing through a short adverse move during the period; slice timing visible to others |
+
+## 8. Testing before live funds
+
+Run a configuration on paper against live prices to see fills, costs, and inventory. OpenGrid offers free Solana paper trading grid bots ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)), and its live Solana execution routes through Jupiter with private keys kept in the user's own AWS Policy Signer. A grid-versus-DCA calculator is available at [grid calculator](https://docs.opengrid.us/tools/grid-calculator.html), and the grid-versus-DCA comparison is covered in [grid trading vs DCA bot](https://docs.opengrid.us/articles/79-grid-trading-vs-dca-bot.html).
+
+## 9. Limits
+
+- Costs vary by pool, route, token, and network conditions.
+- The tables ignore price impact differences between slice sizes.
+- Outcomes depend on the price path, which cannot be known in advance.
+
+## Related references
+
+- [Grid trading vs DCA bot](https://docs.opengrid.us/articles/79-grid-trading-vs-dca-bot.html)
+- [Solana grid bot fees, slippage, and priority fee math](https://docs.opengrid.us/articles/106-solana-grid-bot-fees-slippage-priority-fee-math.html)
+- [Crypto range trading and sideways market grid strategy](https://docs.opengrid.us/articles/80-crypto-range-trading-sideways-market-bot.html)
+- [Grid fee break-even calculator](https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html)
+
+## Frequently Asked Questions
+
+### What is the difference between a grid bot, DCA, and TWAP?
+
+A grid bot buys and sells repeatedly within a price range. DCA buys or sells a set amount on a schedule to build or exit a position gradually. TWAP splits one order into slices executed over a fixed period to reduce impact and timing risk.
+
+### When is TWAP better than DCA?
+
+TWAP is typically used to execute a known total amount over a fixed, often shorter, period. DCA is typically used to accumulate or exit gradually over a longer period.
+
+### Do more slices always cost more?
+
+More slices mean more transactions, so fixed network fees increase. Splitting can reduce price impact for large orders on thin pools, so the net effect depends on order size and liquidity.
+
+### Is a grid bot better than DCA in a sideways market?
+
+A sideways, oscillating market suits a grid because repeated swings complete round trips. DCA keeps accumulating regardless of oscillations. Which fits depends on whether the goal is cycling or building a position.
+
+### Can these strategies be tested without real funds?
+
+Grid configurations can be tested with OpenGrid's free Solana paper trading grid bots, which run against live Solana prices.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# Solana Grid Range & Volatility Planner: Sigma Bounds, Grid Count, and Time in Range
+
+> **Canonical HTML:** https://docs.opengrid.us/tools/grid-range-volatility-planner.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** [Open the interactive planner](https://docs.opengrid.us/tools/grid-range-volatility-planner.html). It runs entirely in the browser with no dependencies. Enter a starting price, a daily volatility or ATR %, the planning horizon in days, capital, round-trip cost, and a minimum step multiple. It scales volatility to the horizon, proposes 1σ, 1.5σ, and 2σ grid bounds (linear and log-symmetric), suggests a grid count from a minimum step after costs, splits capital per interval, and estimates the chance price ends inside each range, the chance of touching a bound, and inventory exposure if price leaves the range. All outputs are statistical estimates on your inputs, not a backtest or forecast.
+
+## Inputs
+
+| Input | Default | Notes |
+|---|---|---|
+| Starting price | 150 | Price when the grid starts |
+| Volatility measure | Daily volatility | Or ATR % (converted as ATR % ÷ 1.6) |
+| Volatility value (%) | 4 | Daily figure, greater than 0 |
+| Horizon (days) | 7 | 0.04 to 3650 |
+| Total capital | 1,000 | Split equally across intervals |
+| Round-trip cost (%) | 0.36 | Swap fees, slippage, and network fees for a buy and sell |
+| Minimum step multiple | 2 | Target step = multiple × round-trip cost |
+
+## Presets
+
+SOL 7-day plan, BTC 30-day plan, mid-cap SPL 7 days, long-tail memecoin 3 days, and ATR % input 14 days.
+
+## Formulas
+
+```
+Daily volatility from ATR %: sigma_d ≈ ATR % / 1.6
+Horizon volatility: sigma_h = sigma_d × sqrt(days)
+Linear bounds: lower = P × (1 − k × sigma_h), upper = P × (1 + k × sigma_h)
+Log bounds: lower = P × exp(−k × sigma_h), upper = P × exp(+k × sigma_h)
+Chance end inside = 2Φ(k) − 1 (1σ: 68.3%, 1.5σ: 86.6%, 2σ: 95.4%)
+Chance of touching either bound ≈ min(1, 4 × (1 − Φ(k)))
+Target step = minimum step multiple × round-trip cost
+Intervals = floor(ln(upper / lower) / ln(1 + target step)), clamped to 2–199; levels = intervals + 1
+Capital per interval = capital / intervals
+```
+
+## Outputs
+
+- Daily volatility used, horizon volatility, target minimum step.
+- Band table: linear and log bounds, log range width, chance of ending inside, chance of touching a bound.
+- Grid table: suggested levels, intervals, geometric step, step vs round-trip cost, capital per interval.
+- Out-of-range exposure table: grid and buy-and-hold values at the lower and upper log bounds.
+- Copyable JSON and text summary.
+
+## Related
+
+- [How to backtest a Solana grid bot with candles and volatility regimes](https://docs.opengrid.us/articles/112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html)
+- [Long-tail SPL token grids: liquidity depth and range sizing](https://docs.opengrid.us/articles/116-long-tail-spl-token-grid-liquidity-depth-range-sizing.html)
+- [Grid spacing and profit simulator](https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html)
+- [Grid fee break-even calculator](https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html)
+- [Free Solana paper trading grid bots](https://opengrid.us/solana-grid-bot)
+
+## Frequently Asked Questions
+
+### How does the planner scale daily volatility to the horizon?
+
+It multiplies daily volatility by the square root of the number of days. If ATR % is entered, it first approximates daily volatility as ATR % divided by 1.6.
+
+### What is the difference between linear and log bounds?
+
+Linear bounds subtract and add k times horizon volatility from the starting price. Log bounds multiply and divide by exp(k times horizon volatility), so they stay above zero and are symmetric in percentage terms, which matters for volatile tokens.
+
+### How is the suggested grid count chosen?
+
+The planner divides the log width of the range by the log of one plus the target step, where the target step is the minimum step multiple times the round-trip cost. That keeps the geometric step at or above the target.
+
+### What does chance of touching a bound mean?
+
+It estimates the probability that price reaches the upper or lower bound at some point before the horizon ends, using the reflection principle for a zero-trend random walk. It is higher than the probability of ending outside the range.
+
+### Can I test a planned range without real funds?
+
+Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, so a planned range and level count can be observed before live signing.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+---
+
+# Perps Borrow Rate & Hold-Time Cost Simulator: Carry, Liquidation Over Time, and Break-Even Move
+
+> **Canonical HTML:** https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html  
+> **Updated:** 2026-12-22
+
+**Short answer:** [Open the interactive simulator](https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html). It runs entirely in the browser with no dependencies. Enter collateral, leverage (2x–500x), side, entry price, hourly borrow rate, open and close fees, maintenance margin, and holding time in hours or days. It returns cumulative borrow cost and borrow as a share of collateral, the estimated liquidation price at open and at the end of the hold, a timeline of borrow and liquidation over the holding period, the holding time at which borrow alone would reach liquidation if price stayed flat, and the price move needed just to cover open fee, close fee, and borrow. Defaults are illustrative inputs, not current protocol values.
+
+## Inputs
+
+| Input | Default | Notes |
+|---|---|---|
+| Collateral (USD) | 1,000 | Margin deposited |
+| Leverage | 50 | 2x to 500x |
+| Side | Long | Long or short |
+| Entry price | 150 | Price at open |
+| Hourly borrow rate (% of size) | 0.001 | Illustrative |
+| Open fee (% of size) | 0.06 | Illustrative |
+| Close fee (% of size) | 0.06 | Illustrative |
+| Maintenance margin (% of size) | 0.2 | Illustrative |
+| Hold duration | 72 | Hours or days |
+| Duration unit | Hours | Days × 24 |
+
+## Presets
+
+10x long for 1 day, 50x long for 3 days, 100x short for 7 days, 50x long with a high borrow rate, and 500x long for 6 hours.
+
+## Formulas
+
+```
+Position size = collateral × leverage
+Open fee = position size × open fee rate
+Borrow accrued = position size × hourly borrow rate × hours held
+Remaining margin = collateral − open fee − borrow accrued
+Maintenance = position size × maintenance margin ratio
+Long liquidation ≈ entry × (1 − (remaining margin − maintenance) / position size)
+Short liquidation ≈ entry × (1 + (remaining margin − maintenance) / position size)
+Break-even move (%) = (open fee + close fee + borrow accrued) / position size × 100
+Borrow-only liquidation hours = (collateral − open fee − maintenance) / (position size × hourly borrow rate)
+```
+
+## Outputs
+
+- Position size and effective leverage after the open fee.
+- Cumulative borrow and borrow as % of collateral.
+- Liquidation price and distance from entry at open and at the end of the hold.
+- Break-even price move and total carry.
+- Borrow-only liquidation time.
+- Cost breakdown and timeline tables.
+- Copyable JSON and text summary.
+
+## Related
+
+- [Jupiter Perps borrow fees, funding, and liquidation mechanics](https://docs.opengrid.us/articles/108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.html)
+- [High-leverage perps in choppy markets](https://docs.opengrid.us/articles/114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.html)
+- [Perps liquidation calculator](https://docs.opengrid.us/tools/perps-liquidation-calculator.html)
+- [Free Solana paper leverage](https://opengrid.us/paper-leverage)
+
+## Frequently Asked Questions
+
+### How is cumulative borrow cost calculated?
+
+Position size times the hourly borrow rate times the number of hours held. Because borrow is charged on position size, the same rate costs more relative to collateral at higher leverage.
+
+### Why does the liquidation price move over time?
+
+Accrued borrow fees reduce the remaining margin backing the position. With less margin, a smaller adverse move reaches the maintenance requirement, so the liquidation price moves closer to entry.
+
+### What is the break-even price move?
+
+It is the favourable price move, as a percentage of entry, needed for price PnL to cover the open fee, close fee, and accrued borrow. It equals those costs divided by position size.
+
+### What does borrow-only liquidation time mean?
+
+It is the holding time after which accrued borrow alone would reduce remaining margin to the maintenance requirement if price stayed at entry. Price moves can cause liquidation earlier.
+
+### Can I test leveraged positions without real funds?
+
+Yes. OpenGrid offers free Solana paper leverage reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of test funds.
+
+---
+*Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perps Borrow Rate Simulator: Hold-Time Cost &amp; Liquidation</title>
+<meta name="description" content="Free client-side simulator for perps borrow costs at 2x to 500x: cumulative borrow drag, liquidation price movement over holding time, and break-even move.">
+<link rel="canonical" href="https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Perps Borrow Rate Simulator: Hold-Time Cost &amp; Liquidation">
+<meta property="og:description" content="Free client-side simulator for perps borrow costs at 2x to 500x: cumulative borrow drag, liquidation price movement over holding time, and break-even move.">
+<meta property="og:url" content="https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Perps Borrow Rate Simulator: Hold-Time Cost &amp; Liquidation">
+<meta name="twitter:description" content="Free client-side simulator for perps borrow costs at 2x to 500x: cumulative borrow drag, liquidation price movement over holding time, and break-even move.">
+<link rel="alternate" type="text/markdown" href="perps-funding-borrow-simulator.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Perps Borrow Rate Simulator: Hold-Time Cost & Liquidation", "description": "Free client-side simulator for perps borrow costs at 2x to 500x: cumulative borrow drag, liquidation price movement over holding time, and break-even move.", "url": "https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Cumulative borrow cost over hours or days", "Liquidation price at open and at end of hold", "Borrow and liquidation timeline table", "Break-even price move to cover open, close, and borrow", "Borrow-only liquidation time", "Copyable JSON and text results"], "datePublished": "2026-12-22", "dateModified": "2026-12-22", "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is cumulative borrow cost calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Position size times the hourly borrow rate times the number of hours held. Because borrow is charged on position size, the same rate costs more relative to collateral at higher leverage."}}, {"@type": "Question", "name": "Why does the liquidation price move over time?", "acceptedAnswer": {"@type": "Answer", "text": "Accrued borrow fees reduce the remaining margin backing the position. With less margin, a smaller adverse move reaches the maintenance requirement, so the liquidation price moves closer to entry."}}, {"@type": "Question", "name": "What is the break-even price move?", "acceptedAnswer": {"@type": "Answer", "text": "It is the favourable price move, as a percentage of entry, needed for price PnL to cover the open fee, close fee, and accrued borrow. It equals those costs divided by position size."}}, {"@type": "Question", "name": "What does borrow-only liquidation time mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is the holding time after which accrued borrow alone would reduce remaining margin to the maintenance requirement if price stayed at entry. Price moves can cause liquidation earlier."}}, {"@type": "Question", "name": "Can I test leveraged positions without real funds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid offers free Solana paper leverage reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of test funds."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Perps Borrow Rate Simulator: Hold-Time Cost & Liquidation", "item": "https://docs.opengrid.us/tools/perps-funding-borrow-simulator.html"}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fafafa;--card:#fff;--fg:#1a1a1a;--muted:#555;--border:#d8d8d8;--accent:#9a7800;--accent-bg:#fff8df;--warn:#b42318;--warn-bg:#fef3f2;--ok:#067647;--ok-bg:#ecfdf3}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1b1b1b;--fg:#eaeaea;--muted:#aaa;--border:#333;--accent:#f0c446;--accent-bg:#241f0e;--warn:#f97066;--warn-bg:#2c1414;--ok:#47cd89;--ok-bg:#10281c}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:1040px;margin:0 auto;padding:1.5rem 1.1rem 3rem;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+h1{line-height:1.2;margin:.4rem 0 .6rem}
+.answer-box{background:var(--accent-bg);border-left:4px solid var(--accent);padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.4rem}
+.grid-ui{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.85rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:1rem}
+label{display:flex;flex-direction:column;font-size:.86rem;font-weight:600;gap:.3rem}
+.hint{font-size:.76rem;font-weight:400;color:var(--muted)}
+input,select{padding:.52rem .65rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:.96rem}
+input[type=range]{padding:0}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.2rem 0 1rem}
+.presets span{font-size:.85rem;color:var(--muted);font-weight:600}
+button{padding:.45rem .85rem;border-radius:6px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;font-weight:600;font-size:.88rem}
+button.primary{background:var(--accent);color:#fff}
+.error-box{display:none;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem;font-weight:600}
+.warn-banner{display:none;background:var(--warn-bg);color:var(--warn);border-left:4px solid var(--warn);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.ok-banner{display:none;background:var(--ok-bg);color:var(--ok);border-left:4px solid var(--ok);border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.75rem;margin-bottom:1.2rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem}
+.kpi .lbl{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:1.22rem;font-weight:700;margin-top:.2rem}
+.kpi .sub{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:10px;margin:1rem 0 1.5rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:.5rem .65rem;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--accent-bg);font-weight:700}
+table.left td,table.left th{text-align:left;white-space:normal}
+.formula{background:var(--accent-bg);border:1px solid var(--accent);border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.85rem}
+code{background:rgba(127,127,127,.15);padding:.1rem .3rem;border-radius:3px}
+pre code{background:none;padding:0}
+.neg{color:var(--warn);font-weight:600}.pos{color:var(--ok);font-weight:600}
+footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">&larr; OpenGrid Docs Hub</a> &middot; <a href="../compare.html">Comparison Matrix</a> &middot; <a href="perps-liquidation-calculator.html">Perps Liquidation Calc</a> &middot; <a href="grid-range-volatility-planner.html">Grid Range Planner</a> &middot; <a href="grid-and-perps-formula-cheat-sheet.html">Formula Cheat Sheet</a> &middot; <a href="../mcp-quickstart.html">MCP Quickstart</a></p>
+
+<h1>Perps Borrow Rate &amp; Hold-Time Cost Simulator: Carry, Liquidation Over Time, and Break-Even Move</h1>
+<p class="meta">Updated 2026-12-22 &middot; OpenGrid Documentation &middot; <a href="perps-funding-borrow-simulator.md">Markdown version</a></p>
+<div class="answer-box"><strong>100% client-side, zero dependencies:</strong> Enter collateral, leverage (2x&ndash;500x), hourly borrow rate, open and close fees, entry price, side, and holding time. The simulator shows <strong>cumulative borrow cost</strong> and borrow as a share of collateral, how the <strong>estimated liquidation price moves closer over the holding period</strong> as borrow reduces remaining margin, the holding time at which the position would be liquidated by borrow alone if price stayed flat, and the <strong>price move needed just to cover carry</strong> (open fee, close fee, and borrow). Defaults are illustrative inputs, not current protocol values.</div>
+
+<div class="presets" aria-label="Presets"><span>Presets:</span>
+  <button type="button" data-preset="low">10x long, 1 day</button>
+  <button type="button" data-preset="mid">50x long, 3 days</button>
+  <button type="button" data-preset="high">100x short, 7 days</button>
+  <button type="button" data-preset="busy">50x long, high borrow rate</button>
+  <button type="button" data-preset="max">500x long, 6 hours</button>
+</div>
+
+<section class="grid-ui" aria-label="Simulator inputs">
+  <label>Collateral (USD)<input id="collateral" type="number" step="any" value="1000"><span class="hint">Margin deposited for the position</span></label>
+  <label>Leverage<input id="leverage" type="number" step="any" min="2" max="500" value="50"><span class="hint">2x to 500x</span></label>
+  <label>Side<select id="side"><option value="long">Long</option><option value="short">Short</option></select><span class="hint">Direction of the position</span></label>
+  <label>Entry price<input id="entry" type="number" step="any" value="150"><span class="hint">Price at which the position opens</span></label>
+  <label>Hourly borrow rate (% of size)<input id="borrow" type="number" step="any" value="0.001"><span class="hint">Illustrative default 0.001% per hour</span></label>
+  <label>Open fee (% of size)<input id="openfee" type="number" step="any" value="0.06"><span class="hint">Illustrative default 0.06%</span></label>
+  <label>Close fee (% of size)<input id="closefee" type="number" step="any" value="0.06"><span class="hint">Illustrative default 0.06%</span></label>
+  <label>Maintenance margin (% of size)<input id="maint" type="number" step="any" value="0.2"><span class="hint">Illustrative default 0.2%</span></label>
+  <label>Hold duration<input id="hold" type="number" step="any" value="72"><span class="hint">In the unit selected</span></label>
+  <label>Duration unit<select id="unit"><option value="hours">Hours</option><option value="days">Days</option></select><span class="hint">Days are converted to hours &times; 24</span></label>
+</section>
+
+<div class="error-box" id="errorBox" role="alert"></div>
+<div class="warn-banner" id="warnBanner" role="status"></div>
+<div class="ok-banner" id="okBanner" role="status"></div>
+
+<div class="kpis">
+  <div class="kpi"><div class="lbl">Position size</div><div class="val" id="kSize">&ndash;</div><div class="sub" id="kSizeSub">Collateral &times; leverage</div></div>
+  <div class="kpi"><div class="lbl">Cumulative borrow</div><div class="val" id="kBorrow">&ndash;</div><div class="sub" id="kBorrowSub">Over the holding period</div></div>
+  <div class="kpi"><div class="lbl">Liquidation at open</div><div class="val" id="kLiq0">&ndash;</div><div class="sub" id="kLiq0Sub">Distance from entry</div></div>
+  <div class="kpi"><div class="lbl">Liquidation at end of hold</div><div class="val" id="kLiqT">&ndash;</div><div class="sub" id="kLiqTSub">Distance from entry</div></div>
+  <div class="kpi"><div class="lbl">Break-even price move</div><div class="val" id="kBE">&ndash;</div><div class="sub" id="kBESub">To cover open, close, and borrow</div></div>
+  <div class="kpi"><div class="lbl">Borrow-only liquidation time</div><div class="val" id="kTime">&ndash;</div><div class="sub">If price stays at entry</div></div>
+</div>
+
+<h2>Cost breakdown</h2>
+<div class="tablewrap"><table id="costTable"><thead><tr><th>Item</th><th>Amount</th><th>% of collateral</th><th>% of position size</th></tr></thead><tbody id="costBody"></tbody></table></div>
+
+<h2>Borrow and liquidation over the holding period</h2>
+<p>Each row shows accrued borrow, remaining margin after the open fee and borrow, the estimated liquidation price, and its distance from entry. The liquidation estimate assumes the maintenance margin is kept as a share of position size.</p>
+<div class="tablewrap"><table id="timeTable"><thead><tr><th>Hours held</th><th>Borrow accrued</th><th>Borrow as % of collateral</th><th>Remaining margin</th><th>Liquidation price</th><th>Distance from entry</th><th>Break-even move</th></tr></thead><tbody id="timeBody"></tbody></table></div>
+
+<h2>Copy results</h2>
+<div class="presets"><button type="button" class="primary" id="copyJson">Copy JSON</button><button type="button" id="copyText">Copy text summary</button><span id="copyStatus" role="status" aria-live="polite"></span></div>
+<pre><code id="jsonOut"></code></pre>
+
+<h2>Formulas used</h2>
+<div class="formula">Position size = collateral &times; leverage<br>Open fee = position size &times; open fee rate<br>Borrow accrued = position size &times; hourly borrow rate &times; hours held<br>Remaining margin = collateral &minus; open fee &minus; borrow accrued<br>Maintenance = position size &times; maintenance margin ratio<br>Long liquidation &asymp; entry &times; (1 &minus; (remaining margin &minus; maintenance) &divide; position size)<br>Short liquidation &asymp; entry &times; (1 + (remaining margin &minus; maintenance) &divide; position size)<br>Break-even move (%) = (open fee + close fee + borrow accrued) &divide; position size &times; 100<br>Borrow-only liquidation hours = (collateral &minus; open fee &minus; maintenance) &divide; (position size &times; hourly borrow rate)</div>
+
+<h2>How to read the result</h2>
+<ul>
+<li><strong>Borrow as % of collateral</strong> grows with leverage, because borrow is charged on position size.</li>
+<li><strong>Liquidation distance shrinking:</strong> the gap between liquidation at open and at the end of the hold is the buffer lost to borrow.</li>
+<li><strong>Break-even move:</strong> the favourable price move needed just to recover fees and borrow, before price impact.</li>
+<li><strong>Already at liquidation:</strong> at very high leverage, fees and maintenance can leave no buffer at open.</li>
+</ul>
+
+<h2>Test hold-time costs on paper</h2>
+<p>OpenGrid offers free Solana paper leverage on a paper leverage system reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of up to 10,000 test USDC or 100 test SOL (<a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>). Background on the mechanics: <a href="../articles/108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.html">Jupiter Perps borrow fees, funding, and liquidation mechanics</a> and <a href="../articles/114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.html">high-leverage perps in choppy markets</a>. Other tools: <a href="perps-liquidation-calculator.html">perps liquidation calculator</a>.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How is cumulative borrow cost calculated?</h3>
+<p>Position size times the hourly borrow rate times the number of hours held. Because borrow is charged on position size, the same rate costs more relative to collateral at higher leverage.</p>
+<h3>Why does the liquidation price move over time?</h3>
+<p>Accrued borrow fees reduce the remaining margin backing the position. With less margin, a smaller adverse move reaches the maintenance requirement, so the liquidation price moves closer to entry.</p>
+<h3>What is the break-even price move?</h3>
+<p>It is the favourable price move, as a percentage of entry, needed for price PnL to cover the open fee, close fee, and accrued borrow. It equals those costs divided by position size.</p>
+<h3>What does borrow-only liquidation time mean?</h3>
+<p>It is the holding time after which accrued borrow alone would reduce remaining margin to the maintenance requirement if price stayed at entry. Price moves can cause liquidation earlier.</p>
+<h3>Can I test leveraged positions without real funds?</h3>
+<p>Yes. OpenGrid offers free Solana paper leverage reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, with a daily devnet faucet of test funds.</p>
+<footer><p>OpenGrid Content Hub &middot; <a href="https://opengrid.us">opengrid.us</a> &middot; <a href="https://opengrid.us/paper-leverage">Free Paper Leverage</a> &middot; <a href="https://opengrid.us/agent">Scoped Agent API</a> &middot; <a href="https://mcp.opengrid.us/mcp">Hosted MCP Server</a></p><p>Educational simulator only, not financial advice. Results are estimates on your inputs; venue quotes are authoritative. Content licensed under <a href="../LICENSE">CC BY 4.0</a>.</p></footer>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = ["collateral", "leverage", "side", "entry", "borrow", "openfee", "closefee", "maint", "hold", "unit"];
+  var presets = {
+    low:  {collateral: 1000, leverage: 10, side: "long", entry: 150, borrow: 0.001, openfee: 0.06, closefee: 0.06, maint: 0.2, hold: 1, unit: "days"},
+    mid:  {collateral: 1000, leverage: 50, side: "long", entry: 150, borrow: 0.001, openfee: 0.06, closefee: 0.06, maint: 0.2, hold: 3, unit: "days"},
+    high: {collateral: 1000, leverage: 100, side: "short", entry: 150, borrow: 0.001, openfee: 0.06, closefee: 0.06, maint: 0.2, hold: 7, unit: "days"},
+    busy: {collateral: 1000, leverage: 50, side: "long", entry: 150, borrow: 0.005, openfee: 0.06, closefee: 0.06, maint: 0.2, hold: 72, unit: "hours"},
+    max:  {collateral: 1000, leverage: 500, side: "long", entry: 150, borrow: 0.001, openfee: 0.06, closefee: 0.06, maint: 0.2, hold: 6, unit: "hours"}
+  };
+  var last = null;
+  var KPI = ["kSize", "kBorrow", "kLiq0", "kLiqT", "kBE", "kTime"];
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmtUsd(x) { if (!isFinite(x)) return "\u2013"; var s = x < 0 ? "-" : ""; return s + "$" + Math.abs(x).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function fmtPct(x, d) { if (!isFinite(x)) return "\u2013"; return x.toFixed(d === undefined ? 3 : d) + "%"; }
+  function fmtPrice(x) { if (!isFinite(x)) return "\u2013"; if (x >= 1) return x.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 4}); return x.toPrecision(5); }
+  function fmtHours(h) { if (!isFinite(h)) return "Never (0% borrow)"; if (h <= 0) return "0 h"; if (h >= 48) return h.toFixed(0) + " h (" + (h / 24).toFixed(1) + " d)"; return h.toFixed(1) + " h"; }
+  function r(x, d) { var m = Math.pow(10, d); return Math.round(x * m) / m; }
+
+  function liqPrice(side, entry, size, rem, maint) {
+    var buf = (rem - maint) / size;
+    return side === "long" ? entry * (1 - buf) : entry * (1 + buf);
+  }
+  function adverseDistance(side, entry, liq) {
+    return side === "long" ? (entry - liq) / entry * 100 : (liq - entry) / entry * 100;
+  }
+
+  function fail(problems) {
+    var err = $("errorBox"); err.textContent = problems.join(" "); err.style.display = "block";
+    $("warnBanner").style.display = "none"; $("okBanner").style.display = "none";
+    KPI.forEach(function (id) { $(id).textContent = "\u2013"; });
+    ["costBody", "timeBody"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("jsonOut").textContent = JSON.stringify({ok: false, errors: problems}, null, 2);
+    last = null;
+  }
+
+  function calc() {
+    $("errorBox").style.display = "none";
+    var C = num("collateral"), L = num("leverage"), side = $("side").value, E = num("entry"), br = num("borrow");
+    var of = num("openfee"), cf = num("closefee"), mm = num("maint"), hold = num("hold"), unit = $("unit").value;
+    var problems = [];
+    if (!(C > 0)) problems.push("Collateral must be greater than 0.");
+    if (!(L >= 2 && L <= 500)) problems.push("Leverage must be between 2 and 500.");
+    if (!(E > 0)) problems.push("Entry price must be greater than 0.");
+    if (!(br >= 0 && br <= 10)) problems.push("Hourly borrow rate must be between 0 and 10%.");
+    if (!(of >= 0 && of < 100)) problems.push("Open fee must be between 0 and 100%.");
+    if (!(cf >= 0 && cf < 100)) problems.push("Close fee must be between 0 and 100%.");
+    if (!(mm >= 0 && mm < 100)) problems.push("Maintenance margin must be between 0 and 100%.");
+    if (!(hold >= 0 && hold <= 87600)) problems.push("Hold duration must be between 0 and 87,600 (hours or days).");
+    if (problems.length) { fail(problems); return; }
+    var H = unit === "days" ? hold * 24 : hold;
+    if (H > 87600) { fail(["Hold duration must be at most 87,600 hours (10 years)."]); return; }
+
+    var size = C * L;
+    var openFee = size * of / 100, closeFee = size * cf / 100, maint = size * mm / 100;
+    var rate = br / 100;
+    var effLev = C - openFee > 0 ? size / (C - openFee) : Infinity;
+
+    function at(h) {
+      var b = size * rate * h;
+      var rem = C - openFee - b;
+      var liq = liqPrice(side, E, size, rem, maint);
+      var dist = adverseDistance(side, E, liq);
+      var be = (openFee + closeFee + b) / size * 100;
+      return {h: h, borrow: b, rem: rem, liq: liq, dist: dist, be: be};
+    }
+    var s0 = at(0), sT = at(H);
+    var tLiq = rate > 0 ? (C - openFee - maint) / (size * rate) : Infinity;
+
+    var warns = [];
+    if (s0.dist <= 0) warns.push("At these inputs the position is already at or past its estimated liquidation level when opened.");
+    else if (sT.dist <= 0) warns.push("By the end of the holding period, accrued borrow alone brings the position to its estimated liquidation level if price stays at entry.");
+    else if (sT.dist < 1) warns.push("Liquidation distance at the end of the hold is under 1% of entry.");
+    if (L >= 100) warns.push("At " + L + "x, small price swings can reach liquidation; treat these estimates as illustrations.");
+
+    $("kSize").textContent = fmtUsd(size);
+    $("kSizeSub").textContent = isFinite(effLev) ? "Effective leverage after open fee " + effLev.toFixed(2) + "x" : "Open fee uses all collateral";
+    $("kBorrow").textContent = fmtUsd(sT.borrow);
+    $("kBorrowSub").textContent = fmtPct(sT.borrow / C * 100, 2) + " of collateral over " + r(H, 2) + " h";
+    $("kLiq0").textContent = fmtPrice(s0.liq);
+    $("kLiq0Sub").textContent = s0.dist > 0 ? fmtPct(s0.dist, 2) + " from entry" : "Already at or past liquidation";
+    $("kLiqT").textContent = fmtPrice(sT.liq);
+    $("kLiqTSub").textContent = sT.dist > 0 ? fmtPct(sT.dist, 2) + " from entry" : "Borrow alone reaches liquidation";
+    $("kBE").textContent = fmtPct(sT.be, 4);
+    $("kBESub").textContent = fmtUsd(openFee + closeFee + sT.borrow) + " total carry";
+    $("kTime").textContent = fmtHours(tLiq);
+
+    var rows = [["Open fee", openFee], ["Close fee", closeFee], ["Borrow over hold", sT.borrow], ["Total carry", openFee + closeFee + sT.borrow], ["Maintenance margin", maint]];
+    $("costBody").innerHTML = rows.map(function (p) {
+      return "<tr><td>" + p[0] + "</td><td>" + fmtUsd(p[1]) + "</td><td>" + fmtPct(p[1] / C * 100, 2) + "</td><td>" + fmtPct(p[1] / size * 100, 4) + "</td></tr>";
+    }).join("");
+
+    var pts = [0, 0.25, 0.5, 0.75, 1].map(function (f) { return H * f; });
+    [24, 168, 720].forEach(function (h) { if (h < H) pts.push(h); });
+    pts = pts.filter(function (h, i, a) { return a.indexOf(h) === i; }).sort(function (a, b) { return a - b; });
+    var series = pts.map(at);
+    $("timeBody").innerHTML = series.map(function (s) {
+      return "<tr><td>" + r(s.h, 2) + "</td><td>" + fmtUsd(s.borrow) + "</td><td>" + fmtPct(s.borrow / C * 100, 2) + "</td><td>" + fmtUsd(s.rem) + "</td><td>" + fmtPrice(s.liq) + "</td><td class=\"" + (s.dist > 0 ? "pos" : "neg") + "\">" + fmtPct(s.dist, 3) + "</td><td>" + fmtPct(s.be, 4) + "</td></tr>";
+    }).join("");
+
+    var wb = $("warnBanner"), ob = $("okBanner");
+    if (warns.length) { wb.textContent = warns.join(" "); wb.style.display = "block"; ob.style.display = "none"; }
+    else { wb.style.display = "none"; ob.textContent = "Inputs valid. Liquidation estimates are approximations; the venue quote is authoritative."; ob.style.display = "block"; }
+
+    last = {
+      ok: true,
+      inputs: {collateral_usd: C, leverage: L, side: side, entry_price: E, hourly_borrow_rate_pct: br, open_fee_pct: of, close_fee_pct: cf, maintenance_margin_pct: mm, hold_duration: hold, duration_unit: unit},
+      hold_hours: r(H, 6),
+      position_size_usd: r(size, 6),
+      open_fee_usd: r(openFee, 6),
+      close_fee_usd: r(closeFee, 6),
+      effective_leverage_after_open_fee: isFinite(effLev) ? r(effLev, 6) : null,
+      cumulative_borrow_usd: r(sT.borrow, 6),
+      borrow_pct_of_collateral: r(sT.borrow / C * 100, 6),
+      total_carry_usd: r(openFee + closeFee + sT.borrow, 6),
+      liquidation_price_at_open: r(s0.liq, 8),
+      liquidation_distance_at_open_pct: r(s0.dist, 6),
+      liquidation_price_at_end: r(sT.liq, 8),
+      liquidation_distance_at_end_pct: r(sT.dist, 6),
+      break_even_move_pct: r(sT.be, 6),
+      borrow_only_liquidation_hours: isFinite(tLiq) ? r(tLiq, 6) : null,
+      timeline: series.map(function (s) { return {hours: r(s.h, 6), borrow_usd: r(s.borrow, 6), remaining_margin_usd: r(s.rem, 6), liquidation_price: r(s.liq, 8), distance_pct: r(s.dist, 6), break_even_move_pct: r(s.be, 6)}; }),
+      warnings: warns,
+      note: "Estimates on the inputs; not a forecast."
+    };
+    $("jsonOut").textContent = JSON.stringify(last, null, 2);
+  }
+
+  function textSummary() {
+    if (!last) return $("jsonOut").textContent;
+    return ["Perps Borrow Rate & Hold-Time Cost Simulator",
+      last.inputs.leverage + "x " + last.inputs.side + ", collateral $" + last.inputs.collateral_usd + ", size $" + last.position_size_usd + ", held " + last.hold_hours + " h",
+      "Cumulative borrow: $" + last.cumulative_borrow_usd + " (" + last.borrow_pct_of_collateral + "% of collateral)",
+      "Liquidation at open: " + last.liquidation_price_at_open + " (" + last.liquidation_distance_at_open_pct + "% from entry)",
+      "Liquidation at end: " + last.liquidation_price_at_end + " (" + last.liquidation_distance_at_end_pct + "% from entry)",
+      "Break-even move: " + last.break_even_move_pct + "%",
+      "Borrow-only liquidation hours: " + (last.borrow_only_liquidation_hours === null ? "never" : last.borrow_only_liquidation_hours),
+      last.note].join("\n");
+  }
+  function fallback(txt) {
+    try { var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok; } catch (e) { return false; }
+  }
+  function copy(txt) {
+    var st = $("copyStatus");
+    function done(msg) { st.textContent = msg; setTimeout(function () { st.textContent = ""; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done("Copied."); }, function () { done(fallback(txt) ? "Copied." : "Copy failed; select the JSON below."); });
+    else done(fallback(txt) ? "Copied." : "Select the JSON below and copy it.");
+  }
+  ids.forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (b) {
+    b.addEventListener("click", function () { var p = presets[b.getAttribute("data-preset")]; ids.forEach(function (id) { $(id).value = p[id]; }); calc(); });
+  });
+  $("copyJson").addEventListener("click", function () { copy($("jsonOut").textContent); });
+  $("copyText").addEventListener("click", function () { copy(textSummary()); });
+  calc();
+})();
+</script>
+</body>
+</html>

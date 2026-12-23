@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long-Tail SPL Token Grids: Liquidity Depth &amp; Range Sizing</title>
+<meta name="description" content="Grid trading long-tail SPL tokens and memecoins on Solana: liquidity depth and price impact per fill, rug and failure signals, and volatility-based ranges.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/116-long-tail-spl-token-grid-liquidity-depth-range-sizing.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Long-Tail SPL Token Grids: Liquidity Depth &amp; Range Sizing">
+<meta property="og:description" content="Grid trading long-tail SPL tokens and memecoins on Solana: liquidity depth and price impact per fill, rug and failure signals, and volatility-based ranges.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/116-long-tail-spl-token-grid-liquidity-depth-range-sizing.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Long-Tail SPL Token Grids: Liquidity Depth &amp; Range Sizing">
+<meta name="twitter:description" content="Grid trading long-tail SPL tokens and memecoins on Solana: liquidity depth and price impact per fill, rug and failure signals, and volatility-based ranges.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Long-Tail SPL Token Grids: Liquidity Depth & Range Sizing", "description": "Grid trading long-tail SPL tokens and memecoins on Solana: liquidity depth and price impact per fill, rug and failure signals, and volatility-based ranges.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://docs.opengrid.us/articles/116-long-tail-spl-token-grid-liquidity-depth-range-sizing.html", "url": "https://docs.opengrid.us/articles/116-long-tail-spl-token-grid-liquidity-depth-range-sizing.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "memecoin grid trading, long-tail spl token grid, liquidity depth price impact, solana token grid range, rug signals, solana paper trading grid bot"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/116-long-tail-spl-token-grid-liquidity-depth-range-sizing.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does liquidity depth affect a grid on a long-tail token?", "acceptedAnswer": {"@type": "Answer", "text": "Thin pools cause larger price impact for the same fill size. If price impact per fill is large relative to the grid step, round trips lose money even when the grid fills often, so fill size should be sized to pool depth."}}, {"@type": "Question", "name": "What rug signals should I check before gridding a Solana token?", "acceptedAnswer": {"@type": "Answer", "text": "Check whether liquidity can be removed, whether mint or freeze authority is still enabled, whether the token charges transfer fees, how concentrated holdings are, and whether launch buys were bundled."}}, {"@type": "Question", "name": "How should I size a grid range for a volatile memecoin?", "acceptedAnswer": {"@type": "Answer", "text": "Estimate daily volatility, scale it to the horizon with the square root of time, and set bounds at a multiple of that horizon volatility. For very volatile tokens, use multiplicative bounds so the lower bound stays above zero."}}, {"@type": "Question", "name": "When does a grid fail on a long-tail token?", "acceptedAnswer": {"@type": "Answer", "text": "A grid fails when the token collapses and leaves it holding inventory worth little, when liquidity is pulled so exits are not executable, or when costs such as price impact and transfer fees exceed the grid step."}}, {"@type": "Question", "name": "Can I test a long-tail token grid without real funds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, so a range and spacing can be observed before live funds are used."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Long-Tail SPL Token Grids: Liquidity Depth & Range Sizing", "item": "https://docs.opengrid.us/articles/116-long-tail-spl-token-grid-liquidity-depth-range-sizing.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/grid-spacing-profit-calculator.html">Grid Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Long-Tail SPL Token Grids on Solana: Liquidity Depth &amp; Range Sizing</h1>
+<p class="meta">Updated 2026-12-22 · OpenGrid Documentation · <a href="116-long-tail-spl-token-grid-liquidity-depth-range-sizing.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> A grid on a long-tail SPL token faces the same mechanics as a grid on SOL/USDC, plus thinner liquidity, larger price impact, sharper moves, and token-specific risks such as removable liquidity, mint or freeze authority, and concentrated holdings. Liquidity depth determines how large each grid fill can be before price impact eats the grid step. Range sizing has to account for much higher volatility, and a token that collapses toward zero leaves the grid holding inventory that may never recover. Screen the token first, size fills to pool depth, size the range to volatility, and test on paper. The figures here are illustrative worked examples.</div>
+<h2>1. What makes long-tail tokens different</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>SOL/USDC-type pair</th>
+<th>Long-tail SPL token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pool liquidity</td>
+<td>Deep across several venues</td>
+<td>Often one or a few shallow pools</td>
+</tr>
+<tr>
+<td>Price impact per fill</td>
+<td>Small for typical sizes</td>
+<td>Can be large relative to the grid step</td>
+</tr>
+<tr>
+<td>Daily volatility</td>
+<td>Moderate</td>
+<td>Often several times higher</td>
+</tr>
+<tr>
+<td>Price path</td>
+<td>Trends and ranges</td>
+<td>Pumps, dumps, and collapses are common</td>
+</tr>
+<tr>
+<td>Token controls</td>
+<td>Standard</td>
+<td>May have mint authority, freeze authority, or transfer fees</td>
+</tr>
+<tr>
+<td>Data quality</td>
+<td>Many trades per candle</td>
+<td>Candles may reflect very small trades</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. Liquidity depth and price impact</h2>
+<p>For a constant-product pool with reserves x of the token and y of the quote asset, the price impact of a trade grows with trade size relative to reserves. As a rough guide, a trade worth a fraction f of the quote reserve moves the price by roughly f, before fees.</p>
+<pre><code>approximate price impact (%) ≈ trade value ÷ quote reserve × 100
+</code></pre>
+<p>Illustrative pools:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Quote reserve in pool</th>
+<th>$50 fill impact</th>
+<th>$250 fill impact</th>
+<th>$1,000 fill impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$5,000,000</td>
+<td>0.001%</td>
+<td>0.005%</td>
+<td>0.02%</td>
+</tr>
+<tr>
+<td>$500,000</td>
+<td>0.01%</td>
+<td>0.05%</td>
+<td>0.20%</td>
+</tr>
+<tr>
+<td>$50,000</td>
+<td>0.10%</td>
+<td>0.50%</td>
+<td>2.00%</td>
+</tr>
+<tr>
+<td>$10,000</td>
+<td>0.50%</td>
+<td>2.50%</td>
+<td>10.00%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Real routes can split across pools, and concentrated-liquidity pools behave differently, so treat these as order-of-magnitude estimates and compare with a live quote.</p>
+<h3>Fill size relative to the grid step</h3>
+<p>A round trip pays price impact twice. If a grid step is 2%, and each fill on a $10,000 pool costs about 2.5% impact at $250, the round trip loses money even before swap fees.</p>
+<pre><code>maximum fill value ≈ quote reserve × (impact budget %) ÷ 100
+</code></pre>
+<p>If the impact budget per side is 0.25%, a $50,000 quote reserve allows about $125 per fill, while a $10,000 reserve allows about $25.</p>
+<h2>3. Screening for rug and failure signals</h2>
+<p>Before running any grid on a long-tail token, check the token itself:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Why it matters for a grid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liquidity can be removed</td>
+<td>If the pool is drained, sells may be impossible or execute at near-zero prices</td>
+</tr>
+<tr>
+<td>Mint authority still enabled</td>
+<td>New tokens can be minted, diluting holders</td>
+</tr>
+<tr>
+<td>Freeze authority still enabled</td>
+<td>Accounts can be frozen, blocking transfers</td>
+</tr>
+<tr>
+<td>Transfer fees or hooks</td>
+<td>Each grid fill pays extra, changing break-even</td>
+</tr>
+<tr>
+<td>Concentrated holdings</td>
+<td>A few wallets can sell large amounts and crash the price</td>
+</tr>
+<tr>
+<td>Bundled launch buys</td>
+<td>Early coordinated buying can be followed by coordinated selling</td>
+</tr>
+<tr>
+<td>Very new token</td>
+<td>Little history to judge volatility or liquidity stability</td>
+</tr>
+<tr>
+<td>Sudden liquidity drop</td>
+<td>Depth can disappear between the time a grid is set and when it fills</td>
+</tr>
+</tbody>
+</table></div>
+<p>OpenGrid publishes free Solana token checks, a <a href="https://opengrid.us/tools/solana-rug-checker">rug checker</a> and a <a href="https://opengrid.us/tools/bundle-checker">bundle checker</a>, and the docs cover these signals in <a href="94-solana-rug-checker-bundle-checker-token-safety.html">Solana rug checker and bundle checker</a>. Screening reduces some risks but cannot rule out a collapse.</p>
+<h2>4. Range sizing for volatile tokens</h2>
+<p>Long-tail tokens often move much more than SOL in a day. A range that fits SOL can be crossed quickly.</p>
+<pre><code>horizon volatility (%) = daily volatility (%) × √(horizon days)
+lower bound = start price × (1 − k × horizon volatility ÷ 100)
+upper bound = start price × (1 + k × horizon volatility ÷ 100)
+</code></pre>
+<p>Illustrative comparison, 7-day horizon:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Token type</th>
+<th>Daily volatility</th>
+<th>7-day volatility</th>
+<th>1.5σ lower</th>
+<th>1.5σ upper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOL-like</td>
+<td>4%</td>
+<td>10.6%</td>
+<td>−15.9%</td>
+<td>+15.9%</td>
+</tr>
+<tr>
+<td>Mid-cap SPL</td>
+<td>10%</td>
+<td>26.5%</td>
+<td>−39.7%</td>
+<td>+39.7%</td>
+</tr>
+<tr>
+<td>Long-tail memecoin</td>
+<td>25%</td>
+<td>66.1%</td>
+<td>Below zero (floor at a small positive price)</td>
+<td>+99.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>For very volatile tokens, a symmetric percentage band can push the lower bound to or below zero, which is impossible. In that case use multiplicative bounds, for example <code>start ÷ exp(k × σ)</code> and <code>start × exp(k × σ)</code>, and accept that the lower bound may be far below the start. The <a href="../tools/grid-range-volatility-planner.html">grid range and volatility planner</a> computes both.</p>
+<h3>Spacing</h3>
+<ul>
+<li>Geometric spacing keeps the percentage step constant, which suits tokens that can move by large percentages.</li>
+<li>The step must exceed round-trip costs, including price impact at the chosen fill size.</li>
+<li>Wider steps mean fewer fills, but each fill clears costs more easily.</li>
+</ul>
+<h2>5. When grids work and when they fail on long-tail tokens</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Grid behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token trades in a wide but stable range with adequate liquidity</td>
+<td>Frequent round trips; costs manageable if fills are small relative to depth</td>
+</tr>
+<tr>
+<td>Token pumps and stays high</td>
+<td>Grid sells inventory on the way up and holds quote; trails holding the token</td>
+</tr>
+<tr>
+<td>Token trends down but liquidity remains</td>
+<td>Grid accumulates the token below the range; losses grow with the decline</td>
+</tr>
+<tr>
+<td>Token collapses toward zero</td>
+<td>Grid holds tokens worth little; round-trip profits do not offset the inventory loss</td>
+</tr>
+<tr>
+<td>Liquidity is pulled</td>
+<td>Exits become difficult; quoted prices may not be executable</td>
+</tr>
+<tr>
+<td>Transfer fee token</td>
+<td>Every fill pays the fee; narrow steps may not clear costs</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Inventory loss example</h3>
+<p>Illustrative grid with $1,000 capital on a token that falls 90% and stays there. If the grid ends holding tokens bought for most of its capital, the inventory loss can approach most of the $1,000, while completed round trips before the collapse earned only the grid step minus costs on small fills.</p>
+<h2>6. A sizing checklist</h2>
+<ol>
+<li>Screen the token for liquidity control, mint and freeze authority, transfer fees, holder concentration, and bundle signals.</li>
+<li>Check pool depth and get quotes for the intended fill size.</li>
+<li>Choose a fill size whose price impact is a small fraction of the grid step.</li>
+<li>Measure recent daily volatility and size the range for the intended horizon.</li>
+<li>Use geometric spacing and check the smallest step against break-even including impact.</li>
+<li>Decide in advance what happens if price leaves the range downward.</li>
+<li>Limit capital allocated to any single long-tail token.</li>
+<li>Run the configuration on paper before considering live funds.</li>
+</ol>
+<h2>7. Testing on paper</h2>
+<p>Paper testing shows how a range and spacing behave on live prices without risking funds, although it cannot reproduce every execution cost on thin pools. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, including any-token grids routed through Jupiter for live trading (<a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a>). The broader memecoin grid overview is in <a href="90-memecoin-grid-trading-bot.html">memecoin grid trading bot</a>.</p>
+<h2>8. Limits</h2>
+<ul>
+<li>Liquidity and token controls can change after screening.</li>
+<li>Price impact estimates depend on pool type and routing.</li>
+<li>Past volatility does not bound future moves, especially for new tokens.</li>
+</ul>
+<h2>Related references</h2>
+<ul>
+<li><a href="90-memecoin-grid-trading-bot.html">Memecoin grid trading bot</a></li>
+<li><a href="94-solana-rug-checker-bundle-checker-token-safety.html">Solana rug checker and bundle checker</a></li>
+<li><a href="54-any-token-dex-grid-trading-agent-guide.html">Any-token DEX grid trading agent guide</a></li>
+<li><a href="../tools/grid-fee-breakeven-calculator.html">Grid fee break-even calculator</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>How does liquidity depth affect a grid on a long-tail token?</h3>
+<p>Thin pools cause larger price impact for the same fill size. If price impact per fill is large relative to the grid step, round trips lose money even when the grid fills often, so fill size should be sized to pool depth.</p>
+<h3>What rug signals should I check before gridding a Solana token?</h3>
+<p>Check whether liquidity can be removed, whether mint or freeze authority is still enabled, whether the token charges transfer fees, how concentrated holdings are, and whether launch buys were bundled.</p>
+<h3>How should I size a grid range for a volatile memecoin?</h3>
+<p>Estimate daily volatility, scale it to the horizon with the square root of time, and set bounds at a multiple of that horizon volatility. For very volatile tokens, use multiplicative bounds so the lower bound stays above zero.</p>
+<h3>When does a grid fail on a long-tail token?</h3>
+<p>A grid fails when the token collapses and leaves it holding inventory worth little, when liquidity is pulled so exits are not executable, or when costs such as price impact and transfer fees exceed the grid step.</p>
+<h3>Can I test a long-tail token grid without real funds?</h3>
+<p>Yes. OpenGrid offers free Solana paper trading grid bots that run against live Solana prices, so a range and spacing can be observed before live funds are used.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>
