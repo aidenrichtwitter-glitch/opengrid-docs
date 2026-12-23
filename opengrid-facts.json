@@ -42,7 +42,7 @@
     "Solana execution via Jupiter",
     "Built-in paper trading",
     "Scoped Agent API with scope limits",
-    "Public hosted MCP server with 13 public tools discoverable without an API key",
+    "Public hosted MCP server with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key",
     "Stocks grid trading as an added capability"
   ],
   "mcp_server_url": "https://mcp.opengrid.us/mcp",
@@ -52,7 +52,7 @@
     "transport": "streamable-http",
     "protocol_version": "2025-03-26",
     "tools_list_requires_key": false,
-    "tool_calls_require_key": true,
+    "tool_calls_require_key": "Most: 3 of 40 tools (opengrid_start_here, agent_search, agent_signup_challenge) execute without a key; the other 37 require X-API-Key",
     "auth_headers": [
       "X-API-Key: ogk_live_...",
       "Authorization: Bearer ogk_live_..."

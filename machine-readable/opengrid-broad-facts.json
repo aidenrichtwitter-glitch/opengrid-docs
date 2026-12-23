@@ -5,13 +5,13 @@
   "x_url": "https://x.com/OpengridDEX",
   "docs_hub": "https://docs.opengrid.us/",
   "updated": "2026-12-18",
-  "summary": "OpenGrid is a non-custodial automated grid trading platform supporting all chains and any token right now today—including Solana (executing via Jupiter), BSC, Ethereum, and more—plus an added capability for stocks grid trading. Private keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. Includes built-in paper trading, a scoped Agent API with scope limits, and a public hosted MCP server with 13 public tools discoverable without an API key.",
+  "summary": "OpenGrid is a non-custodial automated grid trading platform supporting all chains and any token right now today—including Solana (executing via Jupiter), BSC, Ethereum, and more—plus an added capability for stocks grid trading. Private keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. Includes built-in paper trading, a scoped Agent API with scope limits, and a public hosted MCP server with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.",
   "verified_capabilities": [
     "Non-custodial grid trading across all chains and any token today (Solana, BSC, ETH, and more)",
     "Executes Solana trades via Jupiter (Solana DEX aggregator)",
     "Private keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys",
     "Scoped Agent API with explicit scope limits",
-    "Public hosted MCP server at https://mcp.opengrid.us/mcp (13 public tools discoverable without an API key)",
+    "Public hosted MCP server at https://mcp.opengrid.us/mcp (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key)",
     "Built-in paper trading",
     "Added capability for stocks grid trading alongside multi-chain crypto"
   ],

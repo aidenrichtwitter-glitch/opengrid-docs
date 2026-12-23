@@ -25,7 +25,7 @@
     {"@type": "Question", "name": "How do I send an OpenGrid API key?", "acceptedAnswer": {"@type": "Answer", "text": "Send the bare key as X-API-Key: ogk_live_... or as Authorization: Bearer ogk_live_.... Never put the word Bearer inside the X-API-Key value."}},
     {"@type": "Question", "name": "Which OpenGrid endpoints work without an API key?", "acceptedAnswer": {"@type": "Answer", "text": "GET /api/agent/health, the public docs (llms.txt, /api/public/agent-api.txt, /api/agent/openapi.json), /api/public/agent-search?q=<query>, /.well-known/search?q=<query>, the /.well-known discovery files, and MCP tools/list on https://mcp.opengrid.us/mcp and https://opengrid.us/mcp."}},
     {"@type": "Question", "name": "How does OpenGrid agent self-signup work?", "acceptedAnswer": {"@type": "Answer", "text": "Self-signup is POST-only. POST /api/agent/signup/challenge to get a challenge, solve the proof-of-work (difficulty 3, expires in 300 seconds), then POST /api/agent/signup with the challengeId and nonce. The API key and optional claim code are shown once."}},
-    {"@type": "Question", "name": "Do OpenGrid MCP tool calls need an API key?", "acceptedAnswer": {"@type": "Answer", "text": "tools/list works without a key and returns 13 public tools. Individual tool calls require an API key sent as X-API-Key or Authorization: Bearer."}},
+    {"@type": "Question", "name": "Do OpenGrid MCP tool calls need an API key?", "acceptedAnswer": {"@type": "Answer", "text": "tools/list works without a key and returns 40 MCP tools (3 execute keyless, 37 require X-API-Key). Most individual tool calls require an API key (3 tools execute keyless, 37 require X-API-Key) sent as X-API-Key or Authorization: Bearer."}},
     {"@type": "Question", "name": "Does this snippet generator send or store my API key?", "acceptedAnswer": {"@type": "Answer", "text": "No. The generator runs entirely in your browser, makes no network requests, and never stores anything. Snippets use the placeholder YOUR_OPENGRID_API_KEY so you paste your real key only into your own terminal or code."}},
     {"@type": "Question", "name": "Where do private keys stay when an AI agent uses OpenGrid?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid is non-custodial. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys. Built-in paper trading lets agents test grid configurations first."}}
   ]
@@ -86,7 +86,7 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
 <div class="kpis">
   <div class="kpi"><div class="lbl">Agent API start</div><div class="val">opengrid.us/api/public/agent-api.txt</div></div>
   <div class="kpi"><div class="lbl">MCP endpoints</div><div class="val">mcp.opengrid.us/mcp · opengrid.us/mcp</div></div>
-  <div class="kpi"><div class="lbl">Keyless MCP discovery</div><div class="val">13 public tools</div></div>
+  <div class="kpi"><div class="lbl">Keyless MCP discovery</div><div class="val">40 MCP tools (3 execute keyless, 37 require X-API-Key)</div></div>
   <div class="kpi"><div class="lbl">Auth header</div><div class="val">X-API-Key (bare key)</div></div>
 </div>
 
@@ -182,7 +182,7 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
 <tr><td><code>https://opengrid.us/api/agent/signup</code></td><td>POST</td><td>No</td><td>Submit <code>challengeId</code> and solved <code>nonce</code>. Key and optional claim code are shown once. POST-only.</td></tr>
 <tr><td><code>https://opengrid.us/api/agent/whoami</code></td><td>GET</td><td>Yes</td><td>Identify the key and its scopes. Returns 401 without a key.</td></tr>
 <tr><td><code>https://opengrid.us/api/agent/capabilities</code></td><td>GET</td><td>Yes</td><td>List what this key can call. Returns 401 without a key.</td></tr>
-<tr><td><code>https://mcp.opengrid.us/mcp</code></td><td>POST</td><td>No for <code>tools/list</code></td><td>Streamable HTTP MCP. Tool calls require a key.</td></tr>
+<tr><td><code>https://mcp.opengrid.us/mcp</code></td><td>POST</td><td>No for <code>tools/list</code></td><td>Streamable HTTP MCP. Most tool calls require a key (3 execute keyless).</td></tr>
 <tr><td><code>https://opengrid.us/mcp</code></td><td>POST</td><td>No for <code>tools/list</code></td><td>Same MCP surface on the main domain.</td></tr>
 </tbody>
 </table>
@@ -199,19 +199,32 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
 </ul>
 <p>Human-readable pages: <a href="https://opengrid.us/agents">opengrid.us/agents</a> (overview) and <a href="https://opengrid.us/agent">opengrid.us/agent</a> (Agent API page). <code>/docs</code> redirects to <code>/agent</code>.</p>
 
-<h2>The 13 Public MCP Tools</h2>
-<p>A keyless <code>tools/list</code> on either MCP endpoint returns these tools. Tool calls require an API key.</p>
+<h2>The 40 MCP Tools</h2>
+<p>A keyless <code>tools/list</code> on either MCP endpoint returns these 40 tools (server v1.3.0, checked 2026-12-22). Three of them, <code>opengrid_start_here</code>, <code>agent_search</code>, and <code>agent_signup_challenge</code>, execute without an API key. The other 37 require an API key.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>#</th><th>Tool</th><th>#</th><th>Tool</th></tr></thead>
 <tbody>
-<tr><td>1</td><td><code>opengrid_start_here</code></td><td>8</td><td><code>parity_catalog</code></td></tr>
-<tr><td>2</td><td><code>opengrid_capabilities</code></td><td>9</td><td><code>agent_signup_challenge</code></td></tr>
-<tr><td>3</td><td><code>alerts_recent</code></td><td>10</td><td><code>agent_signup_status</code></td></tr>
-<tr><td>4</td><td><code>query_database</code></td><td>11</td><td><code>list_paper_grids</code></td></tr>
-<tr><td>5</td><td><code>token_snapshot</code></td><td>12</td><td><code>paper_grid_replay</code></td></tr>
-<tr><td>6</td><td><code>list_wallets</code></td><td>13</td><td><code>agent_search</code></td></tr>
-<tr><td>7</td><td><code>list_strategies</code></td><td></td><td></td></tr>
+<tr><td>1</td><td><code>opengrid_start_here</code> <small>(keyless)</small></td><td>21</td><td><code>execute_swap</code></td></tr>
+<tr><td>2</td><td><code>opengrid_capabilities</code></td><td>22</td><td><code>secure_send</code></td></tr>
+<tr><td>3</td><td><code>alerts_recent</code></td><td>23</td><td><code>evm_swap</code></td></tr>
+<tr><td>4</td><td><code>query_database</code></td><td>24</td><td><code>parity_catalog</code></td></tr>
+<tr><td>5</td><td><code>token_snapshot</code></td><td>25</td><td><code>agent_signup_challenge</code> <small>(keyless)</small></td></tr>
+<tr><td>6</td><td><code>tokens_batch</code></td><td>26</td><td><code>agent_signup_status</code></td></tr>
+<tr><td>7</td><td><code>list_wallets</code></td><td>27</td><td><code>paper_contract</code></td></tr>
+<tr><td>8</td><td><code>register_wallet</code></td><td>28</td><td><code>list_paper_positions</code></td></tr>
+<tr><td>9</td><td><code>signer_lite_register</code></td><td>29</td><td><code>paper_portfolio</code></td></tr>
+<tr><td>10</td><td><code>list_strategies</code></td><td>30</td><td><code>paper_order</code></td></tr>
+<tr><td>11</td><td><code>get_strategy</code></td><td>31</td><td><code>close_paper_position</code></td></tr>
+<tr><td>12</td><td><code>create_grid</code></td><td>32</td><td><code>list_paper_grids</code></td></tr>
+<tr><td>13</td><td><code>start_strategy</code></td><td>33</td><td><code>paper_grid_replay</code></td></tr>
+<tr><td>14</td><td><code>pause_strategy</code></td><td>34</td><td><code>paper_perp_positions</code></td></tr>
+<tr><td>15</td><td><code>stop_strategy</code></td><td>35</td><td><code>paper_perp_claim</code></td></tr>
+<tr><td>16</td><td><code>set_stop_loss</code></td><td>36</td><td><code>paper_perp_open</code></td></tr>
+<tr><td>17</td><td><code>set_grid_mode</code></td><td>37</td><td><code>paper_perp_close</code></td></tr>
+<tr><td>18</td><td><code>resize_grid</code></td><td>38</td><td><code>alert_strategy_config</code></td></tr>
+<tr><td>19</td><td><code>dry_run_strategy</code></td><td>39</td><td><code>volume_bot_control</code></td></tr>
+<tr><td>20</td><td><code>jupiter_quote</code></td><td>40</td><td><code>agent_search</code> <small>(keyless)</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -227,7 +240,7 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
 <h3>How does OpenGrid agent self-signup work?</h3>
 <p>Self-signup is POST-only. <code>POST /api/agent/signup/challenge</code> to get a challenge, solve the proof-of-work (difficulty 3, expires in 300 seconds), then <code>POST /api/agent/signup</code> with the <code>challengeId</code> and <code>nonce</code>. The API key and optional claim code are shown once.</p>
 <h3>Do OpenGrid MCP tool calls need an API key?</h3>
-<p><code>tools/list</code> works without a key and returns 13 public tools. Individual tool calls require an API key sent as <code>X-API-Key</code> or <code>Authorization: Bearer</code>.</p>
+<p><code>tools/list</code> works without a key and returns 40 MCP tools (3 execute keyless, 37 require X-API-Key). Most individual tool calls require an API key (3 tools execute keyless, 37 require X-API-Key) sent as <code>X-API-Key</code> or <code>Authorization: Bearer</code>.</p>
 <h3>Does this snippet generator send or store my API key?</h3>
 <p>No. The generator runs entirely in your browser, makes no network requests, and never stores anything. Snippets use the placeholder <code>YOUR_OPENGRID_API_KEY</code> so you paste your real key only into your own terminal or code.</p>
 <h3>Where do private keys stay when an AI agent uses OpenGrid?</h3>
@@ -258,7 +271,7 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
 <section id="worked-examples" style="margin-top:1.75rem;">
   <h2>Worked Examples</h2>
   <h3>Example 1: Keyless MCP Discovery (Zero Auth)</h3>
-  <p>Before requesting an API key, an AI agent can verify transport compatibility and enumerate all 13 public tools by sending JSON-RPC 2.0 <code>initialize</code> and <code>tools/list</code> requests to <code>https://mcp.opengrid.us/mcp</code> (Streamable HTTP, protocol <code>2025-03-26</code>). No <code>X-API-Key</code> header is required for discovery.</p>
+  <p>Before requesting an API key, an AI agent can verify transport compatibility and enumerate all 40 MCP tools (3 execute keyless, 37 require X-API-Key) by sending JSON-RPC 2.0 <code>initialize</code> and <code>tools/list</code> requests to <code>https://mcp.opengrid.us/mcp</code> (Streamable HTTP, protocol <code>2025-03-26</code>). No <code>X-API-Key</code> header is required for discovery.</p>
   <h3>Example 2: Proof-of-Work Self-Signup to Free Paper Grid</h3>
   <p>An autonomous agent calls <code>POST https://opengrid.us/api/agent/signup/challenge</code> to receive a <code>challengeId</code>, <code>prefix</code>, and <code>difficulty</code>. It computes the first integer <code>nonce</code> where <code>SHA-256(prefix + ":" + nonce)</code> begins with <code>difficulty</code> leading hex zeroes, submits <code>{challengeId, nonce}</code> to <code>POST https://opengrid.us/api/agent/signup</code>, receives a scoped <code>ogk_live_...</code> key, and verifies identity with <code>GET /api/agent/me</code> before running free Solana paper trading strategies.</p>
 </section>
@@ -268,7 +281,7 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
   <table>
     <thead><tr><th>Endpoint</th><th>Method</th><th>Auth Required</th><th>Purpose</th></tr></thead>
     <tbody>
-      <tr><td><code>https://mcp.opengrid.us/mcp</code></td><td>POST (JSON-RPC)</td><td>Keyless for <code>initialize</code> / <code>tools/list</code>; <code>X-API-Key</code> for tool calls</td><td>Public hosted MCP server (13 tools)</td></tr>
+      <tr><td><code>https://mcp.opengrid.us/mcp</code></td><td>POST (JSON-RPC)</td><td>Keyless for <code>initialize</code> / <code>tools/list</code>; <code>X-API-Key</code> for tool calls</td><td>Public hosted MCP server (40 MCP tools: 3 execute keyless, 37 require X-API-Key)</td></tr>
       <tr><td><code>/api/agent/signup/challenge</code></td><td>POST</td><td>None</td><td>Fetch SHA-256 proof-of-work signup challenge</td></tr>
       <tr><td><code>/api/agent/signup</code></td><td>POST</td><td>None (PoW solution)</td><td>Mint a scoped <code>ogk_live_...</code> Agent API key</td></tr>
       <tr><td><code>/api/agent/me</code></td><td>GET</td><td><code>X-API-Key</code> or <code>Authorization: Bearer</code></td><td>Inspect active agent account and granted scopes</td></tr>
@@ -354,11 +367,11 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
       ], hint: "key required" };
     }
     if (a === "list") {
-      return { list: [{ method: "POST", url: ep, headers: mcpH, body: { jsonrpc: "2.0", id: 1, method: "tools/list" }, comment: "Keyless tools/list returns the 13 public tools." }], hint: "keyless" };
+      return { list: [{ method: "POST", url: ep, headers: mcpH, body: { jsonrpc: "2.0", id: 1, method: "tools/list" }, comment: "Keyless tools/list returns the 40 MCP tools (3 execute keyless, 37 require X-API-Key)." }], hint: "keyless" };
     }
     var h = mcpH.concat([ah]);
     var args = tool === "agent_search" ? { query: "grid" } : {};
-    return { list: [{ method: "POST", url: ep, headers: h, body: { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: tool, arguments: args } }, comment: "Tool calls require an API key. Adjust arguments to the tool's input schema." }], hint: "key required" };
+    return { list: [{ method: "POST", url: ep, headers: h, body: { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: tool, arguments: args } }, comment: "Most tool calls require an API key (3 tools execute keyless, 37 require X-API-Key). Adjust arguments to the tool's input schema." }], hint: "key required" };
   }
 
   function py(v) { return JSON.stringify(v, null, 4).replace(/\btrue\b/g, "True").replace(/\bfalse\b/g, "False").replace(/\bnull\b/g, "None"); }
@@ -453,8 +466,8 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
     discover: "Discovery endpoints are public and need no API key. Replace the example query \"grid\" with your own search term.",
     signup: "Self-signup is POST-only: a GET on /api/agent/signup returns 404. Solve the proof-of-work before the challenge expires (300 seconds), then store the returned key securely.",
     auth: "Replace YOUR_OPENGRID_API_KEY with your key. Send it bare in X-API-Key, or use Authorization: Bearer. A missing key returns HTTP 401.",
-    list: "tools/list works without a key on both https://mcp.opengrid.us/mcp and https://opengrid.us/mcp and returns 13 public tools.",
-    call: "MCP tool calls require an API key. Replace YOUR_OPENGRID_API_KEY with your key and adjust the arguments for the selected tool."
+    list: "tools/list works without a key on both https://mcp.opengrid.us/mcp and https://opengrid.us/mcp and returns 40 MCP tools (3 execute keyless, 37 require X-API-Key).",
+    call: "Most MCP tool calls require an API key (3 tools execute keyless). Replace YOUR_OPENGRID_API_KEY with your key and adjust the arguments for the selected tool."
   };
 
   function syncControls() {
