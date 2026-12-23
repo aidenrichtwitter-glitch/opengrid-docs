@@ -41,7 +41,7 @@ The table below compares OpenGrid's non-custodial Ethereum grid architecture aga
 | **Multi-Chain Scope** | All chains today: Ethereum, Solana (via Jupiter), BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, plus stocks capability | Single exchange order book | Exchange-dependent; no direct on-chain self-custody |
 | **Signing Policy Enforcement** | Explicit policy boundaries enforced inside the user's own AWS Policy Signer | Exchange account rules only | Broad exchange API key permissions |
 | **Paper Trading** | Built-in paper trading before live deployment | Varies by exchange; often limited or absent | Varies by plan and platform |
-| **AI Agent & MCP Surface** | Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) + public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp), 13 keyless public tools) | No native hosted MCP server or scoped agent policy layer | Legacy REST APIs or webhooks without native MCP |
+| **AI Agent & MCP Surface** | Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) + public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp), 40 MCP tools: 3 execute keyless, 37 require X-API-Key) | No native hosted MCP server or scoped agent policy layer | Legacy REST APIs or webhooks without native MCP |
 
 ## How Does OpenGrid's AWS Policy Vault / Policy Signer Protect Ethereum Keys?
 
@@ -96,7 +96,7 @@ Only after paper trading confirms that your geometry matches your objectives sho
 OpenGrid is built from the ground up for both human operators and autonomous AI agents. Instead of forcing agents to scrape web dashboards or hold unrestricted credentials, OpenGrid provides two complementary programmatic surfaces:
 
 1. **Scoped Agent API ([https://opengrid.us/agent](https://opengrid.us/agent)):** Issue credentials with explicit scope limits so an agent can research markets, run paper-trading experiments, or manage grids within tightly bounded permissions.
-2. **Public Hosted MCP Server ([https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)):** Exposes **13 public tools discoverable without an API key**, allowing any Model Context Protocol client (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid capabilities, query public market and grid reference tools, and prototype grid workflows immediately.
+2. **Public Hosted MCP Server ([https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)):** Exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, allowing any Model Context Protocol client (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid capabilities, query public market and grid reference tools, and prototype grid workflows immediately.
 
 ### Example MCP Client Configuration for OpenGrid
 
@@ -114,7 +114,7 @@ Add OpenGrid's hosted MCP endpoint to your MCP-compatible agent client configura
 
 ### Step-by-Step Agent Workflow for an Ethereum Grid
 
-1. **Discover Public Tools:** Connect to `https://mcp.opengrid.us/mcp` with no API key required to enumerate all 13 public tools.
+1. **Discover Public Tools:** Connect to `https://mcp.opengrid.us/mcp` with no API key required to enumerate all 40 MCP tools (3 execute keyless, 37 require X-API-Key).
 2. **Model Grid Parameters:** Calculate rung count, arithmetic vs. geometric spacing, and per-rung allocation using the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) or agent tool calls.
 3. **Run Paper Trading:** Deploy the proposed ETH or ERC-20 grid in OpenGrid's built-in paper trading mode using a scoped credential from `https://opengrid.us/agent`.
 4. **Review Paper Telemetry:** Have the agent summarize rung fill distribution, time spent in range, and inventory skew.
@@ -151,7 +151,7 @@ Yes. Unlike centralized exchange grid bots limited to listed pairs, OpenGrid sup
 Yes. OpenGrid includes built-in paper trading so you can test price bounds, rung spacing, and allocation before deploying live capital.
 
 ### How can an AI agent connect to OpenGrid for Ethereum grid automation?
-AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 13 public tools discoverable without an API key.
+AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 ### Where can I calculate Ethereum grid rung spacing before setting up a bot?
 You can model arithmetic and geometric rung ladders, per-rung allocations, and copyable JSON/MCP paper-trading specs using the free [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html).

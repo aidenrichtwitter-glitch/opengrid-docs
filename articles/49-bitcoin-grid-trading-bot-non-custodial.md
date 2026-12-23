@@ -38,7 +38,7 @@ The table below contrasts OpenGrid's non-custodial BTC grid model with custodial
 | **Signing Guardrails** | Explicit signing policies enforced inside the user's own AWS account | Exchange account permissions only | Broad exchange API key permissions |
 | **Multi-Asset Expansion** | Bitcoin markets + all major chains (Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism) + stocks grid trading capability | Single exchange spot/perp pairs | Exchange-listed pairs only |
 | **Paper Trading** | Built-in paper trading included for range & rung testing | Varies widely by exchange | Often gated behind paid tiers or exchange testnets |
-| **AI Agent & MCP Surface** | Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) + hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp), 13 keyless public tools) | No native hosted MCP server | Legacy REST/webhook tooling without native MCP |
+| **AI Agent & MCP Surface** | Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) + hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp), 40 MCP tools: 3 execute keyless, 37 require X-API-Key) | No native hosted MCP server | Legacy REST/webhook tooling without native MCP |
 
 ## How Does OpenGrid's AWS Policy Vault / Policy Signer Protect BTC Signing Keys?
 
@@ -81,7 +81,7 @@ A disciplined paper-trading phase before live deployment answers four practical 
 
 Developers and quantitative traders increasingly use AI agents to research volatility regimes, propose grid corridors, run paper simulations, and monitor active ladders. OpenGrid supports this workflow natively through:
 
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **13 public tools discoverable without an API key**, making it effortless for MCP-compatible agents to inspect OpenGrid's surface and prototype grid strategies.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, making it effortless for MCP-compatible agents to inspect OpenGrid's surface and prototype grid strategies.
 - **Scoped Agent API (`https://opengrid.us/agent`):** Enforces explicit scope limits on what an agent credential is permitted to do—keeping research, paper trading, and scoped operational permissions cleanly separated.
 
 ### Hosted MCP Configuration Example
@@ -98,7 +98,7 @@ Developers and quantitative traders increasingly use AI agents to research volat
 
 ### Step-by-Step AI Agent Workflow for BTC Grids
 
-1. **Zero-Key Discovery:** Connect your MCP client to `https://mcp.opengrid.us/mcp` to discover all 13 public tools immediately.
+1. **Zero-Key Discovery:** Connect your MCP client to `https://mcp.opengrid.us/mcp` to discover all 40 MCP tools (3 execute keyless, 37 require X-API-Key) immediately.
 2. **Ladder Generation:** Compute arithmetic or geometric BTC rungs with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) and copy the structured JSON spec or MCP prompt snippet.
 3. **Scoped Paper Execution:** Launch a paper-trading BTC grid via `https://opengrid.us/agent` using a strictly scoped credential.
 4. **Policy-Signed Live Transition:** After reviewing paper-trading behavior, connect your AWS Policy Vault / Policy Signer so live transaction signing stays inside your own AWS account.
@@ -132,7 +132,7 @@ Yes. OpenGrid includes built-in paper trading so you can test BTC price corridor
 Centralized exchange grid bots require depositing BTC into custodial exchange wallets. OpenGrid keeps your private keys in your own AWS Policy Vault / Policy Signer and adds native AI agent controls via its scoped Agent API and hosted MCP server.
 
 ### How do AI agents connect to OpenGrid for BTC grid automation?
-AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 13 public tools discoverable without an API key.
+AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 ### Where can I calculate BTC grid rungs and per-rung allocations?
 You can model arithmetic and geometric BTC grid ladders and generate copyable JSON/MCP paper-trading specs with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html).

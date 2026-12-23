@@ -9,7 +9,7 @@ keywords: "any-token trading agent, automated defi grid trading, dex grid tradin
 
 # Any-Token DEX Grid Trading Agent Guide: Automated DeFi Grid Trading with OpenGrid & MCP
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) enables developers and traders to run an **any-token DEX grid trading agent** across all chains right now today—including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability. Instead of giving an AI agent raw private keys or unrestricted exchange API keys, OpenGrid enforces a strict three-layer boundary: private keys stay inside your own **AWS Policy Vault / Policy Signer** (OpenGrid never holds private keys), agent credentials use explicit scope limits via the **Scoped Agent API** ([opengrid.us/agent](https://opengrid.us/agent)), and agents discover **13 keyless public tools** on the hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). Every agent workflow can be validated end-to-end with OpenGrid's **built-in paper trading** before touching live funds.
+> **TL;DR:** [OpenGrid](https://opengrid.us) enables developers and traders to run an **any-token DEX grid trading agent** across all chains right now today—including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability. Instead of giving an AI agent raw private keys or unrestricted exchange API keys, OpenGrid enforces a strict three-layer boundary: private keys stay inside your own **AWS Policy Vault / Policy Signer** (OpenGrid never holds private keys), agent credentials use explicit scope limits via the **Scoped Agent API** ([opengrid.us/agent](https://opengrid.us/agent)), and agents discover **40 MCP tools (3 execute keyless, 37 require X-API-Key)** on the hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). Every agent workflow can be validated end-to-end with OpenGrid's **built-in paper trading** before touching live funds.
 
 ## What Is an Any-Token DEX Grid Trading Agent?
 
@@ -21,7 +21,7 @@ OpenGrid solves this by providing a purpose-built non-custodial execution and ag
 - **Universal Any-Token Coverage:** Automate grids across all major chains and any token right now today—from Solana SPL tokens executed via Jupiter to ERC-20, BEP-20, Base, Arbitrum, Polygon, Sui, Avalanche, TON, and Optimism assets.
 - **Zero Key Exposure to the Agent:** Private keys remain locked inside your own **AWS Policy Vault / Policy Signer**; neither OpenGrid nor the AI agent holds raw private keys.
 - **Explicit Agent Scoping:** Issue least-privilege credentials via `https://opengrid.us/agent` with explicit scope limits.
-- **Standardized MCP Tool Discovery:** Connect any MCP-compatible agent to `https://mcp.opengrid.us/mcp` to discover 13 public tools without needing an API key.
+- **Standardized MCP Tool Discovery:** Connect any MCP-compatible agent to `https://mcp.opengrid.us/mcp` to discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 ## Why Should DeFi Agents Never Hold Raw Private Keys?
 
@@ -42,7 +42,7 @@ The table below compares building a **dex grid trading agent** on OpenGrid again
 | **Key Custody** | User's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys | Hot wallet private key stored on bot server/container | Centralized exchange holds funds; SaaS holds API keys |
 | **Token Coverage** | Any token across all supported chains today (Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, plus stocks capability) | Custom DEX router code required per chain | Limited to CEX-listed pairs |
 | **Agent Permission Model** | Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) with explicit scope limits | All-or-nothing wallet access unless custom-built | Broad exchange API permissions |
-| **MCP Support** | Public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) with 13 keyless public tools | Must build and host your own MCP wrapper | No native hosted MCP server |
+| **MCP Support** | Public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) with 40 MCP tools (3 execute keyless, 37 require X-API-Key) | Must build and host your own MCP wrapper | No native hosted MCP server |
 | **Paper Trading** | Built-in paper trading natively available to humans and agents | Must build custom simulation engine | Varies by exchange/platform |
 | **Maintenance Overhead** | Single unified multi-chain surface & machine-readable docs ([llms.txt](https://opengrid.us/llms.txt)) | High ongoing RPC, router, and chain maintenance | Exchange-specific API breaking changes |
 
@@ -51,7 +51,7 @@ The table below compares building a **dex grid trading agent** on OpenGrid again
 When deploying an **any-token trading agent** on OpenGrid, security is enforced across three independent layers:
 
 ### Layer 1: Keyless Public Discovery (Hosted MCP Server)
-At `https://mcp.opengrid.us/mcp`, OpenGrid exposes **13 public tools discoverable without an API key**. Agents can inspect OpenGrid's capabilities, research reference data, and structure candidate grid configurations with zero credentials at risk.
+At `https://mcp.opengrid.us/mcp`, OpenGrid exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**. Agents can inspect OpenGrid's capabilities, research reference data, and structure candidate grid configurations with zero credentials at risk.
 
 ### Layer 2: Scoped Agent API Credentials
 When an agent needs to run paper-trading simulations or interact with user-scoped grid workflows, you issue credentials through `https://opengrid.us/agent` with **explicit scope limits**. You can keep an agent strictly inside paper-trading or read/research boundaries until its behavior is verified.
@@ -77,7 +77,7 @@ Add the following JSON block to any MCP-compatible client (such as Claude Deskto
 
 Follow this five-stage loop when building a production **automated defi grid trading** agent:
 
-1. **Discover Tools Without Credentials:** Connect to `https://mcp.opengrid.us/mcp` and enumerate all 13 public tools.
+1. **Discover Tools Without Credentials:** Connect to `https://mcp.opengrid.us/mcp` and enumerate all 40 MCP tools (3 execute keyless, 37 require X-API-Key).
 2. **Verify Token Contract & Liquidity:** Before proposing a grid on a long-tail SPL, ERC-20, BEP-20, Base, Arbitrum, Sui, Polygon, Avalanche, TON, or Optimism token, verify the exact contract address and check that on-chain liquidity can support your target per-rung size cleanly.
 3. **Compute Rung Geometry:** Calculate Lower Price, Upper Price, Number of Grids, spacing mode (arithmetic vs. geometric), and per-rung allocation. Humans and agents can cross-check calculations and generate structured JSON specs using the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html).
 4. **Validate via Built-In Paper Trading:** Deploy the proposed grid inside OpenGrid's **built-in paper trading** mode using a scoped credential from `https://opengrid.us/agent`. Evaluate time-in-range, fill cadence, and inventory skew across live market volatility with zero capital risk.
@@ -112,7 +112,7 @@ Yes. OpenGrid supports non-custodial automated grid trading across all chains an
 No. Private keys remain inside your own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys, and AI agents operate through scoped API credentials rather than raw private keys.
 
 ### Do I need an API key to explore OpenGrid's MCP server?
-No. OpenGrid's public hosted MCP server at https://mcp.opengrid.us/mcp exposes 13 public tools discoverable without an API key.
+No. OpenGrid's public hosted MCP server at https://mcp.opengrid.us/mcp exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 ### How do I limit what an AI agent is allowed to do on OpenGrid?
 Use OpenGrid's scoped Agent API at https://opengrid.us/agent to issue credentials with explicit scope limits, and enforce deterministic transaction signing rules inside your own AWS Policy Vault / Policy Signer.

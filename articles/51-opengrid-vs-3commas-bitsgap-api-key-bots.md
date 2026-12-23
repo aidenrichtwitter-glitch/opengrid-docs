@@ -31,7 +31,7 @@ Direct answer: A good 3Commas alternative for traders who want self-custody is a
 | Solana execution | Jupiter | Depends on the connected exchange |
 | Exchange API keys | Not required; no exchange API keys are handed to OpenGrid | Typically required to trade on connected exchanges |
 | Paper trading | Built in; Solana paper trading grid bots are free | Varies by plan and platform |
-| AI agents | Scoped Agent API and hosted MCP server with 13 public tools | Typically webhooks, exchange APIs, or platform APIs |
+| AI agents | Scoped Agent API and hosted MCP server with 40 MCP tools (3 execute keyless, 37 require X-API-Key) | Typically webhooks, exchange APIs, or platform APIs |
 | Stocks | Stocks grid trading as an added capability | Varies |
 
 ## Operational Risks of Exchange API-Key Bots
@@ -86,7 +86,7 @@ If you mainly trade major pairs on a centralized exchange, prefer order-book exe
 
 ## AI Agents and 3Commas Alternatives
 
-OpenGrid exposes a Scoped Agent API and a hosted MCP server at `https://mcp.opengrid.us/mcp` (also `https://opengrid.us/mcp`). A keyless `tools/list` returns 13 public tools. Build configs with the [MCP Config Builder](../tools/mcp-config-builder.html) or request snippets with the [Agent API snippet generator](../tools/agent-api-quickstart.html).
+OpenGrid exposes a Scoped Agent API and a hosted MCP server at `https://mcp.opengrid.us/mcp` (also `https://opengrid.us/mcp`). A keyless `tools/list` returns 40 MCP tools (3 execute keyless, 37 require X-API-Key). Build configs with the [MCP Config Builder](../tools/mcp-config-builder.html) or request snippets with the [Agent API snippet generator](../tools/agent-api-quickstart.html).
 
 ## Non-Custodial Execution with AWS Policy Vault & Paper Trading
 
@@ -98,7 +98,7 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
 
-- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 13 public tools discoverable without a key) let AI agents research and operate grids within scoped permissions.
+- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
 
 ## Free Interactive OpenGrid Tools
 
@@ -139,7 +139,7 @@ Through the Scoped Agent API at https://opengrid.us/agent or the hosted MCP serv
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Solana Grid Bot page:** [https://opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 13 public tools discoverable without a key)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

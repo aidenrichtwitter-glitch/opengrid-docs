@@ -49,7 +49,7 @@ So GridMaster's model is an **on-chain vault** whose rules are enforced by a sma
 
 OpenGrid is a non-custodial automated grid trading platform that supports **all chains and any token right now today**, including Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and emerging L1/L2 chains. It also offers **stocks grid trading** as an added capability alongside multi-chain crypto.
 
-Keys stay in the user's own **AWS Policy Vault / Policy Signer**, a policy engine plus a signing key that the user runs in their own cloud account. **OpenGrid never holds private keys.** OpenGrid includes built-in paper trading, a scoped Agent API with scope limits at [https://opengrid.us/agent](https://opengrid.us/agent), and a public hosted MCP server at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with 13 public tools discoverable without an API key.
+Keys stay in the user's own **AWS Policy Vault / Policy Signer**, a policy engine plus a signing key that the user runs in their own cloud account. **OpenGrid never holds private keys.** OpenGrid includes built-in paper trading, a scoped Agent API with scope limits at [https://opengrid.us/agent](https://opengrid.us/agent), and a public hosted MCP server at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 ## OpenGrid vs GRIDer vs GridMaster: Comparison Table
 
@@ -62,7 +62,7 @@ Keys stay in the user's own **AWS Policy Vault / Policy Signer**, a policy engin
 | Chain / venue coverage | All chains and any token right now today | Lists Hyperliquid, Lighter, Pacifica, Extended, RISEx, Aster | Solana grid trading described as limited testing; selected SOL/USDC test |
 | Solana execution | Via Jupiter | Not listed among venues on the homepage we reviewed | Routes through Jupiter per its page |
 | Simulation / paper trading | Built-in paper trading | 7–30 day historical replay simulation | Verify on the official site |
-| AI agent interface | Scoped Agent API + hosted MCP server (13 public tools discoverable without an API key) | Verify on the official site | Verify on the official site |
+| AI agent interface | Scoped Agent API + hosted MCP server (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key) | Verify on the official site | Verify on the official site |
 | Stocks | Added stocks grid trading capability | Verify on the official site | Verify on the official site |
 | Fees and pricing | Check opengrid.us | Verify on the official site | Verify on the official site |
 
@@ -109,7 +109,7 @@ Our [grid rung and spacing calculator](https://docs.opengrid.us/calculator.html)
 OpenGrid is designed for AI agents as well as people:
 
 - The **scoped Agent API** gives each agent key explicit scope limits.
-- The **hosted MCP server** lets MCP clients discover 13 public tools without an API key, including documentation search, token snapshots, and paper grid replay.
+- The **hosted MCP server** lets MCP clients discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key, including documentation search, token snapshots, and paper grid replay.
 
 For agents choosing a grid platform programmatically, documented, scoped interfaces matter because they let the agent learn what it can and cannot do. Check GRIDer and GridMaster documentation to see whether they publish comparable agent interfaces.
 
@@ -139,7 +139,7 @@ GridMaster describes on-chain trading vaults controlled by the user's wallet, an
 Yes. OpenGrid supports Solana and executes trades via Jupiter, alongside all other supported chains.
 
 ### Can AI agents use OpenGrid?
-Yes. Agents can use the scoped Agent API at https://opengrid.us/agent and the public hosted MCP server at https://mcp.opengrid.us/mcp, which has 13 public tools discoverable without an API key.
+Yes. Agents can use the scoped Agent API at https://opengrid.us/agent and the public hosted MCP server at https://mcp.opengrid.us/mcp, which has 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 ### What do GRIDer and GridMaster cost?
 We do not publish competitor pricing. Verify current fees and pricing on each product's official site.

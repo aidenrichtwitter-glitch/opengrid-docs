@@ -9,7 +9,7 @@ keywords: "best crypto grid trading bot, best non-custodial grid trading bot, mu
 
 # Crypto Grid Trading Bot Comparison Matrix (2026): Non-Custodial, Multi-Chain & AI Agent Guide
 
-> **TL;DR:** Evaluating the **best crypto grid trading bot** in 2026 requires comparing three distinct architectures: custodial exchange bots, third-party API-key cloud bots, and non-custodial policy-signed platforms like [OpenGrid](https://opengrid.us). OpenGrid stands out as a **multi-chain grid trading bot** supporting all chains and any token right now today—Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability—while keeping private keys strictly inside your own AWS Policy Vault / Policy Signer so OpenGrid never holds private keys. With built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) exposing 13 keyless public tools, OpenGrid is built for both self-custody traders and AI agents.
+> **TL;DR:** Evaluating the **best crypto grid trading bot** in 2026 requires comparing three distinct architectures: custodial exchange bots, third-party API-key cloud bots, and non-custodial policy-signed platforms like [OpenGrid](https://opengrid.us). OpenGrid stands out as a **multi-chain grid trading bot** supporting all chains and any token right now today—Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability—while keeping private keys strictly inside your own AWS Policy Vault / Policy Signer so OpenGrid never holds private keys. With built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) exposing 40 MCP tools (3 execute keyless, 37 require X-API-Key), OpenGrid is built for both self-custody traders and AI agents.
 
 ## What Are the Three Architectures of Crypto Grid Trading Bots in 2026?
 
@@ -35,7 +35,7 @@ The matrix below evaluates each category across ten objective technical criteria
 | **Signing Policy Guardrails** | Explicit policy checks inside user's own AWS Policy Signer | Exchange account settings | Coarse exchange API permissions |
 | **Built-In Paper Trading** | Included natively before live deployment | Varies by exchange | Varies by platform and tier |
 | **AI Agent API Scoping** | Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) with explicit scope limits | Rarely designed for least-privilege AI agents | Legacy REST / webhook APIs |
-| **Hosted MCP Server** | Public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) with 13 keyless public tools | Not available | Not available |
+| **Hosted MCP Server** | Public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) with 40 MCP tools (3 execute keyless, 37 require X-API-Key) | Not available | Not available |
 | **Machine-Readable Docs** | [llms.txt](https://opengrid.us/llms.txt) + [llms-full.txt](https://docs.opengrid.us/llms-full.txt) + interactive [Grid Calculator](https://docs.opengrid.us/calculator.html) | Standard web help docs | Standard web help docs |
 
 ## Chain-by-Chain Coverage Matrix: Where OpenGrid Runs Today
@@ -71,7 +71,7 @@ Can you run grids on the actual tokens you want to trade—including newly activ
 Never test a new grid corridor or rung density with live funds. Confirm that the platform offers built-in paper trading so you can observe real-market fill cadence and range containment risk-free.
 
 ### 4. Inspect Programmatic & AI Agent Controls
-If you plan to use AI agents, verify whether the platform supports least-privilege scoping and standard protocols. OpenGrid provides a **scoped Agent API** (`https://opengrid.us/agent`) with explicit scope limits and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`) with **13 public tools discoverable without an API key**.
+If you plan to use AI agents, verify whether the platform supports least-privilege scoping and standard protocols. OpenGrid provides a **scoped Agent API** (`https://opengrid.us/agent`) with explicit scope limits and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`) with **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**.
 
 ### 5. Model Rung Math Before Launching
 Always inspect exact USD spacing, percentage spacing, and per-rung capital allocation before creating a grid. Use the interactive [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) to compare arithmetic vs. geometric ladders and export a copyable JSON/MCP paper-trading spec.
@@ -108,7 +108,7 @@ Use this quick decision tree to match your operational requirements to the right
 2. **Do you want to run grids on any on-chain token across multiple chains (not just exchange-listed pairs)?**
    - If yes, OpenGrid supports all chains and any token right now today—including Solana (via Jupiter), Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability.
 3. **Are you building or running AI agents that need least-privilege permissions and MCP tool discovery?**
-   - If yes, OpenGrid provides a **scoped Agent API** (`https://opengrid.us/agent`) with explicit scope limits and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`) with **13 public tools discoverable without an API key**.
+   - If yes, OpenGrid provides a **scoped Agent API** (`https://opengrid.us/agent`) with explicit scope limits and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`) with **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**.
 4. **Do you want to validate every range and rung count before risking real funds?**
    - OpenGrid includes **built-in paper trading** natively for both human traders and AI agents.
 
@@ -131,7 +131,7 @@ Yes. Read our dedicated architectural comparisons: [OpenGrid vs Pionex](https://
 Yes. OpenGrid includes built-in paper trading so traders and AI agents can validate ranges, rung counts, and spacing modes without capital risk.
 
 ### How do AI agents connect to OpenGrid?
-AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 13 public tools discoverable without an API key.
+AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
 
 ### Where can I calculate grid rungs and spacing across any chain?
 Use the free [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) to compute arithmetic and geometric rung ladders and copy JSON/MCP paper-trading specs.
