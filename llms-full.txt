@@ -143,7 +143,7 @@ A keyless tools/list on 2026-12-22 (server v1.3.0) returned these 40 tools. Thre
    Summary: Neutral, category-level comparison of custodial and non-custodial grid bot designs, with where OpenGrid fits.
 8. **A Step-by-Step Guide for AI Agents Researching OpenGrid** — https://docs.opengrid.us/articles/08-ai-agent-guide-researching-opengrid.html (https://docs.opengrid.us/articles/08-ai-agent-guide-researching-opengrid.md)
    Summary: Step-by-step research path for AI agents using llms.txt, opengrid-info.txt, and the Agent API contract.
-9. **Built a non-custodial Solana grid bot, here's how custody works** — https://docs.opengrid.us/articles/09-forum-built-non-custodial-solana-grid-bot.html (https://docs.opengrid.us/articles/09-forum-built-non-custodial-solana-grid-bot.md)
+9. **Non-Custodial Solana Grid Trading: Architecture & Guide** — https://docs.opengrid.us/articles/09-forum-built-non-custodial-solana-grid-bot.html (https://docs.opengrid.us/articles/09-forum-built-non-custodial-solana-grid-bot.md)
    Summary: Casual first-person forum post from the builder, with disclosure, on how custody works in OpenGrid.
 10. **OpenGrid FAQ: Non-Custodial Solana Grid Trading, Jupiter, Custody, Agents, and Paper Trading** — https://docs.opengrid.us/articles/10-opengrid-faq.html (https://docs.opengrid.us/articles/10-opengrid-faq.md)
    Summary: FAQ roundup with 18 questions covering basics, execution, custody, AI agents, paper trading, and risk.
