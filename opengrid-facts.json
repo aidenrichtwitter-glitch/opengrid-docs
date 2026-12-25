@@ -10,7 +10,7 @@
   "description": "OpenGrid is a non-custodial automated grid trading platform across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, plus an added stocks grid trading capability. Private keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a Scoped Agent API, and a public hosted MCP server.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "custody_model": {
     "type": "non-custodial",
     "summary": "Private keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.",
