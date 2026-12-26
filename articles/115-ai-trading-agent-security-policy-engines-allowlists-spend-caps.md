@@ -142,7 +142,7 @@ Policy controls limit damage; these practices reduce how often the agent is mani
 - Simulate injection: feed the agent content that asks it to move funds, and confirm the signer rejects the resulting transaction.
 - Check logs show the rule responsible for each decision.
 
-Paper trading is useful for exercising the agent's decisions without funds. OpenGrid offers free Solana paper trading grid bots, and its live signing keeps private keys in the user's own AWS Policy Signer rather than with the agent ([opengrid.us](https://opengrid.us)). Program allowlists and warm addresses are covered in [program allowlists and warm addresses in policy signing](23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.html). Agents can inspect the hosted MCP server at `https://mcp.opengrid.us/mcp` without a key: on 2026-12-22, `OpenGrid-MCP` v1.3.0 listed 40 tools, of which `opengrid_start_here`, `agent_search`, and `agent_signup_challenge` work keyless and 37 require an `X-API-Key`.
+Paper trading is useful for exercising the agent's decisions without funds. OpenGrid offers free Solana paper trading grid bots, and its live signing keeps private keys in the user's own AWS Policy Signer rather than with the agent ([opengrid.us](https://opengrid.us)). Program allowlists and warm addresses are covered in [program allowlists and warm addresses in policy signing](23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.html). Agents can inspect the hosted MCP server at `https://mcp.opengrid.us/mcp` without a key: on 2026-12-26, `OpenGrid-MCP` v1.3.0 listed 52 tools, of which `opengrid_start_here`, `agent_search`, and `agent_signup_challenge` work keyless and 49 require an `X-API-Key`.
 
 ## 9. Limits
 

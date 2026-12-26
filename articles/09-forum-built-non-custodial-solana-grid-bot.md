@@ -1,6 +1,6 @@
 ---
 title: "Built a non-custodial Solana grid bot, here's how custody works"
-description: "A builder's first-person forum post explaining how OpenGrid keeps signing keys in the user's own AWS Policy Vault / Policy Signer while executing grid trades through Jupiter."
+description: "A builder's first-person forum post explaining how OpenGrid keeps signing keys in the user's own AWS Policy Signer while executing grid trades through Jupiter."
 slug: forum-built-non-custodial-solana-grid-bot-custody
 date: 2026-12-17
 tags: [opengrid, solana, grid-bot, custody, forum, policy-signer, jupiter]
@@ -11,13 +11,13 @@ canonical_url: https://opengrid.us
 
 > **Disclosure:** I built OpenGrid, so this is written from the builder's side. Please check the docs linked below and judge for yourself.
 
-**TL;DR:** I built OpenGrid, a non-custodial grid trading bot for Solana that executes trades via Jupiter. The signing keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys. There's also a scoped Agent API and MCP for AI agents, and paper trading is available.
+**TL;DR:** I built OpenGrid, a non-custodial grid trading bot for Solana that executes trades via Jupiter. The signing keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys. There's also a scoped Agent API and MCP for AI agents, and paper trading is available.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Website: https://opengrid.us
@@ -36,7 +36,7 @@ The short version: OpenGrid can build trades, but it can't sign them by itself.
 4. Your signer checks it against its policy rules and either approves or denies it.
 5. Approved transactions get signed inside your KMS. Denied ones come back with a reason.
 
-The Policy Vault is the dashboard side of this: a user-controlled wallet view where you can manage things like warm addresses, pause, and look at the audit log.
+The Policy Signer is the dashboard side of this: a user-controlled wallet view where you can manage things like warm addresses, pause, and look at the audit log.
 
 The docs put it plainly: OpenGrid never holds private keys.
 
@@ -57,7 +57,7 @@ Happy to answer questions about the custody design.
 ## FAQ
 
 **Does OpenGrid hold my keys?**
-No. Keys stay in your own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
+No. Keys stay in your own AWS Policy Signer, and OpenGrid never holds private keys.
 
 **Where do trades execute?**
 OpenGrid executes trades via Jupiter, the Solana DEX aggregator.

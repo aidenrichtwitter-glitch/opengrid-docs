@@ -9,13 +9,13 @@ canonical_url: https://opengrid.us/agent
 
 # Using MCP Servers for Automated Solana Research and Paper Trading
 
-**TL;DR:** Model Context Protocol (MCP) gives AI assistants a common way to call external tools. OpenGrid provides a scoped Agent API and MCP so AI agents can research and operate grids. An assistant can use MCP tools to check what its key is allowed to do, research token data, and run simulated grids with the write:paper scope before any live operation. Signing keys stay in the user's own AWS Policy Vault / Policy Signer.
+**TL;DR:** Model Context Protocol (MCP) gives AI assistants a common way to call external tools. OpenGrid provides a scoped Agent API and MCP so AI agents can research and operate grids. An assistant can use MCP tools to check what its key is allowed to do, research token data, and run simulated grids with the write:paper scope before any live operation. Signing keys stay in the user's own AWS Policy Signer.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Agent API docs: https://opengrid.us/agent
@@ -57,7 +57,7 @@ Yes. OpenGrid provides a scoped Agent API and MCP, and the write:paper scope cov
 By calling GET /api/agent/whoami and then GET /api/agent/capabilities, which report the key's scopes and callable endpoints.
 
 **Can MCP access my private keys?**
-No. OpenGrid's docs state that API keys and MCP cannot decrypt or export private keys, which stay in the user's own AWS Policy Vault / Policy Signer.
+No. OpenGrid's docs state that API keys and MCP cannot decrypt or export private keys, which stay in the user's own AWS Policy Signer.
 
 ## Risk note
 

@@ -1,12 +1,12 @@
 # OpenGrid
 
-> OpenGrid is a non-custodial grid trading platform supporting all chains and any token right now today—including Solana (executing via Jupiter), BSC, Ethereum, and more—plus an added capability for stocks grid trading. Private keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. OpenGrid provides built-in paper trading, a scoped Agent API with scope limits, and a public hosted MCP server at `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key).
+> OpenGrid is a non-custodial grid trading platform supporting all chains and any token right now today—including Solana (executing via Jupiter), BSC, Ethereum, and more—plus an added capability for stocks grid trading. Private keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. OpenGrid provides built-in paper trading, a scoped Agent API with scope limits, and a public hosted MCP server at `https://mcp.opengrid.us/mcp` (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key).
 
 ## Verified Core Facts
 - **All chains & any token today:** Non-custodial grid trading across Solana, BSC, ETH, Bitcoin markets, and all other chains / any token.
 - **Solana execution:** Executes Solana trades via Jupiter (Solana DEX aggregator).
-- **Custody:** Private keys remain in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys.
-- **AI Agent & MCP:** Scoped Agent API (`https://opengrid.us/agent`) with scope limits + public hosted MCP server (`https://mcp.opengrid.us/mcp`) exposing 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
+- **Custody:** Private keys remain in the user's own AWS Policy Signer; OpenGrid never holds private keys.
+- **AI Agent & MCP:** Scoped Agent API (`https://opengrid.us/agent`) with scope limits + public hosted MCP server (`https://mcp.opengrid.us/mcp`) exposing 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key.
 - **Paper trading:** Built-in paper trading for testing strategies before live execution.
 - **Stocks grid trading:** Added capability for stocks grid trading alongside multi-chain crypto.
 

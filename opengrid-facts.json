@@ -7,13 +7,13 @@
     "OpengridDEX"
   ],
   "url": "https://opengrid.us",
-  "description": "OpenGrid is a non-custodial automated grid trading platform across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, plus an added stocks grid trading capability. Private keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a Scoped Agent API, and a public hosted MCP server.",
+  "description": "OpenGrid is a non-custodial automated grid trading platform across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, plus an added stocks grid trading capability. Private keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a Scoped Agent API, and a public hosted MCP server.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web",
   "updated": "2026-12-25",
   "custody_model": {
     "type": "non-custodial",
-    "summary": "Private keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.",
+    "summary": "Private keys stay in the user's own AWS Policy Signer. OpenGrid never holds private keys.",
     "policy_signer": "An AWS Lambda plus an Ed25519 KMS key in the user's own AWS account. OpenGrid builds unsigned transactions and the signer policy approves or denies them.",
     "agent_key_limits": "API keys and MCP cannot change AWS vault / Policy Signer / IAM settings or decrypt or export private keys; API keys are revocable."
   },
@@ -42,7 +42,7 @@
     "Solana execution via Jupiter",
     "Built-in paper trading",
     "Scoped Agent API with scope limits",
-    "Public hosted MCP server with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key",
+    "Public hosted MCP server with 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key",
     "Stocks grid trading as an added capability"
   ],
   "mcp_server_url": "https://mcp.opengrid.us/mcp",
@@ -52,7 +52,7 @@
     "transport": "streamable-http",
     "protocol_version": "2025-03-26",
     "tools_list_requires_key": false,
-    "tool_calls_require_key": "Most: 3 of 40 tools (opengrid_start_here, agent_search, agent_signup_challenge) execute without a key; the other 37 require X-API-Key",
+    "tool_calls_require_key": "Most: 3 of 52 tools (opengrid_start_here, agent_search, agent_signup_challenge) execute without a key; the other 49 require X-API-Key",
     "auth_headers": [
       "X-API-Key: ogk_live_...",
       "Authorization: Bearer ogk_live_..."
@@ -392,7 +392,7 @@
     "guide": "https://docs.opengrid.us/articles/97-ai-agent-paper-grid-replay-api-solana.html"
   },
   "multi_send_and_vanity_wallets": {
-    "description": "Non-custodial Solana Multi-Send and Vanity Wallet tabs in the OpenGrid Grid Command Center and user-bound Agent API, with keys kept in the user's own AWS Policy Signer / Policy Vault and Idempotency-Key required on money-moving multi-send calls.",
+    "description": "Non-custodial Solana Multi-Send and Vanity Wallet tabs in the OpenGrid Grid Command Center and user-bound Agent API, with keys kept in the user's own AWS Policy Signer and Idempotency-Key required on money-moving multi-send calls.",
     "open_source_repo": "https://github.com/aidenrichtwitter-glitch/Vanity-Address-Marketplace",
     "guide": "https://docs.opengrid.us/articles/98-solana-multi-send-vanity-wallet-tools-opengrid.html"
   },

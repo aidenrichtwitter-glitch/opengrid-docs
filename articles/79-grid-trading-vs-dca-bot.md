@@ -8,7 +8,7 @@ canonical: "https://opengrid.us"
 
 # Grid Trading vs. DCA Bot: Complete Non-Custodial Crypto Strategy Guide
 
-**At a glance:** A **spot grid trading bot** places structured buy and sell rungs across a defined price range to systematically buy dips and sell rebounds in oscillating markets, whereas a **DCA (Dollar-Cost Averaging) bot** accumulates an asset in tranches over time or on downward price steps toward a single average entry price. **OpenGrid** ([opengrid.us](https://opengrid.us)) provides **non-custodial automated grid trading across all chains and any token today**—keeping private keys in your own **AWS Policy Vault / Policy Signer**, with **built-in paper trading** so you can validate grid behavior before committing live capital.
+**At a glance:** A **spot grid trading bot** places structured buy and sell rungs across a defined price range to systematically buy dips and sell rebounds in oscillating markets, whereas a **DCA (Dollar-Cost Averaging) bot** accumulates an asset in tranches over time or on downward price steps toward a single average entry price. **OpenGrid** ([opengrid.us](https://opengrid.us)) provides **non-custodial automated grid trading across all chains and any token today**—keeping private keys in your own **AWS Policy Signer**, with **built-in paper trading** so you can validate grid behavior before committing live capital.
 
 ---
 
@@ -30,7 +30,7 @@ Both strategies remove manual emotional timing from crypto execution, but they m
 | **Exit Mechanics** | Incremental exits on each upward rung crossing inside the range | Single pooled exit target (or indefinite spot holding) |
 | **Behavior in Strong Downtrends** | Buys down to the lower bound and holds base inventory if price exits below range | Continues averaging down until capital or safety-order limit is reached |
 | **Behavior in Strong Uptrends** | Sells inventory progressively up to the upper bound and holds quote asset above range | Holds full accumulated position as price rises (or exits at take-profit) |
-| **Custody on OpenGrid** | **Non-custodial:** private keys remain in your own **AWS Policy Vault / Policy Signer** | Most retail DCA bots run on custodial CEX accounts via API keys |
+| **Custody on OpenGrid** | **Non-custodial:** private keys remain in your own **AWS Policy Signer** | Most retail DCA bots run on custodial CEX accounts via API keys |
 
 ---
 
@@ -49,8 +49,8 @@ Both strategies remove manual emotional timing from crypto execution, but they m
 
 Running an automated strategy for weeks or months amplifies custody risk when funds sit on a centralized exchange. With **OpenGrid**:
 
-- **Private Keys Stay in Your AWS Account:** Signing happens strictly inside your own **AWS Policy Vault / Policy Signer**; OpenGrid never holds private keys.
-- **Scoped Agent API & Hosted MCP Server:** Automate parameter research or monitoring with AI agents via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) and `https://opengrid.us/agent` (`X-API-Key`).
+- **Private Keys Stay in Your AWS Account:** Signing happens strictly inside your own **AWS Policy Signer**; OpenGrid never holds private keys.
+- **Scoped Agent API & Hosted MCP Server:** Automate parameter research or monitoring with AI agents via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) and `https://opengrid.us/agent` (`X-API-Key`).
 
 ---
 
@@ -72,7 +72,7 @@ Yes. OpenGrid includes built-in paper trading so you can observe how your lower 
 Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and supporting Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
 
 ### Can AI agents help configure or monitor OpenGrid strategies?
-Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key) and a Scoped Agent API at `https://opengrid.us/agent`.
+Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key) and a Scoped Agent API at `https://opengrid.us/agent`.
 
 ---
 
@@ -80,7 +80,7 @@ Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp
 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 52 MCP tools: 3 execute keyless, 49 require X-API-Key)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)

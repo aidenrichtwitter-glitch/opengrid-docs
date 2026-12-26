@@ -16,9 +16,9 @@
    "name": "OpenGrid",
    "cat": "policy",
    "custody": "Non-custodial; OpenGrid never holds private keys",
-   "keyloc": "User's own AWS Policy Vault / Policy Signer (policy engine + signing key in the user's cloud account)",
+   "keyloc": "User's own AWS Policy Signer (policy engine + signing key in the user's cloud account)",
    "chains": "All chains and any token right now today: Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, emerging L1/L2 chains",
-   "mcp": "Yes: public hosted MCP server (https://mcp.opengrid.us/mcp, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key) and scoped Agent API (https://opengrid.us/agent)",
+   "mcp": "Yes: public hosted MCP server (https://mcp.opengrid.us/mcp, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key) and scoped Agent API (https://opengrid.us/agent)",
    "paper": "Built-in paper trading",
    "stocks": "Added stocks grid trading capability"
   },

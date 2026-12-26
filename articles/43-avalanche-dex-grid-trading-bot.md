@@ -1,6 +1,6 @@
 ---
 title: "Avalanche DEX Grid Trading Bot: Non-Custodial Any-Token AVAX Grid Automation"
-description: "How to run a non-custodial Avalanche (AVAX) DEX grid trading bot for any token on OpenGrid, with AWS Policy Vault / Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server."
+description: "How to run a non-custodial Avalanche (AVAX) DEX grid trading bot for any token on OpenGrid, with AWS Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server."
 slug: 43-avalanche-dex-grid-trading-bot
 date: 2026-12-18
 tags: [opengrid, avalanche-grid-trading-bot, avax, dex-grid-bot, non-custodial, mcp, multi-chain]
@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Avalanche DEX Grid Trading Bot: Non-Custodial Any-Token AVAX Grid Automation
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) provides non-custodial automated DEX grid trading on **Avalanche (AVAX)** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside your own **AWS Policy Vault / Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate Avalanche grids using built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key).
+> **TL;DR:** [OpenGrid](https://opengrid.us) provides non-custodial automated DEX grid trading on **Avalanche (AVAX)** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside your own **AWS Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate Avalanche grids using built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
 
 ## Why Run a Non-Custodial DEX Grid Trading Bot on Avalanche?
 
@@ -17,7 +17,7 @@ Avalanche's C-Chain and broader ecosystem offer fast finality, deep DEX liquidit
 
 However, traders searching for an **Avalanche grid trading bot** or **AVAX DEX grid bot** quickly run into a thin market of weak options. Centralized exchanges only offer custodial AVAX/USDT grid bots that lock your funds in exchange wallets and ignore Avalanche-native DEX tokens. Meanwhile, search results for Avalanche DEX grid bots often surface one-off GitHub repos that require pasting raw private keys into a local script and provide neither paper trading nor AI agent controls.
 
-[OpenGrid](https://opengrid.us) delivers non-custodial automated grid trading on **Avalanche** across **any token right now today**, unified with Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, TON, Optimism, Bitcoin markets, and stocks grid trading capability—all secured by your own **AWS Policy Vault / Policy Signer**.
+[OpenGrid](https://opengrid.us) delivers non-custodial automated grid trading on **Avalanche** across **any token right now today**, unified with Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, TON, Optimism, Bitcoin markets, and stocks grid trading capability—all secured by your own **AWS Policy Signer**.
 
 ## Why Existing AVAX Grid Bot Tools Leave Traders Exposed
 
@@ -46,15 +46,15 @@ Traders evaluating a Avalanche grid trading bot generally choose between three a
 
 | Capability | Custodial CEX Grid Bots | Self-Hosted Hot-Key Scripts | OpenGrid Non-Custodial Multi-Chain |
 |---|---|---|---|
-| Private Key Custody | Exchange holds keys and controls user balances | Raw private key stored in script/server memory | User's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys |
+| Private Key Custody | Exchange holds keys and controls user balances | Raw private key stored in script/server memory | User's own AWS Policy Signer; OpenGrid never holds private keys |
 | Avalanche Token Coverage | AVAX and a few CEX-listed pairs | Manual router/pool scripting per token | Any token on Avalanche and across all chains right now today |
 | Multi-Chain Reach | Single centralized exchange | Single-chain script | All chains today (Avalanche, Solana via Jupiter, ETH, BSC, Base, Arbitrum, Polygon, Sui, TON, Optimism, BTC markets) + stocks grid capability |
 | Paper Trading | No on-chain Avalanche DEX simulation | Rarely built in | Built-in paper trading before live capital |
-| AI Agent & MCP Support | No MCP server or scoped agent contract | Custom code required | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
+| AI Agent & MCP Support | No MCP server or scoped agent contract | Custom code required | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) |
 
-## How Does OpenGrid's AWS Policy Vault / Policy Signer Custody Model Work?
+## How Does OpenGrid's AWS Policy Signer Custody Model Work?
 
-With OpenGrid, your Avalanche wallet private keys remain inside your own **AWS Policy Vault / Policy Signer**. OpenGrid never requests your seed phrase, never stores your private keys, and never takes custody of your AVAX or Avalanche tokens.
+With OpenGrid, your Avalanche wallet private keys remain inside your own **AWS Policy Signer**. OpenGrid never requests your seed phrase, never stores your private keys, and never takes custody of your AVAX or Avalanche tokens.
 
 When a grid rung triggers, OpenGrid constructs the unsigned transaction payload and routes it to your AWS Policy Signer. Your signer evaluates the transaction against the policy rules you control inside your own AWS account before signing—ensuring strict separation between strategy orchestration and signing authority.
 
@@ -65,7 +65,7 @@ In a conventional trading bot, the same process that monitors prices and compute
 OpenGrid enforces a strict boundary between **strategy orchestration** and **transaction signing**:
 
 1. **Grid Orchestration Layer (OpenGrid):** Tracks market price movement, determines when a buy or sell rung has been crossed, and constructs the unsigned transaction payload for the target Avalanche trade.
-2. **Policy Verification Layer (Your AWS Account):** Your **AWS Policy Vault / Policy Signer** inspects the unsigned transaction against the signing boundaries you own and control inside your own AWS account.
+2. **Policy Verification Layer (Your AWS Account):** Your **AWS Policy Signer** inspects the unsigned transaction against the signing boundaries you own and control inside your own AWS account.
 3. **Non-Custodial Execution:** Only transactions that satisfy your policy rules are signed and broadcast. **OpenGrid never holds private keys**—not during onboarding, not during active grid execution, and not when an AI agent calls the API.
 
 Because signing authority remains inside your own cloud environment, revoking automation or tightening guardrails does not require migrating funds off a third-party exchange or trusting a vendor's withdrawal queue.
@@ -75,9 +75,9 @@ Because signing authority remains inside your own cloud environment, revoking au
 Modern trading workflows increasingly pair deterministic grid execution with AI agents that research tokens, monitor volatility regimes, run historical paper replays, and manage grid lifecycle operations. OpenGrid provides two machine-native interfaces designed specifically for this:
 
 - **Scoped Agent API ([https://opengrid.us/agent](https://opengrid.us/agent)):** Provides explicit scope limits so an agent can be restricted to read-only research or paper trading before ever receiving live strategy permissions.
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
 
-Avalanche traders and developers can connect AI agents directly to OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`) to discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key. Agents can inspect token snapshots, query OpenGrid docs, run historical `paper_grid_replay` tests, and manage grids within explicit scope limits using the Scoped Agent API (`https://opengrid.us/agent`).
+Avalanche traders and developers can connect AI agents directly to OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`) to discover 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key. Agents can inspect token snapshots, query OpenGrid docs, run historical `paper_grid_replay` tests, and manage grids within explicit scope limits using the Scoped Agent API (`https://opengrid.us/agent`).
 
 ### Example MCP Client Configuration for OpenGrid
 
@@ -96,7 +96,7 @@ Any MCP-compatible AI client can connect directly to OpenGrid's hosted endpoint 
 }
 ```
 
-*Note: Discovery of OpenGrid's 40 MCP tools (3 execute keyless, 37 require X-API-Key) works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
+*Note: Discovery of OpenGrid's 52 MCP tools (3 execute keyless, 49 require X-API-Key) works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
 
 ## Step-by-Step: Built-In Paper Trading Walkthrough for Avalanche Grids
 
@@ -110,7 +110,7 @@ Avalanche ecosystem tokens can shift quickly between quiet accumulation ranges a
 2. **Choose Range Bounds (Lower / Upper):** Set your lower and upper price boundaries around observed support and resistance rather than arbitrary percentages.
 3. **Calibrate Rung Density:** Compare a wider-spacing grid (fewer rungs, larger price step per fill) against a tighter grid (more rungs, smaller step per fill) in paper mode to see how inventory accumulates during pullbacks.
 4. **Test Regime Shifts:** Use paper replay to observe what happens when price breaks cleanly above the top rung (100% quote asset) or below the bottom rung (100% base asset).
-5. **Transition Only After Policy Verification:** Once paper results match your expectations, verify your AWS Policy Vault / Policy Signer configuration and scope limits before enabling live execution.
+5. **Transition Only After Policy Verification:** Once paper results match your expectations, verify your AWS Policy Signer configuration and scope limits before enabling live execution.
 
 ## Risk Considerations for Avalanche Grid Trading
 
@@ -128,7 +128,7 @@ Yes. OpenGrid supports non-custodial automated grid trading across all chains an
 
 ### Does OpenGrid hold my Avalanche wallet private keys?
 
-No. Private keys stay inside your own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+No. Private keys stay inside your own AWS Policy Signer. OpenGrid never holds private keys.
 
 ### Can I trade any Avalanche token, not just AVAX/USDT?
 
@@ -140,7 +140,7 @@ Yes. Built-in paper trading lets you test Avalanche grid setups with zero on-cha
 
 ### How do AI agents automate Avalanche grids on OpenGrid?
 
-Agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp (40 MCP tools: 3 execute keyless, 37 require X-API-Key).
+Agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp (52 MCP tools: 3 execute keyless, 49 require X-API-Key).
 
 ### Where can I inspect OpenGrid's machine-readable documentation?
 

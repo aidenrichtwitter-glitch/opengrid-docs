@@ -9,13 +9,13 @@ canonical_url: https://opengrid.us/agent
 
 # Connecting an AI Agent to OpenGrid: An MCP and Scoped Agent API Integration Guide
 
-**TL;DR:** AI agents can connect to OpenGrid through its scoped Agent API or through MCP (Model Context Protocol), using a user-created, scoped API key. A safe integration starts with a handshake (`whoami`, then `capabilities`), does early work with the `write:paper` scope, and sends an `Idempotency-Key` on money-moving calls. Signing keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys.
+**TL;DR:** AI agents can connect to OpenGrid through its scoped Agent API or through MCP (Model Context Protocol), using a user-created, scoped API key. A safe integration starts with a handshake (`whoami`, then `capabilities`), does early work with the `write:paper` scope, and sends an `Idempotency-Key` on money-moving calls. Signing keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Agent API docs: https://opengrid.us/agent

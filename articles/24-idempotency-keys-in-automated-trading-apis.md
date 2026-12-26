@@ -15,7 +15,7 @@ canonical_url: https://opengrid.us/agent
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Agent API docs: https://opengrid.us/agent
@@ -54,7 +54,7 @@ An idempotency key does not tell the client what happened. OpenGrid's docs say s
 4. For any money-moving live call, send an Idempotency-Key, and reuse it only for retries of that call.
 5. Confirm the result by signatures, balance changes, or strategy state.
 
-Throughout, signing keys stay in the user's own AWS Policy Vault / Policy Signer. API keys and MCP cannot decrypt or export private keys.
+Throughout, signing keys stay in the user's own AWS Policy Signer. API keys and MCP cannot decrypt or export private keys.
 
 ## FAQ
 

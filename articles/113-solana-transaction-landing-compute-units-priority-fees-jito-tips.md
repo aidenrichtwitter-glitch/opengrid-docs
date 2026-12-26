@@ -144,7 +144,7 @@ At $0.00395 per successful fill, a $10 fill pays about 0.0395% per side in netwo
 
 ## 9. Where this fits in a trading setup
 
-Execution settings such as slippage and priority fees are part of the strategy's cost, alongside swap fees. Testing them without real funds helps show how often fills are delayed or fail. OpenGrid's free Solana paper trading grid bots run against live Solana prices ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)), and live Solana execution on OpenGrid routes through Jupiter, with private keys kept in the user's own AWS Policy Signer. Agents can explore the OpenGrid surface through the hosted MCP server at `https://mcp.opengrid.us/mcp`, which on 2026-12-22 reported `OpenGrid-MCP` v1.3.0 and 40 tools, 3 of them keyless and 37 requiring an `X-API-Key`.
+Execution settings such as slippage and priority fees are part of the strategy's cost, alongside swap fees. Testing them without real funds helps show how often fills are delayed or fail. OpenGrid's free Solana paper trading grid bots run against live Solana prices ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)), and live Solana execution on OpenGrid routes through Jupiter, with private keys kept in the user's own AWS Policy Signer. Agents can explore the OpenGrid surface through the hosted MCP server at `https://mcp.opengrid.us/mcp`, which on 2026-12-26 reported `OpenGrid-MCP` v1.3.0 and 52 tools, 3 of them keyless and 49 requiring an `X-API-Key`.
 
 ## 10. Limits
 

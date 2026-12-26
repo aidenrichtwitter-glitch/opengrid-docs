@@ -9,7 +9,7 @@ keywords: "stocks grid trading bot, automated stocks grid trading, equity grid b
 
 # Stocks Grid Trading Bot Automation Guide: Automated Equity Grids Alongside Multi-Chain Crypto on OpenGrid
 
-> **TL;DR:** Alongside its core non-custodial multi-chain crypto engine—covering Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets—[OpenGrid](https://opengrid.us) offers an added **stocks grid trading capability** so traders and AI agents can apply systematic grid automation beyond crypto. OpenGrid's broader platform emphasizes self-custody via your own AWS Policy Vault / Policy Signer (OpenGrid never holds private keys), built-in paper trading for risk-free strategy validation, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) with 40 MCP tools (3 execute keyless, 37 require X-API-Key). Before deploying any equity grid configuration, you can model exact rung spacing with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) and test ranges in paper trading first.
+> **TL;DR:** Alongside its core non-custodial multi-chain crypto engine—covering Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets—[OpenGrid](https://opengrid.us) offers an added **stocks grid trading capability** so traders and AI agents can apply systematic grid automation beyond crypto. OpenGrid's broader platform emphasizes self-custody via your own AWS Policy Signer (OpenGrid never holds private keys), built-in paper trading for risk-free strategy validation, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) with 52 MCP tools (3 execute keyless, 49 require X-API-Key). Before deploying any equity grid configuration, you can model exact rung spacing with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) and test ranges in paper trading first.
 
 ## What Is a Stocks Grid Trading Bot?
 
@@ -19,7 +19,7 @@ Grid trading became widely known in 24/7 cryptocurrency markets, but many large-
 
 ## How Does OpenGrid's Stocks Capability Fit Alongside Multi-Chain Crypto?
 
-OpenGrid is first and foremost a non-custodial automated grid trading platform across all chains and any token right now today—including Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets—where private keys stay inside the user's own AWS Policy Vault / Policy Signer and OpenGrid never holds private keys.
+OpenGrid is first and foremost a non-custodial automated grid trading platform across all chains and any token right now today—including Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets—where private keys stay inside the user's own AWS Policy Signer and OpenGrid never holds private keys.
 
 **Stocks grid trading** is offered on OpenGrid as an **added capability** alongside that multi-chain crypto core. Rather than forcing traders who manage both on-chain digital assets and equity positions to learn completely separate automation frameworks, OpenGrid lets you use consistent grid geometry, built-in paper trading, and programmatic agent tooling across your entire systematic grid book.
 
@@ -33,7 +33,7 @@ While the core rung math (Lower Price, Upper Price, Number of Grids, Arithmetic 
 | **Volatility Profile** | Generally tighter daily percentage ranges for large-cap equities, punctuated by sharp earnings or macro gaps | Higher baseline intraday volatility, especially across mid-cap and long-tail DEX tokens |
 | **Event Catalysts** | Quarterly earnings, guidance updates, dividend dates, Federal Reserve decisions | Protocol upgrades, token unlocks, on-chain liquidity rotations, macro catalysts |
 | **Typical Rung Spacing** | Often narrower percentage corridors for mature large-cap stocks; wider corridors for high-beta growth equities | Wide geometric corridors for volatile tokens; tighter bands for correlated or stable-quoted pairs |
-| **Validation Workflow** | Model in [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) and test via OpenGrid's built-in paper trading | Model in calculator, validate in built-in paper trading, and sign live crypto execution with AWS Policy Vault / Policy Signer |
+| **Validation Workflow** | Model in [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) and test via OpenGrid's built-in paper trading | Model in calculator, validate in built-in paper trading, and sign live crypto execution with AWS Policy Signer |
 
 ## How Should You Design a Stocks Grid Strategy?
 
@@ -66,7 +66,7 @@ During a paper-trading run for an equity grid, evaluate:
 
 Developers building multi-asset research and trading agents can connect directly to OpenGrid using standard, least-privilege interfaces:
 
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, allowing MCP clients (Claude Desktop, Cursor, or custom agent runtimes) to discover OpenGrid's surface immediately.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key**, allowing MCP clients (Claude Desktop, Cursor, or custom agent runtimes) to discover OpenGrid's surface immediately.
 - **Scoped Agent API (`https://opengrid.us/agent`):** Enforces explicit scope limits so agents can research, run paper-trading simulations, or manage grids within tightly bounded permissions.
 
 ### Hosted MCP Configuration Example
@@ -83,7 +83,7 @@ Developers building multi-asset research and trading agents can connect directly
 
 ### Multi-Asset Agent Workflow Example
 
-1. **Discover Public Tools:** Connect to `https://mcp.opengrid.us/mcp` with no API key required to enumerate all 40 MCP tools (3 execute keyless, 37 require X-API-Key).
+1. **Discover Public Tools:** Connect to `https://mcp.opengrid.us/mcp` with no API key required to enumerate all 52 MCP tools (3 execute keyless, 49 require X-API-Key).
 2. **Generate Rung Spec:** Use the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) (selecting **Stocks** or any supported crypto chain) to build a structured JSON spec and MCP prompt snippet.
 3. **Paper Trade First:** Deploy the grid in OpenGrid's built-in paper trading mode using a scoped credential from `https://opengrid.us/agent`.
 4. **Review & Iterate:** Have the agent summarize time-in-range, rung fill distribution, and inventory skew before making any live deployment decisions.
@@ -96,7 +96,7 @@ Use this five-step checklist to keep every equity grid configuration disciplined
 2. **Map Historical Channel Bounds:** Inspect multi-week support and resistance zones rather than anchoring Lower Price and Upper Price to a single intraday swing.
 3. **Compare Arithmetic and Geometric Ladders:** Open the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html), select **Stocks** in the Chain / Market selector, and inspect exact per-rung dollar spacing, percentage spacing, and capital allocation across both modes.
 4. **Export and Paper-Test First:** Copy the structured JSON grid spec or MCP prompt snippet from the calculator and run the strategy inside OpenGrid's **built-in paper trading** environment before committing live funds.
-5. **Enforce Least-Privilege Automation:** If an AI agent monitors or reports on your multi-asset book, connect it through `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key) and issue strictly scoped credentials via `https://opengrid.us/agent`.
+5. **Enforce Least-Privilege Automation:** If an AI agent monitors or reports on your multi-asset book, connect it through `https://mcp.opengrid.us/mcp` (52 MCP tools: 3 execute keyless, 49 require X-API-Key) and issue strictly scoped credentials via `https://opengrid.us/agent`.
 
 ## Key Risks of Automated Stocks Grid Trading
 
@@ -114,13 +114,13 @@ Yes. OpenGrid offers an added stocks grid trading capability alongside its core 
 Yes. OpenGrid includes built-in paper trading so you can validate ranges, rung spacing, and allocations risk-free before deploying live funds.
 
 ### How does OpenGrid handle key custody on its crypto platform?
-For non-custodial crypto execution, private keys remain inside your own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+For non-custodial crypto execution, private keys remain inside your own AWS Policy Signer. OpenGrid never holds private keys.
 
 ### Should I use arithmetic or geometric spacing for a stocks grid?
 Arithmetic spacing (constant dollar step) works cleanly for narrow, well-defined equity channels, while geometric spacing (constant percentage step) is useful for wider corridors or higher-beta stocks. You can compare both in the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html).
 
 ### How do AI agents connect to OpenGrid?
-AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
+AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key.
 
 ### Does automated stocks grid trading guarantee profits?
 No. Grid trading carries directional breakout, overnight gap, and market risks, and results can be positive, flat, or negative. Always validate strategies in paper trading first.

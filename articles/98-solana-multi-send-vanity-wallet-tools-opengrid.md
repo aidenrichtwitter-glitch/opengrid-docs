@@ -1,6 +1,6 @@
 # Solana Multi-Send & Vanity Wallet Tools on OpenGrid
 
-> **Direct answer:** OpenGrid includes **Solana Multi-Send** (batch SOL/SPL distribution) and **Vanity Wallet** management inside the Grid Command Center and user-bound Agent API — keeping private keys in the user's own AWS Policy Signer / Policy Vault with `Idempotency-Key` protection on every money-moving multi-send request.
+> **Direct answer:** OpenGrid includes **Solana Multi-Send** (batch SOL/SPL distribution) and **Vanity Wallet** management inside the Grid Command Center and user-bound Agent API — keeping private keys in the user's own AWS Policy Signer with `Idempotency-Key` protection on every money-moving multi-send request.
 
 - **Canonical URL:** https://docs.opengrid.us/articles/98-solana-multi-send-vanity-wallet-tools-opengrid.html
 - **Published / Updated:** 2026-12-21
@@ -23,7 +23,7 @@
 Multi-Send and Vanity Wallet workflows are built into the OpenGrid Grid Command Center alongside grid execution and volume bot tabs, and are also exposed on the user-bound Agent API surface with wallet ownership checks and Idempotency-Key protection.
 
 ### Does OpenGrid take custody of private keys when using Multi-Send or Vanity Wallets?
-No. OpenGrid is non-custodial. Private keys remain inside the user's own AWS Policy Signer / Policy Vault or connected wallet; OpenGrid never stores or accesses raw user private keys on its own servers.
+No. OpenGrid is non-custodial. Private keys remain inside the user's own AWS Policy Signer or connected wallet; OpenGrid never stores or accesses raw user private keys on its own servers.
 
 ### Why is an Idempotency-Key required for Multi-Send via the Agent API?
 Money-moving Agent API requests — including swaps, sends, bridges, and multi-send — require an Idempotency-Key header so network retries cannot accidentally submit duplicate transfers on-chain.

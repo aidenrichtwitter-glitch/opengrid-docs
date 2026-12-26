@@ -1,11 +1,11 @@
 # OpenGrid
 
-> OpenGrid is a non-custodial Solana grid trading platform that executes trades via Jupiter (Solana DEX aggregator). Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate grids. Paper trading is available.
+> OpenGrid is a non-custodial Solana grid trading platform that executes trades via Jupiter (Solana DEX aggregator). Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate grids. Paper trading is available.
 
 ## Key facts
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 

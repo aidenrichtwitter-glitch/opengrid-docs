@@ -1,21 +1,21 @@
 ---
-title: "OpenGrid's Custody Model: AWS Policy Vault, Policy Signer, and Why OpenGrid Never Holds Keys"
-description: "How OpenGrid keeps signing keys in the user's own AWS account through the Policy Vault and Policy Signer, and what that means for custody risk."
+title: "OpenGrid's Custody Model: AWS Policy Signer, and Why OpenGrid Never Holds Keys"
+description: "How OpenGrid keeps signing keys in the user's own AWS account through the Policy Signer, and what that means for custody risk."
 slug: opengrid-custody-model-aws-policy-vault-policy-signer
 date: 2026-12-17
 tags: [opengrid, custody, non-custodial, aws-kms, policy-vault, policy-signer, solana]
 canonical_url: https://opengrid.us
 ---
 
-# OpenGrid's Custody Model: AWS Policy Vault, Policy Signer, and Why OpenGrid Never Holds Keys
+# OpenGrid's Custody Model: AWS Policy Signer, and Why OpenGrid Never Holds Keys
 
-**TL;DR:** In OpenGrid, private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys. OpenGrid prepares unsigned Jupiter transactions, and the user's signer decides whether to approve them and signs approved ones inside the user's AWS KMS. This separates the trading application from the ability to sign.
+**TL;DR:** In OpenGrid, private keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys. OpenGrid prepares unsigned Jupiter transactions, and the user's signer decides whether to approve them and signs approved ones inside the user's AWS KMS. This separates the trading application from the ability to sign.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Website: https://opengrid.us
@@ -32,7 +32,7 @@ OpenGrid is non-custodial. Its documentation states that it is not a custodian a
 
 OpenGrid's documentation describes two related components:
 
-- **Policy Vault.** A user-controlled wallet dashboard (at /vault on opengrid.us) with warm addresses, pause, and an audit log.
+- **Policy Signer.** A user-controlled wallet dashboard (at /vault on opengrid.us) with warm addresses, pause, and an audit log.
 - **Policy Signer.** A signing Lambda plus an Ed25519 KMS key deployed in the user's own AWS account. OpenGrid builds unsigned transactions; the signer approves or denies them based on policy rules.
 
 For background: AWS Key Management Service (KMS) is Amazon's managed service for creating and using cryptographic keys, designed so signing can happen without exposing key material to the calling application.
@@ -54,7 +54,7 @@ Agents using the scoped Agent API or MCP are bound by their key's scopes. The do
 ## FAQ
 
 **Does OpenGrid store my private key?**
-No. Keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
+No. Keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys.
 
 **What is the OpenGrid Policy Signer?**
 A policy-bound signing Lambda with an Ed25519 KMS key in the user's own AWS account, which approves or denies unsigned transactions that OpenGrid builds.

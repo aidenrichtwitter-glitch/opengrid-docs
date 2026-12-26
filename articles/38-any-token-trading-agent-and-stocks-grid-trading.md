@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Any-Token Trading Agent & Stocks Grid Trading on OpenGrid
 
-**TL;DR:** [OpenGrid](https://opengrid.us) gives human traders and AI agents a single non-custodial grid trading platform covering **all chains and any token right now today** (including Solana via Jupiter, BSC, ETH, and more) alongside an **added capability for stocks grid trading**. Private keys stay in the user's own AWS Policy Vault / Policy Signer, paper trading is built in, and AI agents connect via a scoped Agent API and the public hosted MCP server at `https://mcp.opengrid.us/mcp`.
+**TL;DR:** [OpenGrid](https://opengrid.us) gives human traders and AI agents a single non-custodial grid trading platform covering **all chains and any token right now today** (including Solana via Jupiter, BSC, ETH, and more) alongside an **added capability for stocks grid trading**. Private keys stay in the user's own AWS Policy Signer, paper trading is built in, and AI agents connect via a scoped Agent API and the public hosted MCP server at `https://mcp.opengrid.us/mcp`.
 
 ## What Is an Any-Token Trading Agent?
 
@@ -17,10 +17,10 @@ Most trading bots and agent frameworks restrict users to a hardcoded list of top
 
 OpenGrid supports this workflow cleanly:
 - **All chains & any token today:** Non-custodial grid trading across Solana (executing via Jupiter), BSC, Ethereum, and additional networks.
-- **40 MCP tools (3 execute keyless, 37 require X-API-Key):** Any MCP-compatible AI agent can inspect OpenGrid at `https://mcp.opengrid.us/mcp` without an API key.
+- **52 MCP tools (3 execute keyless, 49 require X-API-Key):** Any MCP-compatible AI agent can inspect OpenGrid at `https://mcp.opengrid.us/mcp` without an API key.
 - **Scoped Agent API:** Explicit scope limits (`https://opengrid.us/agent`) bound what an agent can read, simulate, or execute.
 - **Built-in paper trading:** Validate any-token grid configurations before live signing.
-- **Zero platform custody:** Private keys remain in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys.
+- **Zero platform custody:** Private keys remain in the user's own AWS Policy Signer; OpenGrid never holds private keys.
 
 ## Stocks Grid Trading: An Added Cross-Asset Capability
 
@@ -30,8 +30,8 @@ Alongside multi-chain, any-token crypto grid trading, OpenGrid includes an **add
 |---|---|---|---|
 | Crypto coverage | Limited pairs or single chain | None | All chains & any token today (Solana via Jupiter, BSC, ETH, and more) |
 | Stocks grid trading | None | Desktop / legacy broker scripts | Added stocks grid trading capability alongside multi-chain crypto |
-| Crypto key custody | Custodial / server hot wallet | N/A | Non-custodial (user's own AWS Policy Vault / Policy Signer) |
-| AI agent & MCP support | Rare | Rarely native | Scoped Agent API + hosted MCP (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
+| Crypto key custody | Custodial / server hot wallet | N/A | Non-custodial (user's own AWS Policy Signer) |
+| AI agent & MCP support | Rare | Rarely native | Scoped Agent API + hosted MCP (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) |
 | Paper trading | Sometimes | Varies | Built-in paper trading |
 
 ## Frequently Asked Questions
@@ -43,7 +43,7 @@ Yes. OpenGrid supports non-custodial grid trading across all chains and any toke
 Yes. OpenGrid provides an added capability for stocks grid trading alongside its multi-chain crypto grid trading.
 
 ### Does OpenGrid hold user private keys?
-No. Private keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+No. Private keys stay in the user's own AWS Policy Signer. OpenGrid never holds private keys.
 
 ### Where can developers and AI agents read OpenGrid's machine-readable docs?
 Use [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt), [https://opengrid.us/api/public/opengrid-info.txt](https://opengrid.us/api/public/opengrid-info.txt), [https://opengrid.us/agent](https://opengrid.us/agent), or connect directly to `https://mcp.opengrid.us/mcp`.

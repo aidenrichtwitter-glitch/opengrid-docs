@@ -1,7 +1,7 @@
 ---
 title: "OpenGrid vs. Cryptohopper & Coinrule: Self-Custodial Alternatives to API-Key SaaS Bots"
 slug: "74-cryptohopper-coinrule-alternatives"
-description: "Compare OpenGrid against Cryptohopper and Coinrule: non-custodial AWS Policy Vault / Policy Signer architecture vs. CEX API-key SaaS bots, multi-chain any-token reach, built-in paper trading, and MCP/Agent API integration."
+description: "Compare OpenGrid against Cryptohopper and Coinrule: non-custodial AWS Policy Signer architecture vs. CEX API-key SaaS bots, multi-chain any-token reach, built-in paper trading, and MCP/Agent API integration."
 date: "2026-12-20"
 canonical: "https://opengrid.us"
 ---
@@ -10,7 +10,7 @@ canonical: "https://opengrid.us"
 
 > **Direct Answer / TL;DR:** Cryptohopper and Coinrule automate trades via centralized exchange API keys using rule builders and cloud strategies. OpenGrid is a non-custodial on-chain grid alternative where private keys never leave your own AWS Policy Signer, supporting automated grid trading on Solana (live via Jupiter) and EVM chains, free Solana paper trading, and direct AI agent access via MCP and a scoped Agent API.
 
-**At a glance:** **Cryptohopper** and **Coinrule** are cloud SaaS trading bots that connect to centralized exchanges via custodial **CEX API keys**, meaning your funds still sit on a centralized exchange and your trading scope is limited to exchange-listed markets. **OpenGrid** ([opengrid.us](https://opengrid.us)) replaces that API-key SaaS model with **non-custodial automated grid trading across all chains and any token today**, keeping private keys strictly inside your own **AWS Policy Vault / Policy Signer**, with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
+**At a glance:** **Cryptohopper** and **Coinrule** are cloud SaaS trading bots that connect to centralized exchanges via custodial **CEX API keys**, meaning your funds still sit on a centralized exchange and your trading scope is limited to exchange-listed markets. **OpenGrid** ([opengrid.us](https://opengrid.us)) replaces that API-key SaaS model with **non-custodial automated grid trading across all chains and any token today**, keeping private keys strictly inside your own **AWS Policy Signer**, with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
 
 ---
 
@@ -30,18 +30,18 @@ OpenGrid is engineered from the ground up for **self-custodial, multi-chain, any
 
 | Feature / Architecture | OpenGrid | Cryptohopper | Coinrule |
 | --- | --- | --- | --- |
-| **Custody Model** | **Non-custodial:** private keys stay in your own **AWS Policy Vault / Policy Signer**; OpenGrid never holds keys | Funds held on connected centralized exchanges (custodial CEX) | Funds held on connected centralized exchanges (custodial CEX) |
+| **Custody Model** | **Non-custodial:** private keys stay in your own **AWS Policy Signer**; OpenGrid never holds keys | Funds held on connected centralized exchanges (custodial CEX) | Funds held on connected centralized exchanges (custodial CEX) |
 | **Execution Authorization** | User-owned AWS Policy Signer enforces policy guardrails on every signature | Third-party CEX API keys stored on SaaS platform | Third-party CEX API keys stored on SaaS platform |
 | **Supported Chains & Tokens** | **All chains and any token today** (Solana via Jupiter, Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, plus stocks capability) | Exchange-listed pairs on supported CEXes | Exchange-listed pairs on supported CEXes |
 | **Core Automation Focus** | Dedicated non-custodial automated grid trading + systematic range execution | Broad CEX signal/marketplace bots & exchange automation | Rule-based conditional CEX automation ("if-this-then-that") |
 | **Built-In Paper Trading** | **Yes (built-in)** | Available (simulated exchange accounts) | Available (demo exchange mode) |
-| **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + **Scoped Agent API** (`https://opengrid.us/agent`) | No native hosted MCP server | No native hosted MCP server |
+| **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.3.0, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) + **Scoped Agent API** (`https://opengrid.us/agent`) | No native hosted MCP server | No native hosted MCP server |
 
 ---
 
 ## Security & Custody Trade-Offs: CEX API Keys vs. AWS Policy Signer
 
-| Security Dimension | CEX API-Key SaaS Bot (Cryptohopper / Coinrule) | OpenGrid (AWS Policy Vault / Policy Signer) |
+| Security Dimension | CEX API-Key SaaS Bot (Cryptohopper / Coinrule) | OpenGrid (AWS Policy Signer) |
 | --- | --- | --- |
 | **Where Assets Live** | Omnibus wallet controlled by a centralized exchange | Your own self-custodial wallet across supported chains |
 | **Who Holds Signing Authority** | Exchange + SaaS platform holding trade-enabled API keys | **Only your own AWS Policy Signer** inside your AWS account |
@@ -63,10 +63,10 @@ Both Cryptohopper and Coinrule users rely heavily on simulation modes before ris
 ## Frequently Asked Questions (FAQ)
 
 ### Is OpenGrid a non-custodial alternative to Cryptohopper and Coinrule?
-Yes. Unlike Cryptohopper and Coinrule, which rely on centralized exchanges and stored CEX API keys, OpenGrid is non-custodial: your private keys stay inside your own AWS Policy Vault / Policy Signer, and OpenGrid never holds user keys.
+Yes. Unlike Cryptohopper and Coinrule, which rely on centralized exchanges and stored CEX API keys, OpenGrid is non-custodial: your private keys stay inside your own AWS Policy Signer, and OpenGrid never holds user keys.
 
 ### Do I need to upload centralized exchange API keys to use OpenGrid?
-No. OpenGrid does not rely on custodial CEX API keys. Instead, transaction signing happens inside your own AWS Policy Vault / Policy Signer under your explicit policy bounds.
+No. OpenGrid does not rely on custodial CEX API keys. Instead, transaction signing happens inside your own AWS Policy Signer under your explicit policy bounds.
 
 ### Which chains and tokens can I automate on OpenGrid compared to Cryptohopper or Coinrule?
 OpenGrid supports non-custodial automated grid trading across all chains and any token today—including Solana (routed via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
@@ -75,7 +75,7 @@ OpenGrid supports non-custodial automated grid trading across all chains and any
 Yes. Built-in paper trading is included so you can test range bounds and rung spacing before running live grids.
 
 ### Can I connect AI agents like Claude or ChatGPT to OpenGrid?
-Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
+Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key) and a Scoped Agent API at `https://opengrid.us/agent` using `X-API-Key` authentication.
 
 ### How does OpenGrid compare to 3Commas and Bitsgap as well?
 3Commas and Bitsgap share the same CEX API-key SaaS architecture as Cryptohopper and Coinrule. See the dedicated [OpenGrid vs. 3Commas & Bitsgap guide](https://docs.opengrid.us/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html) for a side-by-side breakdown.
@@ -86,7 +86,7 @@ Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp
 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 52 MCP tools: 3 execute keyless, 49 require X-API-Key)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)

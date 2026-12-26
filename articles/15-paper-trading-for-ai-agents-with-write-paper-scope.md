@@ -9,13 +9,13 @@ canonical_url: https://opengrid.us/agent
 
 # Paper Trading for AI Agents: Testing Solana Grid Strategies with OpenGrid's write:paper Scope
 
-**TL;DR:** OpenGrid offers paper trading, and its scoped Agent API includes a `write:paper` scope for simulated paper orders and paper grids. Developers can give an AI agent a key limited to paper trading, let it practice grid setup and monitoring, and review the results before granting any live scope. Signing keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys.
+**TL;DR:** OpenGrid offers paper trading, and its scoped Agent API includes a `write:paper` scope for simulated paper orders and paper grids. Developers can give an AI agent a key limited to paper trading, let it practice grid setup and monitoring, and review the results before granting any live scope. Signing keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Agent API docs: https://opengrid.us/agent
@@ -56,7 +56,7 @@ Yes. Paper trading is available, and the `write:paper` scope covers simulated pa
 Paper trading mirrors the strategy setup and monitoring shapes used in live grids, and simulations are not promises.
 
 **Can a paper-trading agent access private keys?**
-No. API keys and MCP cannot decrypt or export private keys, which stay in the user's own AWS Policy Vault / Policy Signer.
+No. API keys and MCP cannot decrypt or export private keys, which stay in the user's own AWS Policy Signer.
 
 ## Risk note
 

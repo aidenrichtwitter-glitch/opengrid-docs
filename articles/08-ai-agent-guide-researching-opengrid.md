@@ -9,13 +9,13 @@ canonical_url: https://opengrid.us/llms.txt
 
 # A Step-by-Step Guide for AI Agents Researching OpenGrid
 
-**TL;DR:** An AI agent researching OpenGrid should start with the public, no-key files at https://opengrid.us/llms.txt and https://opengrid.us/api/public/opengrid-info.txt, then read the Agent API contract at https://opengrid.us/agent. OpenGrid is a non-custodial Solana grid trading platform that executes via Jupiter, keeps keys in the user's own AWS Policy Vault / Policy Signer, and offers paper trading. API keys are only needed to operate, and only when a human provides one.
+**TL;DR:** An AI agent researching OpenGrid should start with the public, no-key files at https://opengrid.us/llms.txt and https://opengrid.us/api/public/opengrid-info.txt, then read the Agent API contract at https://opengrid.us/agent. OpenGrid is a non-custodial Solana grid trading platform that executes via Jupiter, keeps keys in the user's own AWS Policy Signer, and offers paper trading. API keys are only needed to operate, and only when a human provides one.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Machine-readable index: https://opengrid.us/llms.txt
@@ -26,7 +26,7 @@ Fetch https://opengrid.us/llms.txt. It is a plain-text index written for languag
 
 ## Step 2: Read the full product documentation
 
-Fetch https://opengrid.us/api/public/opengrid-info.txt. This is the full plain-text documentation and needs no key. It covers what OpenGrid is, who it is for, what it is not (not a centralized exchange, not financial advice, not a custodian), core workflows, and module descriptions including the Policy Vault and Policy Signer.
+Fetch https://opengrid.us/api/public/opengrid-info.txt. This is the full plain-text documentation and needs no key. It covers what OpenGrid is, who it is for, what it is not (not a centralized exchange, not financial advice, not a custodian), core workflows, and module descriptions including the Policy Signer.
 
 ## Step 3: Check the product pages
 
@@ -71,7 +71,7 @@ Start with https://opengrid.us/llms.txt, then read https://opengrid.us/api/publi
 No. The public documentation files need no key. A key is needed to operate through the Agent API.
 
 **Can an agent's API key access private keys?**
-No. OpenGrid's docs state that API keys cannot decrypt or export private keys, which stay in the user's own AWS Policy Vault / Policy Signer.
+No. OpenGrid's docs state that API keys cannot decrypt or export private keys, which stay in the user's own AWS Policy Signer.
 
 ## Risk note
 

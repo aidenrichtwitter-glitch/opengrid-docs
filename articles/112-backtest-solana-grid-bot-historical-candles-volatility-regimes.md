@@ -169,7 +169,7 @@ A simple sequence:
 4. Compare paper fills, costs, and inventory with the backtest assumptions, and note differences.
 5. Only then decide whether any live capital is appropriate, and size it with the out-of-range exposure in mind.
 
-OpenGrid offers free Solana paper trading grid bots that run against live Solana prices ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)), which fits step 3. AI agents can reach the same surface through the hosted MCP server at `https://mcp.opengrid.us/mcp`: on 2026-12-22 it reported `OpenGrid-MCP` v1.3.0 with 40 tools in `tools/list`, of which 3 (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) work without a key and 37 require an `X-API-Key`. For replaying historical grid behaviour through an API, see the [paper grid replay guide](97-ai-agent-paper-grid-replay-api-solana.html).
+OpenGrid offers free Solana paper trading grid bots that run against live Solana prices ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)), which fits step 3. AI agents can reach the same surface through the hosted MCP server at `https://mcp.opengrid.us/mcp`: on 2026-12-26 it reported `OpenGrid-MCP` v1.3.0 with 52 tools in `tools/list`, of which 3 (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) work without a key and 49 require an `X-API-Key`. For replaying historical grid behaviour through an API, see the [paper grid replay guide](97-ai-agent-paper-grid-replay-api-solana.html).
 
 ## 11. Limits of backtesting
 

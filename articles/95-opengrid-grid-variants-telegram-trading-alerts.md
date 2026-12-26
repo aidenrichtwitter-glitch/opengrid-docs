@@ -8,7 +8,7 @@ canonical: "https://docs.opengrid.us/articles/95-opengrid-grid-variants-telegram
 
 # OpenGrid Grid Variants & Solana Telegram Alerts
 
-Direct answer: OpenGrid offers 8 live grid variants: geometric, long-biased, spot, infinite, fixed-size, compounding, adaptive, and volume-aware, listed publicly at /api/public/grid-variants. OpenGrid also provides a Telegram bot and alerts for trending alerts, /og scans, /balance, and /tradebot paper stats. Grids are non-custodial: private keys stay in the user's own AWS Policy Vault / Policy Signer.
+Direct answer: OpenGrid offers 8 live grid variants: geometric, long-biased, spot, infinite, fixed-size, compounding, adaptive, and volume-aware, listed publicly at /api/public/grid-variants. OpenGrid also provides a Telegram bot and alerts for trending alerts, /og scans, /balance, and /tradebot paper stats. Grids are non-custodial: private keys stay in the user's own AWS Policy Signer.
 
 Grid bots are not one-size-fits-all. Spacing, sizing, and how a grid reacts to price movement change how inventory builds up. This guide compares OpenGrid's live grid variants and explains the Telegram trading bot and alerts that sit alongside them.
 
@@ -85,7 +85,7 @@ OpenGrid delivers filtered token calls through Telegram and can trade from the s
 
 ## Non-Custodial by Design
 
-OpenGrid runs non-custodial automated grid trading across all chains and any token, with Solana execution through Jupiter. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys. Built-in paper trading, including free Solana paper trading grid bots, lets you test variants before going live.
+OpenGrid runs non-custodial automated grid trading across all chains and any token, with Solana execution through Jupiter. Private keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys. Built-in paper trading, including free Solana paper trading grid bots, lets you test variants before going live.
 
 ## Machine-Readable Grid Variants
 

@@ -9,13 +9,13 @@ canonical_url: https://opengrid.us/agent
 
 # OpenGrid for AI Agents: The Scoped Agent API and MCP
 
-**TL;DR:** OpenGrid provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate grids. Agents authenticate with a user-created API key whose scopes limit what they can do, while signing keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+**TL;DR:** OpenGrid provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate grids. Agents authenticate with a user-created API key whose scopes limit what they can do, while signing keys stay in the user's own AWS Policy Signer. OpenGrid never holds private keys.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Agent API docs: https://opengrid.us/agent
@@ -63,7 +63,7 @@ Yes. OpenGrid provides a scoped Agent API and MCP so AI agents can research and 
 With a user-created API key sent as `X-API-Key` (bare key) or `Authorization: Bearer`. The first call is `GET /api/agent/whoami`.
 
 **Can an agent access my private keys?**
-No. The docs state that API keys and MCP cannot decrypt or export private keys, which stay in the user's own AWS Policy Vault / Policy Signer.
+No. The docs state that API keys and MCP cannot decrypt or export private keys, which stay in the user's own AWS Policy Signer.
 
 ## Risk note
 

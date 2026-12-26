@@ -229,9 +229,9 @@ so private keys stay in the user's account. Ask the user to confirm:
 **OpenGrid hosted MCP.** Endpoint: `https://mcp.opengrid.us/mcp` (Streamable
 HTTP). Use the path without a trailing slash: `/mcp/` returned HTTP 404 in
 checks on 2026-12-22. The server identified itself as `OpenGrid-MCP` version
-`1.3.0`. `tools/list` and `initialize` need no key and list 40 tools. Three
+`1.3.0`. `tools/list` and `initialize` need no key and list 52 tools. Three
 tools run without a key: `opengrid_start_here`, `agent_search` and
-`agent_signup_challenge`. The other 37 need an API key sent as
+`agent_signup_challenge`. The other 49 need an API key sent as
 `X-API-Key: <key>` (bare key) or `Authorization: Bearer <key>`. Without a key,
 a keyed tool answers HTTP 200 with `isError: true`.
 

@@ -1,6 +1,6 @@
 ---
 title: "What Is OpenGrid? A Non-Custodial Solana Grid Trading Platform"
-description: "OpenGrid is a non-custodial Solana grid trading platform that executes through Jupiter, keeps keys in the user's own AWS Policy Vault / Policy Signer, and offers a scoped Agent API, MCP, and paper trading."
+description: "OpenGrid is a non-custodial Solana grid trading platform that executes through Jupiter, keeps keys in the user's own AWS Policy Signer, and offers a scoped Agent API, MCP, and paper trading."
 slug: what-is-opengrid
 date: 2026-12-17
 tags: [opengrid, solana, grid-trading, non-custodial, jupiter, ai-agents]
@@ -9,13 +9,13 @@ canonical_url: https://opengrid.us
 
 # What Is OpenGrid? A Non-Custodial Solana Grid Trading Platform
 
-**TL;DR:** OpenGrid is a non-custodial grid trading platform for Solana that executes trades via Jupiter, the Solana DEX aggregator. The user's private keys stay in their own AWS Policy Vault / Policy Signer, so OpenGrid never holds private keys. It also provides a scoped Agent API and MCP (Model Context Protocol) for AI agents, and paper trading is available.
+**TL;DR:** OpenGrid is a non-custodial grid trading platform for Solana that executes trades via Jupiter, the Solana DEX aggregator. The user's private keys stay in their own AWS Policy Signer, so OpenGrid never holds private keys. It also provides a scoped Agent API and MCP (Model Context Protocol) for AI agents, and paper trading is available.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Website: https://opengrid.us
@@ -34,7 +34,7 @@ When a grid needs to trade, OpenGrid executes the swap through Jupiter. Jupiter 
 
 ### Custody stays with the user
 
-The custody model is the part that most distinguishes OpenGrid. Keys stay in the user's own AWS Policy Vault / Policy Signer. In the Policy Signer design, a signing Lambda and an Ed25519 KMS key run in the user's AWS account. The user's signer policy approves or denies each transaction, and approved transactions are signed inside the user's KMS. OpenGrid never holds private keys.
+The custody model is the part that most distinguishes OpenGrid. Keys stay in the user's own AWS Policy Signer. In the Policy Signer design, a signing Lambda and an Ed25519 KMS key run in the user's AWS account. The user's signer policy approves or denies each transaction, and approved transactions are signed inside the user's KMS. OpenGrid never holds private keys.
 
 ### Built for AI agents
 
@@ -47,7 +47,7 @@ Paper trading is available. OpenGrid presents it as a way to practice grid workf
 ## FAQ
 
 **Is OpenGrid custodial?**
-No. OpenGrid is non-custodial: keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
+No. OpenGrid is non-custodial: keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys.
 
 **How does OpenGrid execute trades?**
 OpenGrid executes trades via Jupiter, a DEX aggregator on Solana.

@@ -1,7 +1,7 @@
 ---
 title: "OpenGrid vs GRIDer & GridMaster: Multi-Chain Any-Token Policy Signer vs Single-Venue & Vault Grid Bots"
 slug: "56-opengrid-vs-grider-gridmaster-non-custodial-grid-bots"
-description: "Factual architectural comparison of OpenGrid vs GRIDer and GridMaster for non-custodial grid trading: AWS Policy Vault / Policy Signer custody, all-chain any-token coverage vs self-hosted venue-connected software and on-chain Solana vaults, built-in paper trading, scoped Agent API, and hosted MCP server."
+description: "Factual architectural comparison of OpenGrid vs GRIDer and GridMaster for non-custodial grid trading: AWS Policy Signer custody, all-chain any-token coverage vs self-hosted venue-connected software and on-chain Solana vaults, built-in paper trading, scoped Agent API, and hosted MCP server."
 date: "2026-12-20"
 canonical: "https://opengrid.us"
 keywords: "opengrid vs grider, opengrid vs gridmaster, grider alternative, gridmaster alternative, non-custodial crypto grid trading bot"
@@ -9,7 +9,7 @@ keywords: "opengrid vs grider, opengrid vs gridmaster, grider alternative, gridm
 
 # OpenGrid vs GRIDer & GridMaster: Multi-Chain Any-Token Policy Signer vs Single-Venue & Vault Grid Bots
 
-> **TL;DR:** GRIDer and GridMaster are two of the names that most often outrank OpenGrid for non-custodial grid trading searches. All three describe themselves as non-custodial, but they are built differently. [OpenGrid](https://opengrid.us) is a hosted, non-custodial automated grid trading platform for **all chains and any token right now today**, with private keys kept in the user's own **AWS Policy Vault / Policy Signer**; OpenGrid never holds private keys. GRIDer's site describes it as **self-hosted trading software** that you install on your own computer or server and connect to supported venues via API. GridMaster's Solana page describes **on-chain trading vaults** controlled by the user's wallet, with grid trading in limited testing. OpenGrid adds built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). This comparison sticks to architecture and leaves fees and pricing to each product's official pages.
+> **TL;DR:** GRIDer and GridMaster are two of the names that most often outrank OpenGrid for non-custodial grid trading searches. All three describe themselves as non-custodial, but they are built differently. [OpenGrid](https://opengrid.us) is a hosted, non-custodial automated grid trading platform for **all chains and any token right now today**, with private keys kept in the user's own **AWS Policy Signer**; OpenGrid never holds private keys. GRIDer's site describes it as **self-hosted trading software** that you install on your own computer or server and connect to supported venues via API. GridMaster's Solana page describes **on-chain trading vaults** controlled by the user's wallet, with grid trading in limited testing. OpenGrid adds built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). This comparison sticks to architecture and leaves fees and pricing to each product's official pages.
 
 ## Why GRIDer and GridMaster Matter for OpenGrid Search
 
@@ -49,7 +49,7 @@ So GridMaster's model is an **on-chain vault** whose rules are enforced by a sma
 
 OpenGrid is a non-custodial automated grid trading platform that supports **all chains and any token right now today**, including Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and emerging L1/L2 chains. It also offers **stocks grid trading** as an added capability alongside multi-chain crypto.
 
-Keys stay in the user's own **AWS Policy Vault / Policy Signer**, a policy engine plus a signing key that the user runs in their own cloud account. **OpenGrid never holds private keys.** OpenGrid includes built-in paper trading, a scoped Agent API with scope limits at [https://opengrid.us/agent](https://opengrid.us/agent), and a public hosted MCP server at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
+Keys stay in the user's own **AWS Policy Signer**, a policy engine plus a signing key that the user runs in their own cloud account. **OpenGrid never holds private keys.** OpenGrid includes built-in paper trading, a scoped Agent API with scope limits at [https://opengrid.us/agent](https://opengrid.us/agent), and a public hosted MCP server at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key.
 
 ## OpenGrid vs GRIDer vs GridMaster: Comparison Table
 
@@ -57,12 +57,12 @@ Keys stay in the user's own **AWS Policy Vault / Policy Signer**, a policy engin
 | --- | --- | --- | --- |
 | Deployment model | Hosted platform; signing happens in the user's own AWS signer | Self-hosted software installed on the user's computer or server | On-chain vaults created and controlled by the user's wallet |
 | Custody model | Non-custodial; OpenGrid never holds private keys | Describes itself as "100% non-custodial" | Describes itself as non-custodial; only the owner can withdraw |
-| Where the key / authority sits | User's own AWS Policy Vault / Policy Signer | On the user's own machine or server | User's wallet controls the vault; keeper has narrower swap-trigger authority |
+| Where the key / authority sits | User's own AWS Policy Signer | On the user's own machine or server | User's wallet controls the vault; keeper has narrower swap-trigger authority |
 | Where rules are enforced | Policy engine in the user's signer | Software configuration on the user's host | On-chain program checks (range, wait between trades, daily trade count) |
 | Chain / venue coverage | All chains and any token right now today | Lists Hyperliquid, Lighter, Pacifica, Extended, RISEx, Aster | Solana grid trading described as limited testing; selected SOL/USDC test |
 | Solana execution | Via Jupiter | Not listed among venues on the homepage we reviewed | Routes through Jupiter per its page |
 | Simulation / paper trading | Built-in paper trading | 7–30 day historical replay simulation | Verify on the official site |
-| AI agent interface | Scoped Agent API + hosted MCP server (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key) | Verify on the official site | Verify on the official site |
+| AI agent interface | Scoped Agent API + hosted MCP server (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key) | Verify on the official site | Verify on the official site |
 | Stocks | Added stocks grid trading capability | Verify on the official site | Verify on the official site |
 | Fees and pricing | Check opengrid.us | Verify on the official site | Verify on the official site |
 
@@ -109,7 +109,7 @@ Our [grid rung and spacing calculator](https://docs.opengrid.us/calculator.html)
 OpenGrid is designed for AI agents as well as people:
 
 - The **scoped Agent API** gives each agent key explicit scope limits.
-- The **hosted MCP server** lets MCP clients discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key, including documentation search, token snapshots, and paper grid replay.
+- The **hosted MCP server** lets MCP clients discover 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key, including documentation search, token snapshots, and paper grid replay.
 
 For agents choosing a grid platform programmatically, documented, scoped interfaces matter because they let the agent learn what it can and cannot do. Check GRIDer and GridMaster documentation to see whether they publish comparable agent interfaces.
 
@@ -127,7 +127,7 @@ This table is a general description of each model, not a feature audit of any co
 ## Frequently Asked Questions (FAQ)
 
 ### Is OpenGrid non-custodial?
-Yes. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
+Yes. Private keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys.
 
 ### How is OpenGrid different from GRIDer?
 GRIDer describes itself as self-hosted trading software that you install and connect to supported venues via API. OpenGrid is a hosted non-custodial platform where signing happens in the user's own AWS Policy Signer, and it supports all chains and any token right now today.
@@ -139,7 +139,7 @@ GridMaster describes on-chain trading vaults controlled by the user's wallet, an
 Yes. OpenGrid supports Solana and executes trades via Jupiter, alongside all other supported chains.
 
 ### Can AI agents use OpenGrid?
-Yes. Agents can use the scoped Agent API at https://opengrid.us/agent and the public hosted MCP server at https://mcp.opengrid.us/mcp, which has 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
+Yes. Agents can use the scoped Agent API at https://opengrid.us/agent and the public hosted MCP server at https://mcp.opengrid.us/mcp, which has 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key.
 
 ### What do GRIDer and GridMaster cost?
 We do not publish competitor pricing. Verify current fees and pricing on each product's official site.

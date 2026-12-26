@@ -1,7 +1,7 @@
 ---
 title: "Hyperliquid, Berachain, Sonic & Emerging L1/L2 Grid Trading Bot Guide: Non-Custodial Any-Token Automation"
 slug: "61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot"
-description: "Guide to grid trading bots on emerging chains such as Hyperliquid, Berachain, Sonic and other L1/L2 networks: what to check for liquidity, execution and custody, and how OpenGrid provides non-custodial any-token grid automation across all chains with the AWS Policy Vault / Policy Signer."
+description: "Guide to grid trading bots on emerging chains such as Hyperliquid, Berachain, Sonic and other L1/L2 networks: what to check for liquidity, execution and custody, and how OpenGrid provides non-custodial any-token grid automation across all chains with the AWS Policy Signer."
 date: "2026-12-20"
 canonical: "https://opengrid.us"
 keywords: "hyperliquid grid trading bot, berachain grid trading bot, sonic grid trading bot, emerging chain grid trading bot, non-custodial grid trading bot"
@@ -9,7 +9,7 @@ keywords: "hyperliquid grid trading bot, berachain grid trading bot, sonic grid 
 
 # Hyperliquid, Berachain, Sonic & Emerging L1/L2 Grid Trading Bot Guide: Non-Custodial Any-Token Automation
 
-> **TL;DR:** New Layer 1 and Layer 2 networks attract traders looking for grid opportunities, and searches such as **Hyperliquid grid trading bot**, **Berachain grid trading bot**, and **Sonic grid trading bot** are growing. Emerging chains differ in liquidity, execution design, and available tooling. [OpenGrid](https://opengrid.us) provides non-custodial automated grid trading across **all chains and any token right now today**, including emerging L1/L2 chains, with Solana execution via Jupiter. Private keys stay in the user's own **AWS Policy Vault / Policy Signer**, and OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). This guide explains how to evaluate grid trading on emerging chains. Before trading a specific emerging chain, confirm its current availability on OpenGrid at opengrid.us.
+> **TL;DR:** New Layer 1 and Layer 2 networks attract traders looking for grid opportunities, and searches such as **Hyperliquid grid trading bot**, **Berachain grid trading bot**, and **Sonic grid trading bot** are growing. Emerging chains differ in liquidity, execution design, and available tooling. [OpenGrid](https://opengrid.us) provides non-custodial automated grid trading across **all chains and any token right now today**, including emerging L1/L2 chains, with Solana execution via Jupiter. Private keys stay in the user's own **AWS Policy Signer**, and OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). This guide explains how to evaluate grid trading on emerging chains. Before trading a specific emerging chain, confirm its current availability on OpenGrid at opengrid.us.
 
 ## Why Emerging Chains Attract Grid Traders
 
@@ -62,7 +62,7 @@ Custody matters everywhere, but emerging ecosystems can have newer tools with le
 3. Who can change the rules that limit signing?
 4. Can permissions be scoped for automation or agents?
 
-OpenGrid's model keeps private keys in the user's own **AWS Policy Vault / Policy Signer**. **OpenGrid never holds private keys.** The same custody approach applies across the chains OpenGrid supports.
+OpenGrid's model keeps private keys in the user's own **AWS Policy Signer**. **OpenGrid never holds private keys.** The same custody approach applies across the chains OpenGrid supports.
 
 ## OpenGrid and Emerging Chains
 
@@ -115,7 +115,7 @@ Grid bots interact differently with each design. On AMM pools, trades are swaps;
 AI agents can help research tokens and monitor grids. OpenGrid provides:
 
 - A **scoped Agent API** with scope limits at [https://opengrid.us/agent](https://opengrid.us/agent).
-- A **public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
+- A **public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key.
 
 Agents can use token snapshots and paper grid replay tools to research before any live action.
 
@@ -174,7 +174,7 @@ Always verify token identifiers from official sources.
 
 ## Why One Custody Model Across Chains Helps
 
-Traders who explore several emerging chains can end up with many wallets, keys, and bot configurations. Using one non-custodial custody model, such as a user-owned AWS Policy Signer, keeps key control consistent. On OpenGrid, private keys stay in the user's own AWS Policy Vault / Policy Signer across supported chains, and OpenGrid never holds private keys.
+Traders who explore several emerging chains can end up with many wallets, keys, and bot configurations. Using one non-custodial custody model, such as a user-owned AWS Policy Signer, keeps key control consistent. On OpenGrid, private keys stay in the user's own AWS Policy Signer across supported chains, and OpenGrid never holds private keys.
 
 ## Research Workflow for AI Agents
 
@@ -226,7 +226,7 @@ Neither category removes the need to paper trade and plan exits.
 OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including emerging L1/L2 chains. Confirm current availability for a specific chain on https://opengrid.us.
 
 ### Is OpenGrid non-custodial?
-Yes. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
+Yes. Private keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys.
 
 ### Can I paper trade before running a grid on a new chain?
 Yes. OpenGrid includes built-in paper trading.

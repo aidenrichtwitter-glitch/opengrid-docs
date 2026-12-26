@@ -15,7 +15,7 @@ canonical_url: https://opengrid.us
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Website: https://opengrid.us
@@ -51,9 +51,9 @@ The user registers the signer's Function URL and bearer token with OpenGrid.
 
 The docs also state that the bearer used by OpenGrid cannot add warm destinations; editing that list requires AWS IAM permissions in the user's account.
 
-## Where the Policy Vault fits
+## Where the Policy Signer fits
 
-The Policy Vault is the user-controlled wallet dashboard for this setup, with warm addresses, pause, and an audit log. The Policy Signer enforces the rules behind it, which is why OpenGrid describes itself as not a custodian.
+The Policy Signer is the user-controlled wallet dashboard for this setup, with warm addresses, pause, and an audit log. The Policy Signer enforces the rules behind it, which is why OpenGrid describes itself as not a custodian.
 
 ## FAQ
 

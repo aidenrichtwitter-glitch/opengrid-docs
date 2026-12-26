@@ -32,7 +32,7 @@ curl -sS -X POST https://mcp.opengrid.us/mcp \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
 ```
 
-On 2026-12-22, `initialize` reported `OpenGrid-MCP` version `1.3.0` and protocol version `2025-03-26`, and a keyless `tools/list` returned 40 tools. Of those, 3 tools (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) answered a keyless `tools/call`; the other 37 required an `X-API-Key`.
+On 2026-12-26, `initialize` reported `OpenGrid-MCP` version `1.3.0` and protocol version `2025-03-26`, and a keyless `tools/list` returned 52 tools. Of those, 3 tools (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) answered a keyless `tools/call`; the other 49 required an `X-API-Key`.
 
 ## 3. Codex CLI
 
@@ -155,7 +155,7 @@ Add a table to ~/.codex/config.toml with the server URL, for example [mcp_server
 
 ### Can I connect to a Solana DeFi MCP server without an API key?
 
-Discovery can work without a key. On the OpenGrid MCP server on 2026-12-22, keyless tools/list returned 40 tools, and 3 of them answered keyless tool calls; the other 37 required an X-API-Key.
+Discovery can work without a key. On the OpenGrid MCP server on 2026-12-26, keyless tools/list returned 52 tools, and 3 of them answered keyless tool calls; the other 49 required an X-API-Key.
 
 ### Does connecting an AI agent over MCP give it my wallet private keys?
 

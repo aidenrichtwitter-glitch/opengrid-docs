@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenGrid MCP Quickstart &amp; AI Agent Config — OpenGrid</title>
-<meta name="description" content="Connect Claude, Cursor, and AI trading agents to OpenGrid&#x27;s hosted MCP server (https://mcp.opengrid.us/mcp, 40 tools listed without a key) and Scoped Agent API.">
+<meta name="description" content="Connect Claude, Cursor, and AI trading agents to OpenGrid&#x27;s hosted MCP server (https://mcp.opengrid.us/mcp, 52 tools listed without a key) and Scoped Agent API.">
 <link rel="canonical" href="https://docs.opengrid.us/mcp-quickstart.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="OpenGrid MCP Quickstart &amp; AI Agent Config — OpenGrid">
-<meta property="og:description" content="Connect Claude, Cursor, and AI trading agents to OpenGrid&#x27;s hosted MCP server (https://mcp.opengrid.us/mcp, 40 tools listed without a key) and Scoped Agent API.">
+<meta property="og:description" content="Connect Claude, Cursor, and AI trading agents to OpenGrid&#x27;s hosted MCP server (https://mcp.opengrid.us/mcp, 52 tools listed without a key) and Scoped Agent API.">
 <meta property="og:url" content="https://docs.opengrid.us/mcp-quickstart.html">
 <meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="OpenGrid MCP Quickstart &amp; AI Agent Config — OpenGrid">
-<meta name="twitter:description" content="Connect Claude, Cursor, and AI trading agents to OpenGrid&#x27;s hosted MCP server (https://mcp.opengrid.us/mcp, 40 tools listed without a key) and Scoped Agent API.">
+<meta name="twitter:description" content="Connect Claude, Cursor, and AI trading agents to OpenGrid&#x27;s hosted MCP server (https://mcp.opengrid.us/mcp, 52 tools listed without a key) and Scoped Agent API.">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid MCP Quickstart & Config Generator", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "url": "https://docs.opengrid.us/mcp-quickstart.html", "description": "Interactive config generator that produces copy-paste Model Context Protocol (MCP) client configurations for OpenGrid's public hosted MCP server at https://mcp.opengrid.us/mcp, for Claude Desktop, Cursor, Windsurf, VS Code, Cline, the TypeScript MCP SDK, and the Python MCP SDK.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us", "applicationCategory": "FinanceApplication", "description": "OpenGrid is a non-custodial automated grid trading platform across all chains and any token, executing via Jupiter on Solana. Private keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. Built-in paper trading, a Scoped Agent API, and a public hosted MCP server."}, "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}</script>
 <script type="application/ld+json">
@@ -137,7 +137,7 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
 
 <section aria-labelledby="tools-title">
 <h2 id="tools-title">Public tools on the OpenGrid MCP server</h2>
-<p>These 40 tools were listed by <code>https://mcp.opengrid.us/mcp</code> (server version 1.3.0) in a keyless <code>tools/list</code> request on 2026-12-22. The "Keyless call" column shows whether a <code>tools/call</code> without an API key returned a normal result. Descriptions are as listed by the server.</p>
+<p>These 52 tools were listed by <code>https://mcp.opengrid.us/mcp</code> (server version 1.3.0) in a keyless <code>tools/list</code> request on 2026-12-26. The "Keyless call" column shows whether a <code>tools/call</code> without an API key returned a normal result. Descriptions are as listed by the server.</p>
 <table>
   <thead><tr><th>Tool</th><th>Keyless call</th><th>What it does</th></tr></thead>
   <tbody>
@@ -148,7 +148,19 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
     <tr><td><code>token_snapshot</code></td><td>Needs key</td><td>Full token snapshot for a chain + address.</td></tr>
     <tr><td><code>tokens_batch</code></td><td>Needs key</td><td>Batch token lookup (POST /api/agent/tokens/batch).</td></tr>
     <tr><td><code>list_wallets</code></td><td>Needs key</td><td>List strategy wallets for the key owner (needs read:wallets).</td></tr>
+    <tr><td><code>provision_wallet</code></td><td>Needs key</td><td>Provision a self-serve Signer Lite wallet and return the public deposit address, chain, walletId, and funding guidance. Never returns a private key.</td></tr>
+    <tr><td><code>wallet_funding</code></td><td>Needs key</td><td>Read funding status and balance for a provisioned wallet.</td></tr>
     <tr><td><code>register_wallet</code></td><td>Needs key</td><td>Register a non-custodial strategy wallet. Body: publicKey, signerType, optional name. Never send a private key.</td></tr>
+    <tr><td><code>import_wallet</code></td><td>Needs key</td><td>Import a private key into this agent's signer. Body: privateKey, optional chain and name. The response never includes the private key.</td></tr>
+    <tr><td><code>signer_status</code></td><td>Needs key</td><td>Read Signer Lite and AWS signer status for the key owner.</td></tr>
+    <tr><td><code>signer_setup</code></td><td>Needs key</td><td>List AWS CloudFormation, IAM policy, and lambda.zip URLs for this agent.</td></tr>
+    <tr><td><code>signer_aws_register</code></td><td>Needs key</td><td>Link an AWS policy signer. Body: signerUrl, bearerToken, signerCodeSha256. The bearer is never returned.</td></tr>
+    <tr><td><code>dca_schedules</code></td><td>Needs key</td><td>GET or POST scheduled DCA. method GET|POST. POST needs tokenAddress and solAmount.</td></tr>
+    <tr><td><code>signer_policy</code></td><td>Needs key</td><td>Read signer policy (pause, limits, profile).</td></tr>
+    <tr><td><code>signer_pause</code></td><td>Needs key</td><td>Pause or unpause the agent signer. Body: paused true/false.</td></tr>
+    <tr><td><code>signer_limits</code></td><td>Needs key</td><td>Adjust AWS signer policy limits. Requires a linked AWS signer.</td></tr>
+    <tr><td><code>vault_transfer</code></td><td>Needs key</td><td>Transfer between vault wallets. Prefer dryRun true unless a funded broadcast is required. Needs Idempotency-Key.</td></tr>
+    <tr><td><code>trading_settings</code></td><td>Needs key</td><td>GET or PATCH strategy trading settings. method GET|PATCH, strategyId required.</td></tr>
     <tr><td><code>signer_lite_register</code></td><td>Needs key</td><td>Register an OG Signer Lite worker. Body: publicKey + https workerUrl. Never send a private key.</td></tr>
     <tr><td><code>list_strategies</code></td><td>Needs key</td><td>List live grid strategies (needs write:grids). Optional status=active|stopped|all.</td></tr>
     <tr><td><code>get_strategy</code></td><td>Needs key</td><td>Get one strategy + orders by id.</td></tr>
@@ -189,7 +201,7 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
 <section aria-labelledby="arch-title">
 <h2 id="arch-title">How OpenGrid stays non-custodial</h2>
 <div class="facts">
-  <div class="fact"><strong>Keys stay with the user</strong>Private keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.</div>
+  <div class="fact"><strong>Keys stay with the user</strong>Private keys stay in the user's own AWS Policy Signer. OpenGrid never holds private keys.</div>
   <div class="fact"><strong>All chains, any token</strong>Non-custodial automated grid trading across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, and more.</div>
   <div class="fact"><strong>Built-in paper trading</strong>Strategies can be tested in paper trading before connecting a policy-signer wallet or running live grids.</div>
   <div class="fact"><strong>Scoped agent access</strong>The <a href="https://opengrid.us/agent">Scoped Agent API</a> uses scope limits, and API keys cannot export private keys or change the user's vault or signer settings.</div>
@@ -294,7 +306,7 @@ if __name__ == "__main__":
 <tr><td>Keyless endpoints</td><td><code>/api/agent/health</code>, <code>/api/public/agent-search?q=&lt;query&gt;</code>, <code>/.well-known/search?q=&lt;query&gt;</code>, MCP <code>tools/list</code></td><td>Use a real query value in <code>q</code></td></tr>
 <tr><td>Self-signup (POST-only)</td><td><code>POST /api/agent/signup/challenge</code> → solve proof-of-work → <code>POST /api/agent/signup</code></td><td>Difficulty 3, challenge expires in 300 seconds; key and optional claim code shown once</td></tr>
 <tr><td>Authenticated handshake</td><td><code>GET /api/agent/whoami</code>, <code>GET /api/agent/capabilities</code></td><td>Return 401 without a key, with a hint pointing to the docs</td></tr>
-<tr><td>MCP endpoints</td><td><code>https://mcp.opengrid.us/mcp</code> and <code>https://opengrid.us/mcp</code></td><td>Streamable HTTP v1.3.0; <code>tools/list</code> is keyless (40 tools on 2026-12-22); 3 tools answer keyless calls, others need a key</td></tr>
+<tr><td>MCP endpoints</td><td><code>https://mcp.opengrid.us/mcp</code> and <code>https://opengrid.us/mcp</code></td><td>Streamable HTTP v1.3.0; <code>tools/list</code> is keyless (52 tools on 2026-12-26); 3 tools answer keyless calls, others need a key</td></tr>
 <tr><td>Directory listings</td><td><a href="https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs">mcpservers.org</a>, <a href="https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid">Glama</a></td><td>Public MCP directory listings</td></tr>
 </tbody>
 </table>

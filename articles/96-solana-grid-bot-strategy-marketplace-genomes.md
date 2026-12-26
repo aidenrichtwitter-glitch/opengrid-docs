@@ -34,7 +34,7 @@ OpenGrid runs four ML-driven trade-plan paper bot profiles — conservative, wat
 Yes. OpenGrid's Solana paper trading grid bots are completely free, and OpenGrid also provides free Jupiter Perps devnet paper leverage trading with daily test USDC and test SOL faucet claims.
 
 ### Does OpenGrid hold my private keys if I move a tested strategy to live trading?
-No. OpenGrid is non-custodial. When you choose to deploy a live grid strategy, private keys remain in your own AWS Policy Signer / Policy Vault or connected wallet; OpenGrid never takes custody of user funds.
+No. OpenGrid is non-custodial. When you choose to deploy a live grid strategy, private keys remain in your own AWS Policy Signer or connected wallet; OpenGrid never takes custody of user funds.
 
 ### Are marketplace performance hints a guarantee of future results?
 No. Historical or simulated performance hints only describe how a parameter preset behaved under prior market conditions. Market volatility, liquidity, and slippage change continuously, so every strategy should be verified in paper mode first.

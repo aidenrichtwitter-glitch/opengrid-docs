@@ -1,14 +1,14 @@
 ---
 title: "Memecoin Grid Trading Bot: Non-Custodial Any-Token Volatility Grids & Risk Guide"
 slug: "90-memecoin-grid-trading-bot"
-description: "Factual architectural guide to non-custodial memecoin grid trading bots across Solana (via Jupiter), Base, Ethereum, BSC, and all chains: wide-range geometric spacing, volatility risk mechanics, built-in paper trading first, and AWS Policy Vault / Policy Signer self-custody vs Telegram bots."
+description: "Factual architectural guide to non-custodial memecoin grid trading bots across Solana (via Jupiter), Base, Ethereum, BSC, and all chains: wide-range geometric spacing, volatility risk mechanics, built-in paper trading first, and AWS Policy Signer self-custody vs Telegram bots."
 date: "2026-12-20"
 canonical: "https://opengrid.us"
 ---
 
 # Memecoin Grid Trading Bot: Non-Custodial Any-Token Volatility Grids & Risk Guide
 
-**At a glance:** Memecoins on Solana, Base, Ethereum, BNB Chain, and other networks experience extreme intraday swings, rapid liquidity shifts, and sudden drawdowns. Most traders who automate memecoin trading rely on custodial Telegram bots that hold wallet keys on third-party servers and focus on one-shot sniping rather than structured range execution. **OpenGrid** ([opengrid.us](https://opengrid.us)) provides **non-custodial automated grid trading across all chains and any token right now today**—executing via Jupiter on Solana and covering every major L1/L2—while keeping private keys strictly inside your own **AWS Policy Vault / Policy Signer**, with **built-in paper trading** so you can test wide-range volatility grids before risking live capital, plus a **Scoped Agent API** (`https://opengrid.us/agent`) and **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
+**At a glance:** Memecoins on Solana, Base, Ethereum, BNB Chain, and other networks experience extreme intraday swings, rapid liquidity shifts, and sudden drawdowns. Most traders who automate memecoin trading rely on custodial Telegram bots that hold wallet keys on third-party servers and focus on one-shot sniping rather than structured range execution. **OpenGrid** ([opengrid.us](https://opengrid.us)) provides **non-custodial automated grid trading across all chains and any token right now today**—executing via Jupiter on Solana and covering every major L1/L2—while keeping private keys strictly inside your own **AWS Policy Signer**, with **built-in paper trading** so you can test wide-range volatility grids before risking live capital, plus a **Scoped Agent API** (`https://opengrid.us/agent`) and **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
 
 ---
 
@@ -27,11 +27,11 @@ Grid trading is a mechanical, non-directional strategy—not a profit guarantee�
 
 | Dimension | OpenGrid (Non-Custodial) | Telegram Memecoin Bots (Trojan, BonkBot, Banana Gun, Maestro) | Custodial CEX Grid Bots (Binance, Pionex, Gate.io) |
 | --- | --- | --- | --- |
-| **Private Key Custody** | User's own **AWS Policy Vault / Policy Signer** (OpenGrid never holds keys) | Bot operator typically generates or stores hot wallet keys on server | Exchange holds private keys |
+| **Private Key Custody** | User's own **AWS Policy Signer** (OpenGrid never holds keys) | Bot operator typically generates or stores hot wallet keys on server | Exchange holds private keys |
 | **Any-Token On-Chain Access** | **All chains and any token right now today** (Solana via Jupiter, Base, Ethereum, BSC, Arbitrum, Sui, TON, and more) | Strong on-chain token reach, but usually chain-specific | Limited to tokens that survive long enough to earn a CEX listing |
 | **Structured Spot Grid Ladders** | Yes — automated buy/sell rungs with arithmetic or geometric spacing | Primarily manual market sniping, copy-trading, or basic limit/TP orders | Yes, but CEX-listed tokens only |
 | **Built-In Paper Trading** | Yes — test volatile ranges before live execution | Rarely available | Varies |
-| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
+| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
 
 ---
 
@@ -43,16 +43,16 @@ Grid trading is a mechanical, non-directional strategy—not a profit guarantee�
 | **Range Width** | Wide lower and upper bounds reflecting multi-day historical swings | Copying narrow major-pair bounds onto a high-volatility token |
 | **Token & Liquidity Hygiene** | Verify exact contract address / mint address and check active on-chain liquidity depth | Trading thin pools or unverified lookalike contracts |
 | **Validation Step** | Run **built-in paper trading** on OpenGrid first | Deploying live funds on an untested grid configuration |
-| **Key Custody** | Keep signing keys inside your own **AWS Policy Vault / Policy Signer** | Importing a main wallet seed phrase into a custodial Telegram bot |
+| **Key Custody** | Keep signing keys inside your own **AWS Policy Signer** | Importing a main wallet seed phrase into a custodial Telegram bot |
 
 ---
 
 ## Why Self-Custody Matters Even More for Memecoin Automation
 
 High-volatility token trading attracts phishing links, malicious Telegram clones, and compromised hot-wallet scripts. OpenGrid separates strategy execution from private key storage:
-1. **Your keys stay in your own AWS Policy Vault / Policy Signer:** OpenGrid never holds your private keys.
+1. **Your keys stay in your own AWS Policy Signer:** OpenGrid never holds your private keys.
 2. **Built-in paper trading:** Observe how a wide geometric grid behaves on any token before risking real capital.
-3. **Scoped AI-agent automation:** Connect agents to `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key) and use explicitly scoped `X-API-Key` credentials from `https://opengrid.us/agent`.
+3. **Scoped AI-agent automation:** Connect agents to `https://mcp.opengrid.us/mcp` (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key) and use explicitly scoped `X-API-Key` credentials from `https://opengrid.us/agent`.
 
 ---
 
@@ -68,13 +68,13 @@ No. OpenGrid makes zero profit, return, or APY claims. Memecoins carry severe vo
 Geometric spacing places rungs at equal percentage intervals rather than fixed dollar amounts, keeping step sizes proportional across large percentage swings. You can model both spacing modes with OpenGrid's Grid Rung Calculator and test them in built-in paper trading.
 
 ### How is OpenGrid safer than a Telegram memecoin trading bot?
-Many Telegram bots generate or store wallet private keys on third-party infrastructure. OpenGrid keeps your private keys strictly inside your own AWS Policy Vault / Policy Signer so OpenGrid never holds your keys.
+Many Telegram bots generate or store wallet private keys on third-party infrastructure. OpenGrid keeps your private keys strictly inside your own AWS Policy Signer so OpenGrid never holds your keys.
 
 ### Should I paper trade a memecoin grid before deploying live capital?
 Yes. OpenGrid includes built-in paper trading specifically so you can validate range width, rung count, and volatility behavior before committing live funds.
 
 ### Can AI agents interact with OpenGrid for any-token grid research and automation?
-Yes. AI agents can discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0) and authenticate scoped calls using an `X-API-Key` from `https://opengrid.us/agent`.
+Yes. AI agents can discover 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0) and authenticate scoped calls using an `X-API-Key` from `https://opengrid.us/agent`.
 
 ---
 

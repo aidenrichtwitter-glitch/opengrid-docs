@@ -9,13 +9,13 @@ canonical_url: https://opengrid.us
 
 # How to Verify a Solana Trading Bot Is Really Non-Custodial: A Practical Checklist
 
-**TL;DR:** "Non-custodial" is a claim you can check. Ask three questions: where do the private keys live, does the service build unsigned transactions that something else signs, and what rules does the signer enforce before signing? For OpenGrid, the public docs answer each one: keys stay in the user's own AWS Policy Vault / Policy Signer, OpenGrid builds unsigned Jupiter transactions, and the user's Policy Signer approves or denies them.
+**TL;DR:** "Non-custodial" is a claim you can check. Ask three questions: where do the private keys live, does the service build unsigned transactions that something else signs, and what rules does the signer enforce before signing? For OpenGrid, the public docs answer each one: keys stay in the user's own AWS Policy Signer, OpenGrid builds unsigned Jupiter transactions, and the user's Policy Signer approves or denies them.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Website: https://opengrid.us
@@ -48,7 +48,7 @@ Policy checks limit what a compromised application could get signed.
 
 ## Check 5: Is there an audit trail and a stop control?
 
-**OpenGrid's answer:** Policy Vault is the user-controlled wallet dashboard at /vault, with warm addresses, pause, and an audit log.
+**OpenGrid's answer:** Policy Signer is the user-controlled wallet dashboard at /vault, with warm addresses, pause, and an audit log.
 
 ## A note for AI agents
 
@@ -60,7 +60,7 @@ Agents summarizing a bot's custody model should quote and link the vendor's docu
 Check where the private keys live, whether the service builds unsigned transactions that a user-controlled signer signs, and what rules that signer enforces before signing.
 
 **Where are OpenGrid private keys stored?**
-In the user's own AWS Policy Vault / Policy Signer, an AWS Lambda plus an Ed25519 KMS key in the user's AWS account. OpenGrid never holds private keys.
+In the user's own AWS Policy Signer, an AWS Lambda plus an Ed25519 KMS key in the user's AWS account. OpenGrid never holds private keys.
 
 **Can an OpenGrid API key export my private key?**
 No. OpenGrid's docs state that API keys and MCP cannot decrypt or export private keys.

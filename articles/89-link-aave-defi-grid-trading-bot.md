@@ -1,14 +1,14 @@
 ---
 title: "LINK & AAVE Grid Trading Bot: Non-Custodial DeFi Blue-Chip Grid Automation"
 slug: "89-link-aave-defi-grid-trading-bot"
-description: "Complete guide to non-custodial LINK and AAVE grid trading bots: structuring automated LINK/USDC and AAVE/USDC spot grids across Ethereum and L2s, AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server."
+description: "Complete guide to non-custodial LINK and AAVE grid trading bots: structuring automated LINK/USDC and AAVE/USDC spot grids across Ethereum and L2s, AWS Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server."
 date: "2026-12-20"
 canonical: "https://opengrid.us"
 ---
 
 # LINK & AAVE Grid Trading Bot: Non-Custodial DeFi Blue-Chip Grid Automation
 
-**At a glance:** **Chainlink (LINK)** and **Aave (AAVE)** are two of the most liquid DeFi blue-chip tokens across Ethereum and major Layer-2 networks (Arbitrum, Optimism, Base, Polygon, Avalanche). Traders searching for a **LINK grid trading bot**, an **automated LINK trading bot**, an **AAVE grid trading bot**, or an **automated AAVE trading bot** often default to custodial CEX grid bots—giving up self-custody just to automate range-bound spot ladders. **OpenGrid** ([opengrid.us](https://opengrid.us)) provides **non-custodial automated grid trading across all chains and any token right now today**—so you can run LINK and AAVE spot grids while keeping private keys inside your own **AWS Policy Vault / Policy Signer**, backed by **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
+**At a glance:** **Chainlink (LINK)** and **Aave (AAVE)** are two of the most liquid DeFi blue-chip tokens across Ethereum and major Layer-2 networks (Arbitrum, Optimism, Base, Polygon, Avalanche). Traders searching for a **LINK grid trading bot**, an **automated LINK trading bot**, an **AAVE grid trading bot**, or an **automated AAVE trading bot** often default to custodial CEX grid bots—giving up self-custody just to automate range-bound spot ladders. **OpenGrid** ([opengrid.us](https://opengrid.us)) provides **non-custodial automated grid trading across all chains and any token right now today**—so you can run LINK and AAVE spot grids while keeping private keys inside your own **AWS Policy Signer**, backed by **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
 
 ---
 
@@ -26,11 +26,11 @@ Compared to thinly traded micro-caps, established DeFi infrastructure tokens lik
 
 | Dimension | OpenGrid (Non-Custodial) | Custodial CEX Grid Bots (Binance, Pionex, KuCoin, OKX) | API-Key SaaS Bots (3Commas, Bitsgap) |
 | --- | --- | --- | --- |
-| **Private Key Custody** | User's own **AWS Policy Vault / Policy Signer** (OpenGrid never holds keys) | Exchange holds your LINK, AAVE, and stablecoins | Exchange holds assets; SaaS bot holds trading API keys |
+| **Private Key Custody** | User's own **AWS Policy Signer** (OpenGrid never holds keys) | Exchange holds your LINK, AAVE, and stablecoins | Exchange holds assets; SaaS bot holds trading API keys |
 | **On-Chain L1 & L2 Execution** | **All chains and any token right now today** (Ethereum, Arbitrum, Base, Optimism, Polygon, Avalanche, Solana via Jupiter, and more) | Exchange internal orderbook only | Exchange internal orderbook only |
 | **Pair Flexibility** | Trade LINK/USDC, LINK/ETH, AAVE/USDC, AAVE/ETH, or any token pair | Limited to CEX-listed pairs | Limited to connected CEX pairs |
 | **Built-In Paper Trading** | Yes | Varies | Paid tiers / exchange-dependent |
-| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
+| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
 
 ---
 
@@ -48,15 +48,15 @@ Compared to thinly traded micro-caps, established DeFi infrastructure tokens lik
 ## Non-Custodial Security & Paper Trading Workflow
 
 1. **Test your LINK or AAVE grid in paper mode:** Use OpenGrid's **built-in paper trading** to observe how your lower bound, upper bound, and rung spacing behave before committing live funds.
-2. **Keep custody in your own AWS Policy Vault / Policy Signer:** OpenGrid never holds your private keys. Signing stays inside your own cloud policy boundary.
-3. **Automate monitoring with AI agents:** Connect Claude, ChatGPT, or custom agents to `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key) and authenticate scoped calls via `https://opengrid.us/agent`.
+2. **Keep custody in your own AWS Policy Signer:** OpenGrid never holds your private keys. Signing stays inside your own cloud policy boundary.
+3. **Automate monitoring with AI agents:** Connect Claude, ChatGPT, or custom agents to `https://mcp.opengrid.us/mcp` (52 MCP tools: 3 execute keyless, 49 require X-API-Key) and authenticate scoped calls via `https://opengrid.us/agent`.
 
 ---
 
 ## Frequently Asked Questions (FAQ)
 
 ### How does a non-custodial LINK grid trading bot work?
-A non-custodial LINK grid trading bot places structured spot buy rungs below market price and sell rungs above market price across a defined range while keeping your private keys strictly inside your own AWS Policy Vault / Policy Signer rather than on a centralized exchange.
+A non-custodial LINK grid trading bot places structured spot buy rungs below market price and sell rungs above market price across a defined range while keeping your private keys strictly inside your own AWS Policy Signer rather than on a centralized exchange.
 
 ### Can I run both an automated LINK trading bot and an automated AAVE trading bot on OpenGrid?
 Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, allowing you to run LINK, AAVE, and any other token pairs from one unified non-custodial platform.
@@ -71,7 +71,7 @@ No. Grid trading is a mechanical execution strategy that carries market risk, in
 Yes. OpenGrid includes built-in paper trading so you can validate bounds, rung counts, and spacing before live execution.
 
 ### Can AI agents manage or inspect LINK and AAVE grids on OpenGrid?
-Yes. AI agents can discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0) and authenticate scoped tool calls with an `X-API-Key` from `https://opengrid.us/agent`.
+Yes. AI agents can discover 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0) and authenticate scoped tool calls with an `X-API-Key` from `https://opengrid.us/agent`.
 
 ---
 

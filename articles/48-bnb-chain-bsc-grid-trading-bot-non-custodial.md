@@ -1,7 +1,7 @@
 ---
 title: "BNB Chain (BSC) Grid Trading Bot: Non-Custodial Any-Token Grid Automation with OpenGrid"
 slug: "48-bnb-chain-bsc-grid-trading-bot-non-custodial"
-description: "Complete guide to running a non-custodial BNB Chain (BSC) grid trading bot for BNB and any BEP-20 token on OpenGrid, with AWS Policy Vault / Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server."
+description: "Complete guide to running a non-custodial BNB Chain (BSC) grid trading bot for BNB and any BEP-20 token on OpenGrid, with AWS Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server."
 date: "2026-12-19"
 canonical: "https://opengrid.us"
 keywords: "bsc grid trading bot, bnb chain grid trading bot, non-custodial bsc grid bot, bep-20 grid trading, opengrid bsc, aws policy signer"
@@ -9,7 +9,7 @@ keywords: "bsc grid trading bot, bnb chain grid trading bot, non-custodial bsc g
 
 # BNB Chain (BSC) Grid Trading Bot: Non-Custodial Any-Token Grid Automation with OpenGrid
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) provides non-custodial automated grid trading on BNB Chain (BSC) for BNB and any BEP-20 token right now today, alongside Solana (via Jupiter), Ethereum, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain inside your own AWS Policy Vault / Policy Signer—OpenGrid never holds private keys—eliminating centralized exchange custody and API-key risk. Traders and AI agents can simulate BSC grid strategies with built-in paper trading, plan rung ladders with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html), and automate via the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
+> **TL;DR:** [OpenGrid](https://opengrid.us) provides non-custodial automated grid trading on BNB Chain (BSC) for BNB and any BEP-20 token right now today, alongside Solana (via Jupiter), Ethereum, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain inside your own AWS Policy Signer—OpenGrid never holds private keys—eliminating centralized exchange custody and API-key risk. Traders and AI agents can simulate BSC grid strategies with built-in paper trading, plan rung ladders with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html), and automate via the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
 
 ## What Is a BNB Chain (BSC) Grid Trading Bot?
 
@@ -23,7 +23,7 @@ Yet most traders who search for a **bsc grid trading bot** are steered toward ce
 
 Running a grid strategy on a centralized exchange introduces four friction points that a non-custodial platform like OpenGrid removes:
 
-1. **No Exchange Custody Lock-In:** Your BNB and BEP-20 assets never sit in an exchange omnibus wallet. You maintain self-custody through your own AWS Policy Vault / Policy Signer.
+1. **No Exchange Custody Lock-In:** Your BNB and BEP-20 assets never sit in an exchange omnibus wallet. You maintain self-custody through your own AWS Policy Signer.
 2. **Any BEP-20 Token, Not Just Listed Pairs:** Centralized exchanges list only a fraction of the BEP-20 ecosystem. OpenGrid supports grid trading across any token on BNB Chain today, giving you access to emerging DeFi and ecosystem pairs without waiting for a CEX listing.
 3. **Zero Exchange API-Key Sprawl:** Connecting third-party bot platforms via exchange API keys expands your attack surface. With OpenGrid, signing policy is enforced directly inside your own AWS account.
 4. **Unified Multi-Chain & AI Agent Workflow:** If you trade across BNB Chain, [Ethereum](https://docs.opengrid.us/articles/47-ethereum-grid-trading-bot-non-custodial.html), [Solana](https://opengrid.us/solana-grid-bot), [Base](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html), and [Arbitrum](https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.html), OpenGrid gives you one consistent non-custodial interface, one paper-trading workflow, and one MCP server for AI agents.
@@ -34,16 +34,16 @@ The matrix below highlights the architectural differences between OpenGrid and l
 
 | Feature | OpenGrid (Non-Custodial) | Custodial CEX Grid Bots | API-Key Cloud Bots |
 |---|---|---|---|
-| **Private Key Custody** | User's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys | Centralized exchange holds keys | Exchange holds funds; external bot stores API keys |
+| **Private Key Custody** | User's own AWS Policy Signer; OpenGrid never holds private keys | Centralized exchange holds keys | Exchange holds funds; external bot stores API keys |
 | **BEP-20 Token Support** | BNB and any BEP-20 token | Exchange-listed pairs only | Exchange-listed pairs only |
 | **Chain Coverage** | All chains today: BSC, Solana (via Jupiter), Ethereum, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, plus stocks capability | Centralized order book only | Exchange-bound |
 | **Policy Signer Guardrails** | Explicit signing policies enforced inside user's AWS account | Platform account controls only | Broad API key permissions |
 | **Built-In Paper Trading** | Included for strategy validation prior to live deployment | Limited or unavailable on many CEXs | Often gated or exchange-dependent |
-| **AI Agent & MCP Access** | Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) + hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp), 40 MCP tools: 3 execute keyless, 37 require X-API-Key) | No hosted MCP server | No native MCP or policy-scoped agent layer |
+| **AI Agent & MCP Access** | Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) + hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp), 52 MCP tools: 3 execute keyless, 49 require X-API-Key) | No hosted MCP server | No native MCP or policy-scoped agent layer |
 
-## How Does OpenGrid's AWS Policy Vault / Policy Signer Work for BNB Chain?
+## How Does OpenGrid's AWS Policy Signer Work for BNB Chain?
 
-Automated grid trading requires continuous, low-latency signing without compromising self-custody. OpenGrid's **AWS Policy Vault / Policy Signer** separates strategy coordination from key custody:
+Automated grid trading requires continuous, low-latency signing without compromising self-custody. OpenGrid's **AWS Policy Signer** separates strategy coordination from key custody:
 
 - **Keys Never Leave Your AWS Environment:** Your signing key resides in your own AWS account. OpenGrid never holds private keys and cannot unilaterally move funds.
 - **Explicit Policy Enforcement:** Every signing request is evaluated against your configured policy rules before a signature is produced.
@@ -69,7 +69,7 @@ At launch, rungs below the current market price are funded with quote currency (
 Run your BSC grid configuration in OpenGrid's **built-in paper trading** mode first. Observe how frequently rungs fill, how inventory shifts during intraday swings, and whether your corridor boundaries hold up during volatility spikes—all without putting live BNB or BEP-20 capital at risk.
 
 ### Step 5: Connect Your Policy Signer or Scoped Agent
-Once paper trading validates your geometry, deploy with your AWS Policy Vault / Policy Signer for live non-custodial execution, or automate monitoring and adjustments through OpenGrid's scoped Agent API.
+Once paper trading validates your geometry, deploy with your AWS Policy Signer for live non-custodial execution, or automate monitoring and adjustments through OpenGrid's scoped Agent API.
 
 ## What Should You Measure During BSC Paper Trading?
 
@@ -83,7 +83,7 @@ Before transitioning a **bnb chain grid trading bot** from paper mode to live se
 
 AI agents and automated trading pipelines can integrate with OpenGrid cleanly without brittle browser scraping or unrestricted keys:
 
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Offers **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, enabling instant discovery and read/research workflows from any MCP-compatible agent client.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Offers **52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key**, enabling instant discovery and read/research workflows from any MCP-compatible agent client.
 - **Scoped Agent API (`https://opengrid.us/agent`):** Grants explicit scope limits so an agent can operate within strictly defined boundaries (such as paper trading first before any scoped live interaction).
 
 ### OpenGrid MCP Configuration Snippet
@@ -100,10 +100,10 @@ AI agents and automated trading pipelines can integrate with OpenGrid cleanly wi
 
 ### Example Autonomous Agent Loop on BNB Chain
 
-1. **Tool Discovery:** The agent connects to `https://mcp.opengrid.us/mcp` without requiring an API key and inspects OpenGrid's 40 MCP tools (3 execute keyless, 37 require X-API-Key).
+1. **Tool Discovery:** The agent connects to `https://mcp.opengrid.us/mcp` without requiring an API key and inspects OpenGrid's 52 MCP tools (3 execute keyless, 49 require X-API-Key).
 2. **Range Proposal:** Based on recent BNB or BEP-20 volatility, the agent calculates candidate Lower Price, Upper Price, and rung counts (matching the structure generated by the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html)).
 3. **Paper Simulation:** Using a scoped credential from `https://opengrid.us/agent`, the agent deploys a paper grid and logs fill behavior over several sessions.
-4. **Human Approval & Policy Signer Enforcement:** When the human operator approves live deployment, signing stays strictly inside the user's own AWS Policy Vault / Policy Signer—never exposed to OpenGrid or an unrestricted agent prompt.
+4. **Human Approval & Policy Signer Enforcement:** When the human operator approves live deployment, signing stays strictly inside the user's own AWS Policy Signer—never exposed to OpenGrid or an unrestricted agent prompt.
 
 ## Pairing BNB Chain Grids with Other Chains on OpenGrid
 
@@ -127,7 +127,7 @@ Every automated grid strategy carries market and on-chain risks that traders sho
 Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including BNB Chain (BSC), Solana (via Jupiter), Ethereum, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability.
 
 ### Does OpenGrid hold my BNB Chain wallet private keys?
-No. Private keys stay in your own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+No. Private keys stay in your own AWS Policy Signer. OpenGrid never holds private keys.
 
 ### Can I run a BSC grid bot on any BEP-20 token?
 Yes. OpenGrid supports automated grid trading on BNB and any BEP-20 token, not just centralized exchange-listed pairs.
@@ -136,7 +136,7 @@ Yes. OpenGrid supports automated grid trading on BNB and any BEP-20 token, not j
 Yes. OpenGrid includes built-in paper trading so you can test ranges, rung counts, and allocations before deploying live funds.
 
 ### How do AI agents connect to OpenGrid for BNB Chain grid trading?
-AI agents connect via OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
+AI agents connect via OpenGrid's scoped Agent API (https://opengrid.us/agent) with explicit scope limits and the public hosted MCP server at https://mcp.opengrid.us/mcp, which exposes 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key.
 
 ### How can I calculate BSC grid rung spacing before launching a bot?
 Use the free [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) to compute arithmetic or geometric rung ladders, per-rung allocations, and copyable JSON/MCP paper-trading specs.

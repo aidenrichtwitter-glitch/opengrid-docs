@@ -8,7 +8,7 @@ canonical: "https://docs.opengrid.us/articles/59-automated-defi-grid-trading-mul
 
 # Automated DeFi Grid Trading: Non-Custodial Multi-Chain Guide
 
-Direct answer: Automated DeFi grid trading uses software to place a ladder of buy and sell levels across a chosen price range on decentralized markets, then executes swaps automatically as price crosses each level. On OpenGrid, automated DeFi grid trading is non-custodial across all chains and any token today: Solana swaps route through Jupiter, other supported networks include Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, and private keys stay in your own AWS Policy Vault / Policy Signer. Built-in paper trading lets you test a grid before going live.
+Direct answer: Automated DeFi grid trading uses software to place a ladder of buy and sell levels across a chosen price range on decentralized markets, then executes swaps automatically as price crosses each level. On OpenGrid, automated DeFi grid trading is non-custodial across all chains and any token today: Solana swaps route through Jupiter, other supported networks include Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, and private keys stay in your own AWS Policy Signer. Built-in paper trading lets you test a grid before going live.
 
 **OpenGrid** ([opengrid.us](https://opengrid.us)) is a non-custodial automated grid trading platform for all chains and any token, with stocks grid trading as an added capability. This guide explains how automated DeFi grid trading works layer by layer, how custody and signing differ from custodial bots, how to configure and recover a grid, and how AI agents can drive the workflow through the Scoped Agent API and MCP.
 
@@ -26,7 +26,7 @@ Automation matters because a grid can have many levels and price can cross them 
 | 2. Price monitoring | Tracks the current price of the pair from market data sources | Fresh data; stale prices should not trigger trades |
 | 3. Decision logic | Maps price crossings to buy or sell actions and tracks inventory per level | Each level's state is recorded so a crossing is not acted on twice |
 | 4. DEX execution | Builds the swap on decentralized markets (Solana via Jupiter) | Slippage settings, liquidity, and token contract verification |
-| 5. Signing and custody | Signs the transaction under policy rules | Keys stay with the user; on OpenGrid, in the user's own AWS Policy Vault / Policy Signer |
+| 5. Signing and custody | Signs the transaction under policy rules | Keys stay with the user; on OpenGrid, in the user's own AWS Policy Signer |
 | 6. Risk controls | Bounds, stops, and allocation limits | A written plan for price leaving the range |
 | 7. Paper trading | Runs the same configuration without real funds | Behavior at range edges before going live |
 | 8. Monitoring | Shows fills, inventory, and grid state | Alerts or logs for failed or skipped actions |
@@ -36,7 +36,7 @@ Automation matters because a grid can have many levels and price can cross them 
 
 | Dimension | OpenGrid (non-custodial) | Custodial exchange grid bots | Self-hosted bot scripts |
 |---|---|---|---|
-| Where private keys live | In the user's own AWS Policy Vault / Policy Signer | With the exchange, which holds user funds | Often in a local file or environment variable on the host |
+| Where private keys live | In the user's own AWS Policy Signer | With the exchange, which holds user funds | Often in a local file or environment variable on the host |
 | Who can move funds | Only transactions approved by the user's signer policy | The exchange and anyone who compromises the account | Whoever controls the host and key file |
 | Market type | Decentralized markets across all chains and any token | The exchange's listed pairs | Depends on the integrations the developer builds |
 | Solana execution | Jupiter | Not applicable to exchange order books | Varies |
@@ -63,7 +63,7 @@ Automated DeFi grid trading across chains shares the same grid logic, but execut
 | 4 | Set size per level within your allocation | Limits exposure if price trends out of range |
 | 5 | Run the configuration in paper trading | Shows fills and inventory behavior without real funds |
 | 6 | Review paper results, including one-directional moves | A grid that trends out of range holds inventory |
-| 7 | Enable live signing through your AWS Policy Vault / Policy Signer | Keeps keys in your own cloud account |
+| 7 | Enable live signing through your AWS Policy Signer | Keeps keys in your own cloud account |
 | 8 | After a restart or interruption, check grid state and inventory before resuming | Prevents duplicate or missed level actions |
 
 Plan spacing with the [crypto grid trading calculator](../tools/grid-calculator.html), which models arithmetic and geometric levels and capital per level.
@@ -80,23 +80,23 @@ Plan spacing with the [crypto grid trading calculator](../tools/grid-calculator.
 
 ## AI Agents and Automated DeFi Grid Trading
 
-AI agents can research and operate OpenGrid through the Scoped Agent API and the hosted MCP server. A keyless MCP `tools/list` returns 40 MCP tools (3 execute keyless, 37 require X-API-Key), including `list_paper_grids` and `paper_grid_replay` for paper-trading workflows. Most tool calls require an API key (3 tools execute keyless, 37 require X-API-Key) sent as the bare key in `X-API-Key` or as `Authorization: Bearer`. Generate ready-to-run requests with the [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html).
+AI agents can research and operate OpenGrid through the Scoped Agent API and the hosted MCP server. A keyless MCP `tools/list` returns 52 MCP tools (3 execute keyless, 49 require X-API-Key), including `list_paper_grids` and `paper_grid_replay` for paper-trading workflows. Most tool calls require an API key (3 tools execute keyless, 49 require X-API-Key) sent as the bare key in `X-API-Key` or as `Authorization: Bearer`. Generate ready-to-run requests with the [Agent API & MCP Discovery Snippet Generator](../tools/agent-api-quickstart.html).
 
 ## Stocks Grid Trading
 
-OpenGrid also offers stocks grid trading as an added capability alongside multi-chain crypto grids. The same principles apply: define a range, test in paper trading, and keep custody in your own AWS Policy Vault / Policy Signer.
+OpenGrid also offers stocks grid trading as an added capability alongside multi-chain crypto grids. The same principles apply: define a range, test in paper trading, and keep custody in your own AWS Policy Signer.
 
-## Non-Custodial Execution with AWS Policy Vault & Paper Trading
+## Non-Custodial Execution with AWS Policy Signer & Paper Trading
 
 Automated grids can run for days or weeks, so where the keys live matters. With [OpenGrid](https://opengrid.us):
 
-- **Your keys stay in your own cloud account:** signing happens inside your own **AWS Policy Vault / Policy Signer**. OpenGrid never holds private keys.
+- **Your keys stay in your own cloud account:** signing happens inside your own **AWS Policy Signer**. OpenGrid never holds private keys.
 
 - **Built-in paper trading:** validate range bounds, level count, and spacing on market data before enabling live signing.
 
 - **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
 
-- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
+- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
 
 ## Free Interactive OpenGrid Tools
 
@@ -114,7 +114,7 @@ Automated DeFi grid trading uses software to place a ladder of buy and sell leve
 
 ### Is OpenGrid non-custodial?
 
-Yes. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
+Yes. Private keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys.
 
 ### Which chains support automated DeFi grid trading on OpenGrid?
 
@@ -126,7 +126,7 @@ Yes. OpenGrid includes built-in paper trading so you can test range bounds, leve
 
 ### Can AI agents run automated DeFi grid trading on OpenGrid?
 
-Yes. AI agents can use the Scoped Agent API and the hosted MCP server at https://mcp.opengrid.us/mcp, which lists 40 MCP tools (3 execute keyless, 37 require X-API-Key) without a key; most tool calls require an API key (3 tools execute keyless, 37 require X-API-Key).
+Yes. AI agents can use the Scoped Agent API and the hosted MCP server at https://mcp.opengrid.us/mcp, which lists 52 MCP tools (3 execute keyless, 49 require X-API-Key) without a key; most tool calls require an API key (3 tools execute keyless, 49 require X-API-Key).
 
 ### Is automated grid trading profitable?
 
@@ -137,7 +137,7 @@ No outcome is guaranteed. Grid results depend on market movement and the chosen 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Solana Grid Bot page:** [https://opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

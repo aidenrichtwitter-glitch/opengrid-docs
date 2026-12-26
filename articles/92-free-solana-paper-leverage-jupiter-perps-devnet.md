@@ -115,7 +115,7 @@ Generate ready-made snippets with the [Agent API & MCP Discovery Snippet Generat
 
 ## Custody and Safety
 
-Your wallet stays on your account. OpenGrid never holds private keys: live signing happens in the user's own AWS Policy Vault / Policy Signer. Paper leverage uses devnet test funds, so it is a safe place to learn how leverage, liquidation distance, and TP/SL brackets behave.
+Your wallet stays on your account. OpenGrid never holds private keys: live signing happens in the user's own AWS Policy Signer. Paper leverage uses devnet test funds, so it is a safe place to learn how leverage, liquidation distance, and TP/SL brackets behave.
 
 ## Risks to Understand Before Using Leverage
 

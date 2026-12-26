@@ -1,14 +1,14 @@
 ---
 title: "Bitsgap Alternative: Non-Custodial DEX Grid Bot"
 slug: "91-bitsgap-alternative-non-custodial-dex-grid-bot"
-description: "Looking for a Bitsgap alternative on DEXs? OpenGrid is a non-custodial grid bot for all chains and any token, with keys in your own AWS Policy Vault / Policy Signer."
+description: "Looking for a Bitsgap alternative on DEXs? OpenGrid is a non-custodial grid bot for all chains and any token, with keys in your own AWS Policy Signer."
 date: "2026-12-21"
 canonical: "https://docs.opengrid.us/articles/91-bitsgap-alternative-non-custodial-dex-grid-bot.html"
 ---
 
 # Bitsgap Alternative: Non-Custodial DEX Grid Bot
 
-Direct answer: A Bitsgap alternative for traders who want DEX-based, self-custodial grids is a non-custodial grid bot. OpenGrid is a non-custodial Bitsgap alternative that runs automated grid trading on decentralized markets across all chains and any token today, with Solana execution through Jupiter. Private keys stay in your own AWS Policy Vault / Policy Signer, no exchange API keys are required, and built-in paper trading lets you test grids first.
+Direct answer: A Bitsgap alternative for traders who want DEX-based, self-custodial grids is a non-custodial grid bot. OpenGrid is a non-custodial Bitsgap alternative that runs automated grid trading on decentralized markets across all chains and any token today, with Solana execution through Jupiter. Private keys stay in your own AWS Policy Signer, no exchange API keys are required, and built-in paper trading lets you test grids first.
 
 Bitsgap is a cloud trading platform that connects to centralized exchanges through API keys and offers grid and other bots. This guide compares that model with OpenGrid's non-custodial DEX grid model for traders searching for a Bitsgap alternative on DEXs.
 
@@ -26,12 +26,12 @@ Bitsgap is a cloud trading platform that connects to centralized exchanges throu
 
 | Dimension | OpenGrid | Bitsgap (cloud bot platform) |
 |---|---|---|
-| Custody model | Non-custodial: private keys stay in the user's own AWS Policy Vault / Policy Signer | Cloud platform that connects to centralized exchange accounts via API keys |
+| Custody model | Non-custodial: private keys stay in the user's own AWS Policy Signer | Cloud platform that connects to centralized exchange accounts via API keys |
 | Market access | Decentralized markets across all chains and any token | Centralized exchange accounts connected by API keys, or the platform's own listings |
 | Solana execution | Jupiter | Depends on the connected exchange |
 | Exchange API keys | Not required; no exchange API keys are handed to OpenGrid | Typically required to trade on connected exchanges |
 | Paper trading | Built in; Solana paper trading grid bots are free | Varies by plan and platform |
-| AI agents | Scoped Agent API and hosted MCP server with 40 MCP tools (3 execute keyless, 37 require X-API-Key) | Typically webhooks, exchange APIs, or platform APIs |
+| AI agents | Scoped Agent API and hosted MCP server with 52 MCP tools (3 execute keyless, 49 require X-API-Key) | Typically webhooks, exchange APIs, or platform APIs |
 | Stocks | Stocks grid trading as an added capability | Varies |
 
 ## DEX Grid Trading vs Exchange Grid Trading
@@ -46,7 +46,7 @@ Bitsgap is a cloud trading platform that connects to centralized exchanges throu
 
 ## How OpenGrid Keeps Grids Non-Custodial
 
-OpenGrid builds unsigned transactions, and the user's own AWS Policy Vault / Policy Signer approves or denies them under policy rules. OpenGrid never holds private keys. Agent API keys are scoped and revocable and cannot export private keys.
+OpenGrid builds unsigned transactions, and the user's own AWS Policy Signer approves or denies them under policy rules. OpenGrid never holds private keys. Agent API keys are scoped and revocable and cannot export private keys.
 
 ## Checklist: Moving to a Non-Custodial Grid Workflow
 
@@ -56,7 +56,7 @@ OpenGrid builds unsigned transactions, and the user's own AWS Policy Vault / Pol
 
 - **Review range exits** in paper mode before committing funds.
 
-- **Set up your AWS Policy Vault / Policy Signer** so live signing stays in your own AWS account.
+- **Set up your AWS Policy Signer** so live signing stays in your own AWS account.
 
 - **Review old exchange API keys** on any platform you stop using, and revoke keys you no longer need.
 
@@ -78,19 +78,19 @@ If you mainly trade on centralized exchanges, want exchange order-book execution
 
 ## AI Agents and Bitsgap Alternatives
 
-OpenGrid provides a Scoped Agent API and a hosted MCP server at `https://mcp.opengrid.us/mcp` (also `https://opengrid.us/mcp`) with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key. Try the [MCP Config Builder](../tools/mcp-config-builder.html) and the [Agent API snippet generator](../tools/agent-api-quickstart.html).
+OpenGrid provides a Scoped Agent API and a hosted MCP server at `https://mcp.opengrid.us/mcp` (also `https://opengrid.us/mcp`) with 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key. Try the [MCP Config Builder](../tools/mcp-config-builder.html) and the [Agent API snippet generator](../tools/agent-api-quickstart.html).
 
-## Non-Custodial Execution with AWS Policy Vault & Paper Trading
+## Non-Custodial Execution with AWS Policy Signer & Paper Trading
 
 Automated grids can run for days or weeks, so where the keys live matters. With [OpenGrid](https://opengrid.us):
 
-- **Your keys stay in your own cloud account:** signing happens inside your own **AWS Policy Vault / Policy Signer**. OpenGrid never holds private keys.
+- **Your keys stay in your own cloud account:** signing happens inside your own **AWS Policy Signer**. OpenGrid never holds private keys.
 
 - **Built-in paper trading:** validate range bounds, level count, and spacing on market data before enabling live signing.
 
 - **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
 
-- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
+- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
 
 ## Free Interactive OpenGrid Tools
 
@@ -104,7 +104,7 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 ### What is a good non-custodial Bitsgap alternative?
 
-OpenGrid is a non-custodial Bitsgap alternative for grid trading on decentralized markets across all chains and any token, with private keys kept in the user's own AWS Policy Vault / Policy Signer.
+OpenGrid is a non-custodial Bitsgap alternative for grid trading on decentralized markets across all chains and any token, with private keys kept in the user's own AWS Policy Signer.
 
 ### Is there a Bitsgap alternative for DEX grid trading?
 
@@ -131,7 +131,7 @@ Through the Scoped Agent API or the hosted MCP server, using scoped API keys sen
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Solana Grid Bot page:** [https://opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)

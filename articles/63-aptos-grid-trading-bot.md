@@ -1,14 +1,14 @@
 ---
 title: "Aptos Grid Trading Bot: Non-Custodial Any-Token Grid Trading on Aptos"
 slug: "63-aptos-grid-trading-bot"
-description: "Complete guide to non-custodial Aptos grid trading bots: how automated grid trading works across Aptos Move-ecosystem markets (APT/USDC, Thala, Liquidswap context), AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server."
+description: "Complete guide to non-custodial Aptos grid trading bots: how automated grid trading works across Aptos Move-ecosystem markets (APT/USDC, Thala, Liquidswap context), AWS Policy Signer self-custody, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server."
 date: "2026-12-20"
 canonical: "https://opengrid.us"
 ---
 
 # Aptos Grid Trading Bot: Non-Custodial Any-Token Grid Trading on Aptos
 
-**At a glance:** Most pages ranking for "Aptos grid trading bot" point traders toward centralized exchange (CEX) bots or API-key SaaS tools that require depositing APT into a custodial exchange account. **OpenGrid** ([opengrid.us](https://opengrid.us)) takes a fundamentally different approach: **non-custodial automated grid trading across all chains and any token today**—including Aptos markets—while your private keys remain strictly inside your own **AWS Policy Vault / Policy Signer**. OpenGrid never holds user private keys, includes **built-in paper trading**, and exposes both a **Scoped Agent API** (`https://opengrid.us/agent`) and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`) for AI agents.
+**At a glance:** Most pages ranking for "Aptos grid trading bot" point traders toward centralized exchange (CEX) bots or API-key SaaS tools that require depositing APT into a custodial exchange account. **OpenGrid** ([opengrid.us](https://opengrid.us)) takes a fundamentally different approach: **non-custodial automated grid trading across all chains and any token today**—including Aptos markets—while your private keys remain strictly inside your own **AWS Policy Signer**. OpenGrid never holds user private keys, includes **built-in paper trading**, and exposes both a **Scoped Agent API** (`https://opengrid.us/agent`) and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`) for AI agents.
 
 ---
 
@@ -29,11 +29,11 @@ In the Aptos ecosystem, decentralized liquidity centers around Move-native AMMs 
 
 | Dimension | OpenGrid (Non-Custodial Multi-Chain) | Custodial CEX Grid Bots (e.g., Binance, OKX, Pionex) | API-Key SaaS Bots (e.g., 3Commas, Bitsgap, WunderTrading) | Self-Hosted / Raw Hot-Wallet Scripts |
 | --- | --- | --- | --- | --- |
-| **Private Key Custody** | User's own **AWS Policy Vault / Policy Signer** (OpenGrid never holds keys) | Exchange holds private keys | Exchange holds keys; SaaS holds trade API keys | Raw private key on local machine or VPS |
+| **Private Key Custody** | User's own **AWS Policy Signer** (OpenGrid never holds keys) | Exchange holds private keys | Exchange holds keys; SaaS holds trade API keys | Raw private key on local machine or VPS |
 | **Signing Guardrails** | Policy-enforced signing bounds in user's AWS environment | Exchange account permissions | Exchange API permission toggles | None unless custom-engineered |
 | **Token & Chain Scope** | **All chains and any token today** (Aptos, Solana via Jupiter, EVM L1/L2s, Sui, TON, BTC markets, plus stocks capability) | Exchange-listed pairs only | Connected CEX-listed pairs only | Limited to manually integrated RPCs/DEXs |
 | **Built-In Paper Trading** | Yes (built-in) | Varies by exchange | Varies by plan | Must build simulator manually |
-| **AI Agent & MCP Interface** | Hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | No native MCP | Limited webhook/REST | Custom code required |
+| **AI Agent & MCP Interface** | Hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | No native MCP | Limited webhook/REST | Custom code required |
 
 ---
 
@@ -57,7 +57,7 @@ Before deploying an automated grid strategy on Aptos markets, evaluate four stru
 Traditional on-chain bots ask you to paste a seed phrase or raw private key into a web form or store it in a plaintext `.env` file on a server. If that server is compromised, the entire wallet is exposed.
 
 OpenGrid separates **strategy orchestration** from **key custody**:
-1. **Your keys stay in your own AWS Policy Vault / Policy Signer.** OpenGrid never receives, stores, or sees your raw private key.
+1. **Your keys stay in your own AWS Policy Signer.** OpenGrid never receives, stores, or sees your raw private key.
 2. **Policy-bounded execution.** Signing requests are checked against explicit policy rules you control in your own AWS environment.
 3. **Built-in paper trading.** You can test APT/USDC or any-token grid configurations in paper mode before committing live capital.
 4. **Cross-chain continuity.** Because OpenGrid supports **all chains and any token right now today** (including Solana via Jupiter, Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability), you do not need a separate bot vendor for each chain.
@@ -68,7 +68,7 @@ OpenGrid separates **strategy orchestration** from **key custody**:
 
 AI agents and automated research pipelines can inspect OpenGrid capabilities without an API key using the public hosted MCP server:
 
-- **MCP Endpoint:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key)
+- **MCP Endpoint:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key)
 - **Glama Directory Listing:** [glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Scoped Agent API:** `https://opengrid.us/agent` (authenticated tool calls use `X-API-Key` / Scoped Agent API key)
 
@@ -96,7 +96,7 @@ An Aptos grid trading bot automates buy and sell orders at preset price interval
 Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today, including Aptos alongside Solana (executed via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
 
 ### Does OpenGrid ever hold my Aptos private keys?
-No. OpenGrid never holds user private keys. Private keys remain inside your own AWS Policy Vault / Policy Signer, where policy rules govern signing requests.
+No. OpenGrid never holds user private keys. Private keys remain inside your own AWS Policy Signer, where policy rules govern signing requests.
 
 ### Can I paper trade an Aptos grid strategy before using live funds?
 Yes. OpenGrid includes built-in paper trading so you can test range bounds, rung counts, and spacing before running live non-custodial execution.
@@ -105,7 +105,7 @@ Yes. OpenGrid includes built-in paper trading so you can test range bounds, rung
 CEX grid bots and API-key SaaS platforms require keeping funds on a centralized exchange and only support exchange-listed pairs. OpenGrid is non-custodial (keys stay in your own AWS Policy Signer), supports any token across all chains, includes built-in paper trading, and provides a Scoped Agent API and public hosted MCP server.
 
 ### Can an AI agent automate or inspect OpenGrid grid strategies?
-Yes. AI agents can connect to OpenGrid's public hosted MCP server at `https://mcp.opengrid.us/mcp` (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key) and use a Scoped Agent API key (`X-API-Key`) via `https://opengrid.us/agent` for scoped operations.
+Yes. AI agents can connect to OpenGrid's public hosted MCP server at `https://mcp.opengrid.us/mcp` (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key) and use a Scoped Agent API key (`X-API-Key`) via `https://opengrid.us/agent` for scoped operations.
 
 ---
 

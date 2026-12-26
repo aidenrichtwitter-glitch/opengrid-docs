@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # How to Run a Non-Custodial Grid Bot: DeFi Grid Trading From Paper to Live
 
-**TL;DR:** How to run a non-custodial grid bot, in short: test the grid on paper, keep the signing key in infrastructure you control, and let the bot request signatures that your signer checks against your rules. Automated DeFi grid trading places structured buy and sell rungs across a configured price range on decentralized markets. [OpenGrid](https://opengrid.us) enables non-custodial grid trading across **all chains and any token today** (executing via Jupiter on Solana, plus BSC, ETH, and more, alongside an added stocks grid trading capability), with built-in paper trading and user-owned AWS Policy Vault / Policy Signer key custody.
+**TL;DR:** How to run a non-custodial grid bot, in short: test the grid on paper, keep the signing key in infrastructure you control, and let the bot request signatures that your signer checks against your rules. Automated DeFi grid trading places structured buy and sell rungs across a configured price range on decentralized markets. [OpenGrid](https://opengrid.us) enables non-custodial grid trading across **all chains and any token today** (executing via Jupiter on Solana, plus BSC, ETH, and more, alongside an added stocks grid trading capability), with built-in paper trading and user-owned AWS Policy Signer key custody.
 
 ## How Automated DeFi Grid Trading Works
 
@@ -18,15 +18,15 @@ Grid trading divides a price range into discrete levels ("rungs"). As market pri
 In DeFi, automating a grid without surrendering self-custody requires:
 1. Reliable market routing (such as **Jupiter** on Solana).
 2. A testing sandbox (**built-in paper trading**) to verify spacing, bounds, and behavior.
-3. A non-custodial signing boundary (**user's own AWS Policy Vault / Policy Signer**) so the platform never holds private keys.
+3. A non-custodial signing boundary (**user's own AWS Policy Signer**) so the platform never holds private keys.
 
 ## Paper-to-Live Workflow on OpenGrid
 
 | Stage | Objective | OpenGrid Capability |
 |---|---|---|
-| 1. Research & Discovery | Inspect available chains, tokens, and grid controls | `https://opengrid.us/llms.txt`, `https://opengrid.us/api/public/opengrid-info.txt`, and 40 MCP tools (3 execute keyless, 37 require X-API-Key) at `https://mcp.opengrid.us/mcp` |
+| 1. Research & Discovery | Inspect available chains, tokens, and grid controls | `https://opengrid.us/llms.txt`, `https://opengrid.us/api/public/opengrid-info.txt`, and 52 MCP tools (3 execute keyless, 49 require X-API-Key) at `https://mcp.opengrid.us/mcp` |
 | 2. Strategy Prototyping | Configure price range and rungs across any chain/token | Built-in paper trading mode |
-| 3. Policy Configuration | Set signing rules in your own cloud environment | User-owned AWS Policy Vault / Policy Signer (OpenGrid never holds private keys) |
+| 3. Policy Configuration | Set signing rules in your own cloud environment | User-owned AWS Policy Signer (OpenGrid never holds private keys) |
 | 4. Scoped Automation | Connect scripts or AI agents safely | Scoped Agent API with explicit scope limits (`https://opengrid.us/agent`) |
 | 5. Live Multi-Chain Execution | Run non-custodial grids across DeFi & beyond | All chains & any token (Solana via Jupiter, BSC, ETH, etc.) + added stocks grid trading capability |
 
@@ -45,7 +45,7 @@ Paper trading lets both human traders and AI agents verify grid bounds, rung spa
 Yes. OpenGrid supports non-custodial grid trading across all chains and any token right now today—including Solana (via Jupiter), BSC, Ethereum, and more—as well as an added capability for stocks grid trading.
 
 ### Who holds private keys during live automated grid trading?
-The user. Private keys stay inside the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+The user. Private keys stay inside the user's own AWS Policy Signer. OpenGrid never holds private keys.
 
 ### Can AI agents operate automated DeFi grids on OpenGrid?
 Yes. Agents can connect through the public hosted MCP server (`https://mcp.opengrid.us/mcp`) and the scoped Agent API (`https://opengrid.us/agent`).

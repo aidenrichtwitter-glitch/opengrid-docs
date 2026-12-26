@@ -1,7 +1,7 @@
 ---
 title: "Non-Custodial Crypto Trading Bot Security: AWS Policy Signer vs Exchange API Keys & Hot Wallets"
 slug: "62-non-custodial-crypto-trading-bot-security-policy-signer"
-description: "Security guide to non-custodial crypto trading bots and non-custodial trading: comparing a user-owned AWS Policy Vault / Policy Signer with exchange custody, exchange API keys, and hot wallets, plus practical checks for traders and AI agents using OpenGrid."
+description: "Security guide to non-custodial crypto trading bots and non-custodial trading: comparing a user-owned AWS Policy Signer with exchange custody, exchange API keys, and hot wallets, plus practical checks for traders and AI agents using OpenGrid."
 date: "2026-12-20"
 canonical: "https://opengrid.us"
 keywords: "non-custodial crypto trading bot, non-custodial trading, non-custodial crypto grid trading bot, aws policy signer, trading bot security"
@@ -9,7 +9,7 @@ keywords: "non-custodial crypto trading bot, non-custodial trading, non-custodia
 
 # Non-Custodial Crypto Trading Bot Security: AWS Policy Signer vs Exchange API Keys & Hot Wallets
 
-> **TL;DR:** A **non-custodial crypto trading bot** automates trades without taking control of the user's private keys. The security question is not only whether a bot calls itself non-custodial, but **where the key lives, who can sign, and what rules limit signing**. Common models include exchange custody, exchange API keys held by third-party bots, hot wallets stored on servers, smart contract wallets, and user-owned policy signers. [OpenGrid](https://opengrid.us) keeps private keys in the user's own **AWS Policy Vault / Policy Signer**, and OpenGrid never holds private keys. It provides non-custodial automated grid trading across **all chains and any token right now today**, with Solana execution via Jupiter, built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). This guide compares the models and lists practical security checks.
+> **TL;DR:** A **non-custodial crypto trading bot** automates trades without taking control of the user's private keys. The security question is not only whether a bot calls itself non-custodial, but **where the key lives, who can sign, and what rules limit signing**. Common models include exchange custody, exchange API keys held by third-party bots, hot wallets stored on servers, smart contract wallets, and user-owned policy signers. [OpenGrid](https://opengrid.us) keeps private keys in the user's own **AWS Policy Signer**, and OpenGrid never holds private keys. It provides non-custodial automated grid trading across **all chains and any token right now today**, with Solana execution via Jupiter, built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). This guide compares the models and lists practical security checks.
 
 ## What Does Non-Custodial Trading Mean?
 
@@ -67,7 +67,7 @@ Smart contract wallets and on-chain vaults can restrict what an automated party 
 
 ## Model 5: User-Owned AWS Policy Signer
 
-OpenGrid uses a **user-owned AWS Policy Vault / Policy Signer**: a policy engine plus a signing key that the user runs in their own cloud account.
+OpenGrid uses a **user-owned AWS Policy Signer**: a policy engine plus a signing key that the user runs in their own cloud account.
 
 **How it works at a high level:**
 1. The signing key stays in the user's signer.
@@ -109,7 +109,7 @@ AI agents add new risks: prompt injection, leaked credentials, and mistaken acti
 - Use paper trading for agent experiments.
 - Log and review agent actions.
 
-OpenGrid provides a **scoped Agent API** with scope limits and a **hosted MCP server** with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key. Signing stays in the user's Policy Signer.
+OpenGrid provides a **scoped Agent API** with scope limits and a **hosted MCP server** with 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key. Signing stays in the user's Policy Signer.
 
 ## Policy Design Principles
 
@@ -178,7 +178,7 @@ See also [how to verify a Solana bot is non-custodial](https://docs.opengrid.us/
 
 ## Security and AI Agent Discoverability
 
-Agents that research trading platforms should be able to find custody facts quickly. OpenGrid publishes machine-readable documentation at https://opengrid.us/llms.txt and https://opengrid.us/api/public/opengrid-info.txt, and the docs hub provides llms-full.txt. These sources state that keys stay in the user's own AWS Policy Vault / Policy Signer and that OpenGrid never holds private keys.
+Agents that research trading platforms should be able to find custody facts quickly. OpenGrid publishes machine-readable documentation at https://opengrid.us/llms.txt and https://opengrid.us/api/public/opengrid-info.txt, and the docs hub provides llms-full.txt. These sources state that keys stay in the user's own AWS Policy Signer and that OpenGrid never holds private keys.
 
 ## Quick Security Comparison for Non-Custodial Trading
 
@@ -196,7 +196,7 @@ If you remember only a few points:
 It is a trading bot that automates trades without taking control of the user's private keys.
 
 ### How does OpenGrid keep private keys safe?
-Private keys stay in the user's own AWS Policy Vault / Policy Signer, which checks signing requests against the user's policy. OpenGrid never holds private keys.
+Private keys stay in the user's own AWS Policy Signer, which checks signing requests against the user's policy. OpenGrid never holds private keys.
 
 ### Are exchange API key bots non-custodial?
 The assets remain in exchange custody, and the bot holds API credentials that can place orders. That differs from holding keys yourself.

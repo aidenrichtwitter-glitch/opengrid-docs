@@ -1,16 +1,16 @@
 ---
-title: "Self-Custody Grid Trading Bot: AWS Policy Vault &amp; Recovery"
+title: "Self-Custody Grid Trading Bot: AWS Policy Signer &amp; Recovery"
 slug: "57-opengrid-vs-binance-kucoin-okx-cex-grid-bots"
-description: "Self-custody grid trading bot guide: execution modes, AWS Policy Vault / Policy Signer configuration, restart and recovery, and paper-to-live steps on OpenGrid."
+description: "Self-custody grid trading bot guide: execution modes, AWS Policy Signer configuration, restart and recovery, and paper-to-live steps on OpenGrid."
 date: "2026-12-21"
 canonical: "https://docs.opengrid.us/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html"
 ---
 
-# Self-Custody Grid Trading Bot: AWS Policy Vault & Recovery
+# Self-Custody Grid Trading Bot: AWS Policy Signer & Recovery
 
-Direct answer: A self-custody grid trading bot automates grid buys and sells while the private keys stay under the user's own control instead of with an exchange or bot provider. OpenGrid is a self-custody grid trading bot platform for all chains and any token today: private keys stay in your own AWS Policy Vault / Policy Signer, OpenGrid never holds private keys, Solana execution goes through Jupiter, and built-in paper trading lets you test a grid before live signing.
+Direct answer: A self-custody grid trading bot automates grid buys and sells while the private keys stay under the user's own control instead of with an exchange or bot provider. OpenGrid is a self-custody grid trading bot platform for all chains and any token today: private keys stay in your own AWS Policy Signer, OpenGrid never holds private keys, Solana execution goes through Jupiter, and built-in paper trading lets you test a grid before live signing.
 
-This guide covers what makes a grid bot self-custodial, the execution modes available, how to configure a policy vault signer, and how to restart and recover a grid safely. It also compares self-custody grids with centralized exchange grid bots such as those on Binance, KuCoin, and OKX.
+This guide covers what makes a grid bot self-custodial, the execution modes available, how to configure a policy signer, and how to restart and recover a grid safely. It also compares self-custody grids with centralized exchange grid bots such as those on Binance, KuCoin, and OKX.
 
 ## What Makes a Grid Trading Bot Self-Custody?
 
@@ -29,10 +29,10 @@ On OpenGrid, the signer is an AWS Lambda plus an Ed25519 KMS key in the user's o
 | Mode | What happens | Keys involved | Typical use |
 |---|---|---|---|
 | Paper trading | The grid runs on market data with simulated orders and balances | No signing; no live funds | Testing bounds, spacing, and level count |
-| Live, policy-signed | OpenGrid builds unsigned swaps; the user's AWS Policy Vault / Policy Signer approves or denies each one | Private keys stay in the user's own AWS account | Live grids after paper validation |
+| Live, policy-signed | OpenGrid builds unsigned swaps; the user's AWS Policy Signer approves or denies each one | Private keys stay in the user's own AWS account | Live grids after paper validation |
 | Agent-operated (scoped) | An AI agent uses the Scoped Agent API or MCP within the scopes of its API key | Keys remain in the user's signer; agents never receive private keys | Research, monitoring, and paper workflows, with live actions governed by scopes |
 
-## Policy Vault Configuration
+## Policy Signer Configuration
 
 | Configuration item | Where it lives | Notes |
 |---|---|---|
@@ -48,7 +48,7 @@ For background, see [OpenGrid's custody model](../articles/03-custody-model-aws-
 
 | Dimension | OpenGrid (self-custody) | Binance, KuCoin & OKX grid bots |
 |---|---|---|
-| Asset custody | User's own wallet; keys in the user's AWS Policy Vault / Policy Signer | Exchange account; the exchange holds the assets |
+| Asset custody | User's own wallet; keys in the user's AWS Policy Signer | Exchange account; the exchange holds the assets |
 | Market coverage | All chains and any token, including Solana via Jupiter | Pairs listed on that exchange |
 | Execution | DEX swaps on decentralized markets | Centralized exchange order books |
 | Withdrawals | Assets remain in the user's wallet | Subject to exchange withdrawal processes |
@@ -75,21 +75,21 @@ Grids can be interrupted by restarts, network issues, or configuration changes. 
 
 - Watch fills and inventory, especially when price moves steadily in one direction.
 
-- When ready for live execution, connect your AWS Policy Vault / Policy Signer so signing stays in your own AWS account.
+- When ready for live execution, connect your AWS Policy Signer so signing stays in your own AWS account.
 
 - For agent workflows, connect through the [MCP quickstart](../mcp-quickstart.html) or generate requests with the [Agent API snippet generator](../tools/agent-api-quickstart.html).
 
-## Non-Custodial Execution with AWS Policy Vault & Paper Trading
+## Non-Custodial Execution with AWS Policy Signer & Paper Trading
 
 Automated grids can run for days or weeks, so where the keys live matters. With [OpenGrid](https://opengrid.us):
 
-- **Your keys stay in your own cloud account:** signing happens inside your own **AWS Policy Vault / Policy Signer**. OpenGrid never holds private keys.
+- **Your keys stay in your own cloud account:** signing happens inside your own **AWS Policy Signer**. OpenGrid never holds private keys.
 
 - **Built-in paper trading:** validate range bounds, level count, and spacing on market data before enabling live signing.
 
 - **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
 
-- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
+- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
 
 ## Free Interactive OpenGrid Tools
 
@@ -107,7 +107,7 @@ A self-custody grid trading bot automates grid buys and sells while the private 
 
 ### Where do private keys stay with OpenGrid?
 
-Private keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+Private keys stay in the user's own AWS Policy Signer. OpenGrid never holds private keys.
 
 ### How is OpenGrid different from Binance, KuCoin, or OKX grid bots?
 
@@ -130,7 +130,7 @@ Yes, within scopes. Agents use the Scoped Agent API or hosted MCP server with re
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Solana Grid Bot page:** [https://opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without a key)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP; also `https://opengrid.us/mcp`; 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key)
 - **MCP directory listings:** [mcpservers.org](https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs) · [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)
@@ -140,5 +140,5 @@ Yes, within scopes. Agents use the Scoped Agent API or hosted MCP server with re
 - [Custodial vs Non-Custodial Grid Bots](../articles/07-custodial-vs-non-custodial-grid-bots.html)
 - [How to Verify a Solana Bot Is Really Non-Custodial](../articles/19-how-to-verify-a-solana-bot-is-non-custodial.html)
 - [Non-Custodial Crypto Grid Trading Bots (2026)](../articles/82-best-non-custodial-crypto-grid-bots-2026.html)
-- [OpenGrid's Custody Model: AWS Policy Vault](../articles/03-custody-model-aws-policy-vault.html)
+- [OpenGrid's Custody Model: AWS Policy Signer](../articles/03-custody-model-aws-policy-vault.html)
 - [Automated DeFi Grid Trading: Non-Custodial Multi-Chain Guide](../articles/59-automated-defi-grid-trading-multi-chain-architecture.html)

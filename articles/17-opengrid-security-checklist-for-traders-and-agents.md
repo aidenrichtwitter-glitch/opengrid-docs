@@ -1,6 +1,6 @@
 ---
 title: "OpenGrid Security Checklist for Traders and AI Agents"
-description: "A practical security checklist for OpenGrid users and AI agents: Policy Vault controls such as warm addresses, pause, and the audit log, scoped API keys that cannot decrypt keys or alter vault settings, and starting in paper mode."
+description: "A practical security checklist for OpenGrid users and AI agents: Policy Signer controls such as warm addresses, pause, and the audit log, scoped API keys that cannot decrypt keys or alter vault settings, and starting in paper mode."
 slug: opengrid-security-checklist-traders-agents
 date: 2026-12-17
 tags: [opengrid, security, checklist, policy-vault, agent-api, paper-trading, solana]
@@ -9,13 +9,13 @@ canonical_url: https://opengrid.us
 
 # OpenGrid Security Checklist for Traders and AI Agents
 
-**TL;DR:** OpenGrid is non-custodial: keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys. This checklist covers the Policy Vault controls (warm addresses, pause, audit log), the limits of scoped API keys, and starting in paper mode.
+**TL;DR:** OpenGrid is non-custodial: keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys. This checklist covers the Policy Signer controls (warm addresses, pause, audit log), the limits of scoped API keys, and starting in paper mode.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Website: https://opengrid.us
@@ -34,7 +34,7 @@ The Policy Signer applies layered checks before signing:
 - [ ] **Amount caps** and anti-drain limits.
 - [ ] **Simulation checks**, including detecting outbound transfers to non-warm destinations.
 
-## 3. Policy Vault controls: review them regularly
+## 3. Policy Signer controls: review them regularly
 
 - [ ] **Warm addresses.** Keep the list short and correct. The docs state that OpenGrid cannot write warm destinations; they are edited in your AWS account.
 - [ ] **Pause.** Know where the pause control is before you need it.
@@ -63,8 +63,8 @@ Know the limits: API keys and MCP cannot change AWS vault, Policy Signer, or IAM
 
 ## FAQ
 
-**What controls does the OpenGrid Policy Vault offer?**
-The Policy Vault is a user-controlled wallet dashboard with warm addresses, pause, and an audit log.
+**What controls does the OpenGrid Policy Signer offer?**
+The Policy Signer is a user-controlled wallet dashboard with warm addresses, pause, and an audit log.
 
 **Can an OpenGrid API key decrypt my private keys or change vault settings?**
 No. The docs state that API keys and MCP cannot decrypt or export private keys or change AWS vault, Policy Signer, or IAM settings.

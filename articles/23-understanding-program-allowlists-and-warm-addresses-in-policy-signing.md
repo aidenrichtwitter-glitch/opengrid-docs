@@ -1,6 +1,6 @@
 ---
 title: "Understanding Program Allowlists and Warm Addresses in Policy Signing"
-description: "What program allowlists, warm destinations, amount caps, and simulation checks do in OpenGrid's Policy Signer, and how the Policy Vault dashboard lets users review warm addresses, pause, and the audit log."
+description: "What program allowlists, warm destinations, amount caps, and simulation checks do in OpenGrid's Policy Signer, and how the Policy Signer dashboard lets users review warm addresses, pause, and the audit log."
 slug: program-allowlists-warm-addresses-policy-signing
 date: 2026-12-17
 tags: [opengrid, policy-signer, policy-vault, allowlist, warm-addresses, aws-kms, solana, security]
@@ -15,7 +15,7 @@ canonical_url: https://opengrid.us
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Website: https://opengrid.us
@@ -46,9 +46,9 @@ Before signing, the signer can simulate the transaction against Solana RPC and i
 
 The docs also list idempotency and a per-wallet lock among the signer's layers, so replayed requests are denied.
 
-## Where users see and control this: Policy Vault
+## Where users see and control this: Policy Signer
 
-Policy Vault is the user-controlled wallet dashboard at /vault. It provides warm addresses, pause, and an audit log.
+Policy Signer is the user-controlled wallet dashboard at /vault. It provides warm addresses, pause, and an audit log.
 
 API keys and MCP cannot change AWS vault, Policy Signer, or IAM settings, so an automated agent cannot loosen these rules.
 

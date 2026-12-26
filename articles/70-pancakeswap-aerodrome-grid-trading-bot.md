@@ -1,14 +1,14 @@
 ---
 title: "PancakeSwap & Aerodrome Grid Trading Bot for BNB Chain & Base: Non-Custodial Any-Token Automation"
 slug: "70-pancakeswap-aerodrome-grid-trading-bot"
-description: "Complete guide to non-custodial PancakeSwap (BNB Chain/BSC) and Aerodrome (Base) grid trading bots: liquidity context, AWS Policy Vault / Policy Signer self-custody vs custodial bots, built-in paper trading, and OpenGrid's Scoped Agent API and MCP server."
+description: "Complete guide to non-custodial PancakeSwap (BNB Chain/BSC) and Aerodrome (Base) grid trading bots: liquidity context, AWS Policy Signer self-custody vs custodial bots, built-in paper trading, and OpenGrid's Scoped Agent API and MCP server."
 date: "2026-12-20"
 canonical: "https://opengrid.us"
 ---
 
 # PancakeSwap & Aerodrome Grid Trading Bot for BNB Chain & Base: Non-Custodial Any-Token Automation
 
-**At a glance:** **PancakeSwap** anchors spot liquidity across **BNB Chain (BSC)** (and multi-chain deployments), while **Aerodrome** serves as the primary liquidity hub on **Base**. Most bots targeting these venues are either risky hot-wallet scripts or centralized exchange bots that cannot touch on-chain BSC or Base ecosystem tokens. **OpenGrid** ([opengrid.us](https://opengrid.us)) provides **non-custodial automated grid trading across all chains and any token right now today**—covering BNB Chain/BSC, Base, and all other major L1/L2s—while keeping your private keys inside your own **AWS Policy Vault / Policy Signer**, with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
+**At a glance:** **PancakeSwap** anchors spot liquidity across **BNB Chain (BSC)** (and multi-chain deployments), while **Aerodrome** serves as the primary liquidity hub on **Base**. Most bots targeting these venues are either risky hot-wallet scripts or centralized exchange bots that cannot touch on-chain BSC or Base ecosystem tokens. **OpenGrid** ([opengrid.us](https://opengrid.us)) provides **non-custodial automated grid trading across all chains and any token right now today**—covering BNB Chain/BSC, Base, and all other major L1/L2s—while keeping your private keys inside your own **AWS Policy Signer**, with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
 
 ---
 
@@ -26,11 +26,11 @@ Instead of manually watching charts or locking assets on a CEX, an automated non
 
 | Dimension | OpenGrid (Non-Custodial) | Custodial CEX Bots (Binance, OKX, Pionex) | Hot-Wallet / Free Local BSC & Base Bots |
 | --- | --- | --- | --- |
-| **Private Key Custody** | User's own **AWS Policy Vault / Policy Signer** (OpenGrid never holds keys) | Exchange holds private keys | Raw private key stored in plaintext on PC/VPS |
+| **Private Key Custody** | User's own **AWS Policy Signer** (OpenGrid never holds keys) | Exchange holds private keys | Raw private key stored in plaintext on PC/VPS |
 | **On-Chain Any-Token Access** | **All chains and any token today** (BSC, Base, and beyond) | CEX-listed pairs only | Manual contract/ABI setup per token |
 | **Multi-Chain Coverage** | BNB Chain/BSC + Base + Solana (via Jupiter), Ethereum, Arbitrum, Polygon, Optimism, Sui, Avalanche, TON, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, BTC markets, plus stocks capability | Exchange-locked | Usually single-chain |
 | **Built-In Paper Trading** | Yes | Varies | Rarely included |
-| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
+| **AI Agent & MCP Interface** | Public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) + Scoped Agent API (`https://opengrid.us/agent`) | None | None |
 
 ---
 
@@ -50,9 +50,9 @@ Instead of manually watching charts or locking assets on a CEX, an automated non
 ## Policy-Signed Security & MCP Access
 
 OpenGrid removes the #1 hazard of BSC and Base trading bots—exposing a hot-wallet private key to third-party scripts:
-- **AWS Policy Vault / Policy Signer:** Keys stay inside your own AWS account with policy-enforced signing guardrails. OpenGrid never holds private keys.
+- **AWS Policy Signer:** Keys stay inside your own AWS account with policy-enforced signing guardrails. OpenGrid never holds private keys.
 - **Scoped Agent API (`https://opengrid.us/agent`):** Connect bots and AI agents with scoped `X-API-Key` credentials.
-- **Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Streamable HTTP (v1.3.0), 40 MCP tools (3 execute keyless, 37 require X-API-Key), also listed on [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid).
+- **Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Streamable HTTP (v1.3.0), 52 MCP tools (3 execute keyless, 49 require X-API-Key), also listed on [Glama](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid).
 
 ```json
 {
@@ -76,7 +76,7 @@ It is an automated trading workflow that places buy and sell orders at preset pr
 Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today—including BNB Chain/BSC, Base, Ethereum, Arbitrum, Polygon, Optimism, Solana (via Jupiter), Sui, Avalanche, TON, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
 
 ### Does OpenGrid hold my BNB Chain or Base private keys?
-No. OpenGrid never holds user private keys. Keys remain in your own AWS Policy Vault / Policy Signer.
+No. OpenGrid never holds user private keys. Keys remain in your own AWS Policy Signer.
 
 ### Can I paper trade BSC or Base grid strategies before going live?
 Yes. OpenGrid includes built-in paper trading so you can test range bounds, rung counts, and spacing before live execution.
@@ -85,7 +85,7 @@ Yes. OpenGrid includes built-in paper trading so you can test range bounds, rung
 CEX grid bots hold your assets in custodial exchange accounts and cannot trade on-chain BSC or Base ecosystem tokens that lack CEX listings. OpenGrid keeps keys in your AWS Policy Signer, supports any token across all chains, and adds built-in paper trading plus MCP/Agent API support.
 
 ### Can AI agents interact with OpenGrid?
-Yes. AI agents can discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` and authenticate scoped tool calls with an `X-API-Key` from `https://opengrid.us/agent`.
+Yes. AI agents can discover 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` and authenticate scoped tool calls with an `X-API-Key` from `https://opengrid.us/agent`.
 
 ---
 

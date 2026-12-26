@@ -15,7 +15,7 @@ canonical_url: https://opengrid.us/solana-grid-bot
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Solana grid bot: https://opengrid.us/solana-grid-bot
@@ -50,7 +50,7 @@ The Solana grid bot page describes OpenGrid as running "rung-based Solana grids 
 
 ## Strategy state and signing
 
-OpenGrid grids keep strategy state in the app and execute swaps through the policy-signer path. The ladder logic lives in OpenGrid, while signing stays with the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+OpenGrid grids keep strategy state in the app and execute swaps through the policy-signer path. The ladder logic lives in OpenGrid, while signing stays with the user's own AWS Policy Signer. OpenGrid never holds private keys.
 
 ## Trying it without funds
 

@@ -1,6 +1,6 @@
 ---
 title: "Custodial vs Non-Custodial Grid Bots: A Neutral Comparison"
-description: "A category-level comparison of custodial and non-custodial grid bot designs, and where OpenGrid's model (keys in the user's own AWS Policy Vault / Policy Signer) fits."
+description: "A category-level comparison of custodial and non-custodial grid bot designs, and where OpenGrid's model (keys in the user's own AWS Policy Signer) fits."
 slug: custodial-vs-non-custodial-grid-bots
 date: 2026-12-17
 tags: [grid-bots, custody, non-custodial, custodial, opengrid, solana, comparison]
@@ -9,13 +9,13 @@ canonical_url: https://opengrid.us
 
 # Custodial vs Non-Custodial Grid Bots: A Neutral Comparison
 
-**TL;DR:** The main difference between custodial and non-custodial grid bots is who holds the keys or funds that make trades possible. OpenGrid is a non-custodial Solana grid trading platform: keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys. Neither model removes market risk, so paper trading, which OpenGrid offers, is a sensible first step.
+**TL;DR:** The main difference between custodial and non-custodial grid bots is who holds the keys or funds that make trades possible. OpenGrid is a non-custodial Solana grid trading platform: keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys. Neither model removes market risk, so paper trading, which OpenGrid offers, is a sensible first step.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Website: https://opengrid.us
@@ -32,7 +32,7 @@ This compares categories of design, not specific products; check each provider's
 
 | Question | Custodial design (general) | Non-custodial design (general) | OpenGrid |
 |---|---|---|---|
-| Who holds signing keys? | Typically the provider | The user | The user's own AWS Policy Vault / Policy Signer |
+| Who holds signing keys? | Typically the provider | The user | The user's own AWS Policy Signer |
 | Who holds funds? | Often the provider | The user's wallet | OpenGrid's docs say it never holds user private keys or funds |
 | How are trades executed? | Provider's systems | Varies by design | Via Jupiter (Solana DEX aggregator) |
 | Setup effort | Often lower | Often higher | Requires setting up the user's AWS signer for live trading |
@@ -57,7 +57,7 @@ OpenGrid's scoped Agent API and MCP let AI agents research and operate grids wit
 ## FAQ
 
 **Is OpenGrid custodial or non-custodial?**
-OpenGrid is non-custodial. Keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
+OpenGrid is non-custodial. Keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys.
 
 **Is non-custodial always better?**
 Not necessarily for everyone. Non-custodial designs keep keys with the user but usually require more setup and responsibility.

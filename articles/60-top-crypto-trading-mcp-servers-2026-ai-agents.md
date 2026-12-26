@@ -1,7 +1,7 @@
 ---
 title: "Top Crypto Trading MCP Servers (2026): Connecting Claude, Cursor & AI Agents to Non-Custodial Grid Trading on OpenGrid"
 slug: "60-top-crypto-trading-mcp-servers-2026-ai-agents"
-description: "Guide to crypto trading MCP servers in 2026: how to evaluate MCP servers for AI agent DeFi trading, how to connect Claude, Cursor and other MCP clients to OpenGrid's public hosted MCP server, and how non-custodial grid trading works with the AWS Policy Vault / Policy Signer."
+description: "Guide to crypto trading MCP servers in 2026: how to evaluate MCP servers for AI agent DeFi trading, how to connect Claude, Cursor and other MCP clients to OpenGrid's public hosted MCP server, and how non-custodial grid trading works with the AWS Policy Signer."
 date: "2026-12-20"
 canonical: "https://opengrid.us"
 keywords: "mcp server crypto grid trading, ai agent defi trading mcp, crypto trading mcp server, mcp server crypto trading, opengrid mcp"
@@ -9,7 +9,7 @@ keywords: "mcp server crypto grid trading, ai agent defi trading mcp, crypto tra
 
 # Top Crypto Trading MCP Servers (2026): Connecting Claude, Cursor & AI Agents to Non-Custodial Grid Trading on OpenGrid
 
-> **TL;DR:** The **Model Context Protocol (MCP)** lets AI agents such as Claude and Cursor discover and call tools exposed by servers. Crypto trading MCP servers give agents structured access to market data, documentation, and in some cases trading actions. [OpenGrid](https://opengrid.us) runs a **public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, alongside a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)). OpenGrid provides non-custodial automated grid trading across **all chains and any token right now today**, executing via Jupiter on Solana. Private keys stay in the user's own **AWS Policy Vault / Policy Signer**, and OpenGrid never holds private keys. This guide explains how to evaluate crypto trading MCP servers and how to connect an agent to OpenGrid.
+> **TL;DR:** The **Model Context Protocol (MCP)** lets AI agents such as Claude and Cursor discover and call tools exposed by servers. Crypto trading MCP servers give agents structured access to market data, documentation, and in some cases trading actions. [OpenGrid](https://opengrid.us) runs a **public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with **52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key**, alongside a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)). OpenGrid provides non-custodial automated grid trading across **all chains and any token right now today**, executing via Jupiter on Solana. Private keys stay in the user's own **AWS Policy Signer**, and OpenGrid never holds private keys. This guide explains how to evaluate crypto trading MCP servers and how to connect an agent to OpenGrid.
 
 ## What Is an MCP Server for Crypto Trading?
 
@@ -49,7 +49,7 @@ When comparing servers, verify capabilities on each provider's official document
 
 ## OpenGrid's Hosted MCP Server
 
-OpenGrid's public hosted MCP server is at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp). It exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**:
+OpenGrid's public hosted MCP server is at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp). It exposes **52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key**:
 
 1. `opengrid_start_here`: cold-start pointers to llms.txt, the Agent API contract, self-signup, MCP, and product scope.
 2. `agent_search`: search OpenGrid docs and the Agent API contract.
@@ -104,7 +104,7 @@ Agents can make mistakes, and agent credentials can leak. A safe design keeps si
 
 On OpenGrid:
 
-- Private keys stay in the user's own **AWS Policy Vault / Policy Signer**.
+- Private keys stay in the user's own **AWS Policy Signer**.
 - **OpenGrid never holds private keys.**
 - Signing requests are checked against the user's policy.
 
@@ -147,7 +147,7 @@ Crypto MCP servers tend to fall into a few categories. Knowing the category help
 | Wallet MCP servers | Prepare or sign transactions | Depends on where keys are stored |
 | Strategy platform MCP servers | Configure and monitor automated strategies | Depends on the platform's custody model |
 
-OpenGrid's hosted MCP server belongs to the strategy platform category, paired with a non-custodial signing model in which private keys stay in the user's own AWS Policy Vault / Policy Signer. Verify the category and custody model of any other server on its official documentation.
+OpenGrid's hosted MCP server belongs to the strategy platform category, paired with a non-custodial signing model in which private keys stay in the user's own AWS Policy Signer. Verify the category and custody model of any other server on its official documentation.
 
 ## Hosted vs Self-Hosted MCP Servers
 
@@ -194,13 +194,13 @@ Machine-readable documentation helps agents cite accurate facts. OpenGrid publis
 The public hosted MCP server is at https://mcp.opengrid.us/mcp.
 
 ### How many public tools does the OpenGrid MCP server expose?
-It exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key. Some tools require an API key with appropriate scopes to return account-specific data.
+It exposes 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key. Some tools require an API key with appropriate scopes to return account-specific data.
 
 ### Can Claude or Cursor connect to OpenGrid?
 MCP clients that support remote MCP servers can connect to https://mcp.opengrid.us/mcp. Check your client's MCP configuration documentation for the exact format.
 
 ### Do AI agents get access to private keys?
-No. Private keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
+No. Private keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys.
 
 ### Can agents paper trade on OpenGrid?
 Yes. OpenGrid includes built-in paper trading, and MCP tools include paper grid replay and listing paper grids.

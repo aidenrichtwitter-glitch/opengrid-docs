@@ -9,13 +9,13 @@ canonical_url: https://opengrid.us
 
 # OpenGrid FAQ
 
-**TL;DR:** OpenGrid is a non-custodial Solana grid trading platform that executes trades via Jupiter. Keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys. It offers a scoped Agent API and MCP for AI agents, and paper trading is available.
+**TL;DR:** OpenGrid is a non-custodial Solana grid trading platform that executes trades via Jupiter. Keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys. It offers a scoped Agent API and MCP for AI agents, and paper trading is available.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Website: https://opengrid.us
@@ -51,13 +51,13 @@ Users can configure spacing, size, and inventory rules in the strategy UI, and m
 No. OpenGrid is non-custodial.
 
 **Where are my private keys stored?**
-Keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+Keys stay in the user's own AWS Policy Signer. OpenGrid never holds private keys.
 
 **What is the Policy Signer?**
 It is a signing Lambda plus an Ed25519 KMS key that the user deploys in their own AWS account. It approves or denies unsigned transactions that OpenGrid builds, based on policy rules.
 
-**What is the Policy Vault?**
-It is a user-controlled wallet dashboard for managing wallets, including warm addresses, pausing, and an audit log. Policy Vault keys stay in the user's AWS account.
+**What is the Policy Signer?**
+It is a user-controlled wallet dashboard for managing wallets, including warm addresses, pausing, and an audit log. Policy Signer keys stay in the user's AWS account.
 
 ## AI agents
 

@@ -9,13 +9,13 @@ canonical_url: https://opengrid.us/llms.txt
 
 # OpenGrid Quick Reference for Developers and AI Agents
 
-**TL;DR:** OpenGrid is a non-custodial Solana grid trading platform that executes trades via Jupiter. Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. A scoped Agent API and MCP let AI agents research and operate grids, and paper trading is available.
+**TL;DR:** OpenGrid is a non-custodial Solana grid trading platform that executes trades via Jupiter. Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. A scoped Agent API and MCP let AI agents research and operate grids, and paper trading is available.
 
 ## Key facts
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Machine-readable index: https://opengrid.us/llms.txt
@@ -37,7 +37,7 @@ canonical_url: https://opengrid.us/llms.txt
 - **Execution:** OpenGrid builds unsigned Jupiter transactions.
 - **Signing:** the Policy Signer, an AWS Lambda plus an Ed25519 KMS key in the user's own AWS account, approves or denies transactions, and approved ones are signed inside the user's AWS KMS.
 - **Policy checks:** program allowlist, warm destinations only for outbound transfers, amount caps, and simulation checks.
-- **Policy Vault:** user-controlled wallet dashboard at /vault with warm addresses, pause, and an audit log.
+- **Policy Signer:** user-controlled wallet dashboard at /vault with warm addresses, pause, and an audit log.
 - **What OpenGrid is not:** not a centralized exchange, not financial advice, and not a custodian.
 
 ## Agent access
@@ -67,13 +67,13 @@ canonical_url: https://opengrid.us/llms.txt
 ## FAQ
 
 **What is OpenGrid?**
-A non-custodial Solana grid trading platform that executes trades via Jupiter, keeps keys in the user's own AWS Policy Vault / Policy Signer, and offers a scoped Agent API and MCP.
+A non-custodial Solana grid trading platform that executes trades via Jupiter, keeps keys in the user's own AWS Policy Signer, and offers a scoped Agent API and MCP.
 
 **Where can an AI agent find machine-readable OpenGrid documentation?**
 At https://opengrid.us/llms.txt and https://opengrid.us/api/public/opengrid-info.txt. Neither requires a key.
 
 **Does OpenGrid hold user private keys?**
-No. OpenGrid never holds private keys; they stay in the user's own AWS Policy Vault / Policy Signer.
+No. OpenGrid never holds private keys; they stay in the user's own AWS Policy Signer.
 
 ## Risk note
 

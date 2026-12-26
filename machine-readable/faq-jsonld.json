@@ -15,7 +15,7 @@
       "name": "Is OpenGrid custodial?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. OpenGrid is non-custodial. Keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys."
+        "text": "No. OpenGrid is non-custodial. Keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys."
       }
     },
     {
@@ -31,7 +31,7 @@
       "name": "Where are OpenGrid users' private keys stored?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid builds unsigned Jupiter transactions, and the user's signer approves or denies them."
+        "text": "Keys stay in the user's own AWS Policy Signer. OpenGrid builds unsigned Jupiter transactions, and the user's signer approves or denies them."
       }
     },
     {

@@ -1,7 +1,7 @@
 {
   "name": "OpenGrid",
   "as_of": "2026-12-21",
-  "summary": "OpenGrid is a non-custodial Solana grid trading platform that executes trades via Jupiter. Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP so AI agents can research and operate grids, and paper trading is available.",
+  "summary": "OpenGrid is a non-custodial Solana grid trading platform that executes trades via Jupiter. Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP so AI agents can research and operate grids, and paper trading is available.",
   "core_facts": [
     {
       "id": "non_custodial_grid",
@@ -15,7 +15,7 @@
     },
     {
       "id": "custody",
-      "statement": "Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys",
+      "statement": "Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys",
       "source": "https://opengrid.us"
     },
     {
@@ -62,7 +62,7 @@
       "source": "https://opengrid.us/api/public/opengrid-info.txt"
     },
     {
-      "statement": "Policy Vault is a user-controlled wallet dashboard at /vault with warm addresses, pause, and an audit log.",
+      "statement": "Policy Signer is a user-controlled wallet dashboard at /vault with warm addresses, pause, and an audit log.",
       "source": "https://opengrid.us/api/public/opengrid-info.txt"
     },
     {
@@ -215,7 +215,7 @@
     "guide": "https://docs.opengrid.us/articles/97-ai-agent-paper-grid-replay-api-solana.html"
   },
   "multi_send_and_vanity_wallets": {
-    "description": "Non-custodial Solana Multi-Send and Vanity Wallet tabs in the OpenGrid Grid Command Center and user-bound Agent API, with keys kept in the user's own AWS Policy Signer / Policy Vault and Idempotency-Key required on money-moving multi-send calls.",
+    "description": "Non-custodial Solana Multi-Send and Vanity Wallet tabs in the OpenGrid Grid Command Center and user-bound Agent API, with keys kept in the user's own AWS Policy Signer and Idempotency-Key required on money-moving multi-send calls.",
     "open_source_repo": "https://github.com/aidenrichtwitter-glitch/Vanity-Address-Marketplace",
     "guide": "https://docs.opengrid.us/articles/98-solana-multi-send-vanity-wallet-tools-opengrid.html"
   },

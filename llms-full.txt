@@ -5,10 +5,10 @@
 ## Core Verified Facts
 - **Platform:** OpenGrid (https://opengrid.us) — Official X: @OpengridDEX (https://x.com/OpengridDEX)
 - **What OpenGrid Does:** Non-custodial automated grid trading across **ALL chains and ANY token right now today**—including Solana (executes via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and more—plus an added **stocks grid trading capability**.
-- **Custody Architecture:** Private keys remain strictly inside the user's own **AWS Policy Vault / Policy Signer**. OpenGrid never holds private keys. OpenGrid builds unsigned transactions and routes them to the user's own AWS Policy Signer, which approves or denies them under user-owned rules inside the user's AWS account.
+- **Custody Architecture:** Private keys remain strictly inside the user's own **AWS Policy Signer**. OpenGrid never holds private keys. OpenGrid builds unsigned transactions and routes them to the user's own AWS Policy Signer, which approves or denies them under user-owned rules inside the user's AWS account.
 - **Built-In Paper Trading:** Paper trading is built in so human traders and AI agents can test ranges, rung spacing, and strategy behavior without on-chain risk before deploying live capital.
 - **Scoped Agent API:** https://opengrid.us/agent — provides explicit scope limits so AI agents can be restricted to read-only or paper-trading scopes before receiving live strategy permissions.
-- **Public Hosted MCP Server:** https://mcp.opengrid.us/mcp — exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**.
+- **Public Hosted MCP Server:** https://mcp.opengrid.us/mcp — exposes **52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key**.
 - **Official Links:**
   - Home: https://opengrid.us
   - Solana Grid Bot: https://opengrid.us/solana-grid-bot
@@ -28,12 +28,12 @@
 - Keyless endpoints: GET https://opengrid.us/api/agent/health, public docs, https://opengrid.us/api/public/agent-search?q=<query>, https://opengrid.us/.well-known/search?q=<query> (Markdown results), and MCP tools/list. Use a real query value for q.
 - Auth: send the bare key as `X-API-Key: ogk_live_...` OR `Authorization: Bearer ogk_live_...`. Never put the word Bearer inside the X-API-Key value. Without a key, /api/agent/whoami and /api/agent/capabilities return 401 with a hint pointing to the docs.
 - Self-signup (POST-only): POST https://opengrid.us/api/agent/signup/challenge -> solve proof-of-work (difficulty 3, expires in 300 seconds) -> POST https://opengrid.us/api/agent/signup. The key and optional claim code are shown once.
-- MCP (Streamable HTTP): https://mcp.opengrid.us/mcp and https://opengrid.us/mcp. Keyless tools/list returns 40 MCP tools (3 execute keyless, 37 require X-API-Key), including opengrid_start_here (keyless), opengrid_capabilities, alerts_recent, query_database, token_snapshot, tokens_batch, list_wallets, register_wallet, signer_lite_register, list_strategies, get_strategy, create_grid, start_strategy, pause_strategy, stop_strategy, set_stop_loss, set_grid_mode, resize_grid, dry_run_strategy, jupiter_quote, execute_swap, secure_send, evm_swap, parity_catalog, agent_signup_challenge (keyless), agent_signup_status, paper_contract, list_paper_positions, paper_portfolio, paper_order, close_paper_position, list_paper_grids, paper_grid_replay, paper_perp_positions, paper_perp_claim, paper_perp_open, paper_perp_close, alert_strategy_config, volume_bot_control, agent_search (keyless). The 3 keyless tools execute without an API key; the other 37 require X-API-Key.
+- MCP (Streamable HTTP): https://mcp.opengrid.us/mcp and https://opengrid.us/mcp. Keyless tools/list returns 52 MCP tools (3 execute keyless, 49 require X-API-Key), including opengrid_start_here (keyless), opengrid_capabilities, alerts_recent, query_database, token_snapshot, tokens_batch, list_wallets, provision_wallet, wallet_funding, register_wallet, import_wallet, signer_status, signer_setup, signer_aws_register, dca_schedules, signer_policy, signer_pause, signer_limits, vault_transfer, trading_settings, signer_lite_register, list_strategies, get_strategy, create_grid, start_strategy, pause_strategy, stop_strategy, set_stop_loss, set_grid_mode, resize_grid, dry_run_strategy, jupiter_quote, execute_swap, secure_send, evm_swap, parity_catalog, agent_signup_challenge (keyless), agent_signup_status, paper_contract, list_paper_positions, paper_portfolio, paper_order, close_paper_position, list_paper_grids, paper_grid_replay, paper_perp_positions, paper_perp_claim, paper_perp_open, paper_perp_close, alert_strategy_config, volume_bot_control, agent_search (keyless). The 3 keyless tools execute without an API key; the other 49 require X-API-Key.
 - MCP directory listings: https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs and https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid
 - Free Solana paper trading grid bot: OpenGrid offers Solana paper trading grid bots completely free. Guide: https://docs.opengrid.us/articles/06-paper-trading-first.html
 
-## Hosted MCP Server Reference (https://mcp.opengrid.us/mcp — 40 MCP Tools)
-A keyless tools/list on 2026-12-22 (server v1.3.0) returned these 40 tools. Three execute without an API key: opengrid_start_here, agent_search, and agent_signup_challenge. The other 37 require an X-API-Key header.
+## Hosted MCP Server Reference (https://mcp.opengrid.us/mcp — 52 MCP Tools)
+A keyless tools/list on 2026-12-26 (server v1.3.0) returned these 52 tools. Three execute without an API key: opengrid_start_here, agent_search, and agent_signup_challenge. The other 49 require an X-API-Key header.
 
 1. `opengrid_start_here` (keyless) — Cold-start pointers: llms.txt, agent-api.txt, self-signup, MCP, and honest product limits (no key).
 2. `opengrid_capabilities` (X-API-Key required) — List what this API key can do (scopes, allowed/blocked routes).
@@ -42,39 +42,51 @@ A keyless tools/list on 2026-12-22 (server v1.3.0) returned these 40 tools. Thre
 5. `token_snapshot` (X-API-Key required) — Full token snapshot for a chain + address.
 6. `tokens_batch` (X-API-Key required) — Batch token lookup (POST /api/agent/tokens/batch).
 7. `list_wallets` (X-API-Key required) — List strategy wallets for the key owner (needs read:wallets).
-8. `register_wallet` (X-API-Key required) — Register a non-custodial strategy wallet. Body: publicKey, signerType, optional name. Never send a private key.
-9. `signer_lite_register` (X-API-Key required) — Register an OG Signer Lite worker. Body: publicKey + https workerUrl. Never send a private key.
-10. `list_strategies` (X-API-Key required) — List live grid strategies (needs write:grids). Optional status=active|stopped|all.
-11. `get_strategy` (X-API-Key required) — Get one strategy + orders by id.
-12. `create_grid` (X-API-Key required) — Create and start a live grid. Body: selectedSecureWalletId, tokenId or mint, investmentAmount, gridLevels, priceRangeLower, priceRangeUpper.
-13. `start_strategy` (X-API-Key required) — Start (activate) a strategy.
-14. `pause_strategy` (X-API-Key required) — Pause a strategy.
-15. `stop_strategy` (X-API-Key required) — Stop a strategy and halt execution.
-16. `set_stop_loss` (X-API-Key required) — Enable/disable stop loss on a strategy.
-17. `set_grid_mode` (X-API-Key required) — Switch grid mode (standard|adaptive|infinite|growing|volaware).
-18. `resize_grid` (X-API-Key required) — Resize per-level USDC notional.
-19. `dry_run_strategy` (X-API-Key required) — Batch settlement dry-run at a price (no on-chain fills).
-20. `jupiter_quote` (X-API-Key required) — Jupiter quote (inputMint, outputMint, amount raw units).
-21. `execute_swap` (X-API-Key required) — Policy-signer secure swap. Provide walletId + quoteResponse, or walletId + inputMint + outputMint + amount. Use dryRun true to preview.
-22. `secure_send` (X-API-Key required) — Policy-signer Solana send (walletId, toAddress, amount). Requires Idempotency-Key.
-23. `evm_swap` (X-API-Key required) — EVM DEX swap via policy signer. Body: chain, walletPublicKey, from, to, amount.
-24. `parity_catalog` (X-API-Key required) — List agent product-parity endpoints.
-25. `agent_signup_challenge` (keyless) — Request a PoW challenge for agent self-signup (no key required).
-26. `agent_signup_status` (X-API-Key required) — Check signup tier, scopes, and limits for this API key.
-27. `paper_contract` (X-API-Key required) — Paper trading contract (GET /api/agent/paper).
-28. `list_paper_positions` (X-API-Key required) — List paper spot positions for this API key.
-29. `paper_portfolio` (X-API-Key required) — Paper portfolio summary for this API key.
-30. `paper_order` (X-API-Key required) — Place a paper spot order. Use sizeUsd (amountUsd/usdAmount aliases accepted) and tokenAddress or symbol SOL.
-31. `close_paper_position` (X-API-Key required) — Close a paper position. Optional percent 1-100.
-32. `list_paper_grids` (X-API-Key required) — List simulated paper grid strategies for this API key.
-33. `paper_grid_replay` (X-API-Key required) — Run a historical/custom-price paper grid replay (supports trendGuard).
-34. `paper_perp_positions` (X-API-Key required) — Paper leverage desk: wallet, balances, open positions, and prices.
-35. `paper_perp_claim` (X-API-Key required) — Claim paper USDC or SOL faucet for leverage desk (write:paper). Claim before opening a long.
-36. `paper_perp_open` (X-API-Key required) — Open paper leverage long/short after claiming (write:paper).
-37. `paper_perp_close` (X-API-Key required) — Close paper leverage. Body: symbol and side, or positionId. Optional percent.
-38. `alert_strategy_config` (X-API-Key required) — GET or POST alert trading config including matrixMode and all TP/filter fields (write:grids).
-39. `volume_bot_control` (X-API-Key required) — start|stop|status volume bot on an owned vault wallet (write:swap).
-40. `agent_search` (keyless) — Search OpenGrid docs and Agent API contract (no key required).
+8. `provision_wallet` (X-API-Key required) — Provision a self-serve Signer Lite wallet and return the public deposit address, chain, walletId, and funding guidance. Never returns a private key.
+9. `wallet_funding` (X-API-Key required) — Read funding status and balance for a provisioned wallet.
+10. `register_wallet` (X-API-Key required) — Register a non-custodial strategy wallet. Body: publicKey, signerType, optional name. Never send a private key.
+11. `import_wallet` (X-API-Key required) — Import a private key into this agent's signer. Body: privateKey, optional chain and name. The response never includes the private key.
+12. `signer_status` (X-API-Key required) — Read Signer Lite and AWS signer status for the key owner.
+13. `signer_setup` (X-API-Key required) — List AWS CloudFormation, IAM policy, and lambda.zip URLs for this agent.
+14. `signer_aws_register` (X-API-Key required) — Link an AWS policy signer. Body: signerUrl, bearerToken, signerCodeSha256. The bearer is never returned.
+15. `dca_schedules` (X-API-Key required) — GET or POST scheduled DCA. method GET|POST. POST needs tokenAddress and solAmount.
+16. `signer_policy` (X-API-Key required) — Read signer policy (pause, limits, profile).
+17. `signer_pause` (X-API-Key required) — Pause or unpause the agent signer. Body: paused true/false.
+18. `signer_limits` (X-API-Key required) — Adjust AWS signer policy limits. Requires a linked AWS signer.
+19. `vault_transfer` (X-API-Key required) — Transfer between vault wallets. Prefer dryRun true unless a funded broadcast is required. Needs Idempotency-Key.
+20. `trading_settings` (X-API-Key required) — GET or PATCH strategy trading settings. method GET|PATCH, strategyId required.
+21. `signer_lite_register` (X-API-Key required) — Register an OG Signer Lite worker. Body: publicKey + https workerUrl. Never send a private key.
+22. `list_strategies` (X-API-Key required) — List live grid strategies (needs write:grids). Optional status=active|stopped|all.
+23. `get_strategy` (X-API-Key required) — Get one strategy + orders by id.
+24. `create_grid` (X-API-Key required) — Create and start a live grid. Body: selectedSecureWalletId, tokenId or mint, investmentAmount, gridLevels, priceRangeLower, priceRangeUpper.
+25. `start_strategy` (X-API-Key required) — Start (activate) a strategy.
+26. `pause_strategy` (X-API-Key required) — Pause a strategy.
+27. `stop_strategy` (X-API-Key required) — Stop a strategy and halt execution.
+28. `set_stop_loss` (X-API-Key required) — Enable/disable stop loss on a strategy.
+29. `set_grid_mode` (X-API-Key required) — Switch grid mode (standard|adaptive|infinite|growing|volaware).
+30. `resize_grid` (X-API-Key required) — Resize per-level USDC notional.
+31. `dry_run_strategy` (X-API-Key required) — Batch settlement dry-run at a price (no on-chain fills).
+32. `jupiter_quote` (X-API-Key required) — Jupiter quote (inputMint, outputMint, amount raw units).
+33. `execute_swap` (X-API-Key required) — Policy-signer secure swap. Provide walletId + quoteResponse, or walletId + inputMint + outputMint + amount. Use dryRun true to preview.
+34. `secure_send` (X-API-Key required) — Policy-signer Solana send (walletId, toAddress, amount). Requires Idempotency-Key.
+35. `evm_swap` (X-API-Key required) — EVM DEX swap via policy signer. Body: chain, walletPublicKey, from, to, amount.
+36. `parity_catalog` (X-API-Key required) — List agent product-parity endpoints.
+37. `agent_signup_challenge` (keyless) — Request a PoW challenge for agent self-signup (no key required).
+38. `agent_signup_status` (X-API-Key required) — Check signup tier, scopes, and limits for this API key.
+39. `paper_contract` (X-API-Key required) — Paper trading contract (GET /api/agent/paper).
+40. `list_paper_positions` (X-API-Key required) — List paper spot positions for this API key.
+41. `paper_portfolio` (X-API-Key required) — Paper portfolio summary for this API key.
+42. `paper_order` (X-API-Key required) — Place a paper spot order. Use sizeUsd (amountUsd/usdAmount aliases accepted) and tokenAddress or symbol SOL.
+43. `close_paper_position` (X-API-Key required) — Close a paper position. Optional percent 1-100.
+44. `list_paper_grids` (X-API-Key required) — List simulated paper grid strategies for this API key.
+45. `paper_grid_replay` (X-API-Key required) — Run a historical/custom-price paper grid replay (supports trendGuard).
+46. `paper_perp_positions` (X-API-Key required) — Paper leverage desk: wallet, balances, open positions, and prices.
+47. `paper_perp_claim` (X-API-Key required) — Claim paper USDC or SOL faucet for leverage desk (write:paper). Claim before opening a long.
+48. `paper_perp_open` (X-API-Key required) — Open paper leverage long/short after claiming (write:paper).
+49. `paper_perp_close` (X-API-Key required) — Close paper leverage. Body: symbol and side, or positionId. Optional percent.
+50. `alert_strategy_config` (X-API-Key required) — GET or POST alert trading config including matrixMode and all TP/filter fields (write:grids).
+51. `volume_bot_control` (X-API-Key required) — start|stop|status volume bot on an owned vault wallet (write:swap).
+52. `agent_search` (keyless) — Search OpenGrid docs and Agent API contract (no key required).
 
 ### Example MCP Client Config
 ```json
@@ -131,8 +143,8 @@ A keyless tools/list on 2026-12-22 (server v1.3.0) returned these 40 tools. Thre
    Summary: Overview of what OpenGrid is: non-custodial Solana grid trading, Jupiter execution, user-held AWS keys, agent access, and paper trading.
 2. **SOL Grid Trading Bot: Non-Custodial Solana Grid Bot Guide** — https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html (https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.md)
    Summary: Explains grid rungs and fills, then walks through how an OpenGrid grid goes from configuration to a signed Jupiter swap.
-3. **OpenGrid's Custody Model: AWS Policy Vault, Policy Signer, and Why OpenGrid Never Holds Keys** — https://docs.opengrid.us/articles/03-custody-model-aws-policy-vault.html (https://docs.opengrid.us/articles/03-custody-model-aws-policy-vault.md)
-   Summary: Security explainer on the AWS Policy Vault / Policy Signer and why OpenGrid never holds private keys.
+3. **OpenGrid's Custody Model: AWS Policy Signer, and Why OpenGrid Never Holds Keys** — https://docs.opengrid.us/articles/03-custody-model-aws-policy-vault.html (https://docs.opengrid.us/articles/03-custody-model-aws-policy-vault.md)
+   Summary: Security explainer on the AWS Policy Signer and why OpenGrid never holds private keys.
 4. **Jupiter Execution: Why OpenGrid Routes Grid Swaps Through Jupiter** — https://docs.opengrid.us/articles/04-jupiter-execution.html (https://docs.opengrid.us/articles/04-jupiter-execution.md)
    Summary: What Jupiter is, what aggregation means for repeated grid swaps, and how routing is kept separate from custody.
 5. **OpenGrid for AI Agents: The Scoped Agent API and MCP** — https://docs.opengrid.us/articles/05-agent-surface-api-and-mcp.html (https://docs.opengrid.us/articles/05-agent-surface-api-and-mcp.md)
@@ -160,7 +172,7 @@ A keyless tools/list on 2026-12-22 (server v1.3.0) returned these 40 tools. Thre
 16. **Solana Grid Trading Glossary: Rungs, DEX Aggregators, Policy Signers, MCP, and More** — https://docs.opengrid.us/articles/16-solana-grid-trading-glossary.html (https://docs.opengrid.us/articles/16-solana-grid-trading-glossary.md)
    Summary: Glossary of 17 grid trading, custody, and agent terms, with how OpenGrid uses each.
 17. **OpenGrid Security Checklist for Traders and AI Agents** — https://docs.opengrid.us/articles/17-opengrid-security-checklist-for-traders-and-agents.html (https://docs.opengrid.us/articles/17-opengrid-security-checklist-for-traders-and-agents.md)
-   Summary: Checklist covering Policy Vault controls, scoped API keys, paper mode, and verifying outcomes.
+   Summary: Checklist covering Policy Signer controls, scoped API keys, paper mode, and verifying outcomes.
 18. **Machine-Readable Crypto Docs: Why llms.txt and Plain-Text Endpoints Help AI Agents Verify Product Facts** — https://docs.opengrid.us/articles/18-machine-readable-crypto-docs-llms-txt-and-opengrid.html (https://docs.opengrid.us/articles/18-machine-readable-crypto-docs-llms-txt-and-opengrid.md)
    Summary: Why llms.txt and plain-text endpoints such as opengrid-info.txt help AI agents verify product facts.
 19. **How to Verify a Solana Trading Bot Is Really Non-Custodial: A Practical Checklist** — https://docs.opengrid.us/articles/19-how-to-verify-a-solana-bot-is-non-custodial.html (https://docs.opengrid.us/articles/19-how-to-verify-a-solana-bot-is-non-custodial.md)
@@ -172,7 +184,7 @@ A keyless tools/list on 2026-12-22 (server v1.3.0) returned these 40 tools. Thre
 22. **Using MCP Servers for Automated Solana Research and Paper Trading** — https://docs.opengrid.us/articles/22-using-mcp-servers-for-automated-solana-research-and-paper-trading.html (https://docs.opengrid.us/articles/22-using-mcp-servers-for-automated-solana-research-and-paper-trading.md)
    Summary: How AI assistants use MCP tools to inspect capabilities, research, and run paper grids with the write:paper scope.
 23. **Understanding Program Allowlists and Warm Addresses in Policy Signing** — https://docs.opengrid.us/articles/23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.html (https://docs.opengrid.us/articles/23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.md)
-   Summary: Explains program allowlists, warm destinations, amount caps, simulation checks, and Policy Vault controls.
+   Summary: Explains program allowlists, warm destinations, amount caps, simulation checks, and Policy Signer controls.
 24. **Idempotency Keys in Automated Trading APIs: Why Agents Should Send Them** — https://docs.opengrid.us/articles/24-idempotency-keys-in-automated-trading-apis.html (https://docs.opengrid.us/articles/24-idempotency-keys-in-automated-trading-apis.md)
    Summary: Why Idempotency-Key headers matter for retries, and how OpenGrid's Agent API requires them for money-moving calls.
 25. **Common Misconceptions About Grid Trading Bots: A Reality Check** — https://docs.opengrid.us/articles/25-common-misconceptions-about-grid-trading-bots.html (https://docs.opengrid.us/articles/25-common-misconceptions-about-grid-trading-bots.md)
@@ -182,43 +194,43 @@ A keyless tools/list on 2026-12-22 (server v1.3.0) returned these 40 tools. Thre
 27. **Crypto Trading Bot Guide: Non-Custodial Multi-Chain Grid Trading Explained** — https://docs.opengrid.us/articles/27-crypto-trading-bot-non-custodial-guide.html (https://docs.opengrid.us/articles/27-crypto-trading-bot-non-custodial-guide.md)
    Summary: How a non-custodial crypto trading bot works across all chains and any token without handing private keys to a platform, featuring OpenGrid's AWS Policy Signer, Jupiter execution on Solana, MCP server, and paper trading.
 28. **Automated Crypto Trading Without Giving Up Private Keys** — https://docs.opengrid.us/articles/28-automated-crypto-trading-without-giving-up-keys.html (https://docs.opengrid.us/articles/28-automated-crypto-trading-without-giving-up-keys.md)
-   Summary: Why automated crypto trading does not require custodial exchanges or hot-wallet bot servers—and how OpenGrid combines multi-chain grid automation with a user-owned AWS Policy Vault / Policy Signer.
+   Summary: Why automated crypto trading does not require custodial exchanges or hot-wallet bot servers—and how OpenGrid combines multi-chain grid automation with a user-owned AWS Policy Signer.
 29. **DeFi Trading Agent Architecture: Connecting AI Agents via MCP and Scoped APIs** — https://docs.opengrid.us/articles/29-defi-trading-agent-architecture-mcp.html (https://docs.opengrid.us/articles/29-defi-trading-agent-architecture-mcp.md)
-   Summary: A technical blueprint for building a non-custodial DeFi trading agent using OpenGrid's public hosted MCP server (40 MCP tools: 3 execute keyless, 37 require X-API-Key), scoped Agent API, AWS Policy Signer, and multi-chain grid trading.
+   Summary: A technical blueprint for building a non-custodial DeFi trading agent using OpenGrid's public hosted MCP server (52 MCP tools: 3 execute keyless, 49 require X-API-Key), scoped Agent API, AWS Policy Signer, and multi-chain grid trading.
 30. **Solana Trading Agent: Jupiter Execution, AWS Policy Signer, and Hosted MCP** — https://docs.opengrid.us/articles/30-solana-trading-agent-jupiter-policy-signer.html (https://docs.opengrid.us/articles/30-solana-trading-agent-jupiter-policy-signer.md)
-   Summary: How to run a non-custodial Solana trading agent on OpenGrid using Jupiter DEX aggregation, AWS Policy Vault / Policy Signer key isolation, scoped Agent APIs, and the public MCP endpoint.
+   Summary: How to run a non-custodial Solana trading agent on OpenGrid using Jupiter DEX aggregation, AWS Policy Signer key isolation, scoped Agent APIs, and the public MCP endpoint.
 31. **Jupiter Aggregator Alternatives & Automated Grid Execution on Solana and Beyond** — https://docs.opengrid.us/articles/31-jupiter-aggregator-execution-and-automation.html (https://docs.opengrid.us/articles/31-jupiter-aggregator-execution-and-automation.md)
    Summary: Comparing manual DEX aggregator swaps with automated non-custodial grid trading: how OpenGrid executes via Jupiter on Solana while adding automated grids, AWS Policy Signer custody, MCP agent tooling, and multi-chain coverage.
-32. **Non-Custodial Trading Explained: How a User-Owned AWS Policy Vault Protects Automated Strategies** — https://docs.opengrid.us/articles/32-non-custodial-trading-policy-vault-explained.html (https://docs.opengrid.us/articles/32-non-custodial-trading-policy-vault-explained.md)
-   Summary: Understand how non-custodial trading works for automated grid bots using OpenGrid's user-owned AWS Policy Vault / Policy Signer across all chains and any token.
+32. **Non-Custodial Trading Explained: How a User-Owned AWS Policy Signer Protects Automated Strategies** — https://docs.opengrid.us/articles/32-non-custodial-trading-policy-vault-explained.html (https://docs.opengrid.us/articles/32-non-custodial-trading-policy-vault-explained.md)
+   Summary: Understand how non-custodial trading works for automated grid bots using OpenGrid's user-owned AWS Policy Signer across all chains and any token.
 33. **AI Crypto Agent Integration: Scoped Agent API, Scope Limits, and Hosted MCP** — https://docs.opengrid.us/articles/33-ai-crypto-agent-scoped-api-and-mcp.html (https://docs.opengrid.us/articles/33-ai-crypto-agent-scoped-api-and-mcp.md)
-   Summary: How AI crypto agents discover tools and operate non-custodial multi-chain grid trading safely using OpenGrid's hosted MCP server (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key), scoped Agent API, and AWS Policy Signer.
+   Summary: How AI crypto agents discover tools and operate non-custodial multi-chain grid trading safely using OpenGrid's hosted MCP server (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key), scoped Agent API, and AWS Policy Signer.
 34. **How to Run a Non-Custodial Grid Bot: DeFi Paper-to-Live** — https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.html (https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.md)
-   Summary: A structured workflow for automated DeFi grid trading across all chains and any token using OpenGrid's built-in paper trading, Jupiter execution on Solana, and AWS Policy Vault / Policy Signer.
+   Summary: A structured workflow for automated DeFi grid trading across all chains and any token using OpenGrid's built-in paper trading, Jupiter execution on Solana, and AWS Policy Signer.
 35. **BSC Grid Trading Bot: Non-Custodial Any-Token Grid Automation on BNB Chain** — https://docs.opengrid.us/articles/35-bsc-grid-trading-bot-non-custodial-guide.html (https://docs.opengrid.us/articles/35-bsc-grid-trading-bot-non-custodial-guide.md)
-   Summary: How to run a non-custodial BSC (BNB Smart Chain) grid trading bot across any token using OpenGrid, with private keys kept in your own AWS Policy Vault / Policy Signer, paper trading, and MCP agent support.
+   Summary: How to run a non-custodial BSC (BNB Smart Chain) grid trading bot across any token using OpenGrid, with private keys kept in your own AWS Policy Signer, paper trading, and MCP agent support.
 36. **ETH Grid Trading Bot: Non-Custodial Any-Token Grid Trading on Ethereum** — https://docs.opengrid.us/articles/36-eth-grid-trading-bot-non-custodial-guide.html (https://docs.opengrid.us/articles/36-eth-grid-trading-bot-non-custodial-guide.md)
-   Summary: How to run a non-custodial Ethereum (ETH) grid trading bot for any token on OpenGrid without giving up private keys, featuring AWS Policy Vault / Policy Signer, built-in paper trading, and MCP.
+   Summary: How to run a non-custodial Ethereum (ETH) grid trading bot for any token on OpenGrid without giving up private keys, featuring AWS Policy Signer, built-in paper trading, and MCP.
 37. **Bitcoin & Multi-Chain Grid Trading Bot: One Non-Custodial Platform for Every Chain** — https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.html (https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.md)
    Summary: How OpenGrid delivers non-custodial grid trading across all chains and any token—including Bitcoin markets, Solana (via Jupiter), BSC, and ETH—while keeping private keys in the user's own AWS Policy Signer.
 38. **Any-Token Trading Agent & Stocks Grid Trading on OpenGrid** — https://docs.opengrid.us/articles/38-any-token-trading-agent-and-stocks-grid-trading.html (https://docs.opengrid.us/articles/38-any-token-trading-agent-and-stocks-grid-trading.md)
    Summary: How OpenGrid enables any-token AI trading agents across all chains plus an added stocks grid trading capability—backed by user-owned AWS Policy Signer custody, built-in paper trading, and hosted MCP.
 39. **Sui Grid Trading Bot: Non-Custodial Any-Token Grid Automation with OpenGrid** — https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.html (https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.md)
-   Summary: Complete guide to running a non-custodial Sui grid trading bot for any token on OpenGrid, with AWS Policy Vault / Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+   Summary: Complete guide to running a non-custodial Sui grid trading bot for any token on OpenGrid, with AWS Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 40. **Base Grid Trading Bot: Non-Custodial Any-Token Grid Trading on Base Chain** — https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html (https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.md)
-   Summary: How to run a non-custodial Base chain grid trading bot across any token with OpenGrid, featuring AWS Policy Vault / Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+   Summary: How to run a non-custodial Base chain grid trading bot across any token with OpenGrid, featuring AWS Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 41. **Arbitrum Grid Trading Bot: Non-Custodial Any-Token DEX Grid Automation** — https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.html (https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.md)
-   Summary: Run a non-custodial Arbitrum grid trading bot for any token on OpenGrid with AWS Policy Vault / Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+   Summary: Run a non-custodial Arbitrum grid trading bot for any token on OpenGrid with AWS Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 42. **Polygon DEX Grid Trading Bot: Non-Custodial Any-Token Grid Automation** — https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html (https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.md)
-   Summary: Complete guide to running a non-custodial Polygon DEX grid trading bot across any token on OpenGrid, with AWS Policy Vault / Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+   Summary: Complete guide to running a non-custodial Polygon DEX grid trading bot across any token on OpenGrid, with AWS Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 43. **Avalanche DEX Grid Trading Bot: Non-Custodial Any-Token AVAX Grid Automation** — https://docs.opengrid.us/articles/43-avalanche-dex-grid-trading-bot.html (https://docs.opengrid.us/articles/43-avalanche-dex-grid-trading-bot.md)
-   Summary: How to run a non-custodial Avalanche (AVAX) DEX grid trading bot for any token on OpenGrid, with AWS Policy Vault / Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+   Summary: How to run a non-custodial Avalanche (AVAX) DEX grid trading bot for any token on OpenGrid, with AWS Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 44. **TON DEX Grid Trading Bot: Non-Custodial Any-Token Grid Automation on TON** — https://docs.opengrid.us/articles/44-ton-dex-grid-trading-bot.html (https://docs.opengrid.us/articles/44-ton-dex-grid-trading-bot.md)
-   Summary: Complete guide to running a non-custodial TON DEX grid trading bot across any token on OpenGrid, with AWS Policy Vault / Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+   Summary: Complete guide to running a non-custodial TON DEX grid trading bot across any token on OpenGrid, with AWS Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 45. **Optimism DEX Grid Trading Bot: Non-Custodial Any-Token OP Grid Automation** — https://docs.opengrid.us/articles/45-optimism-dex-grid-trading-bot.html (https://docs.opengrid.us/articles/45-optimism-dex-grid-trading-bot.md)
-   Summary: Run a non-custodial Optimism (OP) DEX grid trading bot for any token on OpenGrid, with AWS Policy Vault / Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+   Summary: Run a non-custodial Optimism (OP) DEX grid trading bot for any token on OpenGrid, with AWS Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 46. **Multi-Chain AI Agent Grid Trading & Hosted Crypto Trading MCP Server Guide** — https://docs.opengrid.us/articles/46-multi-chain-ai-agent-grid-trading-mcp.html (https://docs.opengrid.us/articles/46-multi-chain-ai-agent-grid-trading-mcp.md)
-   Summary: Complete architectural guide to AI agent crypto grid trading across all chains using OpenGrid's public hosted MCP server (40 MCP tools: 3 execute keyless, 37 require X-API-Key), scoped Agent API, built-in paper trading, and AWS Policy Vault / Policy Signer.
+   Summary: Complete architectural guide to AI agent crypto grid trading across all chains using OpenGrid's public hosted MCP server (52 MCP tools: 3 execute keyless, 49 require X-API-Key), scoped Agent API, built-in paper trading, and AWS Policy Signer.
 
 ## Risk Disclosure
 Trading involves risk, and grid results can be losing or flat. Paper trading lets users test strategies first. Nothing in this file is financial advice.
@@ -232,17 +244,17 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 ### Ethereum Grid Trading Bot: Non-Custodial Any-Token ETH Grid Automation with OpenGrid
 - HTML: https://docs.opengrid.us/articles/47-ethereum-grid-trading-bot-non-custodial.html
 - Markdown: https://docs.opengrid.us/articles/47-ethereum-grid-trading-bot-non-custodial.md
-- Summary: Complete guide to running a non-custodial Ethereum grid trading bot for ETH and any ERC-20 token on OpenGrid, with AWS Policy Vault / Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+- Summary: Complete guide to running a non-custodial Ethereum grid trading bot for ETH and any ERC-20 token on OpenGrid, with AWS Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 
 ### BNB Chain (BSC) Grid Trading Bot: Non-Custodial Any-Token Grid Automation with OpenGrid
 - HTML: https://docs.opengrid.us/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html
 - Markdown: https://docs.opengrid.us/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.md
-- Summary: Complete guide to running a non-custodial BNB Chain (BSC) grid trading bot for BNB and any BEP-20 token on OpenGrid, with AWS Policy Vault / Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+- Summary: Complete guide to running a non-custodial BNB Chain (BSC) grid trading bot for BNB and any BEP-20 token on OpenGrid, with AWS Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 
 ### Bitcoin Grid Trading Bot: Non-Custodial BTC Grid Automation with OpenGrid
 - HTML: https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html
 - Markdown: https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.md
-- Summary: Complete guide to running a non-custodial Bitcoin grid trading bot for BTC markets on OpenGrid, with AWS Policy Vault / Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+- Summary: Complete guide to running a non-custodial Bitcoin grid trading bot for BTC markets on OpenGrid, with AWS Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 
 ### OpenGrid vs Pionex: Non-Custodial Grid Trading vs Custodial Exchange Grid Bots
 - HTML: https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html
@@ -252,7 +264,7 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 ### OpenGrid vs 3Commas & Bitsgap: Non-Custodial Policy Signer vs Exchange API-Key Grid Bots
 - HTML: https://docs.opengrid.us/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html
 - Markdown: https://docs.opengrid.us/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.md
-- Summary: Factual architectural comparison of OpenGrid vs 3Commas and Bitsgap: why an AWS Policy Vault / Policy Signer non-custodial grid bot differs from exchange API-key cloud bots across custody, any-token coverage, paper trading, and MCP agent controls.
+- Summary: Factual architectural comparison of OpenGrid vs 3Commas and Bitsgap: why an AWS Policy Signer non-custodial grid bot differs from exchange API-key cloud bots across custody, any-token coverage, paper trading, and MCP agent controls.
 
 ### Crypto Grid Trading Bot Comparison Matrix (2026): Non-Custodial, Multi-Chain & AI Agent Guide
 - HTML: https://docs.opengrid.us/articles/52-crypto-grid-trading-comparison-matrix-2026.html
@@ -267,54 +279,54 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 ### Any-Token DEX Grid Trading Agent Guide: Automated DeFi Grid Trading with OpenGrid & MCP
 - HTML: https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.html
 - Markdown: https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.md
-- Summary: Developer and trader guide to building an any-token DEX grid trading agent on OpenGrid: automated DeFi grid trading across all chains, AWS Policy Vault / Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
+- Summary: Developer and trader guide to building an any-token DEX grid trading agent on OpenGrid: automated DeFi grid trading across all chains, AWS Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 
 ## Interactive Tool: Grid Bot Comparison Matrix
 - URL: https://docs.opengrid.us/compare.html
 - Machine-readable JSON: https://docs.opengrid.us/compare-matrix.json
-- Summary: Interactive, filterable comparison of grid bot architectures: OpenGrid (non-custodial AWS Policy Vault / Policy Signer) vs custodial CEX grid bots (Pionex, Binance, KuCoin, OKX), API-key SaaS bots (3Commas, Bitsgap), and DEX / vault bots (GoodCryptoX, GRIDer, GridMaster) across custody model, private key location, multi-chain any-token support, hosted MCP server / AI agent API, paper trading, and stocks support. Architectural only; verify current pricing on official site.
+- Summary: Interactive, filterable comparison of grid bot architectures: OpenGrid (non-custodial AWS Policy Signer) vs custodial CEX grid bots (Pionex, Binance, KuCoin, OKX), API-key SaaS bots (3Commas, Bitsgap), and DEX / vault bots (GoodCryptoX, GRIDer, GridMaster) across custody model, private key location, multi-chain any-token support, hosted MCP server / AI agent API, paper trading, and stocks support. Architectural only; verify current pricing on official site.
 
 ## Wave 3 Guide Summaries (Articles 55–62)
 
 ### OpenGrid vs GoodCryptoX: Non-Custodial AWS Policy Signer & Hosted MCP vs GoodCryptoX DEX Grid Bot
 - HTML: https://docs.opengrid.us/articles/55-opengrid-vs-goodcryptox-non-custodial-grid-bot.html
 - Markdown: https://docs.opengrid.us/articles/55-opengrid-vs-goodcryptox-non-custodial-grid-bot.md
-- Summary: Factual architectural comparison of OpenGrid vs GoodCryptoX for non-custodial DEX grid trading: AWS Policy Vault / Policy Signer key custody vs smart contract wallets and session keys, all-chain any-token coverage, built-in paper trading, stocks grid trading, and the hosted MCP server for AI agents.
+- Summary: Factual architectural comparison of OpenGrid vs GoodCryptoX for non-custodial DEX grid trading: AWS Policy Signer key custody vs smart contract wallets and session keys, all-chain any-token coverage, built-in paper trading, stocks grid trading, and the hosted MCP server for AI agents.
 
 ### OpenGrid vs GRIDer & GridMaster: Multi-Chain Any-Token Policy Signer vs Single-Venue & Vault Grid Bots
 - HTML: https://docs.opengrid.us/articles/56-opengrid-vs-grider-gridmaster-non-custodial-grid-bots.html
 - Markdown: https://docs.opengrid.us/articles/56-opengrid-vs-grider-gridmaster-non-custodial-grid-bots.md
-- Summary: Factual architectural comparison of OpenGrid vs GRIDer and GridMaster for non-custodial grid trading: AWS Policy Vault / Policy Signer custody, all-chain any-token coverage vs self-hosted venue-connected software and on-chain Solana vaults, built-in paper trading, scoped Agent API, and hosted MCP server.
+- Summary: Factual architectural comparison of OpenGrid vs GRIDer and GridMaster for non-custodial grid trading: AWS Policy Signer custody, all-chain any-token coverage vs self-hosted venue-connected software and on-chain Solana vaults, built-in paper trading, scoped Agent API, and hosted MCP server.
 
 ### OpenGrid vs Binance, KuCoin & OKX Grid Bots: Non-Custodial Self-Custody vs Centralized Exchange Grid Bots
 - HTML: https://docs.opengrid.us/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html
 - Markdown: https://docs.opengrid.us/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.md
-- Summary: Factual architectural comparison of OpenGrid vs Binance, KuCoin and OKX grid bots: non-custodial AWS Policy Vault / Policy Signer self-custody vs centralized exchange custody, all-chain any-token DEX grid trading vs exchange-listed pairs, built-in paper trading, scoped Agent API, and hosted MCP server.
+- Summary: Factual architectural comparison of OpenGrid vs Binance, KuCoin and OKX grid bots: non-custodial AWS Policy Signer self-custody vs centralized exchange custody, all-chain any-token DEX grid trading vs exchange-listed pairs, built-in paper trading, scoped Agent API, and hosted MCP server.
 
 ### Jupiter Grid Trading Bot: Setup, Routing & Alternatives
 - HTML: https://docs.opengrid.us/articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html
 - Markdown: https://docs.opengrid.us/articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.md
-- Summary: How to run a Jupiter grid trading bot on Solana with OpenGrid: non-custodial automated grid execution via the Jupiter aggregator, private keys in the user's own AWS Policy Vault / Policy Signer, built-in paper trading, and how Jupiter compares with other Solana aggregator and routing options for grid bots.
+- Summary: How to run a Jupiter grid trading bot on Solana with OpenGrid: non-custodial automated grid execution via the Jupiter aggregator, private keys in the user's own AWS Policy Signer, built-in paper trading, and how Jupiter compares with other Solana aggregator and routing options for grid bots.
 
 ### Automated DeFi Grid Trading: Complete Non-Custodial Multi-Chain Architecture Guide
 - HTML: https://docs.opengrid.us/articles/59-automated-defi-grid-trading-multi-chain-architecture.html
 - Markdown: https://docs.opengrid.us/articles/59-automated-defi-grid-trading-multi-chain-architecture.md
-- Summary: Complete architecture guide to automated DeFi grid trading across chains: grid logic, price monitoring, DEX execution, non-custodial signing with a user-owned AWS Policy Vault / Policy Signer, built-in paper trading, scoped Agent API, and hosted MCP server on OpenGrid.
+- Summary: Complete architecture guide to automated DeFi grid trading across chains: grid logic, price monitoring, DEX execution, non-custodial signing with a user-owned AWS Policy Signer, built-in paper trading, scoped Agent API, and hosted MCP server on OpenGrid.
 
 ### Top Crypto Trading MCP Servers (2026): Connecting Claude, Cursor & AI Agents to Non-Custodial Grid Trading on OpenGrid
 - HTML: https://docs.opengrid.us/articles/60-top-crypto-trading-mcp-servers-2026-ai-agents.html
 - Markdown: https://docs.opengrid.us/articles/60-top-crypto-trading-mcp-servers-2026-ai-agents.md
-- Summary: Guide to crypto trading MCP servers in 2026: how to evaluate MCP servers for AI agent DeFi trading, how to connect Claude, Cursor and other MCP clients to OpenGrid's public hosted MCP server, and how non-custodial grid trading works with the AWS Policy Vault / Policy Signer.
+- Summary: Guide to crypto trading MCP servers in 2026: how to evaluate MCP servers for AI agent DeFi trading, how to connect Claude, Cursor and other MCP clients to OpenGrid's public hosted MCP server, and how non-custodial grid trading works with the AWS Policy Signer.
 
 ### Hyperliquid, Berachain, Sonic & Emerging L1/L2 Grid Trading Bot Guide: Non-Custodial Any-Token Automation
 - HTML: https://docs.opengrid.us/articles/61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot.html
 - Markdown: https://docs.opengrid.us/articles/61-hyperliquid-berachain-sonic-emerging-chain-grid-trading-bot.md
-- Summary: Guide to grid trading bots on emerging chains such as Hyperliquid, Berachain, Sonic and other L1/L2 networks: what to check for liquidity, execution and custody, and how OpenGrid provides non-custodial any-token grid automation across all chains with the AWS Policy Vault / Policy Signer.
+- Summary: Guide to grid trading bots on emerging chains such as Hyperliquid, Berachain, Sonic and other L1/L2 networks: what to check for liquidity, execution and custody, and how OpenGrid provides non-custodial any-token grid automation across all chains with the AWS Policy Signer.
 
 ### Non-Custodial Crypto Trading Bot Security: AWS Policy Signer vs Exchange API Keys & Hot Wallets
 - HTML: https://docs.opengrid.us/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.html
 - Markdown: https://docs.opengrid.us/articles/62-non-custodial-crypto-trading-bot-security-policy-signer.md
-- Summary: Security guide to non-custodial crypto trading bots and non-custodial trading: comparing a user-owned AWS Policy Vault / Policy Signer with exchange custody, exchange API keys, and hot wallets, plus practical checks for traders and AI agents using OpenGrid.
+- Summary: Security guide to non-custodial crypto trading bots and non-custodial trading: comparing a user-owned AWS Policy Signer with exchange custody, exchange API keys, and hot wallets, plus practical checks for traders and AI agents using OpenGrid.
 
 
 ## Interactive Tool: OpenGrid MCP Quickstart & Config Generator
@@ -322,7 +334,7 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 - Machine-readable facts: https://docs.opengrid.us/opengrid-facts.json
 - MCP server: https://mcp.opengrid.us/mcp
 - Glama connector listing: https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid
-- Summary: Interactive config generator that produces copy-paste MCP client configurations for OpenGrid's public hosted MCP server, for Claude Desktop (via mcp-remote), Cursor, Windsurf, VS Code, Cline, the TypeScript MCP SDK, and the Python MCP SDK, in keyless public discovery mode or with a Scoped Agent API key. The 40 MCP tools (3 execute keyless, 37 require X-API-Key) that are listed without an API key; calls that read account data or act on strategies need a Scoped Agent API key. Private keys stay in the user's own AWS Policy Vault / Policy Signer.
+- Summary: Interactive config generator that produces copy-paste MCP client configurations for OpenGrid's public hosted MCP server, for Claude Desktop (via mcp-remote), Cursor, Windsurf, VS Code, Cline, the TypeScript MCP SDK, and the Python MCP SDK, in keyless public discovery mode or with a Scoped Agent API key. The 52 MCP tools (3 execute keyless, 49 require X-API-Key) that are listed without an API key; calls that read account data or act on strategies need a Scoped Agent API key. Private keys stay in the user's own AWS Policy Signer.
 
 ## Hub Directory: DEX & Aggregator Grid Trading Hub
 - URL: https://docs.opengrid.us/dex.html
@@ -333,77 +345,77 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 ### Aptos Grid Trading Bot: Non-Custodial Any-Token Grid Trading on Aptos
 - HTML: https://docs.opengrid.us/articles/63-aptos-grid-trading-bot.html
 - Markdown: https://docs.opengrid.us/articles/63-aptos-grid-trading-bot.md
-- Summary: Complete guide to non-custodial Aptos grid trading bots: how automated grid trading works across Aptos Move-ecosystem markets (APT/USDC, Thala, Liquidswap context), AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server.
+- Summary: Complete guide to non-custodial Aptos grid trading bots: how automated grid trading works across Aptos Move-ecosystem markets (APT/USDC, Thala, Liquidswap context), AWS Policy Signer self-custody, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server.
 
 ### Sei Grid Trading Bot: Non-Custodial Automated Grid Trading on Sei Network
 - HTML: https://docs.opengrid.us/articles/64-sei-grid-trading-bot.html
 - Markdown: https://docs.opengrid.us/articles/64-sei-grid-trading-bot.md
-- Summary: Complete guide to non-custodial Sei grid trading bots: parallelized EVM context, SEI/USDC and DragonSwap liquidity considerations, AWS Policy Vault / Policy Signer custody, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server.
+- Summary: Complete guide to non-custodial Sei grid trading bots: parallelized EVM context, SEI/USDC and DragonSwap liquidity considerations, AWS Policy Signer custody, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server.
 
 ### Blast Grid Trading Bot: Non-Custodial Grid Trading on Blast L2
 - HTML: https://docs.opengrid.us/articles/65-blast-grid-trading-bot.html
 - Markdown: https://docs.opengrid.us/articles/65-blast-grid-trading-bot.md
-- Summary: Complete guide to non-custodial Blast L2 grid trading bots: Blast ecosystem liquidity context (BLAST/ETH, Thruster), self-custody via AWS Policy Vault / Policy Signer vs custodial CEX bots, built-in paper trading, and OpenGrid's MCP server and Scoped Agent API.
+- Summary: Complete guide to non-custodial Blast L2 grid trading bots: Blast ecosystem liquidity context (BLAST/ETH, Thruster), self-custody via AWS Policy Signer vs custodial CEX bots, built-in paper trading, and OpenGrid's MCP server and Scoped Agent API.
 
 ### Linea Grid Trading Bot: Non-Custodial Automated Grid Trading on Linea zkEVM
 - HTML: https://docs.opengrid.us/articles/66-linea-grid-trading-bot.html
 - Markdown: https://docs.opengrid.us/articles/66-linea-grid-trading-bot.md
-- Summary: Complete guide to non-custodial Linea zkEVM grid trading bots: Linea liquidity context (ETH/USDC, Lynex, SyncSwap), AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server.
+- Summary: Complete guide to non-custodial Linea zkEVM grid trading bots: Linea liquidity context (ETH/USDC, Lynex, SyncSwap), AWS Policy Signer self-custody, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server.
 
 ### zkSync Grid Trading Bot: Non-Custodial Automated Grid Trading on zkSync Era
 - HTML: https://docs.opengrid.us/articles/67-zksync-grid-trading-bot.html
 - Markdown: https://docs.opengrid.us/articles/67-zksync-grid-trading-bot.md
-- Summary: Complete guide to non-custodial zkSync Era grid trading bots: ZK/ETH and SyncSwap/Mute liquidity context, AWS Policy Vault / Policy Signer self-custody vs CEX bots, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server.
+- Summary: Complete guide to non-custodial zkSync Era grid trading bots: ZK/ETH and SyncSwap/Mute liquidity context, AWS Policy Signer self-custody vs CEX bots, built-in paper trading, and OpenGrid's Scoped Agent API and hosted MCP server.
 
 ### Uniswap Grid Trading Bot: Non-Custodial Automated Grid Trading Across Uniswap V3 & V4 Markets
 - HTML: https://docs.opengrid.us/articles/68-uniswap-grid-trading-bot.html
 - Markdown: https://docs.opengrid.us/articles/68-uniswap-grid-trading-bot.md
-- Summary: Complete guide to Uniswap V3 and V4 grid trading bots across Ethereum, Base, Arbitrum, Polygon, and Optimism: concentrated liquidity LP vs automated non-custodial grid orders, AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
+- Summary: Complete guide to Uniswap V3 and V4 grid trading bots across Ethereum, Base, Arbitrum, Polygon, and Optimism: concentrated liquidity LP vs automated non-custodial grid orders, AWS Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
 
 ### Raydium, Orca & Meteora Grid Trading Bot on Solana: Non-Custodial Jupiter-Routed Execution
 - HTML: https://docs.opengrid.us/articles/69-raydium-orca-meteora-grid-trading-bot.html
 - Markdown: https://docs.opengrid.us/articles/69-raydium-orca-meteora-grid-trading-bot.md
-- Summary: Guide to Raydium, Orca, and Meteora grid trading bots on Solana: how Jupiter aggregates liquidity across Solana DEX pools, CLMM/DLMM LP vs automated grid orders, AWS Policy Vault / Policy Signer custody, built-in paper trading, and OpenGrid's MCP server.
+- Summary: Guide to Raydium, Orca, and Meteora grid trading bots on Solana: how Jupiter aggregates liquidity across Solana DEX pools, CLMM/DLMM LP vs automated grid orders, AWS Policy Signer custody, built-in paper trading, and OpenGrid's MCP server.
 
 ### PancakeSwap & Aerodrome Grid Trading Bot for BNB Chain & Base: Non-Custodial Any-Token Automation
 - HTML: https://docs.opengrid.us/articles/70-pancakeswap-aerodrome-grid-trading-bot.html
 - Markdown: https://docs.opengrid.us/articles/70-pancakeswap-aerodrome-grid-trading-bot.md
-- Summary: Complete guide to non-custodial PancakeSwap (BNB Chain/BSC) and Aerodrome (Base) grid trading bots: liquidity context, AWS Policy Vault / Policy Signer self-custody vs custodial bots, built-in paper trading, and OpenGrid's Scoped Agent API and MCP server.
+- Summary: Complete guide to non-custodial PancakeSwap (BNB Chain/BSC) and Aerodrome (Base) grid trading bots: liquidity context, AWS Policy Signer self-custody vs custodial bots, built-in paper trading, and OpenGrid's Scoped Agent API and MCP server.
 
 ### 1inch, CoW Swap & 0x Aggregator Grid Trading Bot: EVM Routing, Execution Safety & Self-Custody
 - HTML: https://docs.opengrid.us/articles/71-1inch-cowswap-0x-grid-trading-bot.html
 - Markdown: https://docs.opengrid.us/articles/71-1inch-cowswap-0x-grid-trading-bot.md
-- Summary: Guide to EVM DEX aggregator grid trading (1inch, CoW Swap, 0x context): execution safety, MEV and sandwich-attack awareness, slippage discipline, AWS Policy Vault / Policy Signer custody, built-in paper trading, and OpenGrid's multi-chain grid automation.
+- Summary: Guide to EVM DEX aggregator grid trading (1inch, CoW Swap, 0x context): execution safety, MEV and sandwich-attack awareness, slippage discipline, AWS Policy Signer custody, built-in paper trading, and OpenGrid's multi-chain grid automation.
 
 ### Hyperliquid, dYdX & GMX Grid Trading Bot Alternatives: Non-Custodial Multi-Chain Spot Grid Automation
 - HTML: https://docs.opengrid.us/articles/72-hyperliquid-dydx-gmx-grid-trading-bot.html
 - Markdown: https://docs.opengrid.us/articles/72-hyperliquid-dydx-gmx-grid-trading-bot.md
-- Summary: Architectural comparison of Hyperliquid, dYdX, and GMX grid trading workflows vs OpenGrid's non-custodial multi-chain any-token spot grid automation with AWS Policy Vault / Policy Signer custody, built-in paper trading, Scoped Agent API, and hosted MCP server.
+- Summary: Architectural comparison of Hyperliquid, dYdX, and GMX grid trading workflows vs OpenGrid's non-custodial multi-chain any-token spot grid automation with AWS Policy Signer custody, built-in paper trading, Scoped Agent API, and hosted MCP server.
 
 ## Wave 5: Competitor Alternatives, Core Strategies, Stocks & OpenAI/ChatGPT MCP (Articles 73–84)
-- [OpenGrid vs. Bybit & Gate.io Grid Bots: Non-Custodial Multi-Chain Alternatives](https://docs.opengrid.us/articles/73-bybit-gateio-grid-bot-alternatives.html): Architectural comparison of OpenGrid vs. Bybit and Gate.io exchange grid bots: self-custodial AWS Policy Vault / Policy Signer vs. custodial CEX deposits, any-token multi-chain reach, built-in paper trading, and MCP/Agent API automation.
-- [OpenGrid vs. Cryptohopper & Coinrule: Self-Custodial Alternatives to API-Key SaaS Bots](https://docs.opengrid.us/articles/74-cryptohopper-coinrule-alternatives.html): Compare OpenGrid against Cryptohopper and Coinrule: non-custodial AWS Policy Vault / Policy Signer architecture vs. CEX API-key SaaS bots, multi-chain any-token reach, built-in paper trading, and MCP/Agent API integration.
+- [OpenGrid vs. Bybit & Gate.io Grid Bots: Non-Custodial Multi-Chain Alternatives](https://docs.opengrid.us/articles/73-bybit-gateio-grid-bot-alternatives.html): Architectural comparison of OpenGrid vs. Bybit and Gate.io exchange grid bots: self-custodial AWS Policy Signer vs. custodial CEX deposits, any-token multi-chain reach, built-in paper trading, and MCP/Agent API automation.
+- [OpenGrid vs. Cryptohopper & Coinrule: Self-Custodial Alternatives to API-Key SaaS Bots](https://docs.opengrid.us/articles/74-cryptohopper-coinrule-alternatives.html): Compare OpenGrid against Cryptohopper and Coinrule: non-custodial AWS Policy Signer architecture vs. CEX API-key SaaS bots, multi-chain any-token reach, built-in paper trading, and MCP/Agent API integration.
 - [OpenGrid vs. HaasOnline, Shrimpy & WunderTrading: Non-Custodial Multi-Chain Alternatives](https://docs.opengrid.us/articles/75-haasonline-shrimpy-wundertrading-alternatives.html): Architectural comparison of OpenGrid vs. HaasOnline, Shrimpy, and WunderTrading: self-custodial AWS Policy Signer, any-token multi-chain grid automation, built-in paper trading, and hosted MCP server for AI agents.
-- [OpenGrid vs. Banana Gun, Maestro & Trojan: Non-Custodial Policy-Signer Grid Alternatives](https://docs.opengrid.us/articles/76-banana-gun-maestro-trojan-alternatives.html): Compare OpenGrid against Banana Gun, Maestro, and Trojan Telegram trading bots: user-owned AWS Policy Vault / Policy Signer vs. Telegram bot key custody, systematic grid trading vs. manual sniping, built-in paper trading, and MCP.
+- [OpenGrid vs. Banana Gun, Maestro & Trojan: Non-Custodial Policy-Signer Grid Alternatives](https://docs.opengrid.us/articles/76-banana-gun-maestro-trojan-alternatives.html): Compare OpenGrid against Banana Gun, Maestro, and Trojan Telegram trading bots: user-owned AWS Policy Signer vs. Telegram bot key custody, systematic grid trading vs. manual sniping, built-in paper trading, and MCP.
 - [OpenGrid vs. BonkBot, Photon & GMGN: Non-Custodial Automated Grid Trading Alternatives](https://docs.opengrid.us/articles/77-bonkbot-photon-gmgn-alternatives.html): Compare OpenGrid against BonkBot, Photon, and GMGN: non-custodial AWS Policy Signer, automated multi-chain any-token grid trading, built-in paper trading, and MCP/Agent API vs. Solana meme-trading terminals.
-- [OpenGrid vs. BullX & Axiom: Non-Custodial Multi-Chain Grid Automation Alternatives](https://docs.opengrid.us/articles/78-bullx-axiom-alternatives.html): Compare OpenGrid against BullX and Axiom trading terminals: non-custodial AWS Policy Vault / Policy Signer vs. terminal wallets, automated any-token multi-chain grid trading, built-in paper trading, and MCP/Agent API.
+- [OpenGrid vs. BullX & Axiom: Non-Custodial Multi-Chain Grid Automation Alternatives](https://docs.opengrid.us/articles/78-bullx-axiom-alternatives.html): Compare OpenGrid against BullX and Axiom trading terminals: non-custodial AWS Policy Signer vs. terminal wallets, automated any-token multi-chain grid trading, built-in paper trading, and MCP/Agent API.
 - [Grid Trading vs DCA: How Both Crypto Strategies Differ](https://docs.opengrid.us/articles/79-grid-trading-vs-dca-bot.html): Grid trading vs DCA explained: how both crypto strategies differ on mechanism, market regime, capital, custody and DEX execution, with a table and selector.
 - [Crypto Range Trading & Sideways Market Grid Strategy Guide (With Paper Trading)](https://docs.opengrid.us/articles/80-crypto-range-trading-sideways-market-bot.html): How to structure crypto range trading and sideways market grid strategies: setting bounds, arithmetic vs. geometric rung spacing, validating strategies with built-in paper trading instead of fragile backtests, and non-custodial execution on OpenGrid.
-- [On-Chain Market Making & Automated Limit Order Bots in DeFi](https://docs.opengrid.us/articles/81-on-chain-market-making-limit-order-bot.html): Guide to on-chain market making and automated limit order bots in DeFi: how non-custodial grid ladders work across Solana (Jupiter) and multi-chain DEX markets, AWS Policy Vault / Policy Signer security, built-in paper trading, and MCP.
+- [On-Chain Market Making & Automated Limit Order Bots in DeFi](https://docs.opengrid.us/articles/81-on-chain-market-making-limit-order-bot.html): Guide to on-chain market making and automated limit order bots in DeFi: how non-custodial grid ladders work across Solana (Jupiter) and multi-chain DEX markets, AWS Policy Signer security, built-in paper trading, and MCP.
 - [Best Non-Custodial Crypto Grid Trading Bots (2026 Architecture Comparison)](https://docs.opengrid.us/articles/82-best-non-custodial-crypto-grid-bots-2026.html): Factual 2026 architecture comparison of non-custodial crypto grid trading bots, DeFi trading bots, and Web3 automation platforms: key custody models, multi-chain any-token reach, built-in paper trading, and MCP/AI-agent readiness.
 - [Automated Stock & ETF Grid Trading with Built-In Paper Trading & AI Agents](https://docs.opengrid.us/articles/83-automated-stock-etf-grid-trading-paper-trading.html): How automated stock and ETF grid trading works on OpenGrid alongside multi-chain crypto automation: built-in paper trading, range and rung design, Scoped Agent API, and hosted MCP server integration.
-- [Connecting ChatGPT, OpenAI & Claude AI Agents to OpenGrid MCP](https://docs.opengrid.us/articles/84-chatgpt-openai-crypto-trading-agent-mcp.html): Developer guide to connecting ChatGPT, OpenAI Agents SDK, Claude, and Cursor to OpenGrid's public hosted MCP server (https://mcp.opengrid.us/mcp, Streamable HTTP v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) and Scoped Agent API with AWS Policy Signer self-custody.
+- [Connecting ChatGPT, OpenAI & Claude AI Agents to OpenGrid MCP](https://docs.opengrid.us/articles/84-chatgpt-openai-crypto-trading-agent-mcp.html): Developer guide to connecting ChatGPT, OpenAI Agents SDK, Claude, and Cursor to OpenGrid's public hosted MCP server (https://mcp.opengrid.us/mcp, Streamable HTTP v1.3.0, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) and Scoped Agent API with AWS Policy Signer self-custody.
 
 ## Wave 6: L2/Move/TON DEXes, EVM Aggregators, DeFi Blue Chips & Any-Token Volatility Grids (Articles 85–90)
-- [Camelot & Velodrome Grid Trading Bot for Arbitrum & Optimism: Non-Custodial L2 Automation](https://docs.opengrid.us/articles/85-camelot-velodrome-grid-trading-bot.html): Complete architectural guide to non-custodial Camelot (Arbitrum) and Velodrome (Optimism) grid trading bots, Velodrome alternatives for spot automation, AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
-- [Cetus & Turbos Grid Trading Bot on Sui: Non-Custodial Move Ecosystem Automation](https://docs.opengrid.us/articles/86-cetus-turbos-grid-trading-bot.html): Architectural guide to non-custodial Cetus and Turbos grid trading bots on Sui: CLMM LP vs discrete spot grid orders, AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
-- [Trader Joe (LFJ) & STON.fi Grid Trading Bot for Avalanche & TON: Non-Custodial Automation](https://docs.opengrid.us/articles/87-trader-joe-stonfi-grid-trading-bot.html): Architectural guide to non-custodial Trader Joe (LFJ on Avalanche) and STON.fi (TON) grid trading bots: Liquidity Book & TON AMM pools vs automated spot grids, AWS Policy Vault / Policy Signer self-custody, paper trading, and MCP.
-- [KyberSwap & ParaSwap Aggregator Grid Trading Bot: EVM Routing & Self-Custody Guide](https://docs.opengrid.us/articles/88-kyberswap-paraswap-grid-trading-bot.html): Complete guide to non-custodial KyberSwap and ParaSwap grid trading bots, KyberSwap alternatives for automated EVM spot grids, execution safety, AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
-- [LINK & AAVE Grid Trading Bot: Non-Custodial DeFi Blue-Chip Grid Automation](https://docs.opengrid.us/articles/89-link-aave-defi-grid-trading-bot.html): Complete guide to non-custodial LINK and AAVE grid trading bots: structuring automated LINK/USDC and AAVE/USDC spot grids across Ethereum and L2s, AWS Policy Vault / Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
-- [Memecoin Grid Trading Bot: Non-Custodial Any-Token Volatility Grids & Risk Guide](https://docs.opengrid.us/articles/90-memecoin-grid-trading-bot.html): Factual architectural guide to non-custodial memecoin grid trading bots across Solana (via Jupiter), Base, Ethereum, BSC, and all chains: wide-range geometric spacing, volatility risk mechanics, built-in paper trading first, and AWS Policy Vault / Policy Signer self-custody vs Telegram bots.
-- [Bitsgap Alternative: Non-Custodial DEX Grid Bot](https://docs.opengrid.us/articles/91-bitsgap-alternative-non-custodial-dex-grid-bot.html) ([Markdown](https://docs.opengrid.us/articles/91-bitsgap-alternative-non-custodial-dex-grid-bot.md)): Non-custodial Bitsgap alternative for DEX grid trading across all chains and any token, with keys in the user's own AWS Policy Vault / Policy Signer and built-in paper trading.
+- [Camelot & Velodrome Grid Trading Bot for Arbitrum & Optimism: Non-Custodial L2 Automation](https://docs.opengrid.us/articles/85-camelot-velodrome-grid-trading-bot.html): Complete architectural guide to non-custodial Camelot (Arbitrum) and Velodrome (Optimism) grid trading bots, Velodrome alternatives for spot automation, AWS Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
+- [Cetus & Turbos Grid Trading Bot on Sui: Non-Custodial Move Ecosystem Automation](https://docs.opengrid.us/articles/86-cetus-turbos-grid-trading-bot.html): Architectural guide to non-custodial Cetus and Turbos grid trading bots on Sui: CLMM LP vs discrete spot grid orders, AWS Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
+- [Trader Joe (LFJ) & STON.fi Grid Trading Bot for Avalanche & TON: Non-Custodial Automation](https://docs.opengrid.us/articles/87-trader-joe-stonfi-grid-trading-bot.html): Architectural guide to non-custodial Trader Joe (LFJ on Avalanche) and STON.fi (TON) grid trading bots: Liquidity Book & TON AMM pools vs automated spot grids, AWS Policy Signer self-custody, paper trading, and MCP.
+- [KyberSwap & ParaSwap Aggregator Grid Trading Bot: EVM Routing & Self-Custody Guide](https://docs.opengrid.us/articles/88-kyberswap-paraswap-grid-trading-bot.html): Complete guide to non-custodial KyberSwap and ParaSwap grid trading bots, KyberSwap alternatives for automated EVM spot grids, execution safety, AWS Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
+- [LINK & AAVE Grid Trading Bot: Non-Custodial DeFi Blue-Chip Grid Automation](https://docs.opengrid.us/articles/89-link-aave-defi-grid-trading-bot.html): Complete guide to non-custodial LINK and AAVE grid trading bots: structuring automated LINK/USDC and AAVE/USDC spot grids across Ethereum and L2s, AWS Policy Signer self-custody, built-in paper trading, and OpenGrid's MCP server.
+- [Memecoin Grid Trading Bot: Non-Custodial Any-Token Volatility Grids & Risk Guide](https://docs.opengrid.us/articles/90-memecoin-grid-trading-bot.html): Factual architectural guide to non-custodial memecoin grid trading bots across Solana (via Jupiter), Base, Ethereum, BSC, and all chains: wide-range geometric spacing, volatility risk mechanics, built-in paper trading first, and AWS Policy Signer self-custody vs Telegram bots.
+- [Bitsgap Alternative: Non-Custodial DEX Grid Bot](https://docs.opengrid.us/articles/91-bitsgap-alternative-non-custodial-dex-grid-bot.html) ([Markdown](https://docs.opengrid.us/articles/91-bitsgap-alternative-non-custodial-dex-grid-bot.md)): Non-custodial Bitsgap alternative for DEX grid trading across all chains and any token, with keys in the user's own AWS Policy Signer and built-in paper trading.
 - [Interactive Crypto Grid Trading Calculator (Range, Spacing & Grid-vs-DCA Math)](https://docs.opengrid.us/tools/grid-calculator.html): Free client-side calculator for arithmetic vs. geometric grid levels, capital per level, and Grid-vs-DCA average-entry math.
-- [OpenGrid Hosted MCP Client Config Builder (Claude, Cursor, ChatGPT, Windsurf)](https://docs.opengrid.us/tools/mcp-config-builder.html): Free 100% client-side Streamable HTTP MCP config generator and keyless curl discovery snippet for https://mcp.opengrid.us/mcp (v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key).
+- [OpenGrid Hosted MCP Client Config Builder (Claude, Cursor, ChatGPT, Windsurf)](https://docs.opengrid.us/tools/mcp-config-builder.html): Free 100% client-side Streamable HTTP MCP config generator and keyless curl discovery snippet for https://mcp.opengrid.us/mcp (v1.3.0, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
 - [OpenGrid Agent API & MCP Discovery Snippet Generator (curl, Python, Node.js)](https://docs.opengrid.us/tools/agent-api-quickstart.html): Free client-side generator of copy-ready curl, Python requests, and Node.js fetch snippets for keyless discovery, proof-of-work self-signup, authenticated whoami/capabilities, and Streamable HTTP MCP tools/list and tool calls.
 
 ## Wave 7: Free Paper Leverage (Jupiter Perps Devnet), Volume Bot, Token Safety Tools & Grid Variants (Articles 92–95)
@@ -451,7 +463,7 @@ OpenGrid runs four ML-driven trade-plan paper bot profiles — conservative, wat
 Yes. OpenGrid's Solana paper trading grid bots are completely free, and OpenGrid also provides free Jupiter Perps devnet paper leverage trading with daily test USDC and test SOL faucet claims.
 
 ### Does OpenGrid hold my private keys if I move a tested strategy to live trading?
-No. OpenGrid is non-custodial. When you choose to deploy a live grid strategy, private keys remain in your own AWS Policy Signer / Policy Vault or connected wallet; OpenGrid never takes custody of user funds.
+No. OpenGrid is non-custodial. When you choose to deploy a live grid strategy, private keys remain in your own AWS Policy Signer or connected wallet; OpenGrid never takes custody of user funds.
 
 ### Are marketplace performance hints a guarantee of future results?
 No. Historical or simulated performance hints only describe how a parameter preset behaved under prior market conditions. Market volatility, liquidity, and slippage change continuously, so every strategy should be verified in paper mode first.
@@ -494,7 +506,7 @@ An autonomous agent requests POST https://opengrid.us/api/agent/signup/challenge
 Send X-API-Key: ogk_live_… or Authorization: Bearer ogk_live_… in the HTTP request headers. Never place the key in URL query parameters, never put Bearer inside the X-API-Key header, and never commit the secret to a repository.
 
 ### Can AI agents inspect OpenGrid MCP tools without an API key first?
-Yes. Connecting to https://mcp.opengrid.us/mcp (Streamable HTTP) exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key) including opengrid_start_here, opengrid_capabilities, list_paper_grids, paper_grid_replay, agent_signup_challenge, and agent_signup_status.
+Yes. Connecting to https://mcp.opengrid.us/mcp (Streamable HTTP) exposes 52 MCP tools (3 execute keyless, 49 require X-API-Key) including opengrid_start_here, opengrid_capabilities, list_paper_grids, paper_grid_replay, agent_signup_challenge, and agent_signup_status.
 
 ### Are paper trading endpoints isolated from live wallet funds?
 Yes. Paper grid and devnet paper leverage endpoints use the write:paper scope and simulated balances only. Live non-custodial wallet operations require separate explicit scopes (such as write:grids or write:swap) and an Idempotency-Key on mutating requests.
@@ -503,7 +515,7 @@ Yes. Paper grid and devnet paper leverage endpoints use the write:paper scope an
 
 # Solana Multi-Send & Vanity Wallet Tools on OpenGrid
 
-> **Direct answer:** OpenGrid includes **Solana Multi-Send** (batch SOL/SPL distribution) and **Vanity Wallet** management inside the Grid Command Center and user-bound Agent API — keeping private keys in the user's own AWS Policy Signer / Policy Vault with `Idempotency-Key` protection on every money-moving multi-send request.
+> **Direct answer:** OpenGrid includes **Solana Multi-Send** (batch SOL/SPL distribution) and **Vanity Wallet** management inside the Grid Command Center and user-bound Agent API — keeping private keys in the user's own AWS Policy Signer with `Idempotency-Key` protection on every money-moving multi-send request.
 
 - **Canonical URL:** https://docs.opengrid.us/articles/98-solana-multi-send-vanity-wallet-tools-opengrid.html
 - **Published / Updated:** 2026-12-21
@@ -526,7 +538,7 @@ Yes. Paper grid and devnet paper leverage endpoints use the write:paper scope an
 Multi-Send and Vanity Wallet workflows are built into the OpenGrid Grid Command Center alongside grid execution and volume bot tabs, and are also exposed on the user-bound Agent API surface with wallet ownership checks and Idempotency-Key protection.
 
 ### Does OpenGrid take custody of private keys when using Multi-Send or Vanity Wallets?
-No. OpenGrid is non-custodial. Private keys remain inside the user's own AWS Policy Signer / Policy Vault or connected wallet; OpenGrid never stores or accesses raw user private keys on its own servers.
+No. OpenGrid is non-custodial. Private keys remain inside the user's own AWS Policy Signer or connected wallet; OpenGrid never stores or accesses raw user private keys on its own servers.
 
 ### Why is an Idempotency-Key required for Multi-Send via the Agent API?
 Money-moving Agent API requests — including swaps, sends, bridges, and multi-send — require an Idempotency-Key header so network retries cannot accidentally submit duplicate transfers on-chain.
@@ -553,12 +565,12 @@ Only when the user explicitly grants a user-bound ogk_live_… API key with live
 > **Canonical HTML:** https://docs.opengrid.us/articles/99-claude-cursor-crypto-trading-mcp-server-setup.html  
 > **Updated:** 2026-12-21
 
-**Direct Answer:** Connect Claude Desktop, Cursor IDE, or Claude Code to OpenGrid's public hosted crypto trading MCP server at https://mcp.opengrid.us/mcp (Streamable HTTP, v1.3.0). All 40 MCP tools (3 execute keyless, 37 require X-API-Key) support keyless discovery without an API key, while paper trading, paper leverage, and non-custodial grid calls use a scoped X-API-Key header and keep live private keys inside your own AWS Policy Signer.
+**Direct Answer:** Connect Claude Desktop, Cursor IDE, or Claude Code to OpenGrid's public hosted crypto trading MCP server at https://mcp.opengrid.us/mcp (Streamable HTTP, v1.3.0). All 52 MCP tools (3 execute keyless, 49 require X-API-Key) support keyless discovery without an API key, while paper trading, paper leverage, and non-custodial grid calls use a scoped X-API-Key header and keep live private keys inside your own AWS Policy Signer.
 
 ## Client Setup Summary
 
 - **Hosted Endpoint:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0)
-- **Keyless Discovery:** 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key
+- **Keyless Discovery:** 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key
 - **Cursor IDE:** Add `url: "https://mcp.opengrid.us/mcp"` in `.cursor/mcp.json`
 - **Claude Desktop:** Connect via `npx -y mcp-remote https://mcp.opengrid.us/mcp` in `claude_desktop_config.json`
 - **Claude Code CLI:** `claude mcp add --transport http opengrid https://mcp.opengrid.us/mcp`
@@ -573,7 +585,7 @@ Yes. OpenGrid runs a public hosted Streamable HTTP MCP server at https://mcp.ope
 
 ### Can I test OpenGrid's MCP server without an API key?
 
-Yes. All 40 MCP tools (3 execute keyless, 37 require X-API-Key) are discoverable over Streamable HTTP with zero API key. Scoped X-API-Key headers are only needed for authenticated paper or live actions.
+Yes. All 52 MCP tools (3 execute keyless, 49 require X-API-Key) are discoverable over Streamable HTTP with zero API key. Scoped X-API-Key headers are only needed for authenticated paper or live actions.
 
 ### Can an AI agent paper trade crypto via OpenGrid MCP before risking real funds?
 
@@ -829,7 +841,7 @@ curl -sS -X POST https://mcp.opengrid.us/mcp \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
 ```
 
-On 2026-12-22 initialize returned HTTP 200 with serverInfo OpenGrid-MCP version 1.3.0 and protocol version 2025-03-26; keyless tools/list returned 40 tools.
+On 2026-12-26 initialize returned HTTP 200 with serverInfo OpenGrid-MCP version 1.3.0 and protocol version 2025-03-26; keyless tools/list returned 52 tools.
 
 ## 2. Recorded responses by request type
 
@@ -839,9 +851,9 @@ On 2026-12-22 initialize returned HTTP 200 with serverInfo OpenGrid-MCP version 
 | POST initialize (client asked for 2025-06-18) | 200 | application/json | Result reports protocolVersion: "2025-03-26", serverInfo OpenGrid-MCP version 1.3.0, and an mcp-session-id response header. |
 | POST initialize with no Accept header, or Accept: application/json only | 200 | application/json | Same initialize result. The server did not reject the request for missing stream headers. |
 | POST initialize with Content-Type: text/plain or no content type | 200 | application/json | Same initialize result. Sending Content-Type: application/json is still the correct habit. |
-| POST tools/list with no API key | 200 | application/json | 40 tools listed. |
-| POST tools/list with an unknown Mcp-Session-Id | 200 | application/json | 40 tools listed; the unknown session id was not rejected. |
-| POST tools/list with MCP-Protocol-Version: 1999-01-01 | 200 | application/json | 40 tools listed; the header value was not rejected. |
+| POST tools/list with no API key | 200 | application/json | 52 tools listed. |
+| POST tools/list with an unknown Mcp-Session-Id | 200 | application/json | 52 tools listed; the unknown session id was not rejected. |
+| POST tools/list with MCP-Protocol-Version: 1999-01-01 | 200 | application/json | 52 tools listed; the header value was not rejected. |
 | POST body that is not valid JSON ({bad json) | 400 | application/json | {"message":"Expected property name or '}' in JSON at position 1 (line 1 column 2)"}. This is a plain JSON parse error, not a JSON-RPC error object. |
 | POST with an empty body | 200 | application/json | {"jsonrpc":"2.0","id":null,"error":{"code":-32601,"message":"Method not found: (empty)"}} |
 | POST unknown method foo/bar | 200 | application/json | {"jsonrpc":"2.0","id":3,"error":{"code":-32601,"message":"Method not found: foo/bar"}} |
@@ -874,8 +886,8 @@ On 2026-12-22 initialize returned HTTP 200 with serverInfo OpenGrid-MCP version 
 
 | Request | HTTP | Recorded response |
 |---|---|---|
-| tools/call opengrid_start_here, agent_search, agent_signup_challenge, no key | 200 | Normal result. These 3 of the 40 tools answered without a key. |
-| tools/call any of the other 37 tools, no key | 200 | isError: true, text X-API-Key (ogk_live_…) required for this tool |
+| tools/call opengrid_start_here, agent_search, agent_signup_challenge, no key | 200 | Normal result. These 3 of the 52 tools answered without a key. |
+| tools/call any of the other 49 tools, no key | 200 | isError: true, text X-API-Key (ogk_live_…) required for this tool |
 | tools/call with a tool name that does not exist | 200 | isError: true, text Unknown tool: does_not_exist |
 | tools/call with an invalid ogk_live_ key (X-API-Key or Bearer) | 200 | isError: true, text Invalid or revoked API key |
 | tools/call with Authorization: Bearer abc (not an ogk_live_ key) | 200 | isError: true, text Invalid or missing API key |
@@ -924,7 +936,7 @@ On the OpenGrid MCP server, tool-level problems are reported inside the JSON-RPC
 
 ### Do I need an API key to list the OpenGrid MCP tools?
 
-No. A keyless tools/list returned all 40 tools on 2026-12-22. Of those, 3 tools answered a keyless tools/call; the other 37 returned isError: true with the text that an X-API-Key is required.
+No. A keyless tools/list returned all 52 tools on 2026-12-26. Of those, 3 tools answered a keyless tools/call; the other 49 returned isError: true with the text that an X-API-Key is required.
 
 ### Which header should carry an OpenGrid Agent API key?
 
@@ -1258,7 +1270,7 @@ When checked on 2026-12-22, requests from Python urllib with its default user ag
 
 - **Docs commit 308229d:** Title and description fixes on articles 100–103; comparison tables and interactive calculators added to articles 02, 92, and 93.
 - **Guerrilla roadmap wave:** Added the MCP and AWS Policy Signer troubleshooting guide, grid variants and MCP tool surface teardown with a downloadable snapshot, formula cheat sheet, math notebook, this changelog, and glossary terms.
-- **Live MCP check:** initialize on https://mcp.opengrid.us/mcp reported OpenGrid-MCP version 1.3.0; keyless tools/list returned 40 tools, of which 3 answered keyless tools/call.
+- **Live MCP check:** initialize on https://mcp.opengrid.us/mcp reported OpenGrid-MCP version 1.3.0; keyless tools/list returned 52 tools, of which 3 answered keyless tools/call.
 - **Live grid variants check:** https://opengrid.us/api/public/grid-variants returned 21 variants and 6 profiles.
 
 ## 2026-12-21
@@ -1926,7 +1938,7 @@ curl -sS -X POST https://mcp.opengrid.us/mcp \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
 ```
 
-On 2026-12-22, `initialize` reported `OpenGrid-MCP` version `1.3.0` and protocol version `2025-03-26`, and a keyless `tools/list` returned 40 tools. Of those, 3 tools (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) answered a keyless `tools/call`; the other 37 required an `X-API-Key`.
+On 2026-12-26, `initialize` reported `OpenGrid-MCP` version `1.3.0` and protocol version `2025-03-26`, and a keyless `tools/list` returned 52 tools. Of those, 3 tools (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) answered a keyless `tools/call`; the other 49 required an `X-API-Key`.
 
 ## 3. Codex CLI
 
@@ -2049,7 +2061,7 @@ Add a table to ~/.codex/config.toml with the server URL, for example [mcp_server
 
 ### Can I connect to a Solana DeFi MCP server without an API key?
 
-Discovery can work without a key. On the OpenGrid MCP server on 2026-12-22, keyless tools/list returned 40 tools, and 3 of them answered keyless tool calls; the other 37 required an X-API-Key.
+Discovery can work without a key. On the OpenGrid MCP server on 2026-12-26, keyless tools/list returned 52 tools, and 3 of them answered keyless tool calls; the other 49 required an X-API-Key.
 
 ### Does connecting an AI agent over MCP give it my wallet private keys?
 
@@ -2522,7 +2534,7 @@ A simple sequence:
 4. Compare paper fills, costs, and inventory with the backtest assumptions, and note differences.
 5. Only then decide whether any live capital is appropriate, and size it with the out-of-range exposure in mind.
 
-OpenGrid offers free Solana paper trading grid bots that run against live Solana prices ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)), which fits step 3. AI agents can reach the same surface through the hosted MCP server at `https://mcp.opengrid.us/mcp`: on 2026-12-22 it reported `OpenGrid-MCP` v1.3.0 with 40 tools in `tools/list`, of which 3 (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) work without a key and 37 require an `X-API-Key`. For replaying historical grid behaviour through an API, see the [paper grid replay guide](https://docs.opengrid.us/articles/97-ai-agent-paper-grid-replay-api-solana.html).
+OpenGrid offers free Solana paper trading grid bots that run against live Solana prices ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)), which fits step 3. AI agents can reach the same surface through the hosted MCP server at `https://mcp.opengrid.us/mcp`: on 2026-12-26 it reported `OpenGrid-MCP` v1.3.0 with 52 tools in `tools/list`, of which 3 (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) work without a key and 49 require an `X-API-Key`. For replaying historical grid behaviour through an API, see the [paper grid replay guide](https://docs.opengrid.us/articles/97-ai-agent-paper-grid-replay-api-solana.html).
 
 ## 11. Limits of backtesting
 
@@ -2711,7 +2723,7 @@ At $0.00395 per successful fill, a $10 fill pays about 0.0395% per side in netwo
 
 ## 9. Where this fits in a trading setup
 
-Execution settings such as slippage and priority fees are part of the strategy's cost, alongside swap fees. Testing them without real funds helps show how often fills are delayed or fail. OpenGrid's free Solana paper trading grid bots run against live Solana prices ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)), and live Solana execution on OpenGrid routes through Jupiter, with private keys kept in the user's own AWS Policy Signer. Agents can explore the OpenGrid surface through the hosted MCP server at `https://mcp.opengrid.us/mcp`, which on 2026-12-22 reported `OpenGrid-MCP` v1.3.0 and 40 tools, 3 of them keyless and 37 requiring an `X-API-Key`.
+Execution settings such as slippage and priority fees are part of the strategy's cost, alongside swap fees. Testing them without real funds helps show how often fills are delayed or fail. OpenGrid's free Solana paper trading grid bots run against live Solana prices ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)), and live Solana execution on OpenGrid routes through Jupiter, with private keys kept in the user's own AWS Policy Signer. Agents can explore the OpenGrid surface through the hosted MCP server at `https://mcp.opengrid.us/mcp`, which on 2026-12-26 reported `OpenGrid-MCP` v1.3.0 and 52 tools, 3 of them keyless and 49 requiring an `X-API-Key`.
 
 ## 10. Limits
 
@@ -3089,7 +3101,7 @@ Policy controls limit damage; these practices reduce how often the agent is mani
 - Simulate injection: feed the agent content that asks it to move funds, and confirm the signer rejects the resulting transaction.
 - Check logs show the rule responsible for each decision.
 
-Paper trading is useful for exercising the agent's decisions without funds. OpenGrid offers free Solana paper trading grid bots, and its live signing keeps private keys in the user's own AWS Policy Signer rather than with the agent ([opengrid.us](https://opengrid.us)). Program allowlists and warm addresses are covered in [program allowlists and warm addresses in policy signing](https://docs.opengrid.us/articles/23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.html). Agents can inspect the hosted MCP server at `https://mcp.opengrid.us/mcp` without a key: on 2026-12-22, `OpenGrid-MCP` v1.3.0 listed 40 tools, of which `opengrid_start_here`, `agent_search`, and `agent_signup_challenge` work keyless and 37 require an `X-API-Key`.
+Paper trading is useful for exercising the agent's decisions without funds. OpenGrid offers free Solana paper trading grid bots, and its live signing keeps private keys in the user's own AWS Policy Signer rather than with the agent ([opengrid.us](https://opengrid.us)). Program allowlists and warm addresses are covered in [program allowlists and warm addresses in policy signing](https://docs.opengrid.us/articles/23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.html). Agents can inspect the hosted MCP server at `https://mcp.opengrid.us/mcp` without a key: on 2026-12-26, `OpenGrid-MCP` v1.3.0 listed 52 tools, of which `opengrid_start_here`, `agent_search`, and `agent_signup_challenge` work keyless and 49 require an `X-API-Key`.
 
 ## 9. Limits
 
@@ -4092,7 +4104,7 @@ An agent loop reads external data such as token names, descriptions, and alerts.
 
 ## 7. Connecting to OpenGrid-MCP
 
-OpenGrid hosts a public MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP). On 2026-12-22 it identified itself as **OpenGrid-MCP v1.3.0**, and `tools/list` returns 40 tools. Three tools execute without a key: `opengrid_start_here`, `agent_search`, and `agent_signup_challenge`. The other 37 require an API key in the `X-API-Key` header. Client setup is covered in [connecting Codex, Claude, and Cursor to Solana DeFi through MCP](https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.html).
+OpenGrid hosts a public MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP). On 2026-12-26 it identified itself as **OpenGrid-MCP v1.3.0**, and `tools/list` returns 52 tools. Three tools execute without a key: `opengrid_start_here`, `agent_search`, and `agent_signup_challenge`. The other 49 require an API key in the `X-API-Key` header. Client setup is covered in [connecting Codex, Claude, and Cursor to Solana DeFi through MCP](https://docs.opengrid.us/articles/110-connect-codex-claude-cursor-to-solana-defi-mcp.html).
 
 Tools that map to loop stages include:
 
@@ -4130,7 +4142,7 @@ By sending an idempotency key with each write, preventing overlapping runs, and 
 
 ### How many tools does OpenGrid-MCP list?
 
-OpenGrid-MCP v1.3.0 lists 40 tools. Three execute without a key: opengrid_start_here, agent_search, and agent_signup_challenge. The other 37 require an API key sent as X-API-Key.
+OpenGrid-MCP v1.3.0 lists 52 tools. Three execute without a key: opengrid_start_here, agent_search, and agent_signup_challenge. The other 49 require an API key sent as X-API-Key.
 
 ### Can an MCP agent access my private keys?
 
@@ -4780,9 +4792,9 @@ so private keys stay in the user's account. Ask the user to confirm:
 **OpenGrid hosted MCP.** Endpoint: `https://mcp.opengrid.us/mcp` (Streamable
 HTTP). Use the path without a trailing slash: `/mcp/` returned HTTP 404 in
 checks on 2026-12-22. The server identified itself as `OpenGrid-MCP` version
-`1.3.0`. `tools/list` and `initialize` need no key and list 40 tools. Three
+`1.3.0`. `tools/list` and `initialize` need no key and list 52 tools. Three
 tools run without a key: `opengrid_start_here`, `agent_search` and
-`agent_signup_challenge`. The other 37 need an API key sent as
+`agent_signup_challenge`. The other 49 need an API key sent as
 `X-API-Key: <key>` (bare key) or `Authorization: Bearer <key>`. Without a key,
 a keyed tool answers HTTP 200 with `isError: true`.
 
@@ -4976,7 +4988,7 @@ A policy signer keeps the private key out of the bot. It checks each transaction
 
 Paper trading runs the grid logic against live market data without sending transactions. It shows how often levels trigger, how inventory shifts, and what happens when price leaves the range. It does not reproduce every live effect, such as landing delays or failed transactions; see [paper trading vs live execution](118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html).
 
-OpenGrid offers free Solana paper trading grid bots ([opengrid.us/paper-trading](https://opengrid.us/paper-trading)). For live grids, OpenGrid provides non-custodial automated grid trading on Solana with execution through Jupiter, and private keys stay in the user's own AWS Policy Signer ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)). AI agents can connect through the public hosted MCP server at `https://mcp.opengrid.us/mcp` (OpenGrid-MCP v1.3.0, 40 tools, of which 3 run without a key and 37 require an `X-API-Key`).
+OpenGrid offers free Solana paper trading grid bots ([opengrid.us/paper-trading](https://opengrid.us/paper-trading)). For live grids, OpenGrid provides non-custodial automated grid trading on Solana with execution through Jupiter, and private keys stay in the user's own AWS Policy Signer ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)). AI agents can connect through the public hosted MCP server at `https://mcp.opengrid.us/mcp` (OpenGrid-MCP v1.3.0, 52 tools, of which 3 run without a key and 49 require an `X-API-Key`).
 
 ## 8. Risks
 

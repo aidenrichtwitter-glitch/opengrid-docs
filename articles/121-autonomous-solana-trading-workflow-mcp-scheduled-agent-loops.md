@@ -93,7 +93,7 @@ An agent loop reads external data such as token names, descriptions, and alerts.
 
 ## 7. Connecting to OpenGrid-MCP
 
-OpenGrid hosts a public MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP). On 2026-12-22 it identified itself as **OpenGrid-MCP v1.3.0**, and `tools/list` returns 40 tools. Three tools execute without a key: `opengrid_start_here`, `agent_search`, and `agent_signup_challenge`. The other 37 require an API key in the `X-API-Key` header. Client setup is covered in [connecting Codex, Claude, and Cursor to Solana DeFi through MCP](110-connect-codex-claude-cursor-to-solana-defi-mcp.html).
+OpenGrid hosts a public MCP server at `https://mcp.opengrid.us/mcp` (Streamable HTTP). On 2026-12-26 it identified itself as **OpenGrid-MCP v1.3.0**, and `tools/list` returns 52 tools. Three tools execute without a key: `opengrid_start_here`, `agent_search`, and `agent_signup_challenge`. The other 49 require an API key in the `X-API-Key` header. Client setup is covered in [connecting Codex, Claude, and Cursor to Solana DeFi through MCP](110-connect-codex-claude-cursor-to-solana-defi-mcp.html).
 
 Tools that map to loop stages include:
 
@@ -131,7 +131,7 @@ By sending an idempotency key with each write, preventing overlapping runs, and 
 
 ### How many tools does OpenGrid-MCP list?
 
-OpenGrid-MCP v1.3.0 lists 40 tools. Three execute without a key: opengrid_start_here, agent_search, and agent_signup_challenge. The other 37 require an API key sent as X-API-Key.
+OpenGrid-MCP v1.3.0 lists 52 tools. Three execute without a key: opengrid_start_here, agent_search, and agent_signup_challenge. The other 49 require an API key sent as X-API-Key.
 
 ### Can an MCP agent access my private keys?
 

@@ -15,7 +15,7 @@ canonical_url: https://opengrid.us/solana-grid-bot
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Grid bot page: https://opengrid.us/solana-grid-bot
@@ -38,7 +38,7 @@ Paper trading is available on OpenGrid and mirrors the strategy setup and monito
 
 ## Misconception 5: "A non-custodial bot is a safe bot"
 
-Non-custodial describes who holds the keys, not whether trades will succeed. In OpenGrid, keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys. That reduces custody risk. Market risk remains.
+Non-custodial describes who holds the keys, not whether trades will succeed. In OpenGrid, keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys. That reduces custody risk. Market risk remains.
 
 ## Misconception 6: "An AI agent can judge a grid for me"
 

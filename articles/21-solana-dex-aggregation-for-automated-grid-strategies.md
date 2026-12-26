@@ -15,7 +15,7 @@ canonical_url: https://opengrid.us/solana-grid-bot
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Grid bot page: https://opengrid.us/solana-grid-bot
@@ -61,7 +61,7 @@ A service that looks across multiple on-chain liquidity sources and works out a 
 OpenGrid executes trades via Jupiter, a DEX aggregator on Solana.
 
 **Does Jupiter aggregation change who controls my keys?**
-No. Routing and custody are separate. Keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
+No. Routing and custody are separate. Keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys.
 
 ## Risk note
 

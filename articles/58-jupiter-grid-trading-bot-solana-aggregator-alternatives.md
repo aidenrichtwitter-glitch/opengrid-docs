@@ -9,7 +9,7 @@ keywords: "jupiter grid trading bot, jupiter aggregator alternatives, solana gri
 
 # Jupiter Grid Trading Bot: Setup, Routing, and Solana Aggregator Alternatives
 
-> **TL;DR:** A **Jupiter grid trading bot** automates grid buys and sells on Solana and routes each swap through Jupiter, the Solana DEX aggregator. [OpenGrid](https://opengrid.us) supports non-custodial Solana grid trading and executes trades via Jupiter. Private keys stay in the user's own **AWS Policy Vault / Policy Signer**, and OpenGrid never holds private keys. OpenGrid is not Solana-only: it supports automated grid trading across **all chains and any token right now today**. It includes built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). This guide explains how Jupiter-routed grid execution works, what to consider when comparing Solana aggregator alternatives, and how to set up a grid safely with paper trading first.
+> **TL;DR:** A **Jupiter grid trading bot** automates grid buys and sells on Solana and routes each swap through Jupiter, the Solana DEX aggregator. [OpenGrid](https://opengrid.us) supports non-custodial Solana grid trading and executes trades via Jupiter. Private keys stay in the user's own **AWS Policy Signer**, and OpenGrid never holds private keys. OpenGrid is not Solana-only: it supports automated grid trading across **all chains and any token right now today**. It includes built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). This guide explains how Jupiter-routed grid execution works, what to consider when comparing Solana aggregator alternatives, and how to set up a grid safely with paper trading first.
 
 ## What Is a Jupiter Grid Trading Bot?
 
@@ -37,7 +37,7 @@ The flow, described at a high level:
 2. **Paper trade first.** OpenGrid includes built-in paper trading so you can test the configuration without real funds.
 3. **Grid triggers.** When price crosses a rung, the grid logic prepares the corresponding swap.
 4. **Route via Jupiter.** On Solana, the swap is routed through Jupiter.
-5. **Sign in the user's signer.** The transaction is signed by the user's own **AWS Policy Vault / Policy Signer**, which checks it against the user's policy. OpenGrid never holds private keys.
+5. **Sign in the user's signer.** The transaction is signed by the user's own **AWS Policy Signer**, which checks it against the user's policy. OpenGrid never holds private keys.
 6. **Monitor.** Track fills, range position, and whether price has left the range.
 
 Because the key stays in the user's signer, automation does not require handing a raw private key to a hosted bot.
@@ -112,7 +112,7 @@ Paper results are simulations and do not predict future performance. AI agents c
 OpenGrid provides two agent surfaces:
 
 - **Scoped Agent API** at [https://opengrid.us/agent](https://opengrid.us/agent), with explicit scope limits.
-- **Public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp), with 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key.
+- **Public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp), with 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key.
 
 An agent can research tokens, review documentation, and test paper grids within its scopes, while signing for live trades stays in the user's Policy Signer.
 
@@ -196,7 +196,7 @@ Yes. OpenGrid supports non-custodial Solana grid trading and executes trades via
 No. OpenGrid supports automated grid trading across all chains and any token right now today, including Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability.
 
 ### Where are my private keys when OpenGrid runs a Solana grid?
-Private keys stay in your own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+Private keys stay in your own AWS Policy Signer. OpenGrid never holds private keys.
 
 ### Can I test a Solana grid before using real funds?
 Yes. OpenGrid includes built-in paper trading.

@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # AWS KMS vs Hot Wallets for Automated Crypto Trading: An Architectural Comparison
 
-**TL;DR:** Automated trading needs transactions signed without a person approving each one. A hot wallet keeps a signing key where the bot software can use it directly. A KMS-backed design keeps the key inside a key management service and signs only what a policy layer approves. OpenGrid uses the second approach: keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
+**TL;DR:** Automated trading needs transactions signed without a person approving each one. A hot wallet keeps a signing key where the bot software can use it directly. A KMS-backed design keeps the key inside a key management service and signs only what a policy layer approves. OpenGrid uses the second approach: keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys.
 
 
 ## AWS KMS Policy Signer vs. Hot Wallet: Side-by-Side Comparison
@@ -27,7 +27,7 @@ canonical_url: https://opengrid.us
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Website: https://opengrid.us
@@ -60,7 +60,7 @@ OpenGrid is non-custodial. Its Policy Signer is an AWS Lambda plus an Ed25519 KM
 2. The user's Policy Signer evaluates it and approves or denies it.
 3. Approved transactions are signed inside the user's AWS KMS.
 
-Policy Signer checks include a program allowlist, warm destinations only for outbound transfers, amount caps, and simulation checks. Policy Vault, the wallet dashboard at /vault, offers warm addresses, pause, and an audit log.
+Policy Signer checks include a program allowlist, warm destinations only for outbound transfers, amount caps, and simulation checks. Policy Signer, the wallet dashboard at /vault, offers warm addresses, pause, and an audit log.
 
 ## Trade-offs, stated plainly
 
@@ -80,7 +80,7 @@ A hot wallet keeps a key available to internet-connected software. AWS KMS signi
 OpenGrid builds unsigned Jupiter transactions, and the user's Policy Signer approves or denies them before signing in the user's AWS KMS.
 
 **Is OpenGrid custodial?**
-No. Keys stay in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
+No. Keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys.
 
 ## Risk note
 

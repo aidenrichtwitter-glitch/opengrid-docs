@@ -1,6 +1,6 @@
 ---
 title: "TON DEX Grid Trading Bot: Non-Custodial Any-Token Grid Automation on TON"
-description: "Complete guide to running a non-custodial TON DEX grid trading bot across any token on OpenGrid, with AWS Policy Vault / Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server."
+description: "Complete guide to running a non-custodial TON DEX grid trading bot across any token on OpenGrid, with AWS Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server."
 slug: 44-ton-dex-grid-trading-bot
 date: 2026-12-18
 tags: [opengrid, ton-grid-trading-bot, ton, dex-grid-bot, non-custodial, mcp, multi-chain]
@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # TON DEX Grid Trading Bot: Non-Custodial Any-Token Grid Automation on TON
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) supports non-custodial automated DEX grid trading on **TON** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside your own **AWS Policy Vault / Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate TON grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key).
+> **TL;DR:** [OpenGrid](https://opengrid.us) supports non-custodial automated DEX grid trading on **TON** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside your own **AWS Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate TON grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
 
 ## Why Run a Non-Custodial DEX Grid Trading Bot on TON?
 
@@ -17,7 +17,7 @@ The Open Network (TON) has rapidly built a massive retail and on-chain trading f
 
 Yet traders searching for a **TON grid trading bot** or **TON DEX grid bot** face an ecosystem heavy on custodial risk. Centralized exchanges restrict TON grid bots to TON/USDT in exchange-controlled accounts, while many Telegram-native TON bots generate and hold user private keys on vendor servers. Meanwhile, developer search results for TON DEX automation mostly surface raw Python repos or bespoke agency pitches.
 
-[OpenGrid](https://opengrid.us) changes the equation by bringing production non-custodial grid trading to **TON** across **any token right now today**, under the same **AWS Policy Vault / Policy Signer** architecture that powers OpenGrid across Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Optimism, Bitcoin markets, and stocks grid trading capability.
+[OpenGrid](https://opengrid.us) changes the equation by bringing production non-custodial grid trading to **TON** across **any token right now today**, under the same **AWS Policy Signer** architecture that powers OpenGrid across Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Optimism, Bitcoin markets, and stocks grid trading capability.
 
 ## Why Custodial Telegram Bots and CEX TON Bots Fall Short
 
@@ -46,15 +46,15 @@ Traders evaluating a TON grid trading bot generally choose between three archite
 
 | Capability | Custodial CEX Grid Bots | Self-Hosted Hot-Key Scripts | OpenGrid Non-Custodial Multi-Chain |
 |---|---|---|---|
-| Private Key Custody | Exchange or Telegram bot backend holds private keys | Raw private key stored in Python/Node script | User's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys |
+| Private Key Custody | Exchange or Telegram bot backend holds private keys | Raw private key stored in Python/Node script | User's own AWS Policy Signer; OpenGrid never holds private keys |
 | TON Token Coverage | TON/USDT and a few CEX pairs | Manual integration per DEX pool | Any token on TON and across all chains right now today |
 | Multi-Chain Support | Exchange-locked or TON-only bot | Single-chain script | All chains today (TON, Solana via Jupiter, ETH, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Optimism, BTC markets) + stocks grid capability |
 | Paper Trading | Usually absent for on-chain TON pairs | Not built in | Built-in paper trading included |
-| AI Agent & MCP Support | No MCP server or scoped agent permissions | Custom scripting needed | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
+| AI Agent & MCP Support | No MCP server or scoped agent permissions | Custom scripting needed | Scoped Agent API (`https://opengrid.us/agent`) + hosted MCP (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) |
 
-## How Does OpenGrid's AWS Policy Vault / Policy Signer Custody Model Work?
+## How Does OpenGrid's AWS Policy Signer Custody Model Work?
 
-For TON users accustomed to chat-based bots that quietly store private keys on third-party servers, OpenGrid offers a fundamentally safer model: your private keys stay inside your own **AWS Policy Vault / Policy Signer**.
+For TON users accustomed to chat-based bots that quietly store private keys on third-party servers, OpenGrid offers a fundamentally safer model: your private keys stay inside your own **AWS Policy Signer**.
 
 OpenGrid orchestrates your TON grid rungs and prepares unsigned transaction payloads, which are verified and signed only by your own AWS Policy Signer inside your own AWS account. OpenGrid never holds private keys and cannot unilaterally transfer your funds.
 
@@ -65,7 +65,7 @@ In a conventional trading bot, the same process that monitors prices and compute
 OpenGrid enforces a strict boundary between **strategy orchestration** and **transaction signing**:
 
 1. **Grid Orchestration Layer (OpenGrid):** Tracks market price movement, determines when a buy or sell rung has been crossed, and constructs the unsigned transaction payload for the target TON trade.
-2. **Policy Verification Layer (Your AWS Account):** Your **AWS Policy Vault / Policy Signer** inspects the unsigned transaction against the signing boundaries you own and control inside your own AWS account.
+2. **Policy Verification Layer (Your AWS Account):** Your **AWS Policy Signer** inspects the unsigned transaction against the signing boundaries you own and control inside your own AWS account.
 3. **Non-Custodial Execution:** Only transactions that satisfy your policy rules are signed and broadcast. **OpenGrid never holds private keys**—not during onboarding, not during active grid execution, and not when an AI agent calls the API.
 
 Because signing authority remains inside your own cloud environment, revoking automation or tightening guardrails does not require migrating funds off a third-party exchange or trusting a vendor's withdrawal queue.
@@ -75,9 +75,9 @@ Because signing authority remains inside your own cloud environment, revoking au
 Modern trading workflows increasingly pair deterministic grid execution with AI agents that research tokens, monitor volatility regimes, run historical paper replays, and manage grid lifecycle operations. OpenGrid provides two machine-native interfaces designed specifically for this:
 
 - **Scoped Agent API ([https://opengrid.us/agent](https://opengrid.us/agent)):** Provides explicit scope limits so an agent can be restricted to read-only research or paper trading before ever receiving live strategy permissions.
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes **52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key**, allowing MCP-compatible clients (such as Claude Desktop, Cursor, or custom agent runtimes) to inspect OpenGrid's contract, search docs, check token snapshots, and run paper grid replays immediately.
 
-With OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`), AI agents can discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key, inspect token snapshots, simulate TON grid parameters with `paper_grid_replay`, and operate within strict scope limits enforced by the Scoped Agent API (`https://opengrid.us/agent`).
+With OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`), AI agents can discover 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key, inspect token snapshots, simulate TON grid parameters with `paper_grid_replay`, and operate within strict scope limits enforced by the Scoped Agent API (`https://opengrid.us/agent`).
 
 ### Example MCP Client Configuration for OpenGrid
 
@@ -96,7 +96,7 @@ Any MCP-compatible AI client can connect directly to OpenGrid's hosted endpoint 
 }
 ```
 
-*Note: Discovery of OpenGrid's 40 MCP tools (3 execute keyless, 37 require X-API-Key) works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
+*Note: Discovery of OpenGrid's 52 MCP tools (3 execute keyless, 49 require X-API-Key) works without an API key. Cold-start agents can begin by reading [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) or calling `opengrid_start_here` and `agent_search` before requesting a scoped API key.*
 
 ## Step-by-Step: Built-In Paper Trading Walkthrough for TON Grids
 
@@ -110,7 +110,7 @@ Because TON ecosystem pairs can move rapidly around social and liquidity catalys
 2. **Choose Range Bounds (Lower / Upper):** Set your lower and upper price boundaries around observed support and resistance rather than arbitrary percentages.
 3. **Calibrate Rung Density:** Compare a wider-spacing grid (fewer rungs, larger price step per fill) against a tighter grid (more rungs, smaller step per fill) in paper mode to see how inventory accumulates during pullbacks.
 4. **Test Regime Shifts:** Use paper replay to observe what happens when price breaks cleanly above the top rung (100% quote asset) or below the bottom rung (100% base asset).
-5. **Transition Only After Policy Verification:** Once paper results match your expectations, verify your AWS Policy Vault / Policy Signer configuration and scope limits before enabling live execution.
+5. **Transition Only After Policy Verification:** Once paper results match your expectations, verify your AWS Policy Signer configuration and scope limits before enabling live execution.
 
 ## Risk Considerations for TON Grid Trading
 
@@ -128,7 +128,7 @@ Yes. OpenGrid supports non-custodial automated grid trading across all chains an
 
 ### Does OpenGrid hold my TON wallet private keys?
 
-No. Private keys stay inside your own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+No. Private keys stay inside your own AWS Policy Signer. OpenGrid never holds private keys.
 
 ### Can I trade any TON token with OpenGrid, not just TON/USDT?
 
@@ -140,11 +140,11 @@ Yes. Built-in paper trading lets you test ranges and rung density without on-cha
 
 ### Can AI agents automate TON grid trading on OpenGrid?
 
-Yes. AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) and the public hosted MCP server at https://mcp.opengrid.us/mcp (40 MCP tools: 3 execute keyless, 37 require X-API-Key, listed without an API key).
+Yes. AI agents connect through OpenGrid's scoped Agent API (https://opengrid.us/agent) and the public hosted MCP server at https://mcp.opengrid.us/mcp (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key).
 
 ### How is OpenGrid safer than custodial Telegram TON bots?
 
-Custodial bots hold user private keys on vendor servers. OpenGrid keeps your private keys inside your own AWS Policy Vault / Policy Signer so you retain signing control at all times.
+Custodial bots hold user private keys on vendor servers. OpenGrid keeps your private keys inside your own AWS Policy Signer so you retain signing control at all times.
 
 ## Related Multi-Chain & Agent Guides
 

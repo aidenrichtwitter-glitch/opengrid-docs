@@ -60,7 +60,7 @@ The [trading fee calculator](https://opengrid.us/tools/trading-fee-calculator) t
 
 ## After the Check: Test Strategies with Free Paper Trading
 
-Once you have reviewed a token, you can test grid settings with OpenGrid's free Solana paper trading grid bots (see [Free Solana Paper Trading Grid Bot](https://docs.opengrid.us/articles/06-paper-trading-first.html)) or practice leverage on the free [paper leverage (Jupiter Perps devnet)](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html) simulator. OpenGrid runs non-custodial automated grid trading across all chains and any token, with private keys kept in the user's own AWS Policy Vault / Policy Signer.
+Once you have reviewed a token, you can test grid settings with OpenGrid's free Solana paper trading grid bots (see [Free Solana Paper Trading Grid Bot](https://docs.opengrid.us/articles/06-paper-trading-first.html)) or practice leverage on the free [paper leverage (Jupiter Perps devnet)](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html) simulator. OpenGrid runs non-custodial automated grid trading across all chains and any token, with private keys kept in the user's own AWS Policy Signer.
 
 ## Frequently Asked Questions
 

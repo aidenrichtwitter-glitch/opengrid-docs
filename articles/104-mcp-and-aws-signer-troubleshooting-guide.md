@@ -18,7 +18,7 @@ curl -sS -X POST https://mcp.opengrid.us/mcp \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
 ```
 
-On 2026-12-22 initialize returned HTTP 200 with serverInfo OpenGrid-MCP version 1.3.0 and protocol version 2025-03-26; keyless tools/list returned 40 tools.
+On 2026-12-26 initialize returned HTTP 200 with serverInfo OpenGrid-MCP version 1.3.0 and protocol version 2025-03-26; keyless tools/list returned 52 tools.
 
 ## 2. Recorded responses by request type
 
@@ -28,9 +28,9 @@ On 2026-12-22 initialize returned HTTP 200 with serverInfo OpenGrid-MCP version 
 | POST initialize (client asked for 2025-06-18) | 200 | application/json | Result reports protocolVersion: "2025-03-26", serverInfo OpenGrid-MCP version 1.3.0, and an mcp-session-id response header. |
 | POST initialize with no Accept header, or Accept: application/json only | 200 | application/json | Same initialize result. The server did not reject the request for missing stream headers. |
 | POST initialize with Content-Type: text/plain or no content type | 200 | application/json | Same initialize result. Sending Content-Type: application/json is still the correct habit. |
-| POST tools/list with no API key | 200 | application/json | 40 tools listed. |
-| POST tools/list with an unknown Mcp-Session-Id | 200 | application/json | 40 tools listed; the unknown session id was not rejected. |
-| POST tools/list with MCP-Protocol-Version: 1999-01-01 | 200 | application/json | 40 tools listed; the header value was not rejected. |
+| POST tools/list with no API key | 200 | application/json | 52 tools listed. |
+| POST tools/list with an unknown Mcp-Session-Id | 200 | application/json | 52 tools listed; the unknown session id was not rejected. |
+| POST tools/list with MCP-Protocol-Version: 1999-01-01 | 200 | application/json | 52 tools listed; the header value was not rejected. |
 | POST body that is not valid JSON ({bad json) | 400 | application/json | {"message":"Expected property name or '}' in JSON at position 1 (line 1 column 2)"}. This is a plain JSON parse error, not a JSON-RPC error object. |
 | POST with an empty body | 200 | application/json | {"jsonrpc":"2.0","id":null,"error":{"code":-32601,"message":"Method not found: (empty)"}} |
 | POST unknown method foo/bar | 200 | application/json | {"jsonrpc":"2.0","id":3,"error":{"code":-32601,"message":"Method not found: foo/bar"}} |
@@ -63,8 +63,8 @@ On 2026-12-22 initialize returned HTTP 200 with serverInfo OpenGrid-MCP version 
 
 | Request | HTTP | Recorded response |
 |---|---|---|
-| tools/call opengrid_start_here, agent_search, agent_signup_challenge, no key | 200 | Normal result. These 3 of the 40 tools answered without a key. |
-| tools/call any of the other 37 tools, no key | 200 | isError: true, text X-API-Key (ogk_live_…) required for this tool |
+| tools/call opengrid_start_here, agent_search, agent_signup_challenge, no key | 200 | Normal result. These 3 of the 52 tools answered without a key. |
+| tools/call any of the other 49 tools, no key | 200 | isError: true, text X-API-Key (ogk_live_…) required for this tool |
 | tools/call with a tool name that does not exist | 200 | isError: true, text Unknown tool: does_not_exist |
 | tools/call with an invalid ogk_live_ key (X-API-Key or Bearer) | 200 | isError: true, text Invalid or revoked API key |
 | tools/call with Authorization: Bearer abc (not an ogk_live_ key) | 200 | isError: true, text Invalid or missing API key |
@@ -113,7 +113,7 @@ On the OpenGrid MCP server, tool-level problems are reported inside the JSON-RPC
 
 ### Do I need an API key to list the OpenGrid MCP tools?
 
-No. A keyless tools/list returned all 40 tools on 2026-12-22. Of those, 3 tools answered a keyless tools/call; the other 37 returned isError: true with the text that an X-API-Key is required.
+No. A keyless tools/list returned all 52 tools on 2026-12-26. Of those, 3 tools answered a keyless tools/call; the other 49 returned isError: true with the text that an X-API-Key is required.
 
 ### Which header should carry an OpenGrid Agent API key?
 

@@ -15,7 +15,7 @@ canonical_url: https://opengrid.us/solana-grid-bot
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - Solana grid bot: https://opengrid.us/solana-grid-bot
@@ -40,9 +40,9 @@ canonical_url: https://opengrid.us/solana-grid-bot
 
 **Policy Signer.** In OpenGrid, a policy-bound signing Lambda with an Ed25519 KMS key in the user's own AWS account that approves or denies unsigned transactions.
 
-**Policy Vault.** In OpenGrid, a user-controlled wallet dashboard with warm addresses, pause, and an audit log.
+**Policy Signer.** In OpenGrid, a user-controlled wallet dashboard with warm addresses, pause, and an audit log.
 
-**AWS KMS.** Amazon Web Services Key Management Service, for creating and using cryptographic keys. OpenGrid Policy Vault keys stay in the user's AWS KMS.
+**AWS KMS.** Amazon Web Services Key Management Service, for creating and using cryptographic keys. OpenGrid Policy Signer keys stay in the user's AWS KMS.
 
 **Warm address (warm destination).** An address on the user's approved list for outbound transfers. The Policy Signer allows warm destinations only for outbound transfers.
 

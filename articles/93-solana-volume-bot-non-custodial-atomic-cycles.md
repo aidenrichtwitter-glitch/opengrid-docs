@@ -86,7 +86,7 @@ Build snippets with the [Agent API & MCP Discovery Snippet Generator](https://do
 
 - **Your own wallet:** cycles trade directly from the user's own non-custodial secure wallet.
 
-- **Keys stay yours:** OpenGrid never holds private keys; live signing happens in the user's own AWS Policy Vault / Policy Signer.
+- **Keys stay yours:** OpenGrid never holds private keys; live signing happens in the user's own AWS Policy Signer.
 
 - **Solana execution:** Solana trading on OpenGrid routes through Jupiter.
 

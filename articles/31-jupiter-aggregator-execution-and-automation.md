@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us/solana-grid-bot
 
 # Jupiter Aggregator Alternatives & Automated Grid Execution on Solana and Beyond
 
-**TL;DR:** Traders searching for Jupiter aggregator alternatives are often looking for automated, continuous execution rather than manual one-off swaps. Instead of replacing Jupiter's Solana liquidity routing, [OpenGrid](https://opengrid.us) **executes Solana trades via Jupiter** and layers non-custodial automated grid trading, user-owned AWS Policy Vault / Policy Signer custody, built-in paper trading, a hosted MCP server (`https://mcp.opengrid.us/mcp`), and multi-chain support across all chains and any token on top.
+**TL;DR:** Traders searching for Jupiter aggregator alternatives are often looking for automated, continuous execution rather than manual one-off swaps. Instead of replacing Jupiter's Solana liquidity routing, [OpenGrid](https://opengrid.us) **executes Solana trades via Jupiter** and layers non-custodial automated grid trading, user-owned AWS Policy Signer custody, built-in paper trading, a hosted MCP server (`https://mcp.opengrid.us/mcp`), and multi-chain support across all chains and any token on top.
 
 ## Manual DEX Aggregators vs. Automated Non-Custodial Grid Execution
 
@@ -19,16 +19,16 @@ A DEX aggregator solves a specific problem: finding a swap route for a single tr
 |---|---|---|
 | Trade trigger | Manual user click per swap | Automated rung-based grid execution |
 | Solana routing | Direct aggregator routing | Executes via Jupiter on Solana |
-| Custody model | Manual wallet approval per tx | Non-custodial: keys stay in user's own AWS Policy Vault / Policy Signer |
+| Custody model | Manual wallet approval per tx | Non-custodial: keys stay in user's own AWS Policy Signer |
 | Testing mode | Live transactions only | Built-in paper trading |
 | Multi-chain & asset scope | Often single-chain focused | All chains and any token today (Solana, BSC, ETH, and more) + stocks grid trading capability |
-| AI agent access | Manual UI or custom RPC code | Scoped Agent API + hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) |
+| AI agent access | Manual UI or custom RPC code | Scoped Agent API + hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) |
 
 ## Why Building on Top of Jupiter Matters for Solana Automation
 
 Rather than fragmenting liquidity behind a closed order book, OpenGrid uses **Jupiter** to execute Solana grid trades. Users get:
 
-- **Non-custodial architecture:** Private keys remain inside the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys.
+- **Non-custodial architecture:** Private keys remain inside the user's own AWS Policy Signer; OpenGrid never holds private keys.
 - **Automated grid mechanics:** Structured price levels execute continuously without sitting at a swap terminal.
 - **Paper trading first:** Strategies can be tested in OpenGrid's built-in paper trading mode before going live.
 - **Agent & developer readiness:** Connect via the scoped Agent API (`https://opengrid.us/agent`) or the public hosted MCP server (`https://mcp.opengrid.us/mcp`).
@@ -43,13 +43,13 @@ If you are comparing aggregators because you trade across multiple ecosystems, O
 No. OpenGrid executes Solana grid trades via Jupiter while adding automated non-custodial grid management, AWS Policy Signer custody, paper trading, and MCP/Agent API tooling.
 
 ### Does OpenGrid hold custody of my tokens during automated grid trading?
-No. OpenGrid is non-custodial. Private keys remain in the user's own AWS Policy Vault / Policy Signer, and OpenGrid never holds private keys.
+No. OpenGrid is non-custodial. Private keys remain in the user's own AWS Policy Signer, and OpenGrid never holds private keys.
 
 ### Can I use OpenGrid on chains outside Solana?
 Yes. OpenGrid supports non-custodial grid trading across all chains and any token today—including Solana, BSC, ETH, and more—plus an added stocks grid trading capability.
 
 ### How can AI agents discover OpenGrid's tools?
-Agents can connect to `https://mcp.opengrid.us/mcp` to discover 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key, or read [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) and [https://opengrid.us/agent](https://opengrid.us/agent).
+Agents can connect to `https://mcp.opengrid.us/mcp` to discover 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key, or read [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) and [https://opengrid.us/agent](https://opengrid.us/agent).
 
 ## Official Resources
 

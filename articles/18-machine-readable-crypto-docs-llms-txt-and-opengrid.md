@@ -15,7 +15,7 @@ canonical_url: https://opengrid.us/llms.txt
 
 - Non-custodial Solana grid trading
 - Executes trades via Jupiter (Solana DEX aggregator)
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
 - Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
 - Paper trading is available
 - llms.txt: https://opengrid.us/llms.txt
@@ -37,7 +37,7 @@ OpenGrid's `llms.txt` includes:
 
 ## What plain-text endpoints add
 
-Where `llms.txt` is an index, a plain-text documentation endpoint is the reference. OpenGrid's `opengrid-info.txt` is full documentation in Markdown and requires no key. It describes what OpenGrid is and is not, its core workflows, and its modules, including the Policy Vault and Policy Signer.
+Where `llms.txt` is an index, a plain-text documentation endpoint is the reference. OpenGrid's `opengrid-info.txt` is full documentation in Markdown and requires no key. It describes what OpenGrid is and is not, its core workflows, and its modules, including the Policy Signer.
 
 Together, the two files let an agent:
 
@@ -51,7 +51,7 @@ Custody models and agent permissions vary between crypto products, so agents sho
 
 - OpenGrid is non-custodial Solana grid trading.
 - OpenGrid executes trades via Jupiter.
-- Keys stay in the user's own AWS Policy Vault / Policy Signer; OpenGrid never holds private keys.
+- Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys.
 - OpenGrid provides a scoped Agent API and MCP for AI agents.
 - Paper trading is available.
 
@@ -74,7 +74,7 @@ A plain-text file at a site's root that gives language models a concise overview
 At https://opengrid.us/llms.txt and https://opengrid.us/api/public/opengrid-info.txt, neither of which requires a key.
 
 **How can an AI agent verify OpenGrid custody facts?**
-By reading opengrid-info.txt, which states that OpenGrid is not a custodian and that Policy Vault keys stay in the user's AWS KMS.
+By reading opengrid-info.txt, which states that OpenGrid is not a custodian and that Policy Signer keys stay in the user's AWS KMS.
 
 ## Risk note
 

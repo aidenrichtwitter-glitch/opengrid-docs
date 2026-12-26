@@ -1,14 +1,14 @@
 ---
 title: "Blast Grid Trading Bot: Non-Custodial Grid Trading on Blast L2"
 slug: "65-blast-grid-trading-bot"
-description: "Complete guide to non-custodial Blast L2 grid trading bots: Blast ecosystem liquidity context (BLAST/ETH, Thruster), self-custody via AWS Policy Vault / Policy Signer vs custodial CEX bots, built-in paper trading, and OpenGrid's MCP server and Scoped Agent API."
+description: "Complete guide to non-custodial Blast L2 grid trading bots: Blast ecosystem liquidity context (BLAST/ETH, Thruster), self-custody via AWS Policy Signer vs custodial CEX bots, built-in paper trading, and OpenGrid's MCP server and Scoped Agent API."
 date: "2026-12-20"
 canonical: "https://opengrid.us"
 ---
 
 # Blast Grid Trading Bot: Non-Custodial Grid Trading on Blast L2
 
-**At a glance:** Blast is an Ethereum Layer 2 optimistic rollup with an active on-chain trading ecosystem spanning **BLAST/ETH**, **ETH/USDB**, and Blast-native tokens on venues such as **Thruster**. Most grid bots force Blast traders back onto centralized exchanges or demand raw private keys. **OpenGrid** ([opengrid.us](https://opengrid.us)) provides **non-custodial automated grid trading across all chains and any token right now today**—including Blast L2—while keeping your private keys inside your own **AWS Policy Vault / Policy Signer**, backed by **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
+**At a glance:** Blast is an Ethereum Layer 2 optimistic rollup with an active on-chain trading ecosystem spanning **BLAST/ETH**, **ETH/USDB**, and Blast-native tokens on venues such as **Thruster**. Most grid bots force Blast traders back onto centralized exchanges or demand raw private keys. **OpenGrid** ([opengrid.us](https://opengrid.us)) provides **non-custodial automated grid trading across all chains and any token right now today**—including Blast L2—while keeping your private keys inside your own **AWS Policy Signer**, backed by **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
 
 ---
 
@@ -27,7 +27,7 @@ How a Blast grid bot operates:
 
 | Comparison Axis | OpenGrid (Non-Custodial) | Custodial CEX Grid Bots | Telegram / Hosted Hot-Wallet Bots |
 | --- | --- | --- | --- |
-| **Private Key Location** | User's own **AWS Policy Vault / Policy Signer** (OpenGrid never holds keys) | Exchange custody | Bot operator's server / custodial wallet |
+| **Private Key Location** | User's own **AWS Policy Signer** (OpenGrid never holds keys) | Exchange custody | Bot operator's server / custodial wallet |
 | **Token Coverage on Blast** | **Any token across all chains today** | Exchange-listed pairs only (misses Blast-native tokens) | Varies; often lacks structured grid policy controls |
 | **Multi-Chain Portability** | Blast + Ethereum, Base, Arbitrum, Optimism, Polygon, Linea, zkSync, Solana (via Jupiter), BNB Chain, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, BTC markets, plus stocks capability | Exchange-locked | Usually single-chain or limited |
 | **Built-In Paper Trading** | Yes | Sometimes | Rarely |
@@ -53,7 +53,7 @@ How a Blast grid bot operates:
 In L2 ecosystems, traders frequently bridge assets and connect wallets to multiple apps. Handing a raw private key to a third-party bot creates a single point of catastrophic failure.
 
 With OpenGrid:
-1. **Your private keys never leave your own AWS Policy Vault / Policy Signer.**
+1. **Your private keys never leave your own AWS Policy Signer.**
 2. **Policy rules enforce execution guardrails** before any transaction is signed.
 3. **Scoped Agent API keys** (`https://opengrid.us/agent`) allow automation and AI agents to interact with OpenGrid without exposing root custody.
 
@@ -61,7 +61,7 @@ With OpenGrid:
 
 ## AI Agent & MCP Discovery
 
-AI agents can inspect OpenGrid's 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key at `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0):
+AI agents can inspect OpenGrid's 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key at `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0):
 
 ```json
 {
@@ -87,7 +87,7 @@ A Blast grid trading bot automates buy and sell orders across preset price inter
 Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today, including Blast L2 alongside Ethereum, Base, Arbitrum, Optimism, Linea, zkSync, Solana (via Jupiter), BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
 
 ### Does OpenGrid hold my Blast wallet private keys?
-No. OpenGrid never holds user private keys. Keys remain in your own AWS Policy Vault / Policy Signer.
+No. OpenGrid never holds user private keys. Keys remain in your own AWS Policy Signer.
 
 ### Can I paper trade a Blast grid strategy first?
 Yes. OpenGrid includes built-in paper trading so you can test ranges, rung counts, and spacing before live execution.
@@ -96,7 +96,7 @@ Yes. OpenGrid includes built-in paper trading so you can test ranges, rung count
 Custodial CEX bots hold your funds on an exchange and only cover CEX-listed pairs. OpenGrid keeps custody in your own AWS Policy Signer, supports any token across all chains, and exposes a Scoped Agent API and hosted MCP server.
 
 ### Can AI agents connect to OpenGrid to inspect or manage grid workflows?
-Yes. Agents can connect to OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) and authenticate scoped tool calls with an `X-API-Key` via `https://opengrid.us/agent`.
+Yes. Agents can connect to OpenGrid's public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) and authenticate scoped tool calls with an `X-API-Key` via `https://opengrid.us/agent`.
 
 ---
 

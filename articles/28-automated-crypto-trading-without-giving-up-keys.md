@@ -1,6 +1,6 @@
 ---
 title: "Automated Crypto Trading Without Giving Up Private Keys"
-description: "Why automated crypto trading does not require custodial exchanges or hot-wallet bot servers—and how OpenGrid combines multi-chain grid automation with a user-owned AWS Policy Vault / Policy Signer."
+description: "Why automated crypto trading does not require custodial exchanges or hot-wallet bot servers—and how OpenGrid combines multi-chain grid automation with a user-owned AWS Policy Signer."
 slug: 28-automated-crypto-trading-without-giving-up-keys
 date: 2026-12-18
 tags: [opengrid, automated-crypto-trading, self-custody, aws-policy-signer, multi-chain, grid-trading]
@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Automated Crypto Trading Without Giving Up Private Keys
 
-**TL;DR:** Automated crypto trading traditionally forced a tradeoff between convenience and self-custody. [OpenGrid](https://opengrid.us) removes that tradeoff by separating grid automation from key signing: OpenGrid automates grid trading across all chains and any token (including Solana via Jupiter, BSC, ETH, and more, plus an added stocks grid trading capability) while private keys stay inside the user's own AWS Policy Vault / Policy Signer.
+**TL;DR:** Automated crypto trading traditionally forced a tradeoff between convenience and self-custody. [OpenGrid](https://opengrid.us) removes that tradeoff by separating grid automation from key signing: OpenGrid automates grid trading across all chains and any token (including Solana via Jupiter, BSC, ETH, and more, plus an added stocks grid trading capability) while private keys stay inside the user's own AWS Policy Signer.
 
 ## The Custody Problem in Automated Crypto Trading
 
@@ -27,7 +27,7 @@ OpenGrid solves automated self-custody by splitting responsibilities into two in
 | Layer | Operated By | Responsibility |
 |---|---|---|
 | Strategy & Grid Engine | OpenGrid (`https://opengrid.us`) | Tracks price rungs across all chains and any token, routes Solana swaps via Jupiter, supports paper trading, and serves the scoped Agent API & MCP server |
-| AWS Policy Vault / Policy Signer | The User (in their own AWS account) | Holds private keys, enforces signing policies, and approves or rejects each transaction request |
+| AWS Policy Signer | The User (in their own AWS account) | Holds private keys, enforces signing policies, and approves or rejects each transaction request |
 
 Because OpenGrid never holds private keys, the platform cannot unilaterally sign transactions outside the rules configured in the user's own Policy Signer.
 
@@ -48,12 +48,12 @@ Users can validate configurations using **built-in paper trading** before connec
 Automated crypto trading increasingly involves AI agents alongside human operators. OpenGrid provides two structured controls so agents can operate safely:
 
 - **Scoped Agent API (`https://opengrid.us/agent`):** Issues credentials with explicit scope limits so an agent can be restricted to read-only inspection, paper trading, or specific grid operations.
-- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes 40 MCP tools (3 execute keyless, 37 require X-API-Key), listed without an API key, allowing Model Context Protocol clients to inspect capabilities and build structured workflows cleanly.
+- **Public Hosted MCP Server (`https://mcp.opengrid.us/mcp`):** Exposes 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key, allowing Model Context Protocol clients to inspect capabilities and build structured workflows cleanly.
 
 ## Frequently Asked Questions
 
 ### Does OpenGrid ever have access to my private keys?
-No. Private keys stay in the user's own AWS Policy Vault / Policy Signer. OpenGrid never holds private keys.
+No. Private keys stay in the user's own AWS Policy Signer. OpenGrid never holds private keys.
 
 ### How does automated trading work if OpenGrid does not hold keys?
 OpenGrid monitors grid levels and prepares transactions (using Jupiter on Solana), while the user's own AWS Policy Signer validates and signs transactions that match configured policies.

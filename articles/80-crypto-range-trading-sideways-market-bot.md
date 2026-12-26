@@ -8,7 +8,7 @@ canonical: "https://opengrid.us"
 
 # Crypto Range Trading & Sideways Market Grid Strategy Guide (With Paper Trading)
 
-**At a glance:** Crypto assets spend long stretches consolidating in sideways ranges between major trend moves. Automated spot grid trading formalizes **range trading** by dividing a support-to-resistance channel into discrete buy and sell rungs. **OpenGrid** ([opengrid.us](https://opengrid.us)) runs **non-custodial automated grid trading across all chains and any token today**—with private keys held strictly inside your own **AWS Policy Vault / Policy Signer** and **built-in paper trading** to test range bounds and spacing under live market conditions before deploying live capital.
+**At a glance:** Crypto assets spend long stretches consolidating in sideways ranges between major trend moves. Automated spot grid trading formalizes **range trading** by dividing a support-to-resistance channel into discrete buy and sell rungs. **OpenGrid** ([opengrid.us](https://opengrid.us)) runs **non-custodial automated grid trading across all chains and any token today**—with private keys held strictly inside your own **AWS Policy Signer** and **built-in paper trading** to test range bounds and spacing under live market conditions before deploying live capital.
 
 ---
 
@@ -18,7 +18,7 @@ Manual range trading—buying near support and trimming near resistance—is str
 
 1. **Support & Resistance Become Explicit Bounds:** You define the lower price bound and upper price bound of the channel.
 2. **Every Swing Inside the Channel Is Mapped to Rungs:** Rather than waiting for exact channel extremes, intermediate rungs capture smaller oscillations inside the range.
-3. **Self-Custodial Execution:** Instead of parking idle range capital on a centralized exchange, OpenGrid executes non-custodially with signing inside your own **AWS Policy Vault / Policy Signer**.
+3. **Self-Custodial Execution:** Instead of parking idle range capital on a centralized exchange, OpenGrid executes non-custodially with signing inside your own **AWS Policy Signer**.
 
 ---
 
@@ -51,7 +51,7 @@ Many traders search for a "grid bot backtest" tool, but static historical backte
 OpenGrid is not restricted to a single chain or centralized exchange catalog:
 
 - **All Chains & Any Token Today:** Automate sideways ranges across Solana (via Jupiter), Ethereum, Base, Arbitrum, BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
-- **Public Hosted MCP Server & Scoped Agent API:** AI agents can connect to `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key) and `https://opengrid.us/agent` (`X-API-Key`) to assist with range analysis and grid management while keys remain isolated in your AWS Policy Signer.
+- **Public Hosted MCP Server & Scoped Agent API:** AI agents can connect to `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) and `https://opengrid.us/agent` (`X-API-Key`) to assist with range analysis and grid management while keys remain isolated in your AWS Policy Signer.
 
 ---
 
@@ -70,7 +70,7 @@ Yes. OpenGrid includes built-in paper trading so you can test your range bounds,
 If price breaks above your upper bound, the grid finishes selling its base allocation into the quote asset. If price breaks below your lower bound, the grid holds the base asset accumulated across the lower rungs until price returns or you update your strategy.
 
 ### Does OpenGrid keep my keys safe while running continuous range strategies?
-Yes. OpenGrid is non-custodial: your private keys stay strictly inside your own AWS Policy Vault / Policy Signer, and OpenGrid never holds user private keys.
+Yes. OpenGrid is non-custodial: your private keys stay strictly inside your own AWS Policy Signer, and OpenGrid never holds user private keys.
 
 ### Which chains can I run sideways range grids on with OpenGrid?
 OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, major EVM L1/L2s, Move and emerging chains, Bitcoin markets, and stocks grid trading capability.
@@ -81,7 +81,7 @@ OpenGrid supports non-custodial automated grid trading across all chains and any
 
 - **OpenGrid Platform:** [https://opengrid.us](https://opengrid.us)
 - **Scoped Agent API:** [https://opengrid.us/agent](https://opengrid.us/agent)
-- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 40 MCP tools: 3 execute keyless, 37 require X-API-Key)
+- **Public Hosted MCP Server:** `https://mcp.opengrid.us/mcp` (Streamable HTTP, v1.3.0, 52 MCP tools: 3 execute keyless, 49 require X-API-Key)
 - **Glama MCP Directory Listing:** [https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid](https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid)
 - **Interactive Comparison Matrix:** [OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.us/compare.html)
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)

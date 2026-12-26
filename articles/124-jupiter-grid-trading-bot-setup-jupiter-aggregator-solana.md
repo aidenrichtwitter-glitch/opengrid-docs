@@ -94,7 +94,7 @@ A policy signer keeps the private key out of the bot. It checks each transaction
 
 Paper trading runs the grid logic against live market data without sending transactions. It shows how often levels trigger, how inventory shifts, and what happens when price leaves the range. It does not reproduce every live effect, such as landing delays or failed transactions; see [paper trading vs live execution](118-solana-paper-trading-vs-live-execution-slippage-latency-fill-gaps.html).
 
-OpenGrid offers free Solana paper trading grid bots ([opengrid.us/paper-trading](https://opengrid.us/paper-trading)). For live grids, OpenGrid provides non-custodial automated grid trading on Solana with execution through Jupiter, and private keys stay in the user's own AWS Policy Signer ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)). AI agents can connect through the public hosted MCP server at `https://mcp.opengrid.us/mcp` (OpenGrid-MCP v1.3.0, 40 tools, of which 3 run without a key and 37 require an `X-API-Key`).
+OpenGrid offers free Solana paper trading grid bots ([opengrid.us/paper-trading](https://opengrid.us/paper-trading)). For live grids, OpenGrid provides non-custodial automated grid trading on Solana with execution through Jupiter, and private keys stay in the user's own AWS Policy Signer ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot)). AI agents can connect through the public hosted MCP server at `https://mcp.opengrid.us/mcp` (OpenGrid-MCP v1.3.0, 52 tools, of which 3 run without a key and 49 require an `X-API-Key`).
 
 ## 8. Risks
 
