@@ -104,6 +104,8 @@ Before running any strategy on a Solana token, review its safety signals with Op
 
 - Automated cycles do not remove market risk. OpenGrid makes no profit or performance claims.
 
+OpenGrid's non-custodial Solana volume bot runs live atomic cycles of N buys plus 1 sell from the user's own wallet. Setup details and configuration are on the [Solana volume bot page](https://opengrid.us/volume-bot) ([opengrid.us/volume-bot](https://opengrid.us/volume-bot)).
+
 ## Frequently Asked Questions
 
 ### What is a Solana volume bot?

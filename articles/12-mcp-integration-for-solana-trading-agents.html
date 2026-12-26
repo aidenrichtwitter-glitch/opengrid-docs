@@ -39,6 +39,7 @@
 <p>The docs also stress that HTTP 200 alone is not success. Confirm outcomes through signatures, balance changes, or strategy state.</p>
 <h2>What an agent key cannot do</h2>
 <p>API keys and MCP cannot change AWS vault, Policy Signer, or IAM settings, decrypt or export private keys, or change account credentials. Keys are revocable in Settings. Signing stays in the user's own AWS account.</p>
+<p>AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the <a href="https://opengrid.us/mcp-server">OpenGrid MCP server page</a> (<a href="https://opengrid.us/mcp-server">opengrid.us/mcp-server</a>).</p>
 <h2>FAQ</h2>
 <p><strong>How does an AI agent connect to OpenGrid?</strong><br>Through the scoped Agent API with a user-created API key, or through MCP using <code>packages/opengrid-mcp</code> with <code>OPENGRID_API_KEY</code> and <code>OPENGRID_BASE_URL</code>.</p>
 <p><strong>What is the first call an OpenGrid agent should make?</strong><br>After an optional health check, <code>GET /api/agent/whoami</code> to confirm the key and its scopes, followed by <code>GET /api/agent/capabilities</code>.</p>

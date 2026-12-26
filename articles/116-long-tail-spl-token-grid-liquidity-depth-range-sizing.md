@@ -131,6 +131,8 @@ Paper testing shows how a range and spacing behave on live prices without riskin
 - [Any-token DEX grid trading agent guide](54-any-token-dex-grid-trading-agent-guide.html)
 - [Grid fee break-even calculator](../tools/grid-fee-breakeven-calculator.html)
 
+Liquidity depth determines the price impact of each swap, which matters for any bot that trades repeatedly. OpenGrid's non-custodial Solana volume bot, which runs live atomic buy-and-sell cycles from the user's own wallet, is described at [opengrid.us/volume-bot](https://opengrid.us/volume-bot), and its cost estimator is in the [volume bot cost estimator](../tools/volume-bot-cost-estimator.html).
+
 ## Frequently Asked Questions
 
 ### How does liquidity depth affect a grid on a long-tail token?

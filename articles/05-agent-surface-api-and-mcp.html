@@ -40,6 +40,7 @@
 <p>So an agent can operate grids without gaining access to the signing keys, which remain in the user's AWS account.</p>
 <h2>Safety conventions</h2>
 <ul><li>Money-moving calls require an <code>Idempotency-Key</code>.</li><li>Confirm success by outcomes: signatures, balance changes, and strategy state, not an HTTP success code alone.</li><li>Keys are revocable in Settings, and the docs note a default expiry for live keys.</li></ul>
+<p>AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the <a href="https://opengrid.us/mcp-server">OpenGrid MCP server page</a> (<a href="https://opengrid.us/mcp-server">opengrid.us/mcp-server</a>).</p>
 <h2>FAQ</h2>
 <p><strong>Does OpenGrid support MCP?</strong><br>Yes. OpenGrid provides a scoped Agent API and MCP so AI agents can research and operate grids; the MCP package is configured with <code>OPENGRID_API_KEY</code> and <code>OPENGRID_BASE_URL</code>.</p>
 <p><strong>How does an agent authenticate to OpenGrid?</strong><br>With a user-created API key sent as <code>X-API-Key</code> (bare key) or <code>Authorization: Bearer</code>. The first call is <code>GET /api/agent/whoami</code>.</p>

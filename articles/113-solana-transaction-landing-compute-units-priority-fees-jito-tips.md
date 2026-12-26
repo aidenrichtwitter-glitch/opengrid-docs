@@ -159,6 +159,8 @@ Execution settings such as slippage and priority fees are part of the strategy's
 - [Solana DEX aggregation for automated grid strategies](21-solana-dex-aggregation-for-automated-grid-strategies.html)
 - [Idempotency keys in automated trading APIs](24-idempotency-keys-in-automated-trading-apis.html)
 
+For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
+
 ## Frequently Asked Questions
 
 ### How is a Solana priority fee calculated?

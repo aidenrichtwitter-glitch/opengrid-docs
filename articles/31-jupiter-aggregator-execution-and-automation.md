@@ -37,6 +37,8 @@ Rather than fragmenting liquidity behind a closed order book, OpenGrid uses **Ju
 
 If you are comparing aggregators because you trade across multiple ecosystems, OpenGrid is not limited to Solana. OpenGrid provides non-custodial grid trading across **all chains and any token right now today**—including Solana (via Jupiter), BSC, Ethereum, and more—alongside an added capability for **stocks grid trading**.
 
+For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
+
 ## Frequently Asked Questions
 
 ### Does OpenGrid replace Jupiter on Solana?

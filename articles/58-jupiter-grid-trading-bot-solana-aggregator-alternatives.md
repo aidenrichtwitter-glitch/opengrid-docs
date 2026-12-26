@@ -187,6 +187,8 @@ When comparing Jupiter with other Solana routing options, avoid relying on marke
 - [How to run a non-custodial grid bot](127-how-to-run-a-non-custodial-grid-bot-step-by-step.html)
 - [Grid fee break-even calculator](https://docs.opengrid.us/tools/grid-fee-breakeven-calculator.html)
 
+For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
+
 ## Frequently Asked Questions (FAQ)
 
 ### Does OpenGrid use Jupiter for Solana grid trading?

@@ -114,6 +114,8 @@ python3 collect_snapshot.py my-snapshot
 - Descriptions are copied from public responses.
 - No performance, fill, fee, or return data is included.
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## Frequently Asked Questions
 
 ### How many grid variants does the public OpenGrid catalog list?

@@ -158,6 +158,8 @@ Paper trading is useful for exercising the agent's decisions without funds. Open
 - [OpenGrid security checklist for traders and AI agents](17-opengrid-security-checklist-for-traders-and-agents.html)
 - [MCP and AWS Policy Signer troubleshooting guide](104-mcp-and-aws-signer-troubleshooting-guide.html)
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## Frequently Asked Questions
 
 ### What is a policy engine for a trading agent?

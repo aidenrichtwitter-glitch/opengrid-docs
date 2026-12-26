@@ -48,6 +48,8 @@ Paper results are not promises. OpenGrid's guide notes that losing and flat resu
 
 API keys and MCP cannot change AWS vault, Policy Signer, or IAM settings, and cannot decrypt or export private keys. Keys are revocable. If live operations are ever enabled, money-moving calls require an Idempotency-Key, and success should be confirmed by signatures, balance changes, or strategy state.
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## FAQ
 
 **Can an AI assistant use MCP to paper trade on OpenGrid?**

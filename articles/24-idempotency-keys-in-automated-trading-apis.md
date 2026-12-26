@@ -56,6 +56,8 @@ An idempotency key does not tell the client what happened. OpenGrid's docs say s
 
 Throughout, signing keys stay in the user's own AWS Policy Signer. API keys and MCP cannot decrypt or export private keys.
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## FAQ
 
 **What is an idempotency key?**

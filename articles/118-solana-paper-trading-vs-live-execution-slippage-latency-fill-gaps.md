@@ -98,6 +98,10 @@ OpenGrid offers free Solana paper trading grid bots that run against live Solana
 - [Solana transaction landing for bots](113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html)
 - [Grid fee break-even calculator](../tools/grid-fee-breakeven-calculator.html)
 
+For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
+
+Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
 ## Frequently Asked Questions
 
 ### Why do paper trading fills differ from live Solana fills?

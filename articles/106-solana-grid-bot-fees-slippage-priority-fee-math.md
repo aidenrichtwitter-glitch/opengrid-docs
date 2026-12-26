@@ -139,6 +139,8 @@ To see how a spacing choice behaves against live Solana prices without risking f
 - [SOL/USDC grid trading bot spacing guide](100-sol-usdc-grid-trading-bot-spacing-strategy-solana.html)
 - [Grid spacing and profit simulator](../tools/grid-spacing-profit-calculator.html)
 
+For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
+
 ## Frequently Asked Questions
 
 ### How do I calculate the break-even grid step on Solana?

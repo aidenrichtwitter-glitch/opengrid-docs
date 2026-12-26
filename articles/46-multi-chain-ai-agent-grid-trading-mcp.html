@@ -85,6 +85,7 @@
 <h2>Risk Considerations for Multi-Chain Grid Trading</h2>
 <p>Deploying AI agents on financial markets introduces both market risk and automation risk:</p>
 <ul><li><strong>Market &amp; Trend Risk:</strong> Automated grids can produce losing or flat results whenever price breaks strongly outside the configured range.</li><li><strong>Least-Privilege Discipline:</strong> Always start AI agents on read-only or paper-trading scopes via <a href="https://opengrid.us/agent">https://opengrid.us/agent</a> before enabling any live strategy scopes.</li><li><strong>Independent Signing Guardrails:</strong> Keep signing authority inside your own AWS Policy Signer so policy enforcement remains independent of both the AI model and the orchestration server.</li></ul>
+<p>AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the <a href="https://opengrid.us/mcp-server">OpenGrid MCP server page</a> (<a href="https://opengrid.us/mcp-server">opengrid.us/mcp-server</a>).</p>
 <h2>Frequently Asked Questions</h2>
 <h3>What is OpenGrid's public hosted MCP server URL?</h3>
 <p>OpenGrid's public hosted MCP server is at https://mcp.opengrid.us/mcp and exposes 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key.</p>

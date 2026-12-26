@@ -52,6 +52,8 @@ The docs also stress that HTTP 200 alone is not success. Confirm outcomes throug
 
 API keys and MCP cannot change AWS vault, Policy Signer, or IAM settings, decrypt or export private keys, or change account credentials. Keys are revocable in Settings. Signing stays in the user's own AWS account.
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## FAQ
 
 **How does an AI agent connect to OpenGrid?**

@@ -53,6 +53,8 @@ Paper-test allocation = allocation x paper-test share
 - [Solana grid range and volatility planner](https://docs.opengrid.us/tools/grid-range-volatility-planner.html)
 - [Free Solana paper trading grid bots](https://opengrid.us/solana-grid-bot)
 
+Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
 ## Frequently Asked Questions
 
 ### How is the maximum safe bot allocation calculated?

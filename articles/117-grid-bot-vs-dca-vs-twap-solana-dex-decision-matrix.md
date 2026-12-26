@@ -112,6 +112,8 @@ Run a configuration on paper against live prices to see fills, costs, and invent
 - [Crypto range trading and sideways market grid strategy](80-crypto-range-trading-sideways-market-bot.html)
 - [Grid fee break-even calculator](../tools/grid-fee-breakeven-calculator.html)
 
+For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
+
 ## Frequently Asked Questions
 
 ### What is the difference between a grid bot, DCA, and TWAP?

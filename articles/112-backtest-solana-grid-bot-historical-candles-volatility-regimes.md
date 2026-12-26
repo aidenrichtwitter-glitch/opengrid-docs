@@ -185,6 +185,8 @@ OpenGrid offers free Solana paper trading grid bots that run against live Solana
 - [Grid spacing, rungs, and batch settlement on Solana](13-grid-spacing-rungs-and-batch-settlement-on-solana.html)
 - [Grid spacing and profit simulator](../tools/grid-spacing-profit-calculator.html)
 
+Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
 ## Frequently Asked Questions
 
 ### What candle resolution should a grid bot backtest use?

@@ -115,6 +115,8 @@ Live signing stays in the user's own AWS Policy Signer, and API keys are scoped.
 - [Paper trading for AI agents with write:paper scope](15-paper-trading-for-ai-agents-with-write-paper-scope.html)
 - [MCP quickstart](../mcp-quickstart.html)
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## Frequently Asked Questions
 
 ### What is a scheduled agent loop for trading?

@@ -56,6 +56,8 @@ OpenGrid grids keep strategy state in the app and execute swaps through the poli
 
 The grid bot basics guide recommends practicing on paper trading before funding a grid, then configuring spacing, size, and inventory and monitoring ladder fills.
 
+For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
+
 ## FAQ
 
 **What is a rung in an OpenGrid grid?**

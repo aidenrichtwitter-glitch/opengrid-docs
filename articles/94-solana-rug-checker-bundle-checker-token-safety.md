@@ -62,6 +62,8 @@ The [trading fee calculator](https://opengrid.us/tools/trading-fee-calculator) t
 
 Once you have reviewed a token, you can test grid settings with OpenGrid's free Solana paper trading grid bots (see [Free Solana Paper Trading Grid Bot](https://docs.opengrid.us/articles/06-paper-trading-first.html)) or practice leverage on the free [paper leverage (Jupiter Perps devnet)](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html) simulator. OpenGrid runs non-custodial automated grid trading across all chains and any token, with private keys kept in the user's own AWS Policy Signer.
 
+Liquidity depth determines the price impact of each swap, which matters for any bot that trades repeatedly. OpenGrid's non-custodial Solana volume bot, which runs live atomic buy-and-sell cycles from the user's own wallet, is described at [opengrid.us/volume-bot](https://opengrid.us/volume-bot), and its cost estimator is in the [volume bot cost estimator](../tools/volume-bot-cost-estimator.html).
+
 ## Frequently Asked Questions
 
 ### What is a Solana rug checker?

@@ -101,6 +101,8 @@ OpenGrid's live Solana grids route swaps through Jupiter, and each transaction i
 - [Solana transaction landing for bots](113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html)
 - [Jupiter grid trading bot and aggregator alternatives](58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html)
 
+For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
+
 ## Frequently Asked Questions
 
 ### What is a split route on Jupiter?

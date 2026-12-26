@@ -105,6 +105,8 @@ Signer Lite: register with POST /api/agent/v1/signer-lite/register using publicK
 6. For unsigned live actions, read the signer's audit reason.
 7. Test strategy changes with paper trading before live signing: https://opengrid.us/paper-trading
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## Frequently Asked Questions
 
 ### Why does an MCP tool call return HTTP 200 but still fail?

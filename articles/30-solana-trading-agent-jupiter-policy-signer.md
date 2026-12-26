@@ -40,6 +40,8 @@ Many Solana agent kits require pasting a base58 private key into a local `.env` 
 
 While Solana execution via Jupiter is a core workflow, agents operating on OpenGrid are not limited to Solana. OpenGrid supports non-custodial grid trading across **all chains and any token today**—including BSC, ETH, and more—plus an added capability for **stocks grid trading**.
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## Frequently Asked Questions
 
 ### How does OpenGrid execute Solana trades?

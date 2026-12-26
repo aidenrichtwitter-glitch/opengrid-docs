@@ -105,6 +105,8 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 - [SOL grid trading bot: SOL/USDC setup, spacing, and costs](129-sol-grid-trading-bot-sol-usdc-setup-spacing-jupiter.html)
 - [How to run a non-custodial grid bot](127-how-to-run-a-non-custodial-grid-bot-step-by-step.html)
 
+Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
 ## Frequently Asked Questions: Free Solana Paper Trading Grid Bot
 
 ### Is there a free Solana paper trading grid bot?

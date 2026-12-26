@@ -188,6 +188,8 @@ Machine-readable documentation helps agents cite accurate facts. OpenGrid publis
 - Give each key only the scopes it needs.
 - Avoid pasting keys into chat transcripts that may be logged or shared.
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## Frequently Asked Questions (FAQ)
 
 ### What is the OpenGrid MCP server URL?

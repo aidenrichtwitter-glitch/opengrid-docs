@@ -130,6 +130,8 @@ Deploying AI agents on financial markets introduces both market risk and automat
 - **Least-Privilege Discipline:** Always start AI agents on read-only or paper-trading scopes via [https://opengrid.us/agent](https://opengrid.us/agent) before enabling any live strategy scopes.
 - **Independent Signing Guardrails:** Keep signing authority inside your own AWS Policy Signer so policy enforcement remains independent of both the AI model and the orchestration server.
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## Frequently Asked Questions
 
 ### What is OpenGrid's public hosted MCP server URL?

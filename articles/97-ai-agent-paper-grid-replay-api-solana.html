@@ -90,6 +90,7 @@ curl -sS -X POST https://opengrid.us/api/agent/paper/perp-grids/replay \
 <li><a href="../tools/agent-api-quickstart.html">Agent API Quickstart Builder</a> — build authenticated REST snippets for <code>ogk_live_…</code> scoped keys.</li>
 </ul>
 
+<p>Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: <a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>.</p>
 <h2>Frequently Asked Questions</h2>
 <h3>How can an AI agent backtest or replay a Solana paper grid on OpenGrid?</h3>
 <p>Agents can call the MCP tool paper_grid_replay (alongside list_paper_grids) on https://mcp.opengrid.us/mcp, or send a REST request to POST /api/agent/paper/perp-grids/replay with the grid configuration and a price series. Replay requests do not save state or spend real capital.</p>

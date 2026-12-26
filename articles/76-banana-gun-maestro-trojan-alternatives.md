@@ -50,6 +50,8 @@ OpenGrid is designed for traders and agents who want **systematic non-custodial 
 
 ---
 
+For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
+
 ## Frequently Asked Questions (FAQ)
 
 ### How is OpenGrid different from Banana Gun, Maestro, and Trojan?

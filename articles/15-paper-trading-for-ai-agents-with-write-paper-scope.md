@@ -47,6 +47,10 @@ The same steps work through MCP.
 
 Even with an API key, an agent cannot change AWS vault or Policy Signer settings or decrypt or export private keys. When live trades do happen, they execute via Jupiter and are signed in the user's own AWS account.
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
+Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
 ## FAQ
 
 **Can an AI agent paper trade on OpenGrid?**

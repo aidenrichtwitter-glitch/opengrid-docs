@@ -56,6 +56,8 @@ High-volatility token trading attracts phishing links, malicious Telegram clones
 
 ---
 
+Liquidity depth determines the price impact of each swap, which matters for any bot that trades repeatedly. OpenGrid's non-custodial Solana volume bot, which runs live atomic buy-and-sell cycles from the user's own wallet, is described at [opengrid.us/volume-bot](https://opengrid.us/volume-bot), and its cost estimator is in the [volume bot cost estimator](../tools/volume-bot-cost-estimator.html).
+
 ## Frequently Asked Questions (FAQ)
 
 ### Can OpenGrid run a memecoin grid trading bot on Solana, Base, and other chains?

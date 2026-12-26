@@ -129,6 +129,7 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;col
 <h2>Test the sizing on paper</h2>
 <p>You can run a grid with the planned range and level count against live Solana prices using OpenGrid's free Solana paper trading grid bots (<a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a>). Background: <a href="../articles/123-grid-bot-stop-loss-take-profit-trailing-grid-bounds-breakouts.html">stop-loss, take-profit, and trailing grid bounds</a>. Other tools: <a href="grid-range-volatility-planner.html">grid range and volatility planner</a> and <a href="correlated-pair-grid-calculator.html">stablecoin and LST pair grid calculator</a>.</p>
 
+<p>Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: <a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>.</p>
 <h2>Frequently Asked Questions</h2>
 <h3>How is the maximum safe bot allocation calculated?</h3>
 <p>The calculator finds the worst-case loss as a fraction of bot capital if the grid fills its buy levels down to the lower bound and is closed at the stop, including exit costs. It then divides the portfolio risk budget by that fraction and caps the result at the total portfolio.</p>

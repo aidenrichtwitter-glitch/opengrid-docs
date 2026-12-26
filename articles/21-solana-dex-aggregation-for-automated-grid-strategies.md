@@ -52,6 +52,8 @@ Jupiter handles where the swap goes; the user's signer decides whether it is all
 
 The scoped Agent API and MCP let AI agents research and operate grids. For money-moving calls, the agent docs require an Idempotency-Key and say success should be confirmed by signatures, balance changes, or strategy state, not by an HTTP success code alone.
 
+For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
+
 ## FAQ
 
 **What is a DEX aggregator?**

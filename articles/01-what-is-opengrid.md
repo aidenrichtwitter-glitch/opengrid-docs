@@ -44,6 +44,8 @@ OpenGrid exposes a scoped Agent API and an MCP server so AI agents can research 
 
 Paper trading is available. OpenGrid presents it as a way to practice grid workflows without on-chain risk, before connecting a policy-signer wallet.
 
+Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
 ## FAQ
 
 **Is OpenGrid custodial?**

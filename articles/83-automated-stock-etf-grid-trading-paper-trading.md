@@ -45,6 +45,8 @@ Grid trading is an asset-agnostic range strategy: you define a lower bound, an u
 
 ---
 
+Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
 ## Frequently Asked Questions (FAQ)
 
 ### Does OpenGrid support stock and ETF grid trading in addition to crypto?

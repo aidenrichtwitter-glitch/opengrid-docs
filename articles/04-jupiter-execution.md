@@ -48,6 +48,8 @@ OpenGrid's documentation is clear that it is not a centralized exchange: swaps r
 
 The scoped Agent API and MCP let AI agents research and operate grids. For operations that move funds, the agent docs require an Idempotency-Key and say success should be confirmed by outcomes such as signatures, balance changes, and strategy state, not by an HTTP success code alone. Agents still operate within the same non-custodial model.
 
+For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
+
 ## FAQ
 
 **Where does OpenGrid execute trades?**

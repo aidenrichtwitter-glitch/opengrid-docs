@@ -103,6 +103,8 @@ One advantage of standardizing your **dex grid trading agent** on OpenGrid is th
 - **Long-Tail Token & Smart Contract Risk:** Permissionless DEX ecosystems include illiquid, volatile, or malicious token contracts. Always verify contract addresses and pool depth before automating any-token grids.
 - **No Guaranteed Profits:** Automated grid agents execute disciplined rules, not guaranteed returns. Outcomes can be positive, flat, or negative. Always validate in OpenGrid's built-in paper trading mode first.
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## Frequently Asked Questions (FAQ)
 
 ### Can an AI agent run grid trading on any DEX token with OpenGrid?

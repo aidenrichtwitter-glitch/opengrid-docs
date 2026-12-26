@@ -39,6 +39,7 @@
 <ul><li>[ ] Run grids on paper trading first. Paper trading mirrors the strategy setup and monitoring shapes used in live grids.</li><li>[ ] Review fills and flat or losing outcomes honestly.</li><li>[ ] For agents, test the full workflow with <code>write:paper</code> before granting live scopes.</li></ul>
 <h2>6. Verify outcomes</h2>
 <ul><li>[ ] Do not treat HTTP 200 as success; confirm signatures, balances, or strategy state.</li><li>[ ] Use an <code>Idempotency-Key</code> on money-moving agent calls, as the API requires.</li></ul>
+<p>AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the <a href="https://opengrid.us/mcp-server">OpenGrid MCP server page</a> (<a href="https://opengrid.us/mcp-server">opengrid.us/mcp-server</a>).</p>
 <h2>FAQ</h2>
 <p><strong>What controls does the OpenGrid Policy Signer offer?</strong><br>The Policy Signer is a user-controlled wallet dashboard with warm addresses, pause, and an audit log.</p>
 <p><strong>Can an OpenGrid API key decrypt my private keys or change vault settings?</strong><br>No. The docs state that API keys and MCP cannot decrypt or export private keys or change AWS vault, Policy Signer, or IAM settings.</p>

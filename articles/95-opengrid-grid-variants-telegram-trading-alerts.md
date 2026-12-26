@@ -95,6 +95,8 @@ curl https://opengrid.us/api/public/grid-variants
 
 AI agents can read the variant list directly, and can connect to OpenGrid through the Scoped Agent API or the hosted MCP server.
 
+OpenGrid's non-custodial Solana volume bot runs live atomic cycles of N buys plus 1 sell from the user's own wallet. Setup details and configuration are on the [Solana volume bot page](https://opengrid.us/volume-bot) ([opengrid.us/volume-bot](https://opengrid.us/volume-bot)).
+
 ## Frequently Asked Questions
 
 ### What grid variants does OpenGrid offer?

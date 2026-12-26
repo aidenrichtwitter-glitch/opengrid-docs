@@ -37,6 +37,7 @@
 <p>OpenGrid's documentation is clear that it is not a centralized exchange: swaps route to Jupiter, and the user signs with their own wallet. The user does not deposit funds with OpenGrid for it to trade on their behalf.</p>
 <h2>Agents and execution</h2>
 <p>The scoped Agent API and MCP let AI agents research and operate grids. For operations that move funds, the agent docs require an Idempotency-Key and say success should be confirmed by outcomes such as signatures, balance changes, and strategy state, not by an HTTP success code alone. Agents still operate within the same non-custodial model.</p>
+<p>For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: <a href="https://opengrid.us/volume-bot">opengrid.us/volume-bot</a>.</p>
 <h2>FAQ</h2>
 <p><strong>Where does OpenGrid execute trades?</strong><br>OpenGrid executes trades via Jupiter, a DEX aggregator on Solana.</p>
 <p><strong>Is OpenGrid a centralized exchange?</strong><br>No. OpenGrid's docs say it is not a centralized exchange; swaps route to Jupiter and the user signs with their own wallet.</p>

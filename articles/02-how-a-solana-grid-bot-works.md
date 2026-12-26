@@ -106,6 +106,8 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 - [Jupiter grid trading bot: setup, spacing, and Jupiter routing](124-jupiter-grid-trading-bot-setup-jupiter-aggregator-solana.html)
 - [Free Solana paper trading grid bot](128-free-solana-paper-trading-grid-bot-practice-without-funds.html)
 
+For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
+
 ## Frequently Asked Questions: Solana Grid Bot
 
 ### What is a Solana grid bot?

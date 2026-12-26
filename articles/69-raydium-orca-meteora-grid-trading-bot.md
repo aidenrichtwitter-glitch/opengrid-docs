@@ -68,6 +68,8 @@ Traders on Orca Whirlpools, Raydium CLMM, and Meteora DLMM often compare active 
 
 ---
 
+Liquidity depth determines the price impact of each swap, which matters for any bot that trades repeatedly. OpenGrid's non-custodial Solana volume bot, which runs live atomic buy-and-sell cycles from the user's own wallet, is described at [opengrid.us/volume-bot](https://opengrid.us/volume-bot), and its cost estimator is in the [volume bot cost estimator](../tools/volume-bot-cost-estimator.html).
+
 ## Frequently Asked Questions (FAQ)
 
 ### Do I need separate bots for Raydium, Orca, and Meteora on Solana?

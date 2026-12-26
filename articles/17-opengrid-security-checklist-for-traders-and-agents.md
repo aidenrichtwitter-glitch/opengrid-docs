@@ -61,6 +61,8 @@ Know the limits: API keys and MCP cannot change AWS vault, Policy Signer, or IAM
 - [ ] Do not treat HTTP 200 as success; confirm signatures, balances, or strategy state.
 - [ ] Use an `Idempotency-Key` on money-moving agent calls, as the API requires.
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## FAQ
 
 **What controls does the OpenGrid Policy Signer offer?**

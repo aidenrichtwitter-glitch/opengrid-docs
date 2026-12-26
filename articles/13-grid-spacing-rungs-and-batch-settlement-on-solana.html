@@ -42,6 +42,7 @@
 <p>OpenGrid grids keep strategy state in the app and execute swaps through the policy-signer path. The ladder logic lives in OpenGrid, while signing stays with the user's own AWS Policy Signer. OpenGrid never holds private keys.</p>
 <h2>Trying it without funds</h2>
 <p>The grid bot basics guide recommends practicing on paper trading before funding a grid, then configuring spacing, size, and inventory and monitoring ladder fills.</p>
+<p>For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: <a href="https://opengrid.us/volume-bot">opengrid.us/volume-bot</a>.</p>
 <h2>FAQ</h2>
 <p><strong>What is a rung in an OpenGrid grid?</strong><br>A rung is one price level. OpenGrid keeps one order on each price, on one side: buys below the filled level and sells above it.</p>
 <p><strong>What happens when an OpenGrid grid order fills?</strong><br>A fill rearms the next rung at that rung's own price, so the ladder continues around the new filled level.</p>

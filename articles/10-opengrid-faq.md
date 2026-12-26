@@ -84,6 +84,8 @@ No. OpenGrid's paper trading guide says simulations are not promises.
 **Where can I read the full documentation?**
 At https://opengrid.us/api/public/opengrid-info.txt (plain text, no key required) or https://opengrid.us/info.
 
+Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
 ## Risk note
 
 Trading is risky, and grid results can be losing or flat. Paper trading lets users test strategies first.

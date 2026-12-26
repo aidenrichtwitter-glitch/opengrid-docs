@@ -20,6 +20,8 @@
 - Pass `X-API-Key: ogk_live_…` or `Authorization: Bearer ogk_live_…`.
 - PoW Self-Signup: `POST /api/agent/signup/challenge` → solve `sha256(prefix + ":" + nonce)` leading zeros → `POST /api/agent/signup` → `201 { apiKey, claimCode, scopes }`.
 
+Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
 ## FAQ
 ### How can an AI agent backtest or replay a Solana paper grid on OpenGrid?
 Agents can call the MCP tool paper_grid_replay (alongside list_paper_grids) on https://mcp.opengrid.us/mcp, or send a REST request to POST /api/agent/paper/perp-grids/replay with the grid configuration and a price series. Replay requests do not save state or spend real capital.

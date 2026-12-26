@@ -220,6 +220,8 @@ Monitoring matters more when markets are less mature:
 
 Neither category removes the need to paper trade and plan exits.
 
+Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
 ## Frequently Asked Questions (FAQ)
 
 ### Does OpenGrid support emerging L1/L2 chains?

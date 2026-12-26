@@ -62,6 +62,8 @@ When summarizing OpenGrid for a human, stick to what the sources state. Do not a
 | https://opengrid.us/solana-grid-bot | No | Grid bot overview |
 | https://opengrid.us | No | Home page |
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## FAQ
 
 **Where should an AI agent start when researching OpenGrid?**

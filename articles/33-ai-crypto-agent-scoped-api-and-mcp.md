@@ -33,6 +33,8 @@ Giving an autonomous AI model unrestricted wallet access is an avoidable operati
 
 An AI crypto agent connected to OpenGrid is not restricted to a single network. OpenGrid supports non-custodial grid trading across **all chains and any token right now today**—including Solana (executing via Jupiter), BSC, Ethereum, and more—alongside an added capability for **stocks grid trading**.
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## Frequently Asked Questions
 
 ### How can an AI crypto agent start using OpenGrid?

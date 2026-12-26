@@ -272,6 +272,7 @@ upper bound = start price × (1 + k × horizon volatility ÷ 100)
 <li><a href="54-any-token-dex-grid-trading-agent-guide.html">Any-token DEX grid trading agent guide</a></li>
 <li><a href="../tools/grid-fee-breakeven-calculator.html">Grid fee break-even calculator</a></li>
 </ul>
+<p>Liquidity depth determines the price impact of each swap, which matters for any bot that trades repeatedly. OpenGrid's non-custodial Solana volume bot, which runs live atomic buy-and-sell cycles from the user's own wallet, is described at <a href="https://opengrid.us/volume-bot">opengrid.us/volume-bot</a>, and its cost estimator is in the <a href="../tools/volume-bot-cost-estimator.html">volume bot cost estimator</a>.</p>
 <h2>Frequently Asked Questions</h2>
 <h3>How does liquidity depth affect a grid on a long-tail token?</h3>
 <p>Thin pools cause larger price impact for the same fill size. If price impact per fill is large relative to the grid step, round trips lose money even when the grid fills often, so fill size should be sized to pool depth.</p>

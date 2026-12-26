@@ -84,6 +84,8 @@ canonical_url: https://opengrid.us/solana-grid-bot
 
 Formula details: https://docs.opengrid.us/tools/grid-and-perps-formula-cheat-sheet.html · Troubleshooting: https://docs.opengrid.us/articles/104-mcp-and-aws-signer-troubleshooting-guide.html · Snapshot: https://docs.opengrid.us/articles/105-jupiter-grid-variants-and-mcp-tool-surface-teardown.html
 
+Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
 ## FAQ
 
 **What is a rung in grid trading?**

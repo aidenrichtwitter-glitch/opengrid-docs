@@ -34,6 +34,8 @@ Alongside multi-chain, any-token crypto grid trading, OpenGrid includes an **add
 | AI agent & MCP support | Rare | Rarely native | Scoped Agent API + hosted MCP (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) |
 | Paper trading | Sometimes | Varies | Built-in paper trading |
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## Frequently Asked Questions
 
 ### Can an AI agent trade any token on any chain with OpenGrid?

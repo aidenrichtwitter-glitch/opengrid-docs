@@ -54,6 +54,8 @@ So an agent can operate grids without gaining access to the signing keys, which 
 - Confirm success by outcomes: signatures, balance changes, and strategy state, not an HTTP success code alone.
 - Keys are revocable in Settings, and the docs note a default expiry for live keys.
 
+AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
+
 ## FAQ
 
 **Does OpenGrid support MCP?**

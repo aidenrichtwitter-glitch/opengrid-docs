@@ -36,6 +36,8 @@ In DeFi, automating a grid without surrendering self-custody requires:
 - [Non-custodial trading bot architecture and AWS KMS policy signer](107-non-custodial-crypto-trading-bot-architecture-aws-kms-policy-signer.html)
 - [Free Solana paper trading grid bot](128-free-solana-paper-trading-grid-bot-practice-without-funds.html)
 
+Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Jupiter Perps devnet simulator for SOL, ETH, and BTC, with a daily devnet faucet of test funds: [opengrid.us/paper-leverage](https://opengrid.us/paper-leverage).
+
 ## Frequently Asked Questions
 
 ### Why use paper trading before live DeFi grid trading?
