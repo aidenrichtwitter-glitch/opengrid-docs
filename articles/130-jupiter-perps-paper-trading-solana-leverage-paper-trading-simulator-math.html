@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupiter Perps Paper Trading &amp; Solana Leverage Simulator: Liquidation, Borrow &amp; Fee Math</title>
+<meta name="description" content="Jupiter perps paper trading reference: position size, effective leverage, liquidation tables from 2x to 500x, borrow-fee effects, fee drag, TP/SL math, and a devnet practice plan.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/130-jupiter-perps-paper-trading-solana-leverage-paper-trading-simulator-math.html">
+<link rel="alternate" type="text/markdown" href="130-jupiter-perps-paper-trading-solana-leverage-paper-trading-simulator-math.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jupiter Perps Paper Trading &amp; Solana Leverage Simulator: Liquidation, Borrow &amp; Fee Math">
+<meta property="og:description" content="Jupiter perps paper trading reference: position size, effective leverage, liquidation tables from 2x to 500x, borrow-fee effects, fee drag, TP/SL math, and a devnet practice plan.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/130-jupiter-perps-paper-trading-solana-leverage-paper-trading-simulator-math.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jupiter Perps Paper Trading &amp; Solana Leverage Simulator: Liquidation, Borrow &amp; Fee Math">
+<meta name="twitter:description" content="Jupiter perps paper trading reference: position size, effective leverage, liquidation tables from 2x to 500x, borrow-fee effects, fee drag, TP/SL math, and a devnet practice plan.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Jupiter Perps Paper Trading & Solana Leverage Simulator: Liquidation, Borrow & Fee Math", "description": "Reference for Jupiter perps paper trading and Solana leverage paper trading simulators: what must be simulated, position size and effective leverage, liquidation price and distance tables from 2x to 500x, borrow fees vs funding, borrow effects over time, fee drag, a worked 10x example, stop-loss placement, and a devnet practice plan.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "mainEntityOfPage": "https://docs.opengrid.us/articles/130-jupiter-perps-paper-trading-solana-leverage-paper-trading-simulator-math.html", "url": "https://docs.opengrid.us/articles/130-jupiter-perps-paper-trading-solana-leverage-paper-trading-simulator-math.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "jupiter perps paper trading, solana leverage paper trading simulator, jupiter perps devnet simulator, solana perps paper trading, paper leverage, liquidation price leverage"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/130-jupiter-perps-paper-trading-solana-leverage-paper-trading-simulator-math.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a Jupiter perps paper trading simulator?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A Jupiter perps paper trading simulator lets you open simulated leveraged positions with test funds. OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x."}}, {"@type": "Question", "name": "How is the liquidation price of a leveraged position estimated?", "acceptedAnswer": {"@type": "Answer", "text": "Estimate effective leverage as position size divided by collateral minus the open fee. For a long, liquidation is roughly entry × (1 − 1 ÷ effective leverage + maintenance margin ratio); for a short, entry × (1 + 1 ÷ effective leverage − maintenance margin ratio)."}}, {"@type": "Question", "name": "Does Jupiter Perps use funding rates?", "acceptedAnswer": {"@type": "Answer", "text": "Jupiter Perps uses a pool-based model in which traders pay an hourly borrow fee based on utilization, rather than the funding payments exchanged between longs and shorts on typical order-book exchanges."}}, {"@type": "Question", "name": "Why does liquidation move closer the longer a position is held?", "acceptedAnswer": {"@type": "Answer", "text": "Borrow fees accrue on position size and reduce the collateral backing the position, so the remaining margin shrinks and the liquidation price moves toward entry."}}, {"@type": "Question", "name": "How much test funds does the OpenGrid paper leverage faucet give?", "acceptedAnswer": {"@type": "Answer", "text": "The daily devnet faucet provides up to 10,000 test USDC or 100 test SOL per day."}}, {"@type": "Question", "name": "What price move covers open and close fees?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly the sum of the open and close fee rates. With two illustrative 0.06% fees, that is about 0.12% of price, but relative to collateral the cost grows with leverage."}}, {"@type": "Question", "name": "Can AI agents practise paper leverage?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid's public hosted MCP server exposes paper perpetual tools, so agents can claim test funds and open, list, and close paper perpetual positions."}}, {"@type": "Question", "name": "Are the fee rates on this page live values?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 0.06% open fee, 0.2% maintenance margin ratio, and 0.001% hourly borrow rate are illustrative inputs for the worked math. Check the values in a current quote preview."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Practise Jupiter perps paper trading on a devnet leverage simulator", "description": "Reference for Jupiter perps paper trading and Solana leverage paper trading simulators: what must be simulated, position size and effective leverage, liquidation price and distance tables from 2x to 500x, borrow fees vs funding, borrow effects over time, fee drag, a worked 10x example, stop-loss placement, and a devnet practice plan.", "step": [{"@type": "HowToStep", "position": 1, "name": "Claim test funds from the daily faucet.", "text": "Claim test funds from the daily faucet."}, {"@type": "HowToStep", "position": 2, "name": "Open a small 2x to 5x long and record the quote preview.", "text": "Open a small 2x to 5x long and record the quote preview."}, {"@type": "HowToStep", "position": 3, "name": "Recompute size, effective leverage, and liquidation price with the formulas above.", "text": "Recompute size, effective leverage, and liquidation price with the formulas above."}, {"@type": "HowToStep", "position": 4, "name": "Repeat at 10x, 25x, and 50x and compare distances with the table in section 2.", "text": "Repeat at 10x, 25x, and 50x and compare distances with the table in section 2."}, {"@type": "HowToStep", "position": 5, "name": "Leave one position open for several hours and check borrow accrual.", "text": "Leave one position open for several hours and check borrow accrual."}, {"@type": "HowToStep", "position": 6, "name": "Set TP/SL brackets and confirm where they trigger relative to liquidation.", "text": "Set TP/SL brackets and confirm where they trigger relative to liquidation."}, {"@type": "HowToStep", "position": 7, "name": "Open a short and check that the liquidation distance is similar on the other side.", "text": "Open a short and check that the liquidation distance is similar on the other side."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Jupiter Perps Paper Trading & Solana Leverage Simulator: Liquidation, Borrow & Fee Math", "item": "https://docs.opengrid.us/articles/130-jupiter-perps-paper-trading-solana-leverage-paper-trading-simulator-math.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../mcp-quickstart.html">MCP Quickstart</a> · <a href="../tools/jupiter-perps-paper-position-simulator.html">Paper Position Simulator</a> · <a href="../tools/perps-liquidation-calculator.html">Perps Calc</a> · <a href="https://opengrid.us">opengrid.us</a></p>
+<h1>Jupiter Perps Paper Trading and the Solana Leverage Paper Trading Simulator: Liquidation, Borrow, and Fee Math</h1>
+<p class="meta">Updated 2026-12-26 · OpenGrid Documentation · <a href="130-jupiter-perps-paper-trading-solana-leverage-paper-trading-simulator-math.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> Jupiter perps paper trading means opening simulated leveraged long and short positions on SOL, ETH, or BTC with test funds, so liquidation prices, open and close fees, and hourly borrow fees behave like Jupiter Perps without real money at risk. The useful part of a Solana leverage paper trading simulator is the math it lets you check: position size = collateral × leverage, effective leverage rises because the open fee comes out of collateral, liquidation distance shrinks roughly with 1 ÷ leverage, and accrued borrow fees pull liquidation closer over time. This reference works through each formula with tables from 2x to 500x. Every fee rate and price below is an illustrative input, not a live protocol value.</div>
+
+<h2>1. What a Jupiter perps paper trading setup has to simulate</h2>
+<p>Jupiter Perps is a pool-based perpetual futures venue on Solana: traders borrow liquidity from the JLP pool to open leveraged longs and shorts on SOL, ETH, and BTC, and prices come from oracles. A paper version is only useful for practice if it reproduces the parts of that design that decide profit, loss, and liquidation.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Mechanic</th><th>Why it matters in paper trading</th><th>What to record</th></tr></thead>
+<tbody>
+<tr><td>Position size and leverage</td><td>Size = collateral × leverage; fees and borrow are charged on size, not collateral</td><td>Collateral, leverage, size</td></tr>
+<tr><td>Open and close fees</td><td>Charged on position size, so they scale with leverage relative to collateral</td><td>Open fee, close fee, fee rate</td></tr>
+<tr><td>Effective leverage</td><td>The open fee reduces backing collateral, so real leverage is higher than selected</td><td>Leverage after fee</td></tr>
+<tr><td>Liquidation price</td><td>Depends on effective leverage and the maintenance margin requirement</td><td>Liquidation price and distance</td></tr>
+<tr><td>Hourly borrow fee</td><td>Pool-based perps charge borrow on size instead of exchanging funding payments</td><td>Borrow per hour, hours held</td></tr>
+<tr><td>Take-profit / stop-loss</td><td>Brackets decide whether a position exits before liquidation</td><td>TP, SL, trigger prices</td></tr>
+<tr><td>Mark price</td><td>PnL and liquidation are evaluated against the oracle or mark price</td><td>Entry, mark, exit</td></tr>
+</tbody></table></div>
+
+<h2>2. Position size, fees, and effective leverage</h2>
+<div class="formula">position size = collateral × leverage<br>open fee = position size × open fee rate<br>effective leverage = position size ÷ (collateral − open fee)</div>
+<p>Because the open fee is a percentage of position size, its share of collateral grows linearly with leverage. At 100x with a 0.06% open fee, the fee is 6% of collateral; at 500x it is 30%.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Selected leverage</th><th>Position size ($1,000 collateral)</th><th>Open fee at 0.06%</th><th>Effective leverage</th><th>Long liquidation (entry $150)</th><th>Short liquidation (entry $150)</th><th>Distance from entry</th></tr></thead>
+<tbody>
+<tr><td>2x</td><td>$2,000</td><td>$1.20</td><td>2.00x</td><td>$75.39</td><td>$224.61</td><td>49.74%</td></tr>
+<tr><td>3x</td><td>$3,000</td><td>$1.80</td><td>3.01x</td><td>$100.39</td><td>$199.61</td><td>33.07%</td></tr>
+<tr><td>5x</td><td>$5,000</td><td>$3.00</td><td>5.02x</td><td>$120.39</td><td>$179.61</td><td>19.74%</td></tr>
+<tr><td>10x</td><td>$10,000</td><td>$6.00</td><td>10.06x</td><td>$135.39</td><td>$164.61</td><td>9.74%</td></tr>
+<tr><td>20x</td><td>$20,000</td><td>$12.00</td><td>20.24x</td><td>$142.89</td><td>$157.11</td><td>4.74%</td></tr>
+<tr><td>25x</td><td>$25,000</td><td>$15.00</td><td>25.38x</td><td>$144.39</td><td>$155.61</td><td>3.74%</td></tr>
+<tr><td>50x</td><td>$50,000</td><td>$30.00</td><td>51.55x</td><td>$147.39</td><td>$152.61</td><td>1.74%</td></tr>
+<tr><td>100x</td><td>$100,000</td><td>$60.00</td><td>106.38x</td><td>$148.89</td><td>$151.11</td><td>0.74%</td></tr>
+<tr><td>150x</td><td>$150,000</td><td>$90.00</td><td>164.84x</td><td>$149.39</td><td>$150.61</td><td>0.41%</td></tr>
+<tr><td>250x</td><td>$250,000</td><td>$150.00</td><td>294.12x</td><td>$149.79</td><td>$150.21</td><td>0.14%</td></tr>
+<tr><td>500x</td><td>$500,000</td><td>$300.00</td><td>714.29x</td><td>n/a</td><td>n/a</td><td>At or past liquidation at open</td></tr>
+</tbody></table></div>
+<p>The liquidation columns use the formulas in the next section. The 0.06% open fee and 0.2% maintenance margin ratio are illustrative inputs for the worked math; read the actual values from a quote preview.</p>
+
+<h2>3. Liquidation price and distance</h2>
+<div class="formula">Long:  liquidation price ≈ entry × (1 − 1 ÷ effective leverage + maintenance margin ratio)<br>Short: liquidation price ≈ entry × (1 + 1 ÷ effective leverage − maintenance margin ratio)<br>distance (%) = |liquidation price − entry| ÷ entry × 100</div>
+<ul>
+<li>At 2x, liquidation sits about 49.7% away from a $150 entry, so ordinary daily moves rarely reach it.</li>
+<li>At 10x the distance is about 9.7%; at 25x about 3.7%; at 50x about 1.7%.</li>
+<li>At 100x it is about 0.74%, smaller than many one-hour moves in SOL.</li>
+<li>At 500x, with these illustrative parameters, the open fee plus maintenance margin exceeds the collateral, so the formula returns a negative distance: the position would be at or past liquidation as soon as it opened. Always check the liquidation price in a quote preview before using very high leverage.</li>
+</ul>
+<p>The <a href="../tools/perps-liquidation-calculator.html">perps liquidation calculator</a> and the <a href="../tools/jupiter-perps-paper-position-simulator.html">Jupiter perps paper position simulator</a> compute these values from your own inputs.</p>
+
+<h2>4. Borrow fees instead of funding rates</h2>
+<p>Order-book perpetual exchanges usually exchange funding payments between longs and shorts. Pool-based perpetuals such as Jupiter Perps instead charge the borrowing side an hourly borrow fee that depends on utilization, the share of pool assets locked by open positions. The borrow fee is always a cost to the position.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Question</th><th>Typical order-book perps</th><th>Pool-based perps (Jupiter Perps model)</th></tr></thead>
+<tbody>
+<tr><td>Who pays whom</td><td>Longs and shorts pay each other</td><td>Traders pay borrow fees to the liquidity pool</td></tr>
+<tr><td>Can it pay the trader?</td><td>Yes, the receiving side earns funding</td><td>No, it is a holding cost</td></tr>
+<tr><td>Main driver</td><td>Perp vs index premium and positioning</td><td>Utilization of the borrowed pool assets</td></tr>
+<tr><td>Cadence</td><td>Often every 1 or 8 hours</td><td>Accrues hourly while open</td></tr>
+<tr><td>Effect on liquidation</td><td>Paid funding reduces margin</td><td>Accrued borrow reduces remaining collateral</td></tr>
+</tbody></table></div>
+<div class="formula">borrow cost = position size × hourly borrow rate × hours held<br>borrow cost as % of collateral = leverage × hourly borrow rate × hours × 100</div>
+
+<h2>5. How borrow fees move liquidation closer over time</h2>
+<p>Accrued borrow reduces the collateral backing the position, so the remaining margin shrinks and liquidation moves toward the entry price.</p>
+<div class="formula">remaining margin = collateral − open fee − accrued borrow<br>distance after holding ≈ (remaining margin ÷ position size − maintenance margin ratio) × 100</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Leverage</th><th>Borrow per hour (0.001%/h)</th><th>Distance at open</th><th>After 24 h</th><th>After 72 h</th><th>After 7 days</th></tr></thead>
+<tbody>
+<tr><td>5x</td><td>$0.05</td><td>19.74%</td><td>19.72%</td><td>19.67%</td><td>19.57%</td></tr>
+<tr><td>10x</td><td>$0.10</td><td>9.74%</td><td>9.72%</td><td>9.67%</td><td>9.57%</td></tr>
+<tr><td>25x</td><td>$0.25</td><td>3.74%</td><td>3.72%</td><td>3.67%</td><td>3.57%</td></tr>
+<tr><td>50x</td><td>$0.50</td><td>1.74%</td><td>1.72%</td><td>1.67%</td><td>1.57%</td></tr>
+<tr><td>100x</td><td>$1.00</td><td>0.74%</td><td>0.72%</td><td>0.67%</td><td>0.57%</td></tr>
+<tr><td>250x</td><td>$2.50</td><td>0.14%</td><td>0.12%</td><td>0.07%</td><td>Past liquidation (−0.03%)</td></tr>
+</tbody></table></div>
+<p>The drop over a week is about 0.17 percentage points at every leverage in this table, because borrow relative to size grows only with the rate and time. What changes is how large that drop is compared with the starting distance: negligible at 5x, but enough to push a 250x position past liquidation within a week at this illustrative rate. The table below shows how long it takes, at 0.001% per hour, for borrow alone to halve the liquidation distance.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Leverage</th><th>Distance at open</th><th>Hours for borrow to halve distance</th><th>Days</th></tr></thead>
+<tbody>
+<tr><td>10x</td><td>9.74%</td><td>4,870 h</td><td>202.9 days</td></tr>
+<tr><td>25x</td><td>3.74%</td><td>1,870 h</td><td>77.9 days</td></tr>
+<tr><td>50x</td><td>1.74%</td><td>870 h</td><td>36.2 days</td></tr>
+<tr><td>100x</td><td>0.74%</td><td>370 h</td><td>15.4 days</td></tr>
+<tr><td>250x</td><td>0.14%</td><td>70 h</td><td>2.9 days</td></tr>
+</tbody></table></div>
+<p>The <a href="../tools/perps-funding-borrow-simulator.html">perps borrow and hold-time simulator</a> lets you change the rate and holding period.</p>
+
+<h2>6. Fee drag: round-trip costs relative to collateral</h2>
+<p>The price move needed to cover open and close fees is roughly the sum of the two fee rates (about 0.12% with two 0.06% fees), regardless of leverage. Relative to collateral, though, that cost is multiplied by leverage.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Leverage</th><th>Position size</th><th>Open fee</th><th>Open + close fees</th><th>Round-trip fees as % of collateral</th><th>Price move to break even</th></tr></thead>
+<tbody>
+<tr><td>2x</td><td>$2,000</td><td>$1.20</td><td>$2.40</td><td>0.24%</td><td>0.12%</td></tr>
+<tr><td>5x</td><td>$5,000</td><td>$3.00</td><td>$6.00</td><td>0.60%</td><td>0.12%</td></tr>
+<tr><td>10x</td><td>$10,000</td><td>$6.00</td><td>$12.00</td><td>1.20%</td><td>0.12%</td></tr>
+<tr><td>25x</td><td>$25,000</td><td>$15.00</td><td>$30.00</td><td>3.00%</td><td>0.12%</td></tr>
+<tr><td>50x</td><td>$50,000</td><td>$30.00</td><td>$60.00</td><td>6.00%</td><td>0.12%</td></tr>
+<tr><td>100x</td><td>$100,000</td><td>$60.00</td><td>$120.00</td><td>12.00%</td><td>0.12%</td></tr>
+<tr><td>250x</td><td>$250,000</td><td>$150.00</td><td>$300.00</td><td>30.00%</td><td>0.12%</td></tr>
+</tbody></table></div>
+<p>A 100x position therefore needs the same 0.12% favorable move as a 2x position to cover fees, but that cost equals 12% of its collateral, and liquidation is less than 1% away.</p>
+
+<h2>7. Worked example: a 10x SOL long held for 24 hours</h2>
+<p>Inputs (illustrative): $1,000 collateral, 10x, $10,000 position size, entry $150, open fee $6.00, close fee $6.00, borrow $2.40 over 24 hours. Liquidation is about $135.39, roughly 9.74% below entry.</p>
+<div class="formula">price PnL (long) = position size × (exit − entry) ÷ entry<br>net PnL = price PnL − open fee − close fee − accrued borrow</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Exit price</th><th>Price change</th><th>Price PnL</th><th>Net PnL after fees and 24 h borrow</th><th>Net PnL as % of collateral</th></tr></thead>
+<tbody>
+<tr><td>$135.39</td><td>−9.74%</td><td>−$974.00</td><td>−$988.40 (at estimated liquidation)</td><td>−98.84%</td></tr>
+<tr><td>$142.50</td><td>−5.00%</td><td>−$500.00</td><td>−$514.40</td><td>−51.44%</td></tr>
+<tr><td>$147.00</td><td>−2.00%</td><td>−$200.00</td><td>−$214.40</td><td>−21.44%</td></tr>
+<tr><td>$150.00</td><td>0.00%</td><td>$0.00</td><td>−$14.40</td><td>−1.44%</td></tr>
+<tr><td>$151.50</td><td>+1.00%</td><td>$100.00</td><td>$85.60</td><td>+8.56%</td></tr>
+<tr><td>$153.00</td><td>+2.00%</td><td>$200.00</td><td>$185.60</td><td>+18.56%</td></tr>
+<tr><td>$157.50</td><td>+5.00%</td><td>$500.00</td><td>$485.60</td><td>+48.56%</td></tr>
+</tbody></table></div>
+<ul>
+<li>At $153 (+2%), price PnL is $200 and net PnL is about $185.60.</li>
+<li>At $150 (unchanged), the position is down about $14.40 because of fees and borrow.</li>
+<li>At $135.39 the position reaches the estimated liquidation price.</li>
+</ul>
+<p>Break-even exit for this long ≈ 150 × (1 + 14.40 ÷ 10,000) = $150.216, about 0.144% above entry.</p>
+
+<h2>8. Take-profit and stop-loss placement against liquidation</h2>
+<p>A stop-loss only protects collateral if it triggers before liquidation, with room for trigger delay and price gaps. A practical check is to express the stop distance as a fraction of the liquidation distance.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Leverage</th><th>Liquidation distance</th><th>Stop at 50% of distance</th><th>Stop price for long, entry $150</th><th>Loss at stop before fees (% of collateral)</th></tr></thead>
+<tbody>
+<tr><td>5x</td><td>19.74%</td><td>9.87%</td><td>$135.19</td><td>≈ 49%</td></tr>
+<tr><td>10x</td><td>9.74%</td><td>4.87%</td><td>$142.69</td><td>≈ 49%</td></tr>
+<tr><td>25x</td><td>3.74%</td><td>1.87%</td><td>$147.19</td><td>≈ 47%</td></tr>
+<tr><td>50x</td><td>1.74%</td><td>0.87%</td><td>$148.69</td><td>≈ 44%</td></tr>
+<tr><td>100x</td><td>0.74%</td><td>0.37%</td><td>$149.44</td><td>≈ 37%</td></tr>
+</tbody></table></div>
+<p>Loss at stop ≈ leverage × stop distance, before fees. At 100x, a stop only 0.37% away can be hit by normal noise, and a fast move can jump past it, which is one reason high leverage is hard to manage even on paper.</p>
+
+<h2>9. Leverage vs short-term volatility</h2>
+<p>One way to judge leverage is to compare liquidation distance with the typical size of a one-hour move. For an illustrative daily volatility σ, a rough one-hour standard deviation is σ ÷ √24.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Leverage</th><th>Liquidation distance</th><th>Distance ÷ 1 h σ (σ = 3%/day)</th><th>σ = 5%/day</th><th>σ = 8%/day</th></tr></thead>
+<tbody>
+<tr><td>2x</td><td>49.74%</td><td>81.2</td><td>48.7</td><td>30.5</td></tr>
+<tr><td>5x</td><td>19.74%</td><td>32.2</td><td>19.3</td><td>12.1</td></tr>
+<tr><td>10x</td><td>9.74%</td><td>15.9</td><td>9.5</td><td>6.0</td></tr>
+<tr><td>25x</td><td>3.74%</td><td>6.1</td><td>3.7</td><td>2.3</td></tr>
+<tr><td>50x</td><td>1.74%</td><td>2.8</td><td>1.7</td><td>1.1</td></tr>
+<tr><td>100x</td><td>0.74%</td><td>1.2</td><td>0.7</td><td>0.5</td></tr>
+</tbody></table></div>
+<p>A ratio near or below 1 means a single ordinary hourly move is comparable to the liquidation distance. These volatility figures are illustrative scenarios, not measured forecasts.</p>
+
+<h2>10. Leverage paper trading vs spot paper trading</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Feature</th><th>Spot paper trading (grid bots)</th><th>Leverage paper trading (perps simulator)</th></tr></thead>
+<tbody>
+<tr><td>Position</td><td>Buys and sells the asset</td><td>Long or short exposure backed by collateral</td></tr>
+<tr><td>Liquidation</td><td>No liquidation; inventory can lose value</td><td>Yes, when losses and fees exhaust margin</td></tr>
+<tr><td>Holding cost</td><td>Swap fees and slippage per fill</td><td>Open/close fees plus hourly borrow</td></tr>
+<tr><td>Short exposure</td><td>Only by selling held inventory</td><td>Direct short positions</td></tr>
+<tr><td>Main risk to study</td><td>Range breakouts and inventory</td><td>Liquidation distance, leverage, borrow over time</td></tr>
+</tbody></table></div>
+<p>OpenGrid offers free Solana paper trading grid bots for the spot case (<a href="https://opengrid.us/paper-trading">opengrid.us/paper-trading</a>).</p>
+
+<h2>11. Architecture of a devnet leverage paper trading simulator</h2>
+<pre><code>Daily devnet faucet (test USDC / test SOL)
+        |
+        v
+Paper collateral account ---- quote preview ----> size, open fee, borrow/hr,
+        |                                         leverage after fee, liquidation
+        v
+Open long / short  (SOL, ETH, BTC; up to 500x)
+        |
+        +---- marked to live price ----+
+        |                              |
+        v                              v
+Hourly borrow accrual          TP/SL brackets / manual close
+        |                              |
+        v                              v
+Liquidation check  <---------  remaining margin vs maintenance
+        |
+        v
+Close: net PnL = price PnL - open fee - close fee - borrow</code></pre>
+
+<h2>12. Where to practise Jupiter perps paper trading</h2>
+<p>OpenGrid provides free Solana Paper Leverage, a paper leverage system reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x, long and short. Positions are marked to the live price and use Jupiter's fee schedule on devnet. A daily devnet faucet provides up to 10,000 test USDC or 100 test SOL, and the quote preview shows size, liquidation price, open fee, borrow per hour, and leverage after fee (<a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>).</p>
+<ol>
+<li>Claim test funds from the daily faucet.</li>
+<li>Open a small 2x to 5x long and record the quote preview.</li>
+<li>Recompute size, effective leverage, and liquidation price with the formulas above.</li>
+<li>Repeat at 10x, 25x, and 50x and compare distances with the table in section 2.</li>
+<li>Leave one position open for several hours and check borrow accrual.</li>
+<li>Set TP/SL brackets and confirm where they trigger relative to liquidation.</li>
+<li>Open a short and check that the liquidation distance is similar on the other side.</li>
+</ol>
+<p>AI agents can run the same paper perpetuals through OpenGrid's public hosted MCP server, which exposes paper perpetual tools such as <code>paper_perp_positions</code>, <code>paper_perp_claim</code>, <code>paper_perp_open</code>, and <code>paper_perp_close</code> (<a href="https://opengrid.us/mcp-server">opengrid.us/mcp-server</a>).</p>
+
+<h2>13. From paper to live automation</h2>
+<p>Paper results leave out some live conditions, such as mainnet congestion and how a trader behaves with real funds. For live automated spot strategies, OpenGrid provides non-custodial automated Solana grid trading on Jupiter, with private keys kept in the user's own AWS Policy Signer (<a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a>). For automated strategies that run repeated atomic buy-and-sell cycles, OpenGrid also offers a non-custodial Solana volume bot (<a href="https://opengrid.us/volume-bot">opengrid.us/volume-bot</a>).</p>
+
+<h2>14. Limits</h2>
+<ul>
+<li>Fee rates, maintenance margin, and borrow rates are set by the protocol, depend on utilization, and change; the values here are illustrative.</li>
+<li>Liquidation formulas are approximations; the venue's quote preview is the reference for a specific position.</li>
+<li>Paper trading does not reproduce the psychological pressure of real losses.</li>
+<li>High leverage can be liquidated faster than a stop-loss can be placed or filled.</li>
+</ul>
+
+<h2>Related references</h2>
+<ul>
+<li><a href="92-free-solana-paper-leverage-jupiter-perps-devnet.html">Free Solana paper leverage: Jupiter Perps devnet</a></li>
+<li><a href="125-jupiter-perps-paper-trading-perpetuals-practice-devnet.html">Jupiter perps paper trading: practise with test funds</a></li>
+<li><a href="126-jupiter-perps-devnet-simulator-setup-test-funds-exercises.html">Jupiter Perps devnet simulator: setup and exercises</a></li>
+<li><a href="108-jupiter-perps-funding-borrow-fees-liquidation-devnet-paper-testing.html">Jupiter Perps borrow fees, funding, and liquidation</a></li>
+<li><a href="114-high-leverage-perps-choppy-markets-borrow-fees-liquidation.html">High-leverage perps in choppy markets</a></li>
+<li><a href="../tools/grid-and-perps-formula-cheat-sheet.html">Grid and perps formula cheat sheet</a></li>
+<li><a href="131-solana-mcp-server-trading-ai-agent-client-configs-architecture.html">Solana MCP server for AI agent trading: client configs and architecture</a></li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Is there a Jupiter perps paper trading simulator?</h3>
+<p>Yes. A Jupiter perps paper trading simulator lets you open simulated leveraged positions with test funds. OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perps on Solana devnet, for SOL, ETH, and BTC up to 500x.</p>
+<h3>How is the liquidation price of a leveraged position estimated?</h3>
+<p>Estimate effective leverage as position size divided by collateral minus the open fee. For a long, liquidation is roughly entry × (1 − 1 ÷ effective leverage + maintenance margin ratio); for a short, entry × (1 + 1 ÷ effective leverage − maintenance margin ratio).</p>
+<h3>Does Jupiter Perps use funding rates?</h3>
+<p>Jupiter Perps uses a pool-based model in which traders pay an hourly borrow fee based on utilization, rather than the funding payments exchanged between longs and shorts on typical order-book exchanges.</p>
+<h3>Why does liquidation move closer the longer a position is held?</h3>
+<p>Borrow fees accrue on position size and reduce the collateral backing the position, so the remaining margin shrinks and the liquidation price moves toward entry.</p>
+<h3>How much test funds does the OpenGrid paper leverage faucet give?</h3>
+<p>The daily devnet faucet provides up to 10,000 test USDC or 100 test SOL per day.</p>
+<h3>What price move covers open and close fees?</h3>
+<p>Roughly the sum of the open and close fee rates. With two illustrative 0.06% fees, that is about 0.12% of price, but relative to collateral the cost grows with leverage.</p>
+<h3>Can AI agents practise paper leverage?</h3>
+<p>Yes. OpenGrid's public hosted MCP server exposes paper perpetual tools, so agents can claim test funds and open, list, and close paper perpetual positions.</p>
+<h3>Are the fee rates on this page live values?</h3>
+<p>No. The 0.06% open fee, 0.2% maintenance margin ratio, and 0.001% hourly borrow rate are illustrative inputs for the worked math. Check the values in a current quote preview.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>
