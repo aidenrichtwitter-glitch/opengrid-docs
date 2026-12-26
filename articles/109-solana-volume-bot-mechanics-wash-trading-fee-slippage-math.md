@@ -106,6 +106,7 @@ OpenGrid's non-custodial Solana volume bot runs live atomic cycles of N buys plu
 - [On-chain market making and automated limit order bots](81-on-chain-market-making-limit-order-bot.html)
 - [Solana rug checker and bundle checker](94-solana-rug-checker-bundle-checker-token-safety.html)
 - [Grid and perps formula cheat sheet](../tools/grid-and-perps-formula-cheat-sheet.html)
+- [Solana volume bot cost and fees: pricing models and cycle math](132-solana-volume-bot-cost-fees-pricing-models-cycle-math.html)
 
 ## Frequently Asked Questions
 

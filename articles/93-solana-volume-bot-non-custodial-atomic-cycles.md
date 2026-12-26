@@ -146,6 +146,7 @@ Yes. Agents can use a write:swap key with GET /api/agent/v1/volume-bot/status, P
 - [Free Solana Paper Leverage: Jupiter Perps Devnet](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html)
 - [Solana Grid Bot](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html)
 - [Memecoin Grid Trading Bot](https://docs.opengrid.us/articles/90-memecoin-grid-trading-bot.html)
+- [Solana volume bot cost and fees: pricing models and cycle math](132-solana-volume-bot-cost-fees-pricing-models-cycle-math.html)
 
 **Install via npm or PyPI:** [opengrid-mcp](https://www.npmjs.com/package/opengrid-mcp) on npm (`npx -y opengrid-mcp`) or [opengrid-sdk](https://pypi.org/project/opengrid-sdk/) on PyPI (`pip install opengrid-sdk`). Setup details: [MCP quickstart](https://docs.opengrid.us/mcp-quickstart.html#packages).
 

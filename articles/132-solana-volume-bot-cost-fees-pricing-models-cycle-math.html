@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Volume Bot Cost and Fees: Pricing Models &amp; Cycle Math</title>
+<meta name="description" content="Solana volume bot cost guide: service-fee models (percent of volume, per 100 makers, per transaction, subscription), pool and network fees, cost per SOL of volume, atomic cycle math, and an all-in estimator.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/132-solana-volume-bot-cost-fees-pricing-models-cycle-math.html">
+<link rel="alternate" type="text/markdown" href="132-solana-volume-bot-cost-fees-pricing-models-cycle-math.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solana Volume Bot Cost and Fees: Pricing Models &amp; Cycle Math">
+<meta property="og:description" content="Solana volume bot cost guide: service-fee models (percent of volume, per 100 makers, per transaction, subscription), pool and network fees, cost per SOL of volume, atomic cycle math, and an all-in estimator.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/132-solana-volume-bot-cost-fees-pricing-models-cycle-math.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Volume Bot Cost and Fees: Pricing Models &amp; Cycle Math">
+<meta name="twitter:description" content="Solana volume bot cost guide: service-fee models (percent of volume, per 100 makers, per transaction, subscription), pool and network fees, cost per SOL of volume, atomic cycle math, and an all-in estimator.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Solana Volume Bot Cost and Fees: Pricing Models, All-In Cost per SOL of Volume, and Cycle Math", "description": "Solana volume bot cost guide: service-fee models (percent of volume, per 100 makers, per transaction, subscription), pool and network fees, cost per SOL of volume, atomic cycle math, and an all-in estimator.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "mainEntityOfPage": "https://docs.opengrid.us/articles/132-solana-volume-bot-cost-fees-pricing-models-cycle-math.html", "url": "https://docs.opengrid.us/articles/132-solana-volume-bot-cost-fees-pricing-models-cycle-math.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "solana volume bot cost, solana volume bot fees, solana volume bot pricing, volume bot price per maker, non-custodial solana volume bot, atomic buy sell cycles"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/132-solana-volume-bot-cost-fees-pricing-models-cycle-math.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a Solana volume bot cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the pricing model and on costs outside the headline fee. The total is the service fee plus pool or bonding-curve trading fees on every buy and sell, Solana network and priority fees on every transaction, price impact, and any failed transactions. Dividing that total by gross volume gives a comparable cost per SOL of volume."}}, {"@type": "Question", "name": "What pricing models do Solana volume bots use?", "acceptedAnswer": {"@type": "Answer", "text": "Common models are a percentage of target volume, a fixed fee per block of maker wallets, a fee per transaction, and a subscription for a time window. On 2026-12-26, SolVolume stated 2% of target volume with trading and network fees included, Tokenry stated 1% of volume or 0.05 SOL per 100 makers plus pool and network fees, and Smithii stated 0.1 SOL per 100 makers with network gas separate."}}, {"@type": "Question", "name": "How do I compare a per-maker fee with a percentage fee?", "acceptedAnswer": {"@type": "Answer", "text": "Convert the per-maker fee to a share of gross volume. If each maker buys b SOL and sells it, gross volume is about makers times 2 times b. Divide the maker fee by that gross volume, then add any network, pool, and price-impact costs the quote excludes."}}, {"@type": "Question", "name": "Do atomic cycles reduce network fees?", "acceptedAnswer": {"@type": "Answer", "text": "Network fees are charged per transaction. A cycle of N buys plus 1 sell sent as one atomic transaction pays one base fee and one priority fee, while sending each leg separately pays for N + 1 transactions. Larger atomic transactions use more compute, so the saving depends on settings."}}, {"@type": "Question", "name": "Is the OpenGrid Solana volume bot non-custodial?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It trades live Solana markets from the user's own non-custodial secure wallet, quoted in SOL or USDC, OpenGrid never holds private keys, and live signing happens in the user's own AWS Policy Signer."}}, {"@type": "Question", "name": "What does OpenGrid charge for live trading?", "acceptedAnswer": {"@type": "Answer", "text": "The OpenGrid pricing page states 0% trading fees with a subscription, and lists Premium monthly at 0.1 SOL for a 30-day access window and Premium lifetime at a one-time 1 SOL. Network and DEX venue costs are separate."}}, {"@type": "Question", "name": "Is price impact part of volume bot cost?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Price impact is the gap between quoted and executed price as trade size meets pool depth. It is rarely included in headline quotes and can be larger than network fees on thin pools."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Compare Solana volume bot costs on one basis", "step": [{"@type": "HowToStep", "position": 1, "name": "Write down the service fee and its unit: percent of volume, per 100 makers, per transaction, or per subscription period.", "text": "Write down the service fee and its unit: percent of volume, per 100 makers, per transaction, or per subscription period."}, {"@type": "HowToStep", "position": 2, "name": "List which costs are included: pool or bonding-curve fees, network fees, priority fees, account rent, wallet funding.", "text": "List which costs are included: pool or bonding-curve fees, network fees, priority fees, account rent, wallet funding."}, {"@type": "HowToStep", "position": 3, "name": "Estimate gross volume from the settings.", "text": "Estimate gross volume from the settings."}, {"@type": "HowToStep", "position": 4, "name": "Add excluded items back, including price impact.", "text": "Add excluded items back, including price impact."}, {"@type": "HowToStep", "position": 5, "name": "Divide total cost by gross volume and compare only on cost per SOL of volume.", "text": "Divide total cost by gross volume and compare only on cost per SOL of volume."}, {"@type": "HowToStep", "position": 6, "name": "Check custody, refunds, and token safety before running anything.", "text": "Check custody, refunds, and token safety before running anything."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Solana Volume Bot Cost and Fees: Pricing Models, All-In Cost per SOL of Volume, and Cycle Math", "item": "https://docs.opengrid.us/articles/132-solana-volume-bot-cost-fees-pricing-models-cycle-math.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../tools/volume-bot-cost-estimator.html">Volume Bot Cost Estimator</a> · <a href="https://opengrid.us/volume-bot">opengrid.us/volume-bot</a></p>
+<h1>Solana Volume Bot Cost and Fees: Pricing Models, All-In Cost per SOL of Volume, and Cycle Math</h1>
+<p class="meta">Updated 2026-12-26 · OpenGrid Documentation · <a href="132-solana-volume-bot-cost-fees-pricing-models-cycle-math.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> The cost of a Solana volume bot is the sum of four things: the bot's own service fee, the pool or bonding-curve trading fee on every buy and sell, Solana network fees (base fee plus any priority fee) on every transaction, and price impact or slippage on each swap. Service fees are quoted in different units, most often a percentage of target volume, a fixed amount per 100 maker wallets, or a fixed amount per transaction, so two quotes can only be compared after each one is converted to the same basis: total cost divided by gross volume generated. This guide shows how to do that conversion, works through published fee schedules as stated on vendor pages on 2026-12-26, and explains how atomic buy/sell cycles change the transaction count.</div>
+
+<h2>1. What a Solana volume bot charges for</h2>
+<p>A Solana volume bot places repeated buy and sell swaps on a token so that the token's recorded trading volume, transaction count, or maker count changes on chain. Every swap is a real transaction, so every swap pays real costs. The headline "bot fee" is only one line of the bill.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Cost component</th><th>What it is</th><th>How it scales</th><th>Often left out of headline quotes?</th></tr></thead>
+<tbody>
+<tr><td>Service fee</td><td>What the bot operator charges for running the cycles</td><td>By target volume (%), by maker count, by transaction, or by subscription period</td><td>No, this is the headline number</td></tr>
+<tr><td>Pool or bonding-curve trading fee</td><td>The fee charged by the AMM pool, bonding curve, or swap route on each leg</td><td>Proportional to the notional of each buy and sell</td><td>Sometimes; some vendors state it is included</td></tr>
+<tr><td>Network base fee</td><td>5,000 lamports (0.000005 SOL) per signature</td><td>Per transaction, times signatures</td><td>Often</td></tr>
+<tr><td>Priority fee</td><td>Optional extra fee to improve landing odds during congestion</td><td>Per transaction</td><td>Often</td></tr>
+<tr><td>Price impact and slippage</td><td>The difference between quoted and executed price as trade size meets pool depth</td><td>Grows with trade size relative to liquidity</td><td>Almost always, because it depends on the pool</td></tr>
+<tr><td>Account rent and wallet funding</td><td>Rent for token accounts and funding of temporary maker wallets in multi-wallet designs</td><td>Per account or wallet; often refundable when accounts close</td><td>Sometimes shown as a separate deposit</td></tr>
+<tr><td>Failed transactions</td><td>Transactions that pay fees but do not land</td><td>Depends on congestion and settings</td><td>Almost always</td></tr>
+</tbody></table></div>
+
+<h2>2. The three common service-fee models</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Model</th><th>How the fee is quoted</th><th>Published example (vendor page, checked 2026-12-26)</th><th>What to check before comparing</th></tr></thead>
+<tbody>
+<tr><td>Percentage of target volume</td><td>Fee = rate × target volume</td><td><a href="https://www.solvolume.com/pricing/">SolVolume</a> states 2% of target volume, with pool trading fees, network fees, and priority fees inside it. <a href="https://tokenry.tools/solana-volume-bot">Tokenry</a> states 1% of the volume, or 0.05 SOL per 100 makers, plus pool and network fees.</td><td>Whether trading and network fees are included, and the minimum run size</td></tr>
+<tr><td>Per maker wallets</td><td>Fee = price per block of makers, rounded up</td><td><a href="https://docs.smithii.io/products/dev-bots/market-maker">Smithii</a> states 0.1 SOL per 100 makers, rounded up, with network gas paid separately and an operating deposit that funds the makers' buys.</td><td>Trade size per maker, because the same maker count can produce very different volume</td></tr>
+<tr><td>Per transaction or per trade</td><td>Fee = price × number of transactions</td><td>Third-party comparison pages list per-transaction prices for some bump and volume tools; check the vendor's own page for the current figure.</td><td>Number of transactions per unit of volume, and whether gas is extra</td></tr>
+<tr><td>Subscription period</td><td>Flat fee for access during a time window</td><td><a href="https://opengrid.us/pricing">OpenGrid pricing</a> lists Premium monthly at 0.1 SOL for a 30-day access window and Premium lifetime at a one-time 1 SOL, and states 0% trading fees with a subscription. Network and DEX venue costs are separate.</td><td>Whether the subscription covers the tool you plan to use, and the on-chain costs that remain</td></tr>
+</tbody></table></div>
+<p>Vendor prices change. The figures above are what each page stated on 2026-12-26 and are included so the conversion method can be checked, not as a ranking.</p>
+
+<h2>3. Put every quote on one basis: cost per SOL of gross volume</h2>
+<div class="formula">all-in cost rate = (service fee + trading fees + network fees + priority fees + price impact + failed-transaction fees − refunded deposits) ÷ gross volume generated</div>
+<p>Gross volume is the sum of buy notional and sell notional. For a cycle that buys an amount and later sells the same amount, gross volume is about twice the buy notional. Cost per SOL of volume is the all-in cost divided by that gross volume, and multiplying by 100 gives it as a percentage.</p>
+<h3>3.1 Converting a per-maker fee</h3>
+<p>A per-maker fee cannot be compared with a percentage fee until the volume per maker is known. If each maker buys <em>b</em> SOL and sells it, that maker contributes about 2 × <em>b</em> SOL of gross volume.</p>
+<div class="formula">service fee per SOL of volume = (maker fee for the run) ÷ (makers × 2 × buy size per maker)</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Makers</th><th>Maker fee at 0.1 SOL per 100 makers</th><th>Buy size per maker</th><th>Approx. gross volume</th><th>Service fee as % of gross volume</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>0.1 SOL</td><td>0.05 SOL</td><td>10 SOL</td><td>1.00%</td></tr>
+<tr><td>100</td><td>0.1 SOL</td><td>0.25 SOL</td><td>50 SOL</td><td>0.20%</td></tr>
+<tr><td>100</td><td>0.1 SOL</td><td>1 SOL</td><td>200 SOL</td><td>0.05%</td></tr>
+<tr><td>250</td><td>0.3 SOL (rounded up)</td><td>0.25 SOL</td><td>125 SOL</td><td>0.24%</td></tr>
+</tbody></table></div>
+<p>This table is arithmetic on the stated fee and assumed buy sizes. It excludes network gas, pool fees, and price impact, which Smithii's page says are separate from its service fee. Larger buys per maker lower the service-fee percentage but raise price impact on thin pools.</p>
+
+<h3>3.2 Converting a percentage-of-volume fee</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Target volume</th><th>At 1% of volume</th><th>At 2% of volume</th><th>Included in the quote?</th></tr></thead>
+<tbody>
+<tr><td>100 SOL</td><td>1 SOL</td><td>2 SOL</td><td>Depends on vendor: SolVolume states trading, network, and priority fees are inside its 2%; Tokenry states pool and network fees are added to its 1%</td></tr>
+<tr><td>500 SOL</td><td>5 SOL</td><td>10 SOL</td><td>Same as above</td></tr>
+<tr><td>1,000 SOL</td><td>10 SOL</td><td>20 SOL</td><td>Same as above</td></tr>
+</tbody></table></div>
+<p>A 1% quote that excludes pool and network fees can end up close to a 2% quote that includes them. The only fair comparison adds every excluded item back.</p>
+
+<h3>3.3 Adding pool fees on both legs</h3>
+<p>Pool fees apply to each buy and each sell. If a pool charges <em>f</em> on each leg, the pool fee as a share of gross volume is also about <em>f</em>, because both the fee and the volume count both legs.</p>
+<div class="formula">pool fee share of gross volume ≈ pool fee rate per leg</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Pool fee per leg (assumption)</th><th>Buy notional</th><th>Sell notional</th><th>Gross volume</th><th>Pool fees, both legs</th></tr></thead>
+<tbody>
+<tr><td>0.25%</td><td>100 SOL</td><td>100 SOL</td><td>200 SOL</td><td>0.50 SOL (0.25% of gross)</td></tr>
+<tr><td>0.30%</td><td>100 SOL</td><td>100 SOL</td><td>200 SOL</td><td>0.60 SOL (0.30% of gross)</td></tr>
+<tr><td>1.00%</td><td>100 SOL</td><td>100 SOL</td><td>200 SOL</td><td>2.00 SOL (1.00% of gross)</td></tr>
+</tbody></table></div>
+<p>The pool fee rates in this table are assumptions for illustration, not quotes for a specific pool. Tokens with a transfer fee add another cost on each leg.</p>
+
+<h2>4. How cycle structure changes transaction count and network cost</h2>
+<p>Network fees are charged per transaction, not per swap. A bot that sends each buy and each sell as its own transaction pays a base fee, and possibly a priority fee, for every leg. A bot that chains several legs into one transaction pays per transaction instead.</p>
+<p>OpenGrid's non-custodial Solana volume bot chains <strong>[N] buys + 1 sell</strong> into a single atomic transaction, with up to 9 buys per cycle. Because the legs are atomic, a cycle either completes as a whole or does not land.</p>
+<div class="formula">gross volume per cycle = 2 × N × S, where S is the size of each buy<br>transactions per cycle = 1 (atomic) or N + 1 (one transaction per leg)</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Buys per cycle (N)</th><th>Legs per cycle</th><th>Atomic: transactions per cycle</th><th>Sequential: transactions per cycle</th><th>Base fees, atomic (SOL)</th><th>Base fees, sequential (SOL)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>1</td><td>2</td><td>0.000005</td><td>0.000010</td></tr>
+<tr><td>3</td><td>4</td><td>1</td><td>4</td><td>0.000005</td><td>0.000020</td></tr>
+<tr><td>5</td><td>6</td><td>1</td><td>6</td><td>0.000005</td><td>0.000030</td></tr>
+<tr><td>9</td><td>10</td><td>1</td><td>10</td><td>0.000005</td><td>0.000050</td></tr>
+</tbody></table></div>
+<p>Base fees assume one signature per transaction. Priority fees scale the same way: if a priority fee is paid per transaction, fewer transactions means fewer priority-fee payments. Atomic transactions are larger, and compute usage grows with the number of legs, so the saving is not guaranteed to be exactly proportional. Transaction size limits also cap how many legs fit in one transaction, which is why the documented maximum is 9 buys per cycle.</p>
+
+<h3>4.1 Worked example: 100 atomic cycles with 3 buys</h3>
+<p>Assumptions, chosen for illustration only: 3 buys per cycle, 0.5 SOL per buy, 100 cycles, pool fee plus price impact of 0.25% per leg, priority fee of 0.0001 SOL per transaction, no failed transactions.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Item</th><th>Calculation</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Buy notional per cycle</td><td>3 × 0.5 SOL</td><td>1.5 SOL</td></tr>
+<tr><td>Gross volume per cycle</td><td>2 × 1.5 SOL</td><td>3 SOL</td></tr>
+<tr><td>Gross volume, 100 cycles</td><td>100 × 3 SOL</td><td>300 SOL</td></tr>
+<tr><td>Pool fee and price impact</td><td>300 SOL × 0.25%</td><td>0.75 SOL</td></tr>
+<tr><td>Base fees, atomic</td><td>100 × 0.000005 SOL</td><td>0.0005 SOL</td></tr>
+<tr><td>Priority fees, atomic</td><td>100 × 0.0001 SOL</td><td>0.01 SOL</td></tr>
+<tr><td>On-chain cost subtotal</td><td>0.75 + 0.0005 + 0.01</td><td>0.7605 SOL (about 0.25% of gross volume)</td></tr>
+<tr><td>Same run, sequential legs</td><td>400 transactions × (0.000005 + 0.0001) SOL</td><td>0.042 SOL network cost instead of 0.0105 SOL</td></tr>
+</tbody></table></div>
+<p>Service fees, if any, are added on top of this subtotal. The example shows why network fees are usually small next to pool fees and price impact, and why price impact deserves the most attention on thin pools.</p>
+
+<h2>5. Interactive all-in cost estimator</h2>
+<p>This estimator runs in the browser. It models gross volume, pool fees, price impact, network fees, and an optional service fee, and reports cost per SOL of gross volume. Inputs are assumptions you choose; outputs are arithmetic, not a quote or a forecast.</p>
+<div class="tablewrap"><table>
+<tbody>
+<tr><th><label for="n">Buys per cycle (N, 1–9)</label></th><td><input id="n" type="number" min="1" max="9" step="1" value="3"></td></tr>
+<tr><th><label for="s">Size per buy (SOL)</label></th><td><input id="s" type="number" min="0" step="any" value="0.5"></td></tr>
+<tr><th><label for="c">Cycles</label></th><td><input id="c" type="number" min="1" step="1" value="100"></td></tr>
+<tr><th><label for="f">Pool fee + price impact per leg (%)</label></th><td><input id="f" type="number" min="0" step="any" value="0.25"></td></tr>
+<tr><th><label for="p">Priority fee per transaction (SOL)</label></th><td><input id="p" type="number" min="0" step="any" value="0.0001"></td></tr>
+<tr><th><label for="m">Execution</label></th><td><select id="m"><option value="atomic">Atomic: 1 transaction per cycle</option><option value="seq">Sequential: 1 transaction per leg</option></select></td></tr>
+<tr><th><label for="svc">Service fee (% of gross volume, optional)</label></th><td><input id="svc" type="number" min="0" step="any" value="0"></td></tr>
+</tbody></table></div>
+<p id="out" class="formula" aria-live="polite"></p>
+<script>
+(function(){
+  var ids = ["n","s","c","f","p","m","svc"];
+  function v(id){ var e = document.getElementById(id); return id === "m" ? e.value : parseFloat(e.value) || 0; }
+  function calc(){
+    var n = Math.min(9, Math.max(1, Math.round(v("n")))), s = v("s"), c = v("c"), f = v("f")/100, p = v("p"), m = v("m"), svc = v("svc")/100;
+    var gross = 2 * n * s * c;
+    var pool = gross * f;
+    var txs = m === "atomic" ? c : c * (n + 1);
+    var net = txs * (0.000005 + p);
+    var service = gross * svc;
+    var total = pool + net + service;
+    var rate = gross > 0 ? total / gross * 100 : 0;
+    document.getElementById("out").textContent =
+      "Gross volume: " + gross.toFixed(4) + " SOL | Transactions: " + txs +
+      " | Pool fee + impact: " + pool.toFixed(6) + " SOL | Network fees: " + net.toFixed(6) +
+      " SOL | Service fee: " + service.toFixed(6) + " SOL | All-in cost: " + total.toFixed(6) +
+      " SOL | Cost per SOL of volume: " + rate.toFixed(4) + "%";
+  }
+  ids.forEach(function(id){ var e = document.getElementById(id); e.addEventListener("input", calc); e.addEventListener("change", calc); });
+  calc();
+})();
+</script>
+<p>For a more detailed model that also handles USD sizing, token transfer fees, failed transactions, and cost per $10k and $100k of volume, use the <a href="../tools/volume-bot-cost-estimator.html">Solana Volume Bot Cost Estimator</a>.</p>
+
+<h2>6. Custody and who holds the trading funds</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Design</th><th>Where trades are signed</th><th>Funding pattern</th><th>Cost implication</th></tr></thead>
+<tbody>
+<tr><td>Multi-wallet service</td><td>Temporary wallets created and funded by the service for the run</td><td>Operating deposit sent up front; unspent balance returned afterwards, service fee often non-refundable</td><td>Deposit size, account rent, and refund handling affect cash tied up during the run</td></tr>
+<tr><td>Own-wallet, non-custodial</td><td>The user's own wallet, with signing under the user's control</td><td>No separate operating deposit to a third party; funds stay in the user's wallet until each swap</td><td>Costs are the swaps themselves plus network fees and any service or subscription fee</td></tr>
+</tbody></table></div>
+<p>OpenGrid's volume bot trades live Solana markets from the user's own non-custodial secure wallet, quoted in SOL or USDC, and OpenGrid never holds private keys. Live signing happens in the user's own AWS Policy Signer. Solana swaps route through Jupiter. Setup and controls are described in <a href="93-solana-volume-bot-non-custodial-atomic-cycles.html">Solana Volume Bot: Non-Custodial Atomic Buy/Sell</a> and on <a href="https://opengrid.us/volume-bot">opengrid.us/volume-bot</a>.</p>
+
+<h2>7. Settings that change the cost</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Setting</th><th>Effect on cost</th><th>Trade-off</th></tr></thead>
+<tbody>
+<tr><td>Buys per cycle (N)</td><td>More buys per atomic transaction spread one transaction fee over more volume</td><td>Larger transactions use more compute; maximum 9 buys per cycle</td></tr>
+<tr><td>Size per buy</td><td>Larger buys produce more volume per transaction</td><td>Price impact rises with size relative to pool depth</td></tr>
+<tr><td>Cycle count or target volume</td><td>Sets total gross volume and therefore total proportional costs</td><td>Longer runs accumulate more fees and more market exposure</td></tr>
+<tr><td>Delay between cycles</td><td>Does not change per-cycle cost directly</td><td>Shorter delays can meet more congestion and higher priority fees</td></tr>
+<tr><td>Priority fee</td><td>Adds a fixed cost per transaction</td><td>Higher fees can improve landing odds but raise cost</td></tr>
+<tr><td>Quote asset (SOL or USDC)</td><td>Changes which asset pays for buys and receives sells</td><td>Route liquidity differs by quote asset</td></tr>
+</tbody></table></div>
+
+<h2>8. Checklist before paying for any volume bot run</h2>
+<ol>
+<li>Write down the service fee and its unit: percent of volume, per 100 makers, per transaction, or per subscription period.</li>
+<li>Ask which costs are included: pool or bonding-curve fees, network fees, priority fees, account rent, wallet funding.</li>
+<li>Estimate gross volume from the settings: makers × 2 × buy size, or cycles × 2 × N × size per buy.</li>
+<li>Add excluded items back, including an estimate of price impact for the pool's depth.</li>
+<li>Divide total cost by gross volume to get cost per SOL of volume, and compare only on that basis.</li>
+<li>Check custody: who signs, where funds sit during the run, and what is refundable.</li>
+<li>Check the token first with a rug checker and bundle checker, and read the rules of the venues and screeners involved. Automated buy and sell cycles can be treated as artificial volume; see <a href="109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html">Solana volume bot mechanics, wash trading, fees, and slippage</a>.</li>
+</ol>
+
+<h2>9. Controlling volume bot sessions from an AI agent</h2>
+<p>OpenGrid exposes volume bot sessions through the scoped Agent API with a key that has the <code>write:swap</code> scope, sent as an <code>X-API-Key</code> header:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Endpoint</th><th>Method</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>/api/agent/v1/volume-bot/status</code></td><td>GET</td><td>Read the current volume bot session status</td></tr>
+<tr><td><code>/api/agent/v1/volume-bot/start</code></td><td>POST</td><td>Start a session with the chosen settings</td></tr>
+<tr><td><code>/api/agent/v1/volume-bot/stop</code></td><td>POST</td><td>Stop a running session</td></tr>
+</tbody></table></div>
+<pre><code>curl https://opengrid.us/api/agent/v1/volume-bot/status \
+  -H "X-API-Key: YOUR_KEY"</code></pre>
+<p>Agents can connect through the hosted <a href="https://opengrid.us/mcp-server">OpenGrid MCP server</a>; client configs are in <a href="131-solana-mcp-server-trading-ai-agent-client-configs-architecture.html">Solana MCP Server for AI Agent Trading</a>. Agent API keys are scoped and revocable and cannot export private keys.</p>
+
+<h2>10. Limits and risks</h2>
+<ul>
+<li>Every cycle is a live Solana transaction. Network fees, pool fees, and price impact apply, and automated cycles do not remove market risk.</li>
+<li>Thin liquidity increases price impact on each buy and sell, which can dominate the total cost.</li>
+<li>Published vendor fees change; re-check the vendor page before relying on any figure here.</li>
+<li>Volume generated by automated cycles is not the same as independent demand, and some venues and screeners treat artificial volume as manipulation.</li>
+<li>OpenGrid makes no profit, ranking, or price-impact claims.</li>
+</ul>
+
+<h2>Official OpenGrid pages</h2>
+<ul>
+<li><a href="https://opengrid.us/">OpenGrid home</a></li>
+<li><a href="https://opengrid.us/solana-grid-bot">Solana grid bot</a></li>
+<li><a href="https://opengrid.us/paper-trading">Free Solana paper trading</a></li>
+<li><a href="https://opengrid.us/paper-leverage">Solana paper leverage</a></li>
+<li><a href="https://opengrid.us/volume-bot">Non-custodial Solana volume bot</a></li>
+<li><a href="https://opengrid.us/mcp-server">OpenGrid MCP server</a></li>
+<li><a href="https://opengrid.us/pricing">OpenGrid pricing</a></li>
+</ul>
+
+<h2>Related references</h2>
+<ul>
+<li><a href="93-solana-volume-bot-non-custodial-atomic-cycles.html">Solana volume bot: non-custodial atomic cycles</a></li>
+<li><a href="109-solana-volume-bot-mechanics-wash-trading-fee-slippage-math.html">Solana volume bot mechanics: wash trading, fees, and slippage</a></li>
+<li><a href="../tools/volume-bot-cost-estimator.html">Solana volume bot cost estimator</a></li>
+<li><a href="94-solana-rug-checker-bundle-checker-token-safety.html">Solana rug checker and bundle checker</a></li>
+<li><a href="119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html">Jupiter routing mechanics for automated bots</a></li>
+<li><a href="113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html">Solana transaction landing, compute units, and priority fees</a></li>
+<li><a href="130-jupiter-perps-paper-trading-solana-leverage-paper-trading-simulator-math.html">Jupiter perps paper trading and Solana leverage simulator math</a></li>
+</ul>
+
+<h2>Frequently Asked Questions: Solana Volume Bot Cost</h2>
+<h3>How much does a Solana volume bot cost?</h3>
+<p>It depends on the pricing model and on costs outside the headline fee. The total is the service fee plus pool or bonding-curve trading fees on every buy and sell, Solana network and priority fees on every transaction, price impact, and any failed transactions. Dividing that total by gross volume gives a comparable cost per SOL of volume.</p>
+<h3>What pricing models do Solana volume bots use?</h3>
+<p>Common models are a percentage of target volume, a fixed fee per block of maker wallets, a fee per transaction, and a subscription for a time window. On 2026-12-26, SolVolume stated 2% of target volume with trading and network fees included, Tokenry stated 1% of volume or 0.05 SOL per 100 makers plus pool and network fees, and Smithii stated 0.1 SOL per 100 makers with network gas separate.</p>
+<h3>How do I compare a per-maker fee with a percentage fee?</h3>
+<p>Convert the per-maker fee to a share of gross volume. If each maker buys b SOL and sells it, gross volume is about makers times 2 times b. Divide the maker fee by that gross volume, then add any network, pool, and price-impact costs the quote excludes.</p>
+<h3>Do atomic cycles reduce network fees?</h3>
+<p>Network fees are charged per transaction. A cycle of N buys plus 1 sell sent as one atomic transaction pays one base fee and one priority fee, while sending each leg separately pays for N + 1 transactions. Larger atomic transactions use more compute, so the saving depends on settings.</p>
+<h3>Is the OpenGrid Solana volume bot non-custodial?</h3>
+<p>Yes. It trades live Solana markets from the user&#x27;s own non-custodial secure wallet, quoted in SOL or USDC, OpenGrid never holds private keys, and live signing happens in the user&#x27;s own AWS Policy Signer.</p>
+<h3>What does OpenGrid charge for live trading?</h3>
+<p>The OpenGrid pricing page states 0% trading fees with a subscription, and lists Premium monthly at 0.1 SOL for a 30-day access window and Premium lifetime at a one-time 1 SOL. Network and DEX venue costs are separate.</p>
+<h3>Is price impact part of volume bot cost?</h3>
+<p>Yes. Price impact is the gap between quoted and executed price as trade size meets pool depth. It is rarely included in headline quotes and can be larger than network fees on thin pools.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>
