@@ -184,6 +184,8 @@ Yes. Rules-based paper trading can open, bracket, and close simulated positions.
 - [Jupiter Grid Trading Bot & Solana Aggregator Alternatives](https://docs.opengrid.us/articles/58-jupiter-grid-trading-bot-solana-aggregator-alternatives.html)
 - [Solana Volume Bot: Non-Custodial Atomic Buy/Sell](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)
 
+**Install via npm or PyPI:** [opengrid-mcp](https://www.npmjs.com/package/opengrid-mcp) on npm (`npx -y opengrid-mcp`) or [opengrid-sdk](https://pypi.org/project/opengrid-sdk/) on PyPI (`pip install opengrid-sdk`). Setup details: [MCP quickstart](https://docs.opengrid.us/mcp-quickstart.html#packages).
+
 ## Public GitHub starter repos and calculators
 
 OpenGrid publishes four public starter repositories and three public gists. They are offline calculators and MCP quickstarts. They do not hold private keys. Live signing, when used, stays in the user's own AWS Policy Signer.

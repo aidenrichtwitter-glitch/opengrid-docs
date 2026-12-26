@@ -153,6 +153,8 @@ Choose a liquid pair such as SOL/USDC, set lower and upper bounds, pick levels a
 - [Grid Trading vs DCA: How Both Crypto Strategies Differ](../articles/79-grid-trading-vs-dca-bot.html)
 - [Automated Stock & ETF Grid Trading with Paper Trading](../articles/83-automated-stock-etf-grid-trading-paper-trading.html)
 
+**Install via npm or PyPI:** [opengrid-mcp](https://www.npmjs.com/package/opengrid-mcp) on npm (`npx -y opengrid-mcp`) or [opengrid-sdk](https://pypi.org/project/opengrid-sdk/) on PyPI (`pip install opengrid-sdk`). Setup details: [MCP quickstart](https://docs.opengrid.us/mcp-quickstart.html#packages).
+
 ## Public GitHub starter repos and calculators
 
 OpenGrid publishes four public starter repositories and three public gists. They are offline calculators and MCP quickstarts. They do not hold private keys. Live signing, when used, stays in the user's own AWS Policy Signer.

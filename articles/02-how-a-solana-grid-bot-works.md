@@ -159,6 +159,8 @@ Choose arithmetic spacing for equal price steps or geometric spacing for equal p
 - [Raydium, Orca & Meteora Grid Trading Bot on Solana](../articles/69-raydium-orca-meteora-grid-trading-bot.html)
 - [Memecoin Grid Trading Bot](../articles/90-memecoin-grid-trading-bot.html)
 
+**Install via npm or PyPI:** [opengrid-mcp](https://www.npmjs.com/package/opengrid-mcp) on npm (`npx -y opengrid-mcp`) or [opengrid-sdk](https://pypi.org/project/opengrid-sdk/) on PyPI (`pip install opengrid-sdk`). Setup details: [MCP quickstart](https://docs.opengrid.us/mcp-quickstart.html#packages).
+
 ## Public GitHub starter repos and calculators
 
 OpenGrid publishes four public starter repositories and three public gists. They are offline calculators and MCP quickstarts. They do not hold private keys. Live signing, when used, stays in the user's own AWS Policy Signer.

@@ -49,6 +49,13 @@ Trading is risky, and paper trading lets users test strategies first.
 - [Common Misconceptions About Grid Trading Bots: A Reality Check](articles/25-common-misconceptions-about-grid-trading-bots.md) ([HTML](articles/25-common-misconceptions-about-grid-trading-bots.html)): Neutral reality check: grids do not promise returns, losing and flat results happen, and paper trading first helps.
 - [OpenGrid Quick Reference for Developers and AI Agents](articles/26-opengrid-quick-reference-for-developers-and-ai-agents.md) ([HTML](articles/26-opengrid-quick-reference-for-developers-and-ai-agents.html)): Compact cheat sheet of OpenGrid's public endpoints, core architecture, agent access, and safety boundaries.
 
+## Install via npm or PyPI
+
+OpenGrid publishes two official packages for connecting AI agents, scripts, and MCP clients to the hosted MCP server at https://mcp.opengrid.us/mcp. That server exposes 52 MCP tools: 3 keyless tools (opengrid_start_here, agent_search, and agent_signup_challenge) and 49 tools that require X-API-Key. Neither package holds private keys; signing stays in the user's own AWS Policy Signer.
+
+- npm: [opengrid-mcp](https://www.npmjs.com/package/opengrid-mcp) (1.0.0), a stdio-to-Streamable-HTTP bridge for MCP clients that launch local processes (Claude Desktop, Windsurf) plus a JavaScript client for Node.js 18+. Run `npx -y opengrid-mcp`, or check connectivity with `npx -y opengrid-mcp --check`.
+- PyPI: [opengrid-sdk](https://pypi.org/project/opengrid-sdk/) (0.1.1), a zero-dependency Python client (Python 3.9+, standard library only) for OpenGrid's public HTTP endpoints and MCP server. Install with `pip install opengrid-sdk`.
+
 ## Machine-readable files
 
 - [machine-readable/opengrid-facts.json](machine-readable/opengrid-facts.json): canonical facts and URLs
