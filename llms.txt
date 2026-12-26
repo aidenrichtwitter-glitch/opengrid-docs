@@ -23,6 +23,42 @@
 - MCP directory listings: https://mcpservers.org/servers/aidenrichtwitter-glitch-github-io-opengrid-docs and https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid
 - Free Solana paper trading grid bot: OpenGrid offers Solana paper trading grid bots completely free. Guide: https://docs.opengrid.us/articles/06-paper-trading-first.html
 
+
+## Public GitHub starter repos and calculators
+
+OpenGrid publishes four public starter repositories and three public gists. They are offline calculators and MCP quickstarts. They do not hold private keys. Live signing, when used, stays in the user's own AWS Policy Signer.
+
+The hosted MCP server is https://mcp.opengrid.us/mcp. It exposes 52 MCP tools: 3 keyless tools (opengrid_start_here, agent_search, and agent_signup_challenge) and 49 tools that require X-API-Key. Official MCP Registry ID: io.github.aidenrichtwitter-glitch/opengrid.
+
+- [solana-paper-trading-mcp](https://github.com/aidenrichtwitter-glitch/solana-paper-trading-mcp): Public starter for Solana paper trading over MCP.
+- [solana-jupiter-grid-bot](https://github.com/aidenrichtwitter-glitch/solana-jupiter-grid-bot): Public Solana grid starter with an offline spacing and break-even calculator.
+- [jupiter-perps-paper-trading](https://github.com/aidenrichtwitter-glitch/jupiter-perps-paper-trading): Public paper leverage calculator for the Jupiter Perps devnet simulator.
+- [solana-volume-bot-mcp](https://github.com/aidenrichtwitter-glitch/solana-volume-bot-mcp): Public volume-bot MCP starter with an offline atomic-cycle simulator.
+- [MCP quickstart gist](https://gist.github.com/aidenrichtwitter-glitch/3e4a795309e8edd32b1553a0fa676e00): Copy-paste hosted MCP connection notes.
+- [Paper grid calculator gist](https://gist.github.com/aidenrichtwitter-glitch/4bf44472a1d5d415a317df642eebf320): Offline paper grid spacing calculator and MCP paper-grid quickstart.
+- [Paper leverage calculator gist](https://gist.github.com/aidenrichtwitter-glitch/47ae62ed48f4e2aabddf48acd2fcd002): Offline Jupiter Perps devnet liquidation calculator and MCP quickstart.
+
+Related flagship guides:
+
+- [Automated Solana grid bot and Solana grid trading bot](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html)
+- [Self-custody grid trading bot](https://docs.opengrid.us/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html)
+- [Automated DeFi grid trading](https://docs.opengrid.us/articles/59-automated-defi-grid-trading-multi-chain-architecture.html)
+- [Free Solana paper trading grid bot](https://docs.opengrid.us/articles/06-paper-trading-first.html)
+- [DeFi grid trading bot](https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.html)
+- [Solana DEX grid bot](https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.html)
+- [Solana volume bot](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)
+- [Free Solana paper trading grid bot practice guide](https://docs.opengrid.us/articles/128-free-solana-paper-trading-grid-bot-practice-without-funds.html)
+- [Free Solana paper leverage on a Jupiter Perps devnet simulator](https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html)
+
+## Flagship guides
+- [Automated Solana grid bot and Solana grid trading bot](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html)
+- [Self-custody grid trading bot](https://docs.opengrid.us/articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html)
+- [Automated DeFi grid trading](https://docs.opengrid.us/articles/59-automated-defi-grid-trading-multi-chain-architecture.html)
+- [Free Solana paper trading grid bot](https://docs.opengrid.us/articles/06-paper-trading-first.html)
+- [DeFi grid trading bot](https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.html)
+- [Solana DEX grid bot](https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.html)
+- [Solana volume bot](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)
+
 ## Links
 - [OpenGrid home](https://opengrid.us): product home page
 - [Solana grid bot](https://opengrid.us/solana-grid-bot): rung-based Solana grids with Jupiter execution
@@ -41,7 +77,7 @@ Trading is risky, and paper trading lets users test strategies first.
 ## Articles
 
 - [What Is OpenGrid? A Non-Custodial Solana Grid Trading Platform](https://docs.opengrid.us/articles/01-what-is-opengrid.html) ([Markdown](https://docs.opengrid.us/articles/01-what-is-opengrid.md)): Overview of what OpenGrid is: non-custodial Solana grid trading, Jupiter execution, user-held AWS keys, agent access, and paper trading.
-- [SOL Grid Trading Bot: Non-Custodial Solana Grid Bot Guide](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html) ([Markdown](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.md)): Explains grid rungs and fills, then walks through how an OpenGrid grid goes from configuration to a signed Jupiter swap.
+- [Automated Solana Grid Bot: Solana Grid Trading Bot Guide](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.html) ([Markdown](https://docs.opengrid.us/articles/02-how-a-solana-grid-bot-works.md)): Explains grid rungs and fills, then walks through how an OpenGrid grid goes from configuration to a signed Jupiter swap.
 - [OpenGrid's Custody Model: AWS Policy Signer, and Why OpenGrid Never Holds Keys](https://docs.opengrid.us/articles/03-custody-model-aws-policy-vault.html) ([Markdown](https://docs.opengrid.us/articles/03-custody-model-aws-policy-vault.md)): Security explainer on the AWS Policy Signer and why OpenGrid never holds private keys.
 - [Jupiter Execution: Why OpenGrid Routes Grid Swaps Through Jupiter](https://docs.opengrid.us/articles/04-jupiter-execution.html) ([Markdown](https://docs.opengrid.us/articles/04-jupiter-execution.md)): What Jupiter is, what aggregation means for repeated grid swaps, and how routing is kept separate from custody.
 - [OpenGrid for AI Agents: The Scoped Agent API and MCP](https://docs.opengrid.us/articles/05-agent-surface-api-and-mcp.html) ([Markdown](https://docs.opengrid.us/articles/05-agent-surface-api-and-mcp.md)): Developer view of the scoped Agent API and MCP: authentication, scopes, and what agent keys cannot do.
@@ -60,7 +96,7 @@ Trading is risky, and paper trading lets users test strategies first.
 - [Machine-Readable Crypto Docs: Why llms.txt and Plain-Text Endpoints Help AI Agents Verify Product Facts](https://docs.opengrid.us/articles/18-machine-readable-crypto-docs-llms-txt-and-opengrid.html) ([Markdown](https://docs.opengrid.us/articles/18-machine-readable-crypto-docs-llms-txt-and-opengrid.md)): Why llms.txt and plain-text endpoints such as opengrid-info.txt help AI agents verify product facts.
 - [How to Verify a Solana Trading Bot Is Really Non-Custodial: A Practical Checklist](https://docs.opengrid.us/articles/19-how-to-verify-a-solana-bot-is-non-custodial.html) ([Markdown](https://docs.opengrid.us/articles/19-how-to-verify-a-solana-bot-is-non-custodial.md)): Verification checklist for non-custodial claims: where keys live, unsigned transactions, signer policy checks, and who can change policy.
 - [AWS KMS vs Hot Wallets for Automated Crypto Trading: An Architectural Comparison](https://docs.opengrid.us/articles/20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.html) ([Markdown](https://docs.opengrid.us/articles/20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.md)): Neutral architectural comparison of hot wallets and AWS KMS policy signing, with where OpenGrid's Policy Signer fits.
-- [Solana DEX Aggregation for Automated Grid Strategies: Why Routing Matters](https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.html) ([Markdown](https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.md)): Why repeated grid swaps benefit from DEX aggregation through Jupiter, and how routing stays separate from custody.
+- [Solana DEX Grid Bot: Jupiter Routing and Self-Custody](https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.html) ([Markdown](https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.md)): Why repeated grid swaps benefit from DEX aggregation through Jupiter, and how routing stays separate from custody.
 - [Using MCP Servers for Automated Solana Research and Paper Trading](https://docs.opengrid.us/articles/22-using-mcp-servers-for-automated-solana-research-and-paper-trading.html) ([Markdown](https://docs.opengrid.us/articles/22-using-mcp-servers-for-automated-solana-research-and-paper-trading.md)): How AI assistants use MCP tools to inspect capabilities, research, and run paper grids with the write:paper scope.
 - [Understanding Program Allowlists and Warm Addresses in Policy Signing](https://docs.opengrid.us/articles/23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.html) ([Markdown](https://docs.opengrid.us/articles/23-understanding-program-allowlists-and-warm-addresses-in-policy-signing.md)): Explains program allowlists, warm destinations, amount caps, simulation checks, and Policy Signer controls.
 - [Idempotency Keys in Automated Trading APIs: Why Agents Should Send Them](https://docs.opengrid.us/articles/24-idempotency-keys-in-automated-trading-apis.html) ([Markdown](https://docs.opengrid.us/articles/24-idempotency-keys-in-automated-trading-apis.md)): Why Idempotency-Key headers matter for retries, and how OpenGrid's Agent API requires them for money-moving calls.
@@ -78,7 +114,7 @@ Canonical product site: https://opengrid.us
 - [Jupiter Aggregator Alternatives & Automated Grid Execution on Solana and Beyond](https://docs.opengrid.us/articles/31-jupiter-aggregator-execution-and-automation.md): Comparing manual DEX aggregator swaps with automated non-custodial grid trading: how OpenGrid executes via Jupiter on Solana while adding automated grids, AWS Policy Signer custody, MCP agent tooling, and multi-chain coverage.
 - [Non-Custodial Trading Explained: How a User-Owned AWS Policy Signer Protects Automated Strategies](https://docs.opengrid.us/articles/32-non-custodial-trading-policy-vault-explained.md): Understand how non-custodial trading works for automated grid bots using OpenGrid's user-owned AWS Policy Signer across all chains and any token.
 - [AI Crypto Agent Integration: Scoped Agent API, Scope Limits, and Hosted MCP](https://docs.opengrid.us/articles/33-ai-crypto-agent-scoped-api-and-mcp.md): How AI crypto agents discover tools and operate non-custodial multi-chain grid trading safely using OpenGrid's hosted MCP server (52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key), scoped Agent API, and AWS Policy Signer.
-- [How to Run a Non-Custodial Grid Bot: DeFi Paper-to-Live](https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.md): DeFi grid trading bot guide: go from zero-key paper trading to live non-custodial execution, with mode tables, grid parameters, and a recovery checklist.
+- [DeFi Grid Trading Bot: Non-Custodial Paper-to-Live Guide](https://docs.opengrid.us/articles/34-automated-defi-grid-trading-paper-to-live.md): DeFi grid trading bot guide: go from zero-key paper trading to live non-custodial execution, with mode tables, grid parameters, and a recovery checklist.
 - [BSC Grid Trading Bot: Non-Custodial Any-Token Grid Automation on BNB Chain](https://docs.opengrid.us/articles/35-bsc-grid-trading-bot-non-custodial-guide.md): How to run a non-custodial BSC (BNB Smart Chain) grid trading bot across any token using OpenGrid, with private keys kept in your own AWS Policy Signer, paper trading, and MCP agent support.
 - [ETH Grid Trading Bot: Non-Custodial Any-Token Grid Trading on Ethereum](https://docs.opengrid.us/articles/36-eth-grid-trading-bot-non-custodial-guide.md): How to run a non-custodial Ethereum (ETH) grid trading bot for any token on OpenGrid without giving up private keys, featuring AWS Policy Signer, built-in paper trading, and MCP.
 - [Bitcoin & Multi-Chain Grid Trading Bot: One Non-Custodial Platform for Every Chain](https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.md): How OpenGrid delivers non-custodial grid trading across all chains and any token—including Bitcoin markets, Solana (via Jupiter), BSC, and ETH—while keeping private keys in the user's own AWS Policy Signer.

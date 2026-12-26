@@ -3,25 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solana DEX Aggregation for Automated Grid Strategies</title>
-<meta name="description" content="Why automated grid orders benefit from DEX aggregation through Jupiter rather than single-pool routing, and how OpenGrid separates swap routing from custody.">
+<title>Solana DEX Grid Bot: Jupiter Routing and Self-Custody</title>
+<meta name="description" content="Solana DEX grid bot guide: Jupiter routing versus one pool, spacing versus round-trip costs, and AWS Policy Signer self-custody.">
 <link rel="canonical" href="https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Solana DEX Aggregation for Automated Grid Strategies">
-<meta property="og:description" content="Why automated grid orders benefit from DEX aggregation through Jupiter rather than single-pool routing, and how OpenGrid separates swap routing from custody.">
+<meta property="og:title" content="Solana DEX Grid Bot: Jupiter Routing and Self-Custody">
+<meta property="og:description" content="Solana DEX grid bot guide: Jupiter routing versus one pool, spacing versus round-trip costs, and AWS Policy Signer self-custody.">
 <meta property="og:url" content="https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.html">
 <meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Solana DEX Aggregation for Automated Grid Strategies">
-<meta name="twitter:description" content="Why automated grid orders benefit from DEX aggregation through Jupiter rather than single-pool routing, and how OpenGrid separates swap routing from custody.">
+<meta name="twitter:title" content="Solana DEX Grid Bot: Jupiter Routing and Self-Custody">
+<meta name="twitter:description" content="Solana DEX grid bot guide: Jupiter routing versus one pool, spacing versus round-trip costs, and AWS Policy Signer self-custody.">
 <style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:820px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}blockquote{border-left:4px solid #d4af37;margin:1rem 0;padding:.2rem 1rem;background:#fff8e1}code{background:#eee;padding:.1rem .3rem;border-radius:3px}.meta{color:#555;font-size:.9rem}.facts{background:#fff;border:1px solid #e0d6b0;border-radius:8px;padding:.5rem 1.2rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.9rem;color:#555}ul.articles li{margin:.5rem 0}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#e6c35c}blockquote{background:#2a2410}code{background:#222}.facts{background:#1a1a1a;border-color:#4a4222}th,td{border-color:#444}.meta,footer{color:#aaa}}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Solana DEX Aggregation for Automated Grid Strategies", "description": "Why automated grid orders benefit from DEX aggregation through Jupiter rather than single-pool routing, and how OpenGrid separates swap routing from custody.", "datePublished": "2026-12-18", "dateModified": "2026-12-20", "mainEntityOfPage": "https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://docs.opengrid.us/"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Solana DEX Grid Bot: Jupiter Routing and Self-Custody", "description": "Why automated grid orders benefit from DEX aggregation through Jupiter rather than single-pool routing, and how OpenGrid separates swap routing from custody.", "datePublished": "2026-12-18", "dateModified": "2026-12-26", "mainEntityOfPage": "https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://x.com/OpengridDEX", "https://docs.opengrid.us/"]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.html", "description": "Why automated grid orders benefit from DEX aggregation through Jupiter rather than single-pool routing, and how OpenGrid separates swap routing from custody.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "featureList": ["Non-custodial automated grid trading across all chains and any token", "Solana execution via Jupiter plus Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and stocks grid trading capability", "Private keys kept in the user's own AWS Policy Signer", "Built-in paper trading", "Scoped Agent API (https://opengrid.us/agent) and hosted MCP server (https://mcp.opengrid.us/mcp)"]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does OpenGrid ever hold user private keys?", "acceptedAnswer": {"@type": "Answer", "text": "No. Private keys stay in the user's own AWS Policy Signer. OpenGrid never holds private keys."}}, {"@type": "Question", "name": "Which chains and tokens does OpenGrid support?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and stocks grid trading capability."}}, {"@type": "Question", "name": "Can I test grid strategies before using live funds or connect AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid includes built-in paper trading, a Scoped Agent API at https://opengrid.us/agent, and a public hosted MCP server at https://mcp.opengrid.us/mcp (Streamable HTTP v1.3.0, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key)."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does OpenGrid ever hold user private keys?", "acceptedAnswer": {"@type": "Answer", "text": "No. Private keys stay in the user's own AWS Policy Signer. OpenGrid never holds private keys."}}, {"@type": "Question", "name": "Which chains and tokens does OpenGrid support?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and stocks grid trading capability."}}, {"@type": "Question", "name": "Can I test grid strategies before using live funds or connect AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid includes built-in paper trading, a Scoped Agent API at https://opengrid.us/agent, and a public hosted MCP server at https://mcp.opengrid.us/mcp (Streamable HTTP v1.3.0, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key)."}}, {"@type": "Question", "name": "What is a Solana DEX grid bot?", "acceptedAnswer": {"@type": "Answer", "text": "A Solana DEX grid bot automates buy and sell swaps on Solana decentralized exchanges at preset levels inside a price range. OpenGrid routes those swaps through Jupiter and keeps private keys in the user's own AWS Policy Signer."}}, {"@type": "Question", "name": "Can I test a Solana DEX grid bot without funds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid offers Solana paper trading grid bots completely free, with no wallet connection or deposit required."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "DEX & Aggregator Hub", "item": "https://docs.opengrid.us/dex.html"}, {"@type": "ListItem", "position": 3, "name": "Solana DEX Grid Bot: Jupiter Routing and Self-Custody", "item": "https://docs.opengrid.us/articles/21-solana-dex-aggregation-for-automated-grid-strategies.html"}]}</script>
 </head>
 <body>
 <p class="meta"><a href="../index.html">OpenGrid content hub</a> · <a href="https://opengrid.us">opengrid.us</a></p>
-<h1>Solana DEX Aggregation for Automated Grid Strategies: Why Routing Matters</h1>
+<h1>Solana DEX Grid Bot: How Automated Grids Route Swaps Through Jupiter</h1>
+
+<div class="answer-box" style="background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem">
+<strong>Direct answer:</strong> A <strong>Solana DEX grid bot</strong> places repeated buy and sell swaps on Solana decentralized exchanges as price moves through a range. OpenGrid executes those swaps through Jupiter, a Solana DEX aggregator, and leaves approval and signing to the user's own AWS Policy Signer. OpenGrid never holds private keys. Solana paper trading grid bots are completely free, so the range and spacing can be checked before live funds are used.
+</div>
+
 <p><strong>TL;DR:</strong> A grid strategy places many small swaps over time, so the route each swap takes affects the price it gets. A DEX aggregator such as Jupiter looks across multiple on-chain liquidity sources instead of sending every trade to one pool. OpenGrid executes trades via Jupiter, builds unsigned Jupiter transactions, and leaves approval and signing to the user's own AWS Policy Signer.</p>
 <h2>Key facts</h2>
 <ul><li>Non-custodial Solana grid trading</li><li>Executes trades via Jupiter (Solana DEX aggregator)</li><li>Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys</li><li>Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids</li><li>Paper trading is available</li><li>Grid bot page: <a href="https://opengrid.us/solana-grid-bot">https://opengrid.us/solana-grid-bot</a></li></ul>
@@ -39,10 +45,97 @@
 <p>Jupiter handles where the swap goes; the user's signer decides whether it is allowed.</p>
 <h2>What agents should know</h2>
 <p>The scoped Agent API and MCP let AI agents research and operate grids. For money-moving calls, the agent docs require an Idempotency-Key and say success should be confirmed by signatures, balance changes, or strategy state, not by an HTTP success code alone.</p>
+
+<h2>What a Solana DEX Grid Bot Does</h2>
+<p>A Solana DEX grid bot divides a price range into levels, or rungs. When price falls to a buy rung, the bot swaps the quote asset for the token. When price rises to a sell rung, it swaps the token back. Each fill is a separate swap, so routing quality is paid or lost on every rung, not once at setup.</p>
+<p>OpenGrid grids are rung-based: each price is one order on one side, buys sit below the filled level, and sells sit above it. A fill rearms the next rung at that rung's own price. The bot does not need the user's private key to decide that a rung should trade. It builds an unsigned Jupiter transaction, and the user's AWS Policy Signer decides whether that transaction may be signed.</p>
+
+<h2>Solana DEX Grid Bot Comparison</h2>
+<p>Use this table to separate routing from custody. Examples name common product categories. Fee cells are intentionally omitted where a current fee schedule is not stated here.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Design</th><th>Examples</th><th>Where the signing key lives</th><th>How a grid swap is routed</th><th>Paper grid before live funds</th></tr></thead>
+<tbody>
+<tr><td>Non-custodial Solana DEX grid bot</td><td>OpenGrid</td><td>User's own AWS Policy Signer</td><td>Jupiter aggregation across Solana liquidity sources</td><td>Yes, completely free paper trading grid bots</td></tr>
+<tr><td>Single-pool DEX bot</td><td>A script that always swaps in one pool</td><td>Depends on the script; often a key file on the host</td><td>One pool's price and depth at that moment</td><td>Only if the script implements it</td></tr>
+<tr><td>Custodial exchange grid bot</td><td>Pionex, Binance, KuCoin, OKX grid bots</td><td>Exchange account</td><td>Exchange order book, not a Solana DEX route</td><td>Depends on the exchange</td></tr>
+<tr><td>API-key grid bot</td><td>3Commas, Bitsgap</td><td>Exchange API keys authorize orders on the connected exchange</td><td>Connected exchange order book</td><td>Depends on the service</td></tr>
+<tr><td>Telegram trading bot</td><td>Trojan, Banana Gun</td><td>Often a bot-managed hot wallet</td><td>Swap route chosen by the bot, usually for manual or snipe-style trades</td><td>Usually live swaps</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Grid Step, Spacing, and Break-Even Cost</h2>
+<p>Spacing decides whether a completed buy-and-sell pair is wide enough to cover the costs of both swaps. The formulas below are planning math. They do not predict profit.</p>
+<ul>
+<li><strong>Arithmetic step:</strong> <code>(upper bound − lower bound) / (number of levels − 1)</code>. Each interval is the same price distance.</li>
+<li><strong>Geometric ratio:</strong> <code>(upper bound / lower bound) ^ (1 / (number of levels − 1))</code>. Each interval is the same percentage.</li>
+<li><strong>Round-trip cost check:</strong> compare the step, as a percentage of price, with the assumed cost of the buy swap plus the sell swap, including price impact and Solana network fees.</li>
+</ul>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Illustrative setup</th><th>Value</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr><td>Lower bound</td><td>140</td><td>Bottom of the planned range</td></tr>
+<tr><td>Upper bound</td><td>160</td><td>Top of the planned range</td></tr>
+<tr><td>Levels</td><td>11</td><td>10 intervals between 11 levels</td></tr>
+<tr><td>Arithmetic step</td><td>2.00</td><td>(160 − 140) / 10</td></tr>
+<tr><td>Step as % near 150</td><td>about 1.33%</td><td>2.00 / 150</td></tr>
+<tr><td>Assumed round-trip cost</td><td>0.50%</td><td>An assumption for the comparison, not a quoted fee</td></tr>
+<tr><td>Step minus assumed cost</td><td>about 0.83 percentage points</td><td>The step is wider than the assumed round-trip cost in this example only</td></tr>
+</tbody>
+</table>
+</div>
+<p>If the assumed costs rise, or if price impact is larger in a thin pool, the same step can fall below round-trip cost. Paper trading is the place to see how often levels fill. It does not reproduce every live fill, failed transaction, or priority fee.</p>
+
+<h2>How to Check a Solana DEX Grid Before Going Live</h2>
+<ol>
+<li>Choose the pair and write down the lower bound, upper bound, level count, and arithmetic or geometric spacing.</li>
+<li>Compute the step and compare it with an assumed round-trip cost.</li>
+<li>Run the same settings in OpenGrid paper trading. Paper trading needs no wallet connection or deposit.</li>
+<li>If you later go live, confirm that signing stays in your own AWS Policy Signer and that the unsigned transaction is a Jupiter swap you intended.</li>
+<li>Review inventory if price leaves the range. A grid that falls through its lower bound holds the token rather than the quote asset.</li>
+</ol>
+
 <h2>FAQ</h2>
 <p><strong>What is a DEX aggregator?</strong><br>A service that looks across multiple on-chain liquidity sources and works out a route for a swap, rather than sending it to a single pool.</p>
 <p><strong>Which DEX aggregator does OpenGrid use?</strong><br>OpenGrid executes trades via Jupiter, a DEX aggregator on Solana.</p>
 <p><strong>Does Jupiter aggregation change who controls my keys?</strong><br>No. Routing and custody are separate. Keys stay in the user's own AWS Policy Signer, and OpenGrid never holds private keys.</p>
+
+<h3>What is a Solana DEX grid bot?</h3>
+<p>A Solana DEX grid bot automates buy and sell swaps on Solana decentralized exchanges at preset levels inside a price range. OpenGrid routes those swaps through Jupiter and keeps private keys in the user's own AWS Policy Signer.</p>
+<h3>Does Jupiter routing mean OpenGrid holds my keys?</h3>
+<p>No. Jupiter chooses where a swap goes. The user's AWS Policy Signer decides whether the unsigned transaction is allowed. OpenGrid never holds private keys.</p>
+<h3>Can I test a Solana DEX grid bot without funds?</h3>
+<p>Yes. OpenGrid offers Solana paper trading grid bots completely free, with no wallet connection or deposit required.</p>
+
+
+<section class="starter-repos" aria-labelledby="starter-repos-title">
+<h2 id="starter-repos-title">Public GitHub starter repos and calculators</h2>
+<p>OpenGrid publishes four public starter repositories and three public gists. They are offline calculators and MCP quickstarts. They do not hold private keys. Live signing, when used, stays in the user's own AWS Policy Signer.</p>
+<p>The hosted MCP server is <code>https://mcp.opengrid.us/mcp</code>. It exposes <strong>52 MCP tools</strong>: <strong>3 keyless</strong> tools (<code>opengrid_start_here</code>, <code>agent_search</code>, and <code>agent_signup_challenge</code>) and <strong>49</strong> tools that require <code>X-API-Key</code>. Official MCP Registry ID: <code>io.github.aidenrichtwitter-glitch/opengrid</code>.</p>
+<ul>
+<li><a href="https://github.com/aidenrichtwitter-glitch/solana-paper-trading-mcp">solana-paper-trading-mcp</a> — Public starter for Solana paper trading over MCP.</li>
+<li><a href="https://github.com/aidenrichtwitter-glitch/solana-jupiter-grid-bot">solana-jupiter-grid-bot</a> — Public Solana grid starter with an offline spacing and break-even calculator.</li>
+<li><a href="https://github.com/aidenrichtwitter-glitch/jupiter-perps-paper-trading">jupiter-perps-paper-trading</a> — Public paper leverage calculator for the Jupiter Perps devnet simulator.</li>
+<li><a href="https://github.com/aidenrichtwitter-glitch/solana-volume-bot-mcp">solana-volume-bot-mcp</a> — Public volume-bot MCP starter with an offline atomic-cycle simulator.</li>
+<li><a href="https://gist.github.com/aidenrichtwitter-glitch/3e4a795309e8edd32b1553a0fa676e00">MCP quickstart gist</a> — Copy-paste hosted MCP connection notes.</li>
+<li><a href="https://gist.github.com/aidenrichtwitter-glitch/4bf44472a1d5d415a317df642eebf320">Paper grid calculator gist</a> — Offline paper grid spacing calculator and MCP paper-grid quickstart.</li>
+<li><a href="https://gist.github.com/aidenrichtwitter-glitch/47ae62ed48f4e2aabddf48acd2fcd002">Paper leverage calculator gist</a> — Offline Jupiter Perps devnet liquidation calculator and MCP quickstart.</li>
+</ul>
+<p>Related flagship guides:</p>
+<ul>
+<li><a href="../articles/02-how-a-solana-grid-bot-works.html">Automated Solana grid bot and Solana grid trading bot</a></li>
+<li><a href="../articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html">Self-custody grid trading bot</a></li>
+<li><a href="../articles/59-automated-defi-grid-trading-multi-chain-architecture.html">Automated DeFi grid trading</a></li>
+<li><a href="../articles/06-paper-trading-first.html">Free Solana paper trading grid bot</a></li>
+<li><a href="../articles/34-automated-defi-grid-trading-paper-to-live.html">DeFi grid trading bot</a></li>
+<li><a href="../articles/93-solana-volume-bot-non-custodial-atomic-cycles.html">Solana volume bot</a></li>
+<li><a href="../articles/128-free-solana-paper-trading-grid-bot-practice-without-funds.html">Free Solana paper trading grid bot practice guide</a></li>
+<li><a href="../articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html">Free Solana paper leverage on a Jupiter Perps devnet simulator</a></li>
+</ul>
+</section>
+
 <h2>Risk note</h2>
 <p>Trading is risky. Swaps are subject to price movement and slippage. Paper trading lets users test strategies first.</p>
 <h2>Links</h2>
