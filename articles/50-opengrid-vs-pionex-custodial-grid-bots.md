@@ -1,7 +1,7 @@
 ---
 title: "Pionex Alternative: Non-Custodial Grid Trading Bot"
 slug: "50-opengrid-vs-pionex-custodial-grid-bots"
-description: "Looking for a Pionex alternative? OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, where users and AI agents can automate any trading strategy they can imagine, with keys in your own AWS Policy Signer."
+description: "Looking for a Pionex alternative? OpenGrid automates any trading strategy across virtually every chain and asset, non-custodial."
 date: "2026-12-21"
 canonical: "https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html"
 ---
