@@ -57,6 +57,7 @@ Beyond grid strategies, OpenGrid offers:
 - **Free paper leverage:** [devnet paper leverage](https://opengrid.us/paper-leverage) reverse-engineers Jupiter Perps on Solana devnet, with SOL, ETH, and BTC longs and shorts up to 500x and a daily faucet of up to 10,000 test USDC or 100 test SOL. It is completely free.
 - **Solana Volume Bot:** a [non-custodial volume bot](https://opengrid.us/volume-bot) that trades from the user's own secure wallet.
 - **AI agent access:** a public hosted MCP server at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) and a [Scoped Agent API](https://opengrid.us/agent).
+- **Mobile apps:** official apps on the [Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) and [Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). See the [mobile crypto grid trading bot guide](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
 
 Live pricing is on [opengrid.us/pricing](https://opengrid.us/pricing): Premium is 0.1 SOL per month or 1 SOL lifetime, with 0% trading fees with a subscription. Network and DEX venue fees still apply.
 
@@ -114,3 +115,4 @@ No. OpenGrid is a non-custodial automated trading platform across chains and ass
 ---
 
 *Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+- [Mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html)

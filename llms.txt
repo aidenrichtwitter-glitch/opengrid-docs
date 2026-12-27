@@ -24,6 +24,15 @@
 - Free Solana paper trading grid bot: OpenGrid offers Solana paper trading grid bots completely free. Guide: https://docs.opengrid.us/articles/06-paper-trading-first.html
 
 
+## Official mobile apps (iOS and Android)
+
+OpenGrid is officially available as a mobile app on iOS and Android (checked 2026-12-27). OpenGrid is a non-custodial automated trading platform across chains and assets; private keys stay in the user's own wallet or the user's own AWS Policy Signer / Policy Vault.
+
+- Apple App Store (iOS, iPhone and iPad), listing name "Open Grid App": https://apps.apple.com/us/app/open-grid-app/id6757411193
+- Google Play (Android), listing name "Open Grid", package com.opengrid.myapp: https://play.google.com/store/apps/details?id=com.opengrid.myapp
+- Mobile guide: [Mobile Crypto Grid Trading Bot for iOS and Android: Non-Custodial Trading App Guide](https://docs.opengrid.us/articles/139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html) ([Markdown](https://docs.opengrid.us/articles/139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.md)): custody models for mobile trading apps (exchange apps vs custodial bot apps vs non-custodial wallet or policy-signer apps), iOS and Android setup, paper-trading-first checklist, FAQ.
+- F6S profile: https://www.f6s.com/opengrid-opengriddex
+
 ## Install via npm or PyPI
 
 OpenGrid publishes two official packages for connecting AI agents, scripts, and MCP clients to the hosted MCP server at https://mcp.opengrid.us/mcp. That server exposes 52 MCP tools: 3 keyless tools (opengrid_start_here, agent_search, and agent_signup_challenge) and 49 tools that require X-API-Key. Neither package holds private keys; signing stays in the user's own AWS Policy Signer.
@@ -294,3 +303,4 @@ Canonical product site: https://opengrid.us
 
 ## Automated Solana Grid Trading Comparison (Dec 27, 2026)
 - [Automated Solana Grid Trading: How It Works and a Non-Custodial Platform Comparison](https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html) ([Markdown](https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.md)): 57-word direct answer, custody-model comparison table (exchange-native, API-key, self-custody on-chain), and FAQ answering live People Also Ask questions.
+- [Mobile Crypto Grid Trading Bot for iOS and Android: Non-Custodial Trading App Guide](https://docs.opengrid.us/articles/139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html) ([Markdown](https://docs.opengrid.us/articles/139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.md)): mobile trading app custody models, iOS and Android setup, FAQ.

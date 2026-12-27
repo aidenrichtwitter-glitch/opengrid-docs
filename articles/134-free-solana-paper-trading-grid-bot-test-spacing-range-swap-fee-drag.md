@@ -208,6 +208,8 @@ OpenGrid offers Solana paper trading grid bots completely free ([opengrid.us/pap
 - [Non-custodial Solana volume bot](https://opengrid.us/volume-bot)
 - [OpenGrid MCP server](https://opengrid.us/mcp-server)
 
+**Official mobile apps:** OpenGrid is available on iOS and Android. [OpenGrid on the Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) · [OpenGrid on Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). Setup and a custody comparison of mobile trading apps: [mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
+
 ## Related references
 
 - [Free Solana paper trading grid bot: practise without funds](128-free-solana-paper-trading-grid-bot-practice-without-funds.html)
@@ -251,3 +253,4 @@ Yes. OpenGrid provides paper grid tools for agents, including paper grid replay,
 
 ---
 *Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+- [Mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html)

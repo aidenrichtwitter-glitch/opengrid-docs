@@ -120,6 +120,8 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
 
+**Official mobile apps:** OpenGrid is available on iOS and Android. [OpenGrid on the Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) · [OpenGrid on Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). Setup and a custody comparison of mobile trading apps: [mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
+
 ## Free Interactive OpenGrid Tools
 
 - [Crypto Grid Trading Calculator](../tools/grid-calculator.html): model arithmetic vs. geometric grid levels, capital per level, and Grid-vs-DCA math.
@@ -189,3 +191,4 @@ Yes. OpenGrid offers a Scoped Agent API at https://opengrid.us/agent and a hoste
 - [Crypto Grid Trading Bot Comparison Matrix (2026)](../articles/52-crypto-grid-trading-comparison-matrix-2026.html)
 - [Solana grid trading bot vs CEX grid bots: Pionex, 3Commas, and Bitsgap](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md)
 
+- [Mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html)

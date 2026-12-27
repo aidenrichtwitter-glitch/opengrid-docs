@@ -233,6 +233,14 @@
     "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid",
     "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid",
     "https://opengridus.substack.com",
-    "https://opengridus.wordpress.com"
-  ]
+    "https://opengridus.wordpress.com",
+    "https://www.f6s.com/opengrid-opengriddex",
+    "https://apps.apple.com/us/app/open-grid-app/id6757411193",
+    "https://play.google.com/store/apps/details?id=com.opengrid.myapp"
+  ],
+  "mobile_apps": {
+    "ios_app_store": "https://apps.apple.com/us/app/open-grid-app/id6757411193",
+    "android_google_play": "https://play.google.com/store/apps/details?id=com.opengrid.myapp",
+    "guide": "https://docs.opengrid.us/articles/139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html"
+  }
 }

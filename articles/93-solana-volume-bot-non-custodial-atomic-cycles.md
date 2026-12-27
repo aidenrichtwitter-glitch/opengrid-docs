@@ -132,6 +132,8 @@ No. The volume bot is a separate tool that runs atomic buy/sell cycles, while th
 
 Yes. Agents can use a write:swap key with GET /api/agent/v1/volume-bot/status, POST /api/agent/v1/volume-bot/start, and POST /api/agent/v1/volume-bot/stop.
 
+**Official mobile apps:** OpenGrid is available on iOS and Android. [OpenGrid on the Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) · [OpenGrid on Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). Setup and a custody comparison of mobile trading apps: [mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
+
 ## Free Interactive OpenGrid Tools
 
 - [Crypto Grid Trading Calculator](https://docs.opengrid.us/tools/grid-calculator.html)
@@ -179,3 +181,5 @@ Related flagship guides:
 ## Related guides
 
 - [Solana volume bot: custodial Telegram bots vs non-custodial atomic cycles, fees, Jito tips, and slippage](135-solana-volume-bot-atomic-cycles-custodial-vs-non-custodial-fees-slippage.html)
+
+- [Mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html)

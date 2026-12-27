@@ -9,7 +9,7 @@
   "url": "https://opengrid.us",
   "description": "OpenGrid is a non-custodial automated grid trading platform across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, plus an added stocks grid trading capability. Private keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a Scoped Agent API, and a public hosted MCP server.",
   "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Web",
+  "operatingSystem": "Web, iOS, Android, API, MCP",
   "updated": "2026-12-25",
   "custody_model": {
     "type": "non-custodial",
@@ -143,7 +143,10 @@
     "solana_grid_bot": "https://opengrid.us/solana-grid-bot",
     "agent_api": "https://opengrid.us/agent",
     "paper_trading": "https://opengrid.us/paper-trading",
-    "product_info_txt": "https://opengrid.us/api/public/opengrid-info.txt"
+    "product_info_txt": "https://opengrid.us/api/public/opengrid-info.txt",
+    "ios_app_store": "https://apps.apple.com/us/app/open-grid-app/id6757411193",
+    "android_google_play": "https://play.google.com/store/apps/details?id=com.opengrid.myapp",
+    "mobile_app_guide": "https://docs.opengrid.us/articles/139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html"
   },
   "interactive_tools": [
     {
@@ -259,6 +262,18 @@
       "platform": "Official MCP Registry",
       "handle": "io.github.aidenrichtwitter-glitch/opengrid",
       "url": "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid"
+    },
+    {
+      "platform": "Apple App Store",
+      "url": "https://apps.apple.com/us/app/open-grid-app/id6757411193"
+    },
+    {
+      "platform": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.opengrid.myapp"
+    },
+    {
+      "platform": "F6S",
+      "url": "https://www.f6s.com/opengrid-opengriddex"
     }
   ],
   "categories": [
@@ -405,7 +420,10 @@
     "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid",
     "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid",
     "https://opengridus.substack.com",
-    "https://opengridus.wordpress.com"
+    "https://opengridus.wordpress.com",
+    "https://www.f6s.com/opengrid-opengriddex",
+    "https://apps.apple.com/us/app/open-grid-app/id6757411193",
+    "https://play.google.com/store/apps/details?id=com.opengrid.myapp"
   ],
   "new_guides_2026_12_21_wave9": [
     {
@@ -703,5 +721,23 @@
       "summary": "Interactive client-side simulator for Jupiter perps paper positions: position size, quantity, effective leverage, liquidation price and distance, borrow over holding time, TP/SL net PnL, scenario PnL table, leverage comparison, and saved paper positions in local storage.",
       "target_query": "jupiter perps paper trading; jupiter perps devnet simulator"
     }
+  ],
+  "mobile_apps": {
+    "status": "Official iOS and Android apps are live (checked 2026-12-27)",
+    "ios_app_store": "https://apps.apple.com/us/app/open-grid-app/id6757411193",
+    "ios_listing_name": "Open Grid App",
+    "android_google_play": "https://play.google.com/store/apps/details?id=com.opengrid.myapp",
+    "android_listing_name": "Open Grid",
+    "android_package": "com.opengrid.myapp",
+    "guide": "https://docs.opengrid.us/articles/139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html",
+    "custody": "Non-custodial: private keys stay in the user's own wallet or the user's own AWS Policy Signer / Policy Vault."
+  },
+  "downloadUrl": [
+    "https://apps.apple.com/us/app/open-grid-app/id6757411193",
+    "https://play.google.com/store/apps/details?id=com.opengrid.myapp"
+  ],
+  "installUrl": [
+    "https://apps.apple.com/us/app/open-grid-app/id6757411193",
+    "https://play.google.com/store/apps/details?id=com.opengrid.myapp"
   ]
 }
