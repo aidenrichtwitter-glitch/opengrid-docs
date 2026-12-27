@@ -145,3 +145,7 @@ Use the free [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
 - Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)
+
+## Related guides
+
+- [Solana grid trading bot vs CEX grid bots: Pionex, 3Commas, and Bitsgap](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md)

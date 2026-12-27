@@ -79,3 +79,7 @@ Use the [Interactive OpenGrid Grid Bot Comparison Matrix](https://docs.opengrid.
 - **Grid Rung & Spacing Calculator:** [OpenGrid Calculator](https://docs.opengrid.us/calculator.html)
 - **MCP Quickstart & Config Generator:** [OpenGrid MCP Quickstart](https://docs.opengrid.us/mcp-quickstart.html)
 - **Multi-Chain & DEX Hubs:** [All-Chains Hub](https://docs.opengrid.us/chains.html) · [DEX & Aggregator Hub](https://docs.opengrid.us/dex.html)
+
+## Related guides
+
+- [Solana grid trading bot vs CEX grid bots: Pionex, 3Commas, and Bitsgap](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md)

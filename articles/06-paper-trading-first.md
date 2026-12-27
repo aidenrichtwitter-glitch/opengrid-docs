@@ -154,6 +154,7 @@ Choose a liquid pair such as SOL/USDC, set lower and upper bounds, pick levels a
 - [DeFi Grid Trading Bot: Non-Custodial Paper-to-Live Guide](../articles/34-automated-defi-grid-trading-paper-to-live.html)
 - [Grid Trading vs DCA: How Both Crypto Strategies Differ](../articles/79-grid-trading-vs-dca-bot.html)
 - [Automated Stock & ETF Grid Trading with Paper Trading](../articles/83-automated-stock-etf-grid-trading-paper-trading.html)
+- [Free Solana paper trading grid bot: test spacing, range, and swap-fee drag](134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.md)
 
 **Install via npm or PyPI:** [opengrid-mcp](https://www.npmjs.com/package/opengrid-mcp) on npm (`npx -y opengrid-mcp`) or [opengrid-sdk](https://pypi.org/project/opengrid-sdk/) on PyPI (`pip install opengrid-sdk`). Setup details: [MCP quickstart](https://docs.opengrid.us/mcp-quickstart.html#packages).
 

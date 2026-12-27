@@ -135,3 +135,5 @@ No. Grid trading still carries market risk, including holding inventory if price
 - [Custodial vs Non-Custodial Grid Bots](../articles/07-custodial-vs-non-custodial-grid-bots.html)
 - [Self-Custody Grid Trading Bot: AWS Policy Signer & Recovery](../articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html)
 - [Crypto Grid Trading Bot Comparison Matrix (2026)](../articles/52-crypto-grid-trading-comparison-matrix-2026.html)
+- [Solana grid trading bot vs CEX grid bots: Pionex, 3Commas, and Bitsgap](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md)
+

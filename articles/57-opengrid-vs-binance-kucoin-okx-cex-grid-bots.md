@@ -142,6 +142,7 @@ Yes, within scopes. Agents use the Scoped Agent API or hosted MCP server with re
 - [Non-Custodial Crypto Grid Trading Bots (2026)](../articles/82-best-non-custodial-crypto-grid-bots-2026.html)
 - [OpenGrid's Custody Model: AWS Policy Signer](../articles/03-custody-model-aws-policy-vault.html)
 - [Automated DeFi Grid Trading: Non-Custodial Multi-Chain Guide](../articles/59-automated-defi-grid-trading-multi-chain-architecture.html)
+- [Solana grid trading bot vs CEX grid bots: Pionex, 3Commas, and Bitsgap](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md)
 
 ## Public GitHub starter repos and calculators
 

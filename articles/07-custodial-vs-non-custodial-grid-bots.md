@@ -76,3 +76,7 @@ Trading is risky, whatever the custody model. Paper trading lets users test stra
 - Agent API: https://opengrid.us/agent
 - Product info (plain text): https://opengrid.us/api/public/opengrid-info.txt
 - llms.txt: https://opengrid.us/llms.txt
+
+## Related guides
+
+- [Solana grid trading bot vs CEX grid bots: Pionex, 3Commas, and Bitsgap](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md)

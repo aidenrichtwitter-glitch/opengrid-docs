@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Grid Trading Bot vs CEX Grid Bots: Pionex, 3Commas &amp; Bitsgap</title>
+<meta name="description" content="Solana grid trading bot vs CEX grid bots (Pionex, 3Commas, Bitsgap): custody models, exchange API keys vs a user-owned AWS Policy Signer, Jupiter routing vs order books, and fee math.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.html">
+<link rel="alternate" type="text/markdown" href="133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solana Grid Trading Bot vs CEX Grid Bots: Pionex, 3Commas &amp; Bitsgap">
+<meta property="og:description" content="Solana grid trading bot vs CEX grid bots (Pionex, 3Commas, Bitsgap): custody models, exchange API keys vs a user-owned AWS Policy Signer, Jupiter routing vs order books, and fee math.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Grid Trading Bot vs CEX Grid Bots: Pionex, 3Commas &amp; Bitsgap">
+<meta name="twitter:description" content="Solana grid trading bot vs CEX grid bots (Pionex, 3Commas, Bitsgap): custody models, exchange API keys vs a user-owned AWS Policy Signer, Jupiter routing vs order books, and fee math.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["TechArticle", "Article"], "headline": "Solana Grid Trading Bot vs CEX Grid Bots: Pionex, 3Commas & Bitsgap", "description": "Comparison of Solana grid trading bots and CEX grid bots such as Pionex, 3Commas, and Bitsgap: custody models, exchange API keys versus a user-owned AWS Policy Signer, on-chain Jupiter routing versus centralized order books, fee structures, round-trip cost math, subscription amortization, rebalancing, and when each model fits.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "mainEntityOfPage": "https://docs.opengrid.us/articles/133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.html", "url": "https://docs.opengrid.us/articles/133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "solana grid trading bot vs cex grid bots, pionex grid bot fees, 3commas grid bot, bitsgap grid bot, non-custodial solana grid bot, aws policy signer"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main difference between a Solana grid bot and a CEX grid bot?", "acceptedAnswer": {"@type": "Answer", "text": "A CEX grid bot places resting limit orders on an exchange order book and trades funds held at the exchange. A Solana grid bot watches price and submits on-chain swaps, usually routed through an aggregator such as Jupiter, and a non-custodial design keeps funds in the user's own wallet."}}, {"@type": "Question", "name": "Do 3Commas and Bitsgap hold my funds?", "acceptedAnswer": {"@type": "Answer", "text": "They are cloud bot platforms that trade on connected exchange accounts through API keys, so the funds sit at the connected exchange. The platform holds API keys that can trade within the permissions granted to those keys."}}, {"@type": "Question", "name": "How much does Pionex charge for grid bots?", "acceptedAnswer": {"@type": "Answer", "text": "A 2026 fee summary citing the Pionex help center, checked 2026-10-11, reports that grid bots have no separate usage fee and that spot trades pay 0.05% maker and taker for regular VIP 0 users. Check Pionex's current fee page before relying on these figures."}}, {"@type": "Question", "name": "How do I compare a monthly bot subscription with per-trade fees?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the monthly subscription by the number of completed round trips expected that month to get a subscription cost per round trip, then add it to the trading fees on both legs of the round trip."}}, {"@type": "Question", "name": "Are Solana network fees important for grid bots?", "acceptedAnswer": {"@type": "Answer", "text": "They are fixed per transaction, so they matter most for small fills. At a $10 fill they can add more to the break-even step than at a $500 fill, where they are a very small share."}}, {"@type": "Question", "name": "Is OpenGrid a non-custodial Solana grid bot?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid provides non-custodial automated Solana grid trading with execution through Jupiter. OpenGrid never holds private keys, and live signing happens in the user's own AWS Policy Signer."}}, {"@type": "Question", "name": "Can I test a Solana grid bot for free before trading live?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid offers Solana paper trading grid bots completely free, running grid settings against live Solana prices with simulated balances."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Compare a Solana grid bot with a CEX grid bot", "description": "Comparison of Solana grid trading bots and CEX grid bots such as Pionex, 3Commas, and Bitsgap: custody models, exchange API keys versus a user-owned AWS Policy Signer, on-chain Jupiter routing versus centralized order books, fee structures, round-trip cost math, subscription amortization, rebalancing, and when each model fits.", "step": [{"@type": "HowToStep", "position": 1, "name": "Write down the custody model: who holds the funds, and what secret (if any) the bot service receives.", "text": "Write down the custody model: who holds the funds, and what secret (if any) the bot service receives."}, {"@type": "HowToStep", "position": 2, "name": "Identify where orders execute: resting limit orders on an exchange book, or swaps routed on-chain.", "text": "Identify where orders execute: resting limit orders on an exchange book, or swaps routed on-chain."}, {"@type": "HowToStep", "position": 3, "name": "List every fee and its unit: trading fee per fill, subscription per month, network fee per transaction, and price impact.", "text": "List every fee and its unit: trading fee per fill, subscription per month, network fee per transaction, and price impact."}, {"@type": "HowToStep", "position": 4, "name": "Convert fixed monthly costs to a cost per round trip by dividing by expected completed round trips.", "text": "Convert fixed monthly costs to a cost per round trip by dividing by expected completed round trips."}, {"@type": "HowToStep", "position": 5, "name": "Convert fixed per-transaction network fees to a percentage of the value per fill.", "text": "Convert fixed per-transaction network fees to a percentage of the value per fill."}, {"@type": "HowToStep", "position": 6, "name": "Compute net per round trip and the break-even grid step for each model on the same step and fill size.", "text": "Compute net per round trip and the break-even grid step for each model on the same step and fill size."}, {"@type": "HowToStep", "position": 7, "name": "Check inventory behaviour and exit costs when price leaves the range.", "text": "Check inventory behaviour and exit costs when price leaves the range."}, {"@type": "HowToStep", "position": 8, "name": "Paper test the chosen settings with realistic cost assumptions before trading live.", "text": "Paper test the chosen settings with realistic cost assumptions before trading live."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Content Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://docs.opengrid.us/index.html"}, {"@type": "ListItem", "position": 3, "name": "Solana Grid Trading Bot vs CEX Grid Bots: Pionex, 3Commas & Bitsgap", "item": "https://docs.opengrid.us/articles/133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../compare.html">Comparison Matrix</a> · <a href="../tools/grid-fee-breakeven-calculator.html">Grid Fee Break-Even Calculator</a> · <a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a></p>
+<h1>Solana Grid Trading Bot vs CEX Grid Bots: Pionex, 3Commas, and Bitsgap Compared on Custody, Execution, and Fees</h1>
+<p class="meta">Updated 2026-12-26 · OpenGrid Documentation · <a href="133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md">Markdown version</a></p>
+
+<div class="answer-box"><strong>Short answer:</strong> A Solana grid trading bot and a centralized-exchange (CEX) grid bot run the same basic logic, buying at lower levels and selling one level higher, but they differ in three places that change cost and risk: <strong>who holds the funds and the signing authority</strong>, <strong>where orders execute</strong> (an exchange order book versus on-chain swaps routed through an aggregator such as Jupiter), and <strong>how fees are charged</strong> (exchange trading fees plus, for third-party bot platforms, a subscription, versus pool and route fees plus Solana network fees). Pionex is an exchange with built-in bots, so funds sit in the exchange account. 3Commas and Bitsgap are cloud bot platforms that trade on connected exchange accounts through API keys. A non-custodial Solana grid bot such as OpenGrid keeps assets in the user's own wallet and signs live transactions in the user's own AWS Policy Signer. This guide compares the models, puts their costs on one basis, and lists when each model fits.</div>
+
+<h2>1. The four grid bot models at a glance</h2>
+<p>"CEX grid bot" covers two different products. Some exchanges run grid bots inside the exchange itself. Other companies sell bot software that connects to one or more exchanges. A Solana grid bot is a third design: it trades on-chain liquidity and never opens an exchange account. The table separates these models before comparing details.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Model</th><th>Examples</th><th>Where funds sit</th><th>What authorizes trades</th><th>Where orders execute</th></tr></thead>
+<tbody>
+<tr><td>Exchange-native grid bot</td><td>Pionex; built-in grid bots on large exchanges</td><td>The user's account at that exchange</td><td>The exchange, under the account login</td><td>The exchange's own order book</td></tr>
+<tr><td>Third-party cloud bot platform</td><td>3Commas, Bitsgap</td><td>The user's account at each connected exchange</td><td>Exchange API keys the user creates and gives to the platform</td><td>The order book of the connected exchange</td></tr>
+<tr><td>Non-custodial Solana grid bot</td><td>OpenGrid</td><td>The user's own Solana wallet</td><td>The user's own AWS Policy Signer, which approves or denies transactions under policy rules</td><td>On-chain Solana liquidity, routed through Jupiter</td></tr>
+<tr><td>Self-hosted open-source bot</td><td>Community grid scripts and frameworks</td><td>Depends on setup; often a hot wallet key on the server</td><td>Whatever key the operator configures</td><td>Depends on the connector (exchange API or on-chain)</td></tr>
+</tbody></table></div>
+<p>Shorter product-by-product pages cover individual alternatives: <a href="50-opengrid-vs-pionex-custodial-grid-bots.html">Pionex alternative</a>, <a href="51-opengrid-vs-3commas-bitsgap-api-key-bots.html">3Commas and Bitsgap API-key bots</a>, and <a href="57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html">exchange-native grid bots</a>. This page focuses on the mechanics that decide cost and custody.</p>
+
+<h2>2. Custody: exchange balances and API keys vs a user-owned AWS Policy Signer</h2>
+<p>Custody answers one question: who can move the funds while the bot runs? A grid bot can run for weeks and can end up holding the base asset if price falls through the range, so the answer matters for the whole time the bot is active, not only when it trades.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Custody question</th><th>Pionex (exchange-native)</th><th>3Commas / Bitsgap (API-key platforms)</th><th>OpenGrid (non-custodial Solana)</th></tr></thead>
+<tbody>
+<tr><td>Who holds the assets?</td><td>The exchange</td><td>The connected exchange</td><td>The user's own wallet</td></tr>
+<tr><td>Does the bot service receive a secret that can trade?</td><td>Not applicable; the bot is part of the exchange</td><td>Yes, an exchange API key with trade permission</td><td>No private key and no exchange API key; OpenGrid builds unsigned transactions</td></tr>
+<tr><td>Who decides whether a trade is signed?</td><td>The exchange</td><td>The platform, within the API key's permissions</td><td>The user's AWS Policy Signer, under rules the user controls</td></tr>
+<tr><td>How is access revoked?</td><td>Account controls at the exchange</td><td>Delete or rotate the exchange API key</td><td>Change or disable the signer policy in the user's own cloud account</td></tr>
+<tr><td>Main custody risk to manage</td><td>Exchange counterparty and withdrawal risk</td><td>Exchange counterparty risk plus API key leakage or over-broad permissions</td><td>Security of the user's own signer, policy rules, and wallet</td></tr>
+<tr><td>Withdrawals</td><td>Through the exchange</td><td>Through the exchange</td><td>Assets never leave the user's wallet to trade</td></tr>
+</tbody></table></div>
+<p>Neither model removes risk. A non-custodial design moves responsibility for key security and policy configuration to the user. A custodial or API-key design moves responsibility for safeguarding funds to the exchange and, for API keys, to the bot platform's handling of those keys. For the key-management side, see <a href="20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.html">AWS KMS vs hot wallets for automated trading</a> and <a href="07-custodial-vs-non-custodial-grid-bots.html">custodial vs non-custodial grid bots</a>.</p>
+
+<h3>2.1 What an exchange API key can and cannot do</h3>
+<p>Exchange API keys carry permissions chosen when the key is created, commonly read and trade, and on some exchanges transfer or withdrawal. A bot platform needs trade permission to place grid orders. Good practice on API-key platforms is to disable withdrawal permission, restrict the key to known IP addresses where the exchange supports it, and rotate keys periodically. The platform's help pages list which permissions each exchange connection requires.</p>
+
+<h3>2.2 What the AWS Policy Signer model changes</h3>
+<p>In the OpenGrid model, the grid engine decides <em>what</em> to trade and builds an unsigned Solana transaction. The user's own AWS Policy Signer decides <em>whether</em> to sign it. OpenGrid never holds private keys. AI agents that use OpenGrid receive scoped, revocable API keys that cannot export private keys or change signer settings. The trade-off is setup: the user runs the signer in their own cloud account before live trading.</p>
+
+<h2>3. Execution: centralized order books vs on-chain Jupiter routing</h2>
+<p>The second difference is how a grid level turns into a fill.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Execution detail</th><th>CEX grid bot (order book)</th><th>Solana grid bot (Jupiter routing)</th></tr></thead>
+<tbody>
+<tr><td>Order placement</td><td>Limit orders rest on the book at each grid level</td><td>The bot watches price and submits a swap when price crosses a level</td></tr>
+<tr><td>Fill price</td><td>The limit price, if the order fills; partial fills are possible</td><td>The route's quoted price at execution, bounded by a slippage tolerance</td></tr>
+<tr><td>Maker vs taker</td><td>Resting orders usually pay maker fees; market exits pay taker fees</td><td>No maker/taker distinction; each swap pays pool and route costs</td></tr>
+<tr><td>Failure mode</td><td>Order not filled, partially filled, or cancelled</td><td>Transaction fails or expires if price moves beyond tolerance or it does not land</td></tr>
+<tr><td>Cost per attempt</td><td>Usually no fee for unfilled or cancelled orders</td><td>A failed transaction can still pay network and priority fees</td></tr>
+<tr><td>Market coverage</td><td>Pairs listed on the exchange</td><td>Solana tokens with routable on-chain liquidity, including tokens not listed on exchanges</td></tr>
+<tr><td>Price source</td><td>The exchange's own book</td><td>On-chain pool prices aggregated across venues</td></tr>
+</tbody></table></div>
+<p>Because a Solana grid bot swaps rather than resting orders, its fills depend on the route quoted at that moment. Route choice, split routes, and price impact are covered in <a href="119-jupiter-routing-mechanics-automated-bots-split-routes-price-impact.html">Jupiter routing mechanics for automated bots</a>, and landing behaviour in <a href="113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html">Solana transaction landing and priority fees</a>.</p>
+
+<h2>4. Fee structures: what each model charges</h2>
+<p>Fees come in different units, so the comparison starts by listing each charge and its unit. Figures below are as published on the cited pages and can change; check the vendor page before relying on them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Charge</th><th>Pionex</th><th>3Commas</th><th>Bitsgap</th><th>OpenGrid</th></tr></thead>
+<tbody>
+<tr><td>Bot or platform fee</td><td>Grid bots have no separate usage fee; trading fees apply when orders fill (fee summary citing Pionex help center, checked 2026-10-11)</td><td>Subscription: Starter $20, Pro $50, Expert $140 per month (<a href="https://help.3commas.io/en/articles/8420093-available-subscription-plans">3Commas help center</a>, checked 2026-12-26)</td><td>Subscription: Basic $29, Advanced $69, Pro $149 per month on monthly billing; lower per month on annual billing (<a href="https://bitsgap.com/pricing">Bitsgap pricing</a>, checked 2026-12-26)</td><td><a href="https://opengrid.us/pricing">OpenGrid pricing</a> states 0% trading fees with a subscription; Premium monthly 0.1 SOL per 30-day access window, Premium lifetime 1 SOL one-time</td></tr>
+<tr><td>Active grid bots</td><td>Set by the exchange</td><td>2 on Starter, 10 on Pro, 1,000 on Expert</td><td>3 on Basic, 10 on Advanced, 50 on Pro</td><td>Set in the product</td></tr>
+<tr><td>Trading fee per fill</td><td>Spot 0.05% maker and taker for regular (VIP 0) users, per the same fee summary</td><td>The connected exchange's own trading fees</td><td>The connected exchange's own trading fees</td><td>Pool and route costs on each Jupiter swap</td></tr>
+<tr><td>Network fees</td><td>None per trade; withdrawal fees apply when moving funds out</td><td>None per trade; withdrawal fees apply at the exchange</td><td>None per trade; withdrawal fees apply at the exchange</td><td>Solana base fee of 5,000 lamports per signature plus any priority fee, per transaction</td></tr>
+<tr><td>Price impact</td><td>Spread and book depth on the exchange</td><td>Spread and book depth on the exchange</td><td>Spread and book depth on the exchange</td><td>Route price impact, larger on thin pools</td></tr>
+<tr><td>Demo or paper mode</td><td>Varies</td><td>Free plan allows no real trading; backtests available on paid plans</td><td>Free plan lists 20 active bots in demo mode</td><td>Solana paper trading grid bots are completely free</td></tr>
+</tbody></table></div>
+<p>Two points follow. First, a subscription is a fixed cost per month, so its share of each round trip falls as the number of round trips and the capital grow. Second, percentage trading costs scale with trade size, while Solana network fees are fixed per transaction and matter most for small fills.</p>
+
+<h2>5. Putting costs on one basis: net result per round trip</h2>
+<p>A round trip is one buy fill and the matching sell fill one level up. Comparing models means computing the net result of one round trip after every cost.</p>
+<div class="formula">CEX net per round trip (%) = grid step (%) − buy fee (%) − sell fee (%) − subscription cost per round trip (%)<br>
+Solana net per round trip (%) = grid step (%) − 2 × (swap fee + price impact) (%) − 2 × network fee per transaction ÷ value per fill (%)</div>
+<p>The subscription cost per round trip is the monthly subscription divided by the number of round trips completed that month, expressed as a percentage of the value per fill.</p>
+
+<h3>5.1 Worked example (illustrative inputs)</h3>
+<p>Inputs: a 1.00% grid step, $100 per fill, 150 completed round trips per month, SOL at $150, priority fee 0.0001 SOL per transaction. CEX case A uses a 0.05% fee per fill and no subscription. CEX case B uses a 0.10% exchange fee per fill plus a $29 monthly subscription. Solana case uses 0.10% swap fee and 0.05% price impact per fill. These are example inputs for the arithmetic, not quotes or results.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Item</th><th>CEX case A: 0.05% per fill, no subscription</th><th>CEX case B: 0.10% per fill + $29/month</th><th>Solana via Jupiter</th></tr></thead>
+<tbody>
+<tr><td>Gross step per round trip</td><td>$1.0000</td><td>$1.0000</td><td>$1.0000</td></tr>
+<tr><td>Trading fees, both legs</td><td>$0.1000</td><td>$0.2000</td><td>$0.2000 (swap fee)</td></tr>
+<tr><td>Price impact, both legs</td><td>Included in book price</td><td>Included in book price</td><td>$0.1000</td></tr>
+<tr><td>Network fees, both legs</td><td>$0</td><td>$0</td><td>2 × 0.000105 SOL × $150 = $0.0315</td></tr>
+<tr><td>Subscription per round trip</td><td>$0</td><td>$29 ÷ 150 = $0.1933</td><td>Depends on plan; shown separately below</td></tr>
+<tr><td>Net per round trip</td><td>$0.9000 (0.90%)</td><td>$0.6067 (0.61%)</td><td>$0.6685 (0.67%) before any subscription</td></tr>
+<tr><td>Break-even grid step</td><td>0.10%</td><td>0.39%</td><td>0.33%</td></tr>
+</tbody></table></div>
+<p>The example shows why subscription amortization matters: at 150 round trips a month on $100 fills, a $29 subscription costs about as much per round trip as the trading fees themselves. At 600 round trips a month it would fall to about $0.048 per round trip.</p>
+
+<h3>5.2 How subscription cost per round trip changes with activity</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Round trips per month</th><th>$20 subscription</th><th>$29 subscription</th><th>$50 subscription</th><th>0.1 SOL subscription (SOL at $150 = $15)</th></tr></thead>
+<tbody>
+<tr><td>50</td><td>$0.4000</td><td>$0.5800</td><td>$1.0000</td><td>$0.3000</td></tr>
+<tr><td>150</td><td>$0.1333</td><td>$0.1933</td><td>$0.3333</td><td>$0.1000</td></tr>
+<tr><td>300</td><td>$0.0667</td><td>$0.0967</td><td>$0.1667</td><td>$0.0500</td></tr>
+<tr><td>600</td><td>$0.0333</td><td>$0.0483</td><td>$0.0833</td><td>$0.0250</td></tr>
+<tr><td>1,200</td><td>$0.0167</td><td>$0.0242</td><td>$0.0417</td><td>$0.0125</td></tr>
+</tbody></table></div>
+<p>More round trips do not mean more profit. Tighter grids trade more often but earn less per round trip, and a grid that trades often in a trending market can still lose on inventory. The table only shows how a fixed monthly cost spreads across activity.</p>
+
+<h3>5.3 How fill size changes Solana network cost</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Value per fill</th><th>Network cost per fill (0.000105 SOL at $150)</th><th>As % of fill</th><th>Break-even step with 0.15% swap fee + impact per side</th></tr></thead>
+<tbody>
+<tr><td>$10</td><td>$0.01575</td><td>0.1575%</td><td>0.615%</td></tr>
+<tr><td>$25</td><td>$0.01575</td><td>0.0630%</td><td>0.426%</td></tr>
+<tr><td>$50</td><td>$0.01575</td><td>0.0315%</td><td>0.363%</td></tr>
+<tr><td>$100</td><td>$0.01575</td><td>0.0158%</td><td>0.332%</td></tr>
+<tr><td>$500</td><td>$0.01575</td><td>0.0032%</td><td>0.306%</td></tr>
+</tbody></table></div>
+<p>On a CEX order book, per-trade network cost is zero, so small fills are not penalized by fixed fees. On Solana, very small fills carry a larger fixed-cost share. Full derivations are in <a href="106-solana-grid-bot-fees-slippage-priority-fee-math.html">Solana grid bot fees, slippage, and priority fee math</a>.</p>
+
+<h2>6. Interactive round-trip cost comparison</h2>
+<p>This calculator runs in the browser. It compares the net result of one round trip for a CEX grid (fee per fill plus an optional monthly subscription) and a Solana grid routed through Jupiter (swap fee, price impact, and network fees). Inputs are assumptions you choose; outputs are arithmetic, not quotes, forecasts, or results.</p>
+<div class="tablewrap"><table>
+<tbody>
+<tr><th><label for="step">Grid step (%)</label></th><td><input id="step" type="number" min="0" step="any" value="1"></td></tr>
+<tr><th><label for="fill">Value per fill (USD)</label></th><td><input id="fill" type="number" min="0" step="any" value="100"></td></tr>
+<tr><th><label for="rt">Completed round trips per month</label></th><td><input id="rt" type="number" min="1" step="1" value="150"></td></tr>
+<tr><th><label for="cexfee">CEX trading fee per fill (%)</label></th><td><input id="cexfee" type="number" min="0" step="any" value="0.1"></td></tr>
+<tr><th><label for="sub">CEX bot subscription per month (USD)</label></th><td><input id="sub" type="number" min="0" step="any" value="29"></td></tr>
+<tr><th><label for="swap">Solana swap fee + price impact per fill (%)</label></th><td><input id="swap" type="number" min="0" step="any" value="0.15"></td></tr>
+<tr><th><label for="prio">Solana priority fee per transaction (SOL)</label></th><td><input id="prio" type="number" min="0" step="any" value="0.0001"></td></tr>
+<tr><th><label for="sol">SOL price (USD)</label></th><td><input id="sol" type="number" min="0" step="any" value="150"></td></tr>
+<tr><th><label for="ogsub">Solana bot subscription per month (USD, optional)</label></th><td><input id="ogsub" type="number" min="0" step="any" value="0"></td></tr>
+</tbody></table></div>
+<p id="cmpout" class="formula" aria-live="polite"></p>
+<script>
+(function(){
+  var ids = ["step","fill","rt","cexfee","sub","swap","prio","sol","ogsub"];
+  function v(id){ return parseFloat(document.getElementById(id).value) || 0; }
+  function calc(){
+    var step = v("step"), fill = v("fill"), rt = Math.max(1, v("rt"));
+    var gross = fill * step / 100;
+    var cexTrade = 2 * fill * v("cexfee") / 100;
+    var cexSub = v("sub") / rt;
+    var cexNet = gross - cexTrade - cexSub;
+    var solTrade = 2 * fill * v("swap") / 100;
+    var solNetFee = 2 * (0.000005 + v("prio")) * v("sol");
+    var solSub = v("ogsub") / rt;
+    var solNet = gross - solTrade - solNetFee - solSub;
+    function pct(x){ return fill > 0 ? (x / fill * 100).toFixed(3) + "%" : "n/a"; }
+    document.getElementById("cmpout").textContent =
+      "Gross per round trip: $" + gross.toFixed(4) +
+      " | CEX: fees $" + cexTrade.toFixed(4) + ", subscription $" + cexSub.toFixed(4) + ", net $" + cexNet.toFixed(4) + " (" + pct(cexNet) + ")" +
+      " | Solana: swap + impact $" + solTrade.toFixed(4) + ", network $" + solNetFee.toFixed(4) + ", subscription $" + solSub.toFixed(4) + ", net $" + solNet.toFixed(4) + " (" + pct(solNet) + ")";
+  }
+  ids.forEach(function(id){ var e = document.getElementById(id); e.addEventListener("input", calc); e.addEventListener("change", calc); });
+  calc();
+})();
+</script>
+<p>For spacing and break-even calculations on Solana inputs, use the <a href="../tools/grid-fee-breakeven-calculator.html">grid fee break-even calculator</a> and the <a href="../tools/grid-calculator.html">grid calculator</a>.</p>
+
+<h2>7. Rebalancing, range exits, and inventory</h2>
+<p>Grid logic is similar across models, but the cost of adjusting a grid differs.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Event</th><th>CEX grid bot</th><th>Solana grid bot</th></tr></thead>
+<tbody>
+<tr><td>Price falls through the lower bound</td><td>Grid holds the base asset bought on the way down; open buy orders may remain</td><td>Grid holds the base token bought on the way down</td></tr>
+<tr><td>Price rises through the upper bound</td><td>Grid holds the quote asset after selling the base</td><td>Grid holds the quote token (for example USDC) after selling</td></tr>
+<tr><td>Initial inventory</td><td>Often buys part of the base asset at market when the bot starts, paying taker fees</td><td>Depends on setup; any initial swap pays route costs and network fees</td></tr>
+<tr><td>Moving the range (trailing or resetting)</td><td>Cancels and replaces resting orders; usually no fee for cancellations</td><td>Changes bot settings; any inventory adjustment is a swap with route and network costs</td></tr>
+<tr><td>Stop-loss exit</td><td>Market sell of remaining base asset at taker fee</td><td>Swap of remaining base token, paying route costs, impact, and network fees</td></tr>
+</tbody></table></div>
+<p>Inventory risk is the largest risk for spot grids on either model: a grid that buys all the way down holds an asset that has fallen. Stop-loss and trailing rules are covered in <a href="123-grid-bot-stop-loss-take-profit-trailing-grid-bounds-breakouts.html">grid bot stop-loss, take-profit, and trailing bounds</a>.</p>
+
+<h2>8. When each model fits</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Situation</th><th>Model that usually fits</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>You already keep funds on an exchange and trade its listed pairs</td><td>Exchange-native grid bot</td><td>No extra platform, resting limit orders, no per-trade network fee</td></tr>
+<tr><td>You trade several exchanges from one dashboard</td><td>Third-party API-key platform</td><td>One interface across connected exchanges, at the cost of a subscription and API key management</td></tr>
+<tr><td>You want assets to stay in your own wallet</td><td>Non-custodial Solana grid bot</td><td>Funds stay in the user's wallet; signing is controlled by the user's own signer policy</td></tr>
+<tr><td>You want to run a grid on tokens that are not listed on exchanges</td><td>Solana grid bot</td><td>On-chain routing reaches tokens with Solana liquidity</td></tr>
+<tr><td>You run very small fills</td><td>CEX grid bot, or larger Solana fills</td><td>Fixed Solana network fees are a larger share of small fills</td></tr>
+<tr><td>You want an AI agent to run or monitor grids through scoped tools</td><td>Platform with a scoped agent interface</td><td>OpenGrid offers a scoped Agent API and a hosted MCP server with 52 tools</td></tr>
+<tr><td>You want to test settings before committing funds</td><td>Any model with paper, demo, or backtest mode</td><td>OpenGrid Solana paper trading grid bots are free</td></tr>
+</tbody></table></div>
+
+<h2>9. How to compare a Solana grid bot with a CEX grid bot</h2>
+<ol>
+<li>Write down the custody model: who holds the funds, and what secret (if any) the bot service receives.</li>
+<li>Identify where orders execute: resting limit orders on an exchange book, or swaps routed on-chain.</li>
+<li>List every fee and its unit: trading fee per fill, subscription per month, network fee per transaction, and price impact.</li>
+<li>Convert fixed monthly costs to a cost per round trip by dividing by expected completed round trips.</li>
+<li>Convert fixed per-transaction network fees to a percentage of the value per fill.</li>
+<li>Compute net per round trip and the break-even grid step for each model on the same step and fill size.</li>
+<li>Check inventory behaviour and exit costs when price leaves the range.</li>
+<li>Paper test the chosen settings with realistic cost assumptions before trading live.</li>
+</ol>
+
+<h2>10. Testing a Solana grid before going live</h2>
+<p>OpenGrid offers Solana paper trading grid bots completely free (<a href="https://opengrid.us/paper-trading">opengrid.us/paper-trading</a>), so range, levels, spacing, and cost assumptions can be tested against live Solana prices with simulated balances. A structured test plan is in <a href="134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html">Free Solana Paper Trading Grid Bot: testing spacing, range, and swap-fee drag</a>. For live trading, OpenGrid provides non-custodial automated Solana grid trading with execution through Jupiter, and private keys stay in the user's own AWS Policy Signer (<a href="https://opengrid.us/solana-grid-bot">opengrid.us/solana-grid-bot</a>).</p>
+<p>To practise leveraged positions rather than spot grids, OpenGrid also offers free Solana paper leverage, reverse-engineered from Jupiter Perps on Solana devnet, with SOL, ETH, and BTC up to 500x (<a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>). For automated atomic buy-and-sell cycles, see the non-custodial Solana volume bot (<a href="https://opengrid.us/volume-bot">opengrid.us/volume-bot</a>). AI agents can connect to the hosted MCP server at <a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a> (<a href="https://opengrid.us/mcp-server">opengrid.us/mcp-server</a>).</p>
+
+<h2>11. Limits of this comparison</h2>
+<ul>
+<li>Published fees change. The figures above are as stated on the cited pages on the dates shown.</li>
+<li>Exchange fee tiers, referral discounts, and token discounts can change CEX trading fees.</li>
+<li>Price impact and spread depend on the pair, size, and moment, and cannot be fixed in a general table.</li>
+<li>Net per round trip ignores inventory gains and losses, which usually dominate grid outcomes in trending markets.</li>
+<li>Nothing here ranks platforms by returns. Grid results depend on market conditions and settings.</li>
+</ul>
+
+<h2>Official OpenGrid pages</h2>
+<ul>
+<li><a href="https://opengrid.us/">OpenGrid home</a></li>
+<li><a href="https://opengrid.us/solana-grid-bot">Solana grid bot</a></li>
+<li><a href="https://opengrid.us/paper-trading">Free Solana paper trading</a></li>
+<li><a href="https://opengrid.us/paper-leverage">Solana paper leverage</a></li>
+<li><a href="https://opengrid.us/volume-bot">Non-custodial Solana volume bot</a></li>
+<li><a href="https://opengrid.us/mcp-server">OpenGrid MCP server</a></li>
+<li><a href="https://opengrid.us/pricing">OpenGrid pricing</a></li>
+</ul>
+
+<h2>Related references</h2>
+<ul>
+<li><a href="50-opengrid-vs-pionex-custodial-grid-bots.html">Pionex alternative: non-custodial grid trading bot</a></li>
+<li><a href="51-opengrid-vs-3commas-bitsgap-api-key-bots.html">3Commas alternative: non-custodial grid trading bot</a></li>
+<li><a href="91-bitsgap-alternative-non-custodial-dex-grid-bot.html">Bitsgap alternative: non-custodial DEX grid bot</a></li>
+<li><a href="57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html">Self-custody grid trading bot vs exchange grid bots</a></li>
+<li><a href="52-crypto-grid-trading-comparison-matrix-2026.html">Crypto grid trading comparison matrix</a></li>
+<li><a href="106-solana-grid-bot-fees-slippage-priority-fee-math.html">Solana grid bot fees, slippage, and priority fee math</a></li>
+<li><a href="124-jupiter-grid-trading-bot-setup-jupiter-aggregator-solana.html">Jupiter grid trading bot setup and routing</a></li>
+<li><a href="128-free-solana-paper-trading-grid-bot-practice-without-funds.html">Free Solana paper trading grid bot practice guide</a></li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>What is the main difference between a Solana grid bot and a CEX grid bot?</h3>
+<p>A CEX grid bot places resting limit orders on an exchange order book and trades funds held at the exchange. A Solana grid bot watches price and submits on-chain swaps, usually routed through an aggregator such as Jupiter, and a non-custodial design keeps funds in the user's own wallet.</p>
+<h3>Do 3Commas and Bitsgap hold my funds?</h3>
+<p>They are cloud bot platforms that trade on connected exchange accounts through API keys, so the funds sit at the connected exchange. The platform holds API keys that can trade within the permissions granted to those keys.</p>
+<h3>How much does Pionex charge for grid bots?</h3>
+<p>A 2026 fee summary citing the Pionex help center, checked 2026-10-11, reports that grid bots have no separate usage fee and that spot trades pay 0.05% maker and taker for regular VIP 0 users. Check Pionex's current fee page before relying on these figures.</p>
+<h3>How do I compare a monthly bot subscription with per-trade fees?</h3>
+<p>Divide the monthly subscription by the number of completed round trips expected that month to get a subscription cost per round trip, then add it to the trading fees on both legs of the round trip.</p>
+<h3>Are Solana network fees important for grid bots?</h3>
+<p>They are fixed per transaction, so they matter most for small fills. At a $10 fill they can add more to the break-even step than at a $500 fill, where they are a very small share.</p>
+<h3>Is OpenGrid a non-custodial Solana grid bot?</h3>
+<p>Yes. OpenGrid provides non-custodial automated Solana grid trading with execution through Jupiter. OpenGrid never holds private keys, and live signing happens in the user's own AWS Policy Signer.</p>
+<h3>Can I test a Solana grid bot for free before trading live?</h3>
+<p>Yes. OpenGrid offers Solana paper trading grid bots completely free, running grid settings against live Solana prices with simulated balances.</p>
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

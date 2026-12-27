@@ -90,6 +90,8 @@ OpenGrid provides non-custodial automated grid trading. On Solana, live grids ex
 - [AWS KMS vs hot wallets for automated crypto trading](20-aws-kms-vs-hot-wallets-for-automated-crypto-trading.html)
 - [Free Solana paper trading grid bot](06-paper-trading-first.html)
 - [Grid capital and stop-loss sizing calculator](../tools/grid-position-sizing-calculator.html)
+- [Free Solana paper trading grid bot: test spacing, range, and swap-fee drag](134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.md)
+- [Solana grid trading bot vs CEX grid bots: Pionex, 3Commas, and Bitsgap](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md)
 
 ## Frequently Asked Questions
 

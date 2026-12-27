@@ -70,6 +70,8 @@ OpenGrid provides non-custodial automated grid trading on Solana with execution 
 - [Free Solana paper trading grid bot](128-free-solana-paper-trading-grid-bot-practice-without-funds.html)
 - [Solana grid bot fees, slippage, and priority fee math](106-solana-grid-bot-fees-slippage-priority-fee-math.html)
 - [Grid capital and stop-loss sizing calculator](../tools/grid-position-sizing-calculator.html)
+- [Free Solana paper trading grid bot: test spacing, range, and swap-fee drag](134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.md)
+- [Solana grid trading bot vs CEX grid bots: Pionex, 3Commas, and Bitsgap](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md)
 
 For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
 

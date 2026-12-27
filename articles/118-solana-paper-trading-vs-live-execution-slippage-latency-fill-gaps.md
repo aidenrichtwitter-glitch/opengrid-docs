@@ -97,6 +97,7 @@ OpenGrid offers free Solana paper trading grid bots that run against live Solana
 - [Solana grid bot fees, slippage, and priority fee math](106-solana-grid-bot-fees-slippage-priority-fee-math.html)
 - [Solana transaction landing for bots](113-solana-transaction-landing-compute-units-priority-fees-jito-tips.html)
 - [Grid fee break-even calculator](../tools/grid-fee-breakeven-calculator.html)
+- [Free Solana paper trading grid bot: test spacing, range, and swap-fee drag](134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.md)
 
 For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
 

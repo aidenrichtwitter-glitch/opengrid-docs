@@ -151,3 +151,5 @@ Through the Scoped Agent API at https://opengrid.us/agent or the hosted MCP serv
 - [Self-Custody Grid Trading Bot: AWS Policy Signer & Recovery](../articles/57-opengrid-vs-binance-kucoin-okx-cex-grid-bots.html)
 - [Cryptohopper & Coinrule Alternatives](../articles/74-cryptohopper-coinrule-alternatives.html)
 - [Crypto Grid Trading Bot Comparison Matrix (2026)](../articles/52-crypto-grid-trading-comparison-matrix-2026.html)
+- [Solana grid trading bot vs CEX grid bots: Pionex, 3Commas, and Bitsgap](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md)
+

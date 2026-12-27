@@ -69,6 +69,7 @@ If you want to practise leveraged positions instead of spot grids, OpenGrid also
 - [How to run a non-custodial grid bot](127-how-to-run-a-non-custodial-grid-bot-step-by-step.html)
 - [Backtest a Solana grid bot](112-backtest-solana-grid-bot-historical-candles-volatility-regimes.html)
 - [Grid range and volatility planner](../tools/grid-range-volatility-planner.html)
+- [Free Solana paper trading grid bot: test spacing, range, and swap-fee drag](134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.md)
 
 ## Frequently Asked Questions
 

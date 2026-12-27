@@ -143,3 +143,5 @@ Through the Scoped Agent API or the hosted MCP server, using scoped API keys sen
 - [Any-Token DEX Grid Trading Agent Guide](../articles/54-any-token-dex-grid-trading-agent-guide.html)
 - [Automated DeFi Grid Trading: Non-Custodial Multi-Chain Guide](../articles/59-automated-defi-grid-trading-multi-chain-architecture.html)
 - [Crypto Grid Trading Bot Comparison Matrix (2026)](../articles/52-crypto-grid-trading-comparison-matrix-2026.html)
+- [Solana grid trading bot vs CEX grid bots: Pionex, 3Commas, and Bitsgap](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md)
+
