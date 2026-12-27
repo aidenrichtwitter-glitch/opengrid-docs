@@ -151,6 +151,7 @@ No. OpenGrid is a non-custodial automated trading platform. It works across virt
 ## Related references
 
 - [Automated Solana grid trading: non-custodial platform comparison](138-automated-solana-grid-trading-non-custodial-platform-comparison.html)
+- [Automated stock and crypto trading platform: custody, market hours, costs, and AI-agent access](140-automated-stock-and-crypto-trading-platform.html)
 - [Free Solana paper trading grid bot: spacing, range, and swap-fee drag](134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html)
 - [Free Solana paper leverage: Jupiter Perps devnet](92-free-solana-paper-leverage-jupiter-perps-devnet.html)
 - [Solana Volume Bot: non-custodial atomic cycles](93-solana-volume-bot-non-custodial-atomic-cycles.html)

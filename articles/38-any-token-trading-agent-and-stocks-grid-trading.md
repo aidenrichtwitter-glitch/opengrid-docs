@@ -56,6 +56,7 @@ Use [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt), [https://openg
 - Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: `https://mcp.opengrid.us/mcp`
 - Docs Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)
+- Related: [Automated stock and crypto trading platform: custody, market hours, costs, and AI-agent access](140-automated-stock-and-crypto-trading-platform.html)
 - Official X: [@OpengridDEX](https://x.com/OpengridDEX)
 
 *Trading involves risk. Paper trading lets users test strategies first. Nothing here is financial advice.*

@@ -5721,3 +5721,6 @@ OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perp
 ## Automated Solana Grid Trading Comparison (Dec 27, 2026)
 - [Automated Solana Grid Trading: How It Works and a Non-Custodial Platform Comparison](https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html) ([Markdown](https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.md)): 57-word direct answer, custody-model comparison table (exchange-native, API-key, self-custody on-chain), and FAQ answering live People Also Ask questions.
 - [Mobile Crypto Grid Trading Bot for iOS and Android: Non-Custodial Trading App Guide](https://docs.opengrid.us/articles/139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html) ([Markdown](https://docs.opengrid.us/articles/139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.md)): mobile trading app custody models, iOS and Android setup, FAQ.
+
+## Automated Stock and Crypto Trading Platform (Dec 27, 2026)
+- [Automated stock and crypto trading platform: custody, market hours, costs, and AI-agent access](https://docs.opengrid.us/articles/140-automated-stock-and-crypto-trading-platform.html) ([Markdown](https://docs.opengrid.us/articles/140-automated-stock-and-crypto-trading-platform.md))
