@@ -160,4 +160,6 @@ Yes. OpenGrid supports all chains today under one non-custodial AWS Policy Signe
 
 ---
 
+
+- Optimism grid bot page: [https://opengrid.us/optimism-grid-bot](https://opengrid.us/optimism-grid-bot)
 *Trading involves risk, and grid strategies can produce losing or flat outcomes, especially during strong one-directional trends. Built-in paper trading on [OpenGrid](https://opengrid.us) lets users test strategies first. Nothing in this guide is financial advice.*

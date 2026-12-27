@@ -54,4 +54,6 @@ Yes. OpenGrid includes built-in paper trading so you can validate strategies bef
 - Docs Hub: [https://docs.opengrid.us/](https://docs.opengrid.us/)
 - Official X: [@OpengridDEX](https://x.com/OpengridDEX)
 
+
+- BNB Chain grid bot page: [https://opengrid.us/bsc-grid-bot](https://opengrid.us/bsc-grid-bot)
 *Trading involves risk. Paper trading lets users test strategies first. Nothing here is financial advice.*

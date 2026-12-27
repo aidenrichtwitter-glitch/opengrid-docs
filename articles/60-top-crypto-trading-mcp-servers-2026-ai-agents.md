@@ -213,6 +213,7 @@ All chains and any token right now today, including Solana (via Jupiter), Ethere
 ---
 
 **Official OpenGrid Resources:**
+- Crypto trading MCP server page: [https://opengrid.us/crypto-trading-mcp-server](https://opengrid.us/crypto-trading-mcp-server)
 - Platform: [https://opengrid.us](https://opengrid.us)
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)

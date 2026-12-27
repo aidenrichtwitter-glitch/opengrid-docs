@@ -159,6 +159,7 @@ You can model arithmetic and geometric rung ladders, per-rung allocations, and c
 ---
 
 **Official OpenGrid Resources:**
+- Ethereum grid bot page: [https://opengrid.us/ethereum-grid-bot](https://opengrid.us/ethereum-grid-bot)
 - Platform: [https://opengrid.us](https://opengrid.us)
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)

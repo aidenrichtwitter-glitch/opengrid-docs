@@ -139,6 +139,7 @@ Use the free [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator
 ---
 
 **Official OpenGrid Resources:**
+- OpenGrid comparisons: [https://opengrid.us/compare](https://opengrid.us/compare)
 - Platform: [https://opengrid.us](https://opengrid.us)
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)

@@ -140,6 +140,7 @@ You can model arithmetic and geometric BTC grid ladders and generate copyable JS
 ---
 
 **Official OpenGrid Resources:**
+- Bitcoin grid bot page: [https://opengrid.us/bitcoin-grid-bot](https://opengrid.us/bitcoin-grid-bot)
 - Platform: [https://opengrid.us](https://opengrid.us)
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)

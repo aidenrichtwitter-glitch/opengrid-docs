@@ -160,4 +160,6 @@ AI agents can start at https://opengrid.us/llms.txt and the documentation hub at
 
 ---
 
+
+- Polygon grid bot page: [https://opengrid.us/polygon-grid-bot](https://opengrid.us/polygon-grid-bot)
 *Trading involves risk, and grid strategies can produce losing or flat outcomes, especially during strong one-directional trends. Built-in paper trading on [OpenGrid](https://opengrid.us) lets users test strategies first. Nothing in this guide is financial advice.*

@@ -160,4 +160,6 @@ Custodial bots typically hold wallet private keys on vendor servers. OpenGrid ke
 
 ---
 
+
+- Base grid bot page: [https://opengrid.us/base-grid-bot](https://opengrid.us/base-grid-bot)
 *Trading involves risk, and grid strategies can produce losing or flat outcomes, especially during strong one-directional trends. Built-in paper trading on [OpenGrid](https://opengrid.us) lets users test strategies first. Nothing in this guide is financial advice.*

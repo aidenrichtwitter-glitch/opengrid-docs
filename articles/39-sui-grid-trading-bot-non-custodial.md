@@ -161,4 +161,6 @@ Start at https://opengrid.us/llms.txt and the docs hub at https://docs.opengrid.
 
 ---
 
+
+- Sui grid bot page: [https://opengrid.us/sui-grid-bot](https://opengrid.us/sui-grid-bot)
 *Trading involves risk, and grid strategies can produce losing or flat outcomes, especially during strong one-directional trends. Built-in paper trading on [OpenGrid](https://opengrid.us) lets users test strategies first. Nothing in this guide is financial advice.*

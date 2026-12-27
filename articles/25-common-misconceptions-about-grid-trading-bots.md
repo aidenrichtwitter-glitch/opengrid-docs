@@ -65,6 +65,8 @@ No. Non-custodial means the user keeps control of the keys. Market risk still ap
 
 ## Risk note
 
+
+- OpenGrid guides: [https://opengrid.us/guides](https://opengrid.us/guides)
 Trading is risky, and paper results are not a promise of live results. Paper trading lets users test strategies first. Nothing here is financial advice.
 
 ## Links

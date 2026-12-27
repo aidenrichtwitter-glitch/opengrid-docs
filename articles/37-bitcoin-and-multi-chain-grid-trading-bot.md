@@ -55,4 +55,6 @@ Agents can discover 52 MCP tools (3 execute keyless, 49 require X-API-Key), list
 - Plain-Text Docs: [https://opengrid.us/api/public/opengrid-info.txt](https://opengrid.us/api/public/opengrid-info.txt)
 - Official X: [@OpengridDEX](https://x.com/OpengridDEX)
 
+
+- Bitcoin grid bot page: [https://opengrid.us/bitcoin-grid-bot](https://opengrid.us/bitcoin-grid-bot)
 *Trading involves risk. Paper trading lets users test strategies first. Nothing here is financial advice.*

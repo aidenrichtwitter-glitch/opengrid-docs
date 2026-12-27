@@ -42,4 +42,6 @@ Yes. OpenGrid is published in the Official MCP Registry (io.github.aidenrichtwit
 Use the free client-side MCP Config Builder at https://docs.opengrid.us/tools/mcp-config-builder.html to generate JSON and curl discovery snippets.
 
 ---
+
+- Crypto trading MCP server page: [https://opengrid.us/crypto-trading-mcp-server](https://opengrid.us/crypto-trading-mcp-server)
 *Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*

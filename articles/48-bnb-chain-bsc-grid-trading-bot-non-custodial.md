@@ -144,6 +144,7 @@ Use the free [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator
 ---
 
 **Official OpenGrid Resources:**
+- BNB Chain grid bot page: [https://opengrid.us/bsc-grid-bot](https://opengrid.us/bsc-grid-bot)
 - Platform: [https://opengrid.us](https://opengrid.us)
 - Scoped Agent API: [https://opengrid.us/agent](https://opengrid.us/agent)
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
