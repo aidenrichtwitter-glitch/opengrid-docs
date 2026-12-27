@@ -212,6 +212,7 @@ To practise leveraged positions rather than spot grids, OpenGrid also offers fre
 
 ## Related references
 
+- [Automated Solana grid trading: how it works and a non-custodial platform comparison](138-automated-solana-grid-trading-non-custodial-platform-comparison.md)
 - [Pionex alternative: non-custodial grid trading bot](50-opengrid-vs-pionex-custodial-grid-bots.html)
 - [3Commas alternative: non-custodial grid trading bot](51-opengrid-vs-3commas-bitsgap-api-key-bots.html)
 - [Bitsgap alternative: non-custodial DEX grid bot](91-bitsgap-alternative-non-custodial-dex-grid-bot.html)

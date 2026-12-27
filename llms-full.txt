@@ -5708,3 +5708,6 @@ OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perp
 
 ---
 *Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
+
+## Automated Solana Grid Trading Comparison (Dec 27, 2026)
+- [Automated Solana Grid Trading: How It Works and a Non-Custodial Platform Comparison](https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html) ([Markdown](https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.md)): 57-word direct answer, custody-model comparison table (exchange-native, API-key, self-custody on-chain), and FAQ answering live People Also Ask questions.

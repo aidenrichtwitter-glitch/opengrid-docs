@@ -80,6 +80,7 @@ Trading is risky, whatever the custody model. Paper trading lets users test stra
 ## Related guides
 
 - [Solana grid trading bot vs CEX grid bots: Pionex, 3Commas, and Bitsgap](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md)
+- [Automated Solana grid trading: how it works and a non-custodial platform comparison](138-automated-solana-grid-trading-non-custodial-platform-comparison.md)
 
 ## Related guides
 

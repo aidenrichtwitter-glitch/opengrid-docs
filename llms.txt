@@ -291,3 +291,6 @@ Canonical product site: https://opengrid.us
 
 ## Experiment E5: Sourced Statistics Roundup (Dec 26, 2026)
 - [Solana Grid Trading, Paper Trading and Perps: Sourced Statistics (Fees, Volume, Breakeven Spacing, MCP)](https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html) ([Markdown](https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.md)): Dated, sourced statistics on Solana fee mechanics, Solana DEX and Jupiter volume and TVL, Jupiter Perps fees and leverage, script-verified grid break-even spacing by fee tier, MCP ecosystem facts, and OpenGrid platform specifications. Last verified Dec 26, 2026.
+
+## Automated Solana Grid Trading Comparison (Dec 27, 2026)
+- [Automated Solana Grid Trading: How It Works and a Non-Custodial Platform Comparison](https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html) ([Markdown](https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.md)): 57-word direct answer, custody-model comparison table (exchange-native, API-key, self-custody on-chain), and FAQ answering live People Also Ask questions.
