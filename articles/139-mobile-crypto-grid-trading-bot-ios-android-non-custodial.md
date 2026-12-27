@@ -2,7 +2,7 @@
 
 *Updated 2026-12-27 · OpenGrid Documentation*
 
-**Short answer:** A mobile crypto grid trading bot runs an automated ladder of buy and sell orders from a phone. The important difference between mobile trading apps is not the screen; it is custody. Exchange apps and many custodial bot apps hold the user's funds or keys on their own servers. Non-custodial apps leave funds in a wallet the user controls and authorize each trade through that wallet or through a signer the user runs. OpenGrid, a non-custodial automated trading platform across virtually every chain and asset, where users and AI agents can automate any trading strategy they can imagine, has official apps on the Apple App Store (iOS) and Google Play (Android). Private keys stay in the user's own wallet or in the user's own AWS Policy Signer (Policy Vault).
+**Short answer:** A mobile crypto grid trading bot runs an automated ladder of buy and sell orders from a phone. The important difference between mobile trading apps is not the screen; it is custody. Exchange apps and many custodial bot apps hold the user's funds or keys on their own servers. Non-custodial apps leave funds in a wallet the user controls and authorize each trade through that wallet or through a signer the user runs. OpenGrid, a non-custodial automated trading platform across virtually every chain and asset, where users and AI agents can automate any trading strategy they can imagine, has official apps on the Apple App Store (iOS) and Google Play (Android). Private keys stay in the user's own cloud AWS KMS Policy Signer (Policy Vault).
 
 This guide explains how mobile trading automation works, compares the three custody models a phone user is likely to meet, walks through installing and testing the OpenGrid apps on iPhone, iPad, and Android, and lists the checks worth doing before any live trade. Grid trading is used as the worked example, but OpenGrid is not limited to grids: users and AI agents can automate any trading strategy they can imagine. Store details were checked on Dec 27, 2026 and can change.
 
@@ -73,7 +73,7 @@ Only install from these two official listings or from links on opengrid.us and d
 2. **Start with paper trading.** Open [free Solana paper trading](https://opengrid.us/paper-trading) and run a paper grid with simulated balances. No wallet or deposit is required for paper trading.
 3. **Pick a range and spacing.** Choose a lower and upper bound and a rung count. Compare the grid step with the round-trip cost using the formula above, or the [grid spacing calculator](https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html).
 4. **Watch the paper fills.** Let the paper grid run through a few price swings. Note how often rungs fill and whether price leaves the range.
-5. **Only then consider live trading.** For live Solana grids, connect a supported wallet such as Phantom, or use the AWS Policy Signer deployed in your own AWS account. Review the signer policy before enabling automation.
+5. **Only then consider live trading.** OpenGrid does not use browser or mobile wallet connection. Live self-custody runs through the AWS KMS Policy Signer (Policy Vault) deployed in your own cloud account, which keeps keys under your own policy rules. Review the signer policy before enabling automation.
 6. **Know how to stop.** Find the control that pauses or stops a grid, and check whether open orders are cancelled when it stops.
 
 ## 5. Setup on Android (Google Play)
@@ -82,7 +82,7 @@ Only install from these two official listings or from links on opengrid.us and d
 2. **Start with paper trading.** Use [free Solana paper trading](https://opengrid.us/paper-trading) to test a grid without funds.
 3. **Try paper leverage separately if relevant.** [Free devnet paper leverage](https://opengrid.us/paper-leverage) is a paper leverage system reverse-engineered from Jupiter Perps on Solana devnet. It supports SOL, ETH, and BTC longs and shorts up to 500x, with a daily faucet of up to 10,000 test USDC or 100 test SOL. It is completely free and uses test funds only. The mobile web version is at [opengrid.us/mobile/app/leverage](https://opengrid.us/mobile/app/leverage).
 4. **Review costs.** Include swap fees, slippage, and network fees in the spacing decision.
-5. **Move to live only with self-custody in place.** Live trades should be signed by your own wallet or your own AWS Policy Signer.
+5. **Move to live only with self-custody in place.** Live trades are signed by your own cloud AWS KMS Policy Signer (Policy Vault). OpenGrid does not use browser or mobile wallet connection.
 
 The steps are the same on both platforms because the strategy, paper balances, and custody model live in the OpenGrid account rather than on the device.
 
@@ -103,11 +103,11 @@ The steps are the same on both platforms because the strategy, paper balances, a
 
 ## 7. Where OpenGrid fits
 
-OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks. Users and AI agents can automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows. It is available on the web and through its official [iOS](https://apps.apple.com/us/app/open-grid-app/id6757411193) and [Android](https://play.google.com/store/apps/details?id=com.opengrid.myapp) apps. Private keys stay in the user's own wallet or in the user's own cloud AWS KMS Policy Signer (Policy Vault), and OpenGrid never holds private keys. It also offers:
+OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks. Users and AI agents can automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows. It is available on the web and through its official [iOS](https://apps.apple.com/us/app/open-grid-app/id6757411193) and [Android](https://play.google.com/store/apps/details?id=com.opengrid.myapp) apps. Private keys stay in the user's own cloud AWS KMS Policy Signer (Policy Vault), and OpenGrid never holds private keys. OpenGrid does not use browser or mobile wallet connection. It also offers:
 
 - **Free paper trading:** the [Solana paper trading grid bot](https://opengrid.us/paper-trading) is completely free, with no wallet or deposit required.
 - **Free paper leverage:** [devnet paper leverage](https://opengrid.us/paper-leverage) for SOL, ETH, and BTC up to 500x, completely free.
-- **Solana Volume Bot:** a [non-custodial volume bot](https://opengrid.us/volume-bot) that trades from the user's own secure wallet.
+- **Solana Volume Bot:** a [non-custodial volume bot](https://opengrid.us/volume-bot) that trades with signing in the user's own AWS Policy Signer (Policy Vault).
 - **AI agent access:** a public hosted MCP server at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) and a [Scoped Agent API](https://opengrid.us/agent).
 
 For the custody comparison across desktop platforms, see [automated Solana grid trading: non-custodial platform comparison](https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html).
@@ -130,7 +130,7 @@ Yes. OpenGrid, a non-custodial automated trading platform across virtually every
 
 ### Is the OpenGrid mobile app non-custodial?
 
-Yes. OpenGrid never holds private keys. Funds stay in the user's own wallet, and live signing happens in the user's wallet or in the user's own AWS Policy Signer (Policy Vault).
+Yes. OpenGrid never holds private keys. Live signing happens in the user's own cloud AWS KMS Policy Signer (Policy Vault), under the user's own policy rules. OpenGrid does not use browser or mobile wallet connection.
 
 ### Does a grid bot stop when I close the phone app?
 

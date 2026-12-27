@@ -515,7 +515,7 @@ OpenGrid runs four ML-driven trade-plan paper bot profiles — conservative, wat
 Yes. OpenGrid's Solana paper trading grid bots are completely free, and OpenGrid also provides free Jupiter Perps devnet paper leverage trading with daily test USDC and test SOL faucet claims.
 
 ### Does OpenGrid hold my private keys if I move a tested strategy to live trading?
-No. OpenGrid is non-custodial. When you choose to deploy a live grid strategy, private keys remain in your own AWS Policy Signer or connected wallet; OpenGrid never takes custody of user funds.
+No. OpenGrid is non-custodial. When you choose to deploy a live grid strategy, private keys remain in your own AWS Policy Signer (Policy Vault); OpenGrid never takes custody of user funds.
 
 ### Are marketplace performance hints a guarantee of future results?
 No. Historical or simulated performance hints only describe how a parameter preset behaved under prior market conditions. Market volatility, liquidity, and slippage change continuously, so every strategy should be verified in paper mode first.
@@ -590,7 +590,7 @@ Yes. Paper grid and devnet paper leverage endpoints use the write:paper scope an
 Multi-Send and Vanity Wallet workflows are built into the OpenGrid Grid Command Center alongside grid execution and volume bot tabs, and are also exposed on the user-bound Agent API surface with wallet ownership checks and Idempotency-Key protection.
 
 ### Does OpenGrid take custody of private keys when using Multi-Send or Vanity Wallets?
-No. OpenGrid is non-custodial. Private keys remain inside the user's own AWS Policy Signer or connected wallet; OpenGrid never stores or accesses raw user private keys on its own servers.
+No. OpenGrid is non-custodial. Private keys remain inside the user's own AWS Policy Signer (Policy Vault); OpenGrid never stores or accesses raw user private keys on its own servers.
 
 ### Why is an Idempotency-Key required for Multi-Send via the Agent API?
 Money-moving Agent API requests — including swaps, sends, bridges, and multi-send — require an Idempotency-Key header so network retries cannot accidentally submit duplicate transfers on-chain.
@@ -599,7 +599,7 @@ Money-moving Agent API requests — including swaps, sends, bridges, and multi-s
 Vanity-Address-Marketplace (github.com/aidenrichtwitter-glitch/Vanity-Address-Marketplace) is Aiden Rich's public open-source project for generating, buying, selling, and decrypting vanity wallet addresses by splitting key generation between LIT Protocol secure servers and individual miners.
 
 ### How should traders verify a Solana token before distributing it with Multi-Send?
-Run the SPL mint address through OpenGrid's public Solana Rug Checker (opengrid.us/tools/solana-rug-checker) and Bundle Checker (opengrid.us/tools/bundle-checker) first to review mint/freeze authority, holder concentration, and bundle signals without connecting a wallet.
+Run the SPL mint address through OpenGrid's public Solana Rug Checker (opengrid.us/tools/solana-rug-checker) and Bundle Checker (opengrid.us/tools/bundle-checker) first to review mint/freeze authority, holder concentration, and bundle signals without a wallet.
 
 ### Can AI agents call Multi-Send and Vanity endpoints on behalf of a user?
 Only when the user explicitly grants a user-bound ogk_live_… API key with live operation scopes. Wallet ownership is enforced server-side, body/path userId values are ignored in favor of the key owner, and every mutating call is logged for auditability.
@@ -5443,7 +5443,7 @@ Yes, if the agent uses a scoped, revocable key and its requests are still checke
 > **Canonical HTML:** https://docs.opengrid.us/articles/128-free-solana-paper-trading-grid-bot-practice-without-funds.html  
 > **Updated:** 2026-12-22
 
-**Short answer:** A free Solana paper trading grid bot runs grid logic against live Solana prices with simulated balances, so you can test ranges, levels, spacing, and order size without depositing funds or connecting a wallet. It is useful for learning how grids fill, how inventory shifts, and how spacing interacts with trading costs. To get value from it, use the same settings you would use live, include realistic costs, run it across different market conditions, and keep a log. Paper results do not predict live results. All numbers below are illustrative.
+**Short answer:** A free Solana paper trading grid bot runs grid logic against live Solana prices with simulated balances, so you can test ranges, levels, spacing, and order size without depositing funds. It is useful for learning how grids fill, how inventory shifts, and how spacing interacts with trading costs. To get value from it, use the same settings you would use live, include realistic costs, run it across different market conditions, and keep a log. Paper results do not predict live results. All numbers below are illustrative.
 
 ## 1. What a paper trading grid bot simulates
 
@@ -5518,7 +5518,7 @@ Yes. OpenGrid offers Solana paper trading grid bots completely free, so you can 
 
 ### Do I need a wallet or deposit to paper trade a grid?
 
-A paper trading grid bot uses simulated balances, so it does not need real funds. Requirements vary by platform; check whether a wallet connection is requested.
+A paper trading grid bot uses simulated balances, so it does not need real funds. Requirements vary by platform; check what a platform asks for before you start.
 
 ### What should I test with a paper trading grid bot?
 
@@ -5703,9 +5703,9 @@ It calculates position size, quantity, effective leverage after the open fee, es
 
 For a long, estimated liquidation is entry times (1 minus 1 divided by effective leverage plus the maintenance margin rate). For a short, it is entry times (1 plus 1 divided by effective leverage minus the maintenance margin rate). Effective leverage accounts for the open fee.
 
-### Does the simulator send data or connect a wallet?
+### Does the simulator send data or use a wallet?
 
-No. It runs entirely in the browser, connects no wallet, and stores saved paper positions only in this browser's local storage.
+No. It runs entirely in the browser, uses no wallet, and stores saved paper positions only in this browser's local storage.
 
 ### Why can high leverage show liquidation at or beyond entry?
 
