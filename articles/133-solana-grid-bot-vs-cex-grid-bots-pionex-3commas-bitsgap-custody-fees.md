@@ -13,6 +13,8 @@ Updated 2026-12-26 · OpenGrid Documentation · [Markdown version](133-solana-gr
 
 "CEX grid bot" covers two different products. Some exchanges run grid bots inside the exchange itself. Other companies sell bot software that connects to one or more exchanges. A Solana grid bot is a third design: it trades on-chain liquidity and never opens an exchange account. The table separates these models before comparing details.
 
+**As of Dec 26, 2026.** Competitor custody, execution, and fee figures in the tables below are a dated snapshot and can change; check each vendor's own page before relying on them.
+
 | Model | Examples | Where funds sit | What authorizes trades | Where orders execute |
 |---|---|---|---|---|
 | Exchange-native grid bot | Pionex; built-in grid bots on large exchanges | The user's account at that exchange | The exchange, under the account login | The exchange's own order book |

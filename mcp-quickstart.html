@@ -225,7 +225,7 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
 <h2 id="packages-title">Install via npm or PyPI</h2>
 <p>OpenGrid publishes two official packages for connecting AI agents, scripts, and MCP clients to the hosted MCP server at <code>https://mcp.opengrid.us/mcp</code>. That server exposes <strong>52 MCP tools</strong>: <strong>3 keyless</strong> tools (<code>opengrid_start_here</code>, <code>agent_search</code>, and <code>agent_signup_challenge</code>) and <strong>49</strong> tools that require <code>X-API-Key</code>. Neither package holds private keys; signing stays in the user's own AWS Policy Signer.</p>
 <ul>
-<li><strong>npm — <a href="https://www.npmjs.com/package/opengrid-mcp">opengrid-mcp</a></strong> (1.0.0): stdio-to-Streamable-HTTP bridge for MCP clients that launch local processes (Claude Desktop, Windsurf) plus a JavaScript client for Node.js 18+. Run the bridge with <code>npx -y opengrid-mcp</code>, or check connectivity with <code>npx -y opengrid-mcp --check</code>.</li>
+<li><strong>npm — <a href="https://www.npmjs.com/package/opengrid-mcp">opengrid-mcp</a></strong> (1.0.2): stdio-to-Streamable-HTTP bridge for MCP clients that launch local processes (Claude Desktop, Windsurf) plus a JavaScript client for Node.js 18+. Run the bridge with <code>npx -y opengrid-mcp</code>, or check connectivity with <code>npx -y opengrid-mcp --check</code>.</li>
 <li><strong>PyPI — <a href="https://pypi.org/project/opengrid-sdk/">opengrid-sdk</a></strong> (0.1.1): zero-dependency Python client (Python 3.9+, standard library only) for OpenGrid's public HTTP endpoints and MCP server. Install with <code>pip install opengrid-sdk</code>.</li>
 </ul>
 <pre><code># npm: stdio bridge / connectivity check
