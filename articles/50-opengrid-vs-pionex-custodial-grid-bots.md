@@ -34,6 +34,42 @@ This guide compares OpenGrid and Pionex on custody, market coverage, execution, 
 | AI agents | Scoped Agent API and hosted MCP server | Exchange-specific interfaces |
 | Stocks | Stocks grid trading as an added capability | Varies |
 
+## Three Kinds of Pionex Alternatives: Where Your Funds and Keys Sit
+
+Most pages about Pionex alternatives compare bot features and monthly prices. For anyone leaving an exchange bot because of custody, the first question is different: **who holds the funds, and who holds the keys that can move them?** Pionex alternatives fall into three custody models.
+
+| Custody model | Examples | Where funds sit | What the bot provider can access | Main trade-off |
+| --- | --- | --- | --- | --- |
+| Exchange-native bots | Pionex built-in grid bots | Your account at that exchange | The exchange holds the assets and runs the bot | One app and listed pairs, but exchange custody and only the pairs that exchange lists |
+| Third-party bots connected by exchange API key | Bot platforms that trade on your account at another centralized exchange | Your account at the connected exchange | An API key you create; a key with trade permission can place orders, and a key with withdrawal permission can move funds | You choose the exchange, but funds still sit with a custodian and key permissions must be checked |
+| Self-custody on-chain bots | OpenGrid | Your own wallet | OpenGrid builds transactions; your own AWS Policy Signer checks them against your policy and signs | You run or host the signer and review its policy; on-chain swaps pay network and venue fees |
+
+OpenGrid is a non-custodial automated trading platform across chains and assets: Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin, TON, and Optimism, plus stocks. Live grid execution runs on Solana via Jupiter today; EVM DEX execution is gated on your own AWS EVM signer.
+
+## Pionex Alternative Checklist: 8 Questions to Ask Any Grid Bot
+
+1. **Who holds the private keys or account credentials?** If the answer is the provider, the bot is custodial.
+2. **Can the bot withdraw funds?** For API-key bots, check whether withdrawal permission is required or can be disabled.
+3. **Where do funds sit while the grid holds inventory?** Below the range, a grid holds the base asset, sometimes for a long time.
+4. **Can I test the setup without real funds?** OpenGrid includes built-in paper trading, and Solana paper trading grid bots are free at [opengrid.us/paper-trading](https://opengrid.us/paper-trading).
+5. **Which markets can the grid trade?** Exchange bots trade listed pairs; on-chain bots trade tokens available on decentralized markets.
+6. **What does each fill cost?** Count trading fees, network fees, and price impact, then compare them with the grid step.
+7. **Can an AI agent operate it safely?** Look for scoped, revocable keys rather than shared account credentials.
+8. **How do I stop it and recover?** Know how to pause the bot, and keep your own backup of wallet recovery material.
+
+## Grid Step vs. Round-Trip Cost
+
+A grid only keeps a positive result per completed buy-and-sell cycle when the grid step is larger than the round-trip cost of both fills. The interactive calculator is on the [HTML version](50-opengrid-vs-pionex-custodial-grid-bots.html). Formulas: arithmetic step (%) = (upper − lower) ÷ grids ÷ lower × 100, measured at the lower price; geometric ratio = (upper ÷ lower) ^ (1 ÷ grids); geometric step (%) = (ratio − 1) × 100; break-even step (%) = 2 × cost per fill (%). This is arithmetic, not a performance forecast.
+
+| Range | Grids | Arithmetic step at lower price | Geometric step | Break-even step at 0.10% per fill |
+| --- | --- | --- | --- | --- |
+| 100 to 150 | 10 | 5.000% | 4.138% | 0.200% |
+| 100 to 150 | 50 | 1.000% | 0.814% | 0.200% |
+| 100 to 110 | 50 | 0.200% | 0.191% | 0.200% |
+| 100 to 110 | 100 | 0.100% | 0.095% | 0.200% |
+
+The last two rows show why tight grids in a narrow range can fall to or below the break-even step once costs per fill are counted. Use your own fee and price-impact estimates.
+
 ## Why Custody Matters for Grid Bots
 
 Grid bots can run continuously and hold inventory when price leaves the range. With custodial bots, that inventory sits with the exchange. With a non-custodial design, assets stay in the user's wallet and only transactions approved by the user's signer policy are executed.
@@ -117,6 +153,22 @@ OpenGrid supports non-custodial automated grid trading across all chains and any
 ### Does switching to a non-custodial grid bot remove market risk?
 
 No. Grid trading still carries market risk, including holding inventory if price leaves the range.
+
+### What types of Pionex alternatives are there?
+
+Three custody models: exchange-native bots such as Pionex itself, third-party bot platforms that trade on a centralized exchange through an API key, and self-custody on-chain bots such as OpenGrid, where keys stay in the user's own AWS Policy Signer.
+
+### Is a bot that uses my exchange API key non-custodial?
+
+Not in the self-custody sense. The funds still sit in the exchange account, and the API key lets the bot place orders within the permissions you grant. A self-custody design keeps assets in your own wallet.
+
+### How do I know if a grid step is too small?
+
+Compare the grid step with the round-trip cost of a buy and a sell. If the step is smaller than twice the cost per fill, each completed cycle loses money to costs.
+
+### Can AI agents run a non-custodial grid?
+
+Yes. OpenGrid offers a Scoped Agent API at https://opengrid.us/agent and a hosted MCP server at https://mcp.opengrid.us/mcp with 52 tools: 3 run without a key (opengrid_start_here, agent_search, agent_signup_challenge) and 49 need an X-API-Key.
 
 ## Official OpenGrid Resources
 
