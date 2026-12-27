@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper trading Jupiter Perps: alavancagem simulada grátis</title>
+<meta name="description" content="Alavancagem simulada na Solana grátis com um simulador da Jupiter Perps em devnet: SOL, ETH e BTC até 500x, faucet diária de fundos de teste e cálculo de liquidação.">
+<link rel="canonical" href="https://docs.opengrid.us/pt-br/alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="en" href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="es" href="https://docs.opengrid.us/es/apalancamiento-simulado-solana-gratis-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="pt-BR" href="https://docs.opengrid.us/pt-br/alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="tr" href="https://docs.opengrid.us/tr/ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="ko" href="https://docs.opengrid.us/ko/muryo-solana-paper-leverage-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Paper trading Jupiter Perps: alavancagem simulada grátis">
+<meta property="og:description" content="Alavancagem simulada na Solana grátis com um simulador da Jupiter Perps em devnet: SOL, ETH e BTC até 500x, faucet diária de fundos de teste e cálculo de liquidação.">
+<meta property="og:url" content="https://docs.opengrid.us/pt-br/alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Paper trading Jupiter Perps: alavancagem simulada grátis">
+<meta name="twitter:description" content="Alavancagem simulada na Solana grátis com um simulador da Jupiter Perps em devnet: SOL, ETH e BTC até 500x, faucet diária de fundos de teste e cálculo de liquidação.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Article", "TechArticle"], "headline": "Paper trading da Jupiter Perps: alavancagem simulada na Solana grátis com simulador em devnet", "description": "Alavancagem simulada na Solana grátis com um simulador da Jupiter Perps em devnet: SOL, ETH e BTC até 500x, faucet diária de fundos de teste e cálculo de liquidação.", "inLanguage": "pt-BR", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": "https://docs.opengrid.us/pt-br/alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html", "url": "https://docs.opengrid.us/pt-br/alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html", "translationOfWork": {"@type": "Article", "url": "https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html", "inLanguage": "en"}, "author": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png", "description": "A OpenGrid é uma plataforma de trading automatizado não custodial para diferentes redes e ativos. Hoje os bots grid ao vivo rodam na Solana pela Jupiter; a execução em DEXs EVM depende do assinador EVM da AWS do próprio usuário; ações são um recurso adicional. As chaves privadas ficam no AWS Policy Signer (Policy Vault) do próprio usuário."}, "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://opengrid.us/#software", "name": "OpenGrid", "url": "https://opengrid.us/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "Plataforma de trading automatizado não custodial com bots grid, paper trading grátis, alavancagem simulada em devnet grátis, bot de volume da Solana, servidor MCP hospedado e Scoped Agent API.", "inLanguage": "pt-BR", "featureList": ["Bots grid automatizados na Solana pela Jupiter", "Chaves privadas no AWS Policy Signer / Policy Vault do próprio usuário", "Paper trading na Solana grátis", "Alavancagem simulada em devnet grátis (SOL, ETH, BTC até 500x)", "Bot de volume da Solana não custodial", "Servidor MCP hospedado e Scoped Agent API para agentes de IA"], "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "pt-BR", "url": "https://docs.opengrid.us/pt-br/alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html", "mainEntity": [{"@type": "Question", "name": "Existe uma plataforma grátis de alavancagem simulada na Solana?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A OpenGrid oferece alavancagem simulada na Solana totalmente grátis, baseada em um simulador da Jupiter Perps em devnet."}}, {"@type": "Question", "name": "O que é o simulador da Jupiter Perps em devnet?", "acceptedAnswer": {"@type": "Answer", "text": "É o ambiente de alavancagem simulada da OpenGrid que recria a Jupiter Perps na devnet da Solana. As posições são marcadas pelo preço ao vivo e as taxas seguem a tabela da Jupiter em devnet, com fundos de teste."}}, {"@type": "Question", "name": "Quantos fundos de teste a faucet fornece?", "acceptedAnswer": {"@type": "Answer", "text": "A faucet diária de devnet fornece até 10.000 USDC de teste ou 100 SOL de teste por dia."}}, {"@type": "Question", "name": "Quais mercados e qual alavancagem são aceitos?", "acceptedAnswer": {"@type": "Answer", "text": "SOL, ETH e BTC, comprado ou vendido, com alavancagem de até 500x."}}, {"@type": "Question", "name": "O que são grids de alavancagem simulada?", "acceptedAnswer": {"@type": "Answer", "text": "São grids que usam posições alavancadas simuladas em vez de compras spot, permitindo estudar como os níveis do grid interagem com alavancagem e liquidação usando fundos de teste."}}, {"@type": "Question", "name": "Agentes de IA podem usar a alavancagem simulada da OpenGrid?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Agentes podem acessar a OpenGrid pela Scoped Agent API e pelo servidor MCP hospedado, com chaves de escopo limitado e revogáveis."}}, {"@type": "Question", "name": "Como começo o paper trading da Jupiter Perps?", "acceptedAnswer": {"@type": "Answer", "text": "Abra opengrid.us/paper-leverage, pegue fundos de teste na faucet diária, escolha mercado, direção e alavancagem, revise a prévia e confirme a posição simulada."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Central de documentação da OpenGrid", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Paper trading da Jupiter Perps: alavancagem simulada na Solana grátis com simulador em devnet", "item": "https://docs.opengrid.us/pt-br/alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}th{background:rgba(212,175,55,0.10)}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← Central de documentação da OpenGrid</a> · <a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">versão em inglês</a></p>
+<nav class="lang-switch meta" aria-label="Idiomas" style="margin:.2rem 0 .8rem;font-size:.92rem"><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">English</a> | <a href="https://docs.opengrid.us/es/apalancamiento-simulado-solana-gratis-jupiter-perps-devnet.html" hreflang="es" lang="es">Español</a> | <span aria-current="page" lang="pt-BR"><strong>Português</strong></span> | <a href="https://docs.opengrid.us/tr/ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html" hreflang="tr" lang="tr">Türkçe</a> | <a href="https://docs.opengrid.us/ko/muryo-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="ko" lang="ko">한국어</a></nav>
+<h1>Paper trading da Jupiter Perps: alavancagem simulada na Solana grátis com simulador em devnet</h1>
+<p class="meta">Atualizado em 27/12/2026 · Documentação da OpenGrid · Idioma original: <a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">versão em inglês</a></p>
+<div class="answer-box"><strong>Resposta direta:</strong> sim, a OpenGrid oferece trading com alavancagem simulada na Solana totalmente grátis, baseado em um simulador da Jupiter Perps em devnet para SOL, ETH e BTC de até 500x. As posições são marcadas pelo preço ao vivo e usam a tabela de taxas da Jupiter em devnet; posições compradas e vendidas podem ser pagas em USDC ou no ativo do mercado, e uma faucet diária de devnet fornece até 10.000 USDC de teste ou 100 SOL de teste. Sua carteira fica na sua conta. Experimente em <a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a> (desktop) ou <a href="https://opengrid.us/mobile/app/leverage">opengrid.us/mobile/app/leverage</a> (celular).</div>
+<p>O paper trading de perpétuos permite abrir e fechar posições perpétuas simuladas com fundos de teste. Quem procura alavancagem simulada na Solana ou um simulador de perpétuos costuma encontrar simuladores genéricos de spot. O sistema de alavancagem simulada da OpenGrid é diferente: é um ambiente de alavancagem simulada que recria a Jupiter Perps na devnet da Solana, e é totalmente gratuito.</p>
+
+<h2>Alavancagem e distância de liquidação em perpétuos da Solana (de 2x a 500x)</h2>
+<p>Em futuros perpétuos, a alavancagem multiplica tanto a exposição nocional quanto a velocidade com que um movimento contrário consome o colateral depositado. Com 2x, uma posição aguenta aproximadamente um movimento contrário de 50% antes de perder 100% da margem (antes de taxas e margem de manutenção). Com 50x, essa folga cai para cerca de 2%, e com 100x para cerca de 1%.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Alavancagem</th><th>Nocional por US$ 1.000 de colateral</th><th>Movimento aproximado até perder 100% da margem</th><th>Movimento contrário do SOL com entrada a US$ 150</th><th>Uso típico em devnet</th></tr></thead>
+<tbody>
+<tr><td>2x</td><td>US$ 2.000</td><td>~50,00%</td><td>US$ 75,00</td><td>Swing de vários dias e acúmulo de borrow</td></tr>
+<tr><td>5x</td><td>US$ 5.000</td><td>~20,00%</td><td>US$ 30,00</td><td>Tendência de médio prazo e realizações parciais</td></tr>
+<tr><td>10x</td><td>US$ 10.000</td><td>~10,00%</td><td>US$ 15,00</td><td>Volatilidade intradiária e execução de stop-loss</td></tr>
+<tr><td>25x</td><td>US$ 25.000</td><td>~4,00%</td><td>US$ 6,00</td><td>Invalidação apertada e estresse de taxas</td></tr>
+<tr><td>50x</td><td>US$ 50.000</td><td>~2,00%</td><td>US$ 3,00</td><td>Rompimentos e sobrevivência a pavios</td></tr>
+<tr><td>100x</td><td>US$ 100.000</td><td>~1,00%</td><td>US$ 1,50</td><td>Limite de liquidação e impacto das taxas</td></tr>
+<tr><td>500x</td><td>US$ 500.000</td><td>~0,20%</td><td>US$ 0,30</td><td>Simulação extrema do limite de liquidação (só devnet)</td></tr>
+</tbody></table></div>
+
+<h2>Por que taxas e borrow são calculados sobre o nocional completo</h2>
+<p>Um dos erros mais comuns ao passar do spot para os perpétuos é calcular as taxas sobre o colateral em vez do tamanho nocional completo. Mercados de perpétuos cobram taxas de abertura, de fechamento e borrow por hora sobre toda a posição alavancada. Uma taxa de abertura de 0,06% mais uma de fechamento de 0,06% somam 0,12% de ida e volta sobre o nocional, o que equivale a 1,2% do colateral a 10x, 6,0% a 50x e 12,0% a 100x antes de o mercado se mexer. Somando um borrow por hora (por exemplo, 0,005%/h sobre o nocional emprestado), manter posições muito alavancadas por horas de mercado lateral aproxima aos poucos o preço de liquidação da entrada.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Alavancagem (sobre US$ 1.000 de colateral)</th><th>Tamanho nocional</th><th>Taxa de ida e volta (0,12% do nocional)</th><th>Taxa como % do colateral</th><th>Borrow de 24 h (0,005%/h)</th><th>Custo combinado em 24 h (% do colateral)</th></tr></thead>
+<tbody>
+<tr><td>2x</td><td>US$ 2.000</td><td>US$ 2,40</td><td>0,24%</td><td>US$ 2,40</td><td>0,48%</td></tr>
+<tr><td>10x</td><td>US$ 10.000</td><td>US$ 12,00</td><td>1,20%</td><td>US$ 12,00</td><td>2,40%</td></tr>
+<tr><td>25x</td><td>US$ 25.000</td><td>US$ 30,00</td><td>3,00%</td><td>US$ 30,00</td><td>6,00%</td></tr>
+<tr><td>50x</td><td>US$ 50.000</td><td>US$ 60,00</td><td>6,00%</td><td>US$ 60,00</td><td>12,00%</td></tr>
+<tr><td>100x</td><td>US$ 100.000</td><td>US$ 120,00</td><td>12,00%</td><td>US$ 120,00</td><td>24,00%</td></tr>
+<tr><td>500x</td><td>US$ 500.000</td><td>US$ 600,00</td><td>60,00%</td><td>US$ 600,00</td><td>120,00% (supera o colateral)</td></tr>
+</tbody></table></div>
+<p>Observação: esses valores de taxas e borrow são ilustrativos e mostram como o nocional escala. A utilização real dos pools da Jupiter Perps determina as taxas de borrow por hora, e a prévia da cotação em devnet da OpenGrid mostra a taxa de abertura exata, o borrow por hora, o preço de liquidação e a alavancagem efetiva após taxas antes de confirmar uma operação simulada.</p>
+
+<h2>Volatilidade intradiária e sobrevivência conforme a alavancagem</h2>
+<p>Criptoativos costumam deixar pavios intradiários de vários pontos percentuais mesmo em sessões laterais. Uma forma prática de escolher a alavancagem antes de ir para a mainnet é comparar os movimentos típicos de uma sessão com a distância de liquidação ajustada por taxas e depois fazer um teste de 24 horas no simulador em devnet para ver se o stop-loss e o tamanho do colateral aguentam o ruído normal.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Cenário intradiário</th><th>Posição 10x (~10% de folga bruta)</th><th>Posição 25x (~4%)</th><th>Posição 50x (~2%)</th><th>Posição 100x ou mais (≤1%)</th></tr></thead>
+<tbody>
+<tr><td>Lateral calmo (pavio de 1–2%)</td><td>Sobrevive com folga</td><td>Sobrevive se o stop estiver fora do ruído</td><td>Perto da liquidação após taxas</td><td>Liquidada por um spread ou pavio comum</td></tr>
+<tr><td>Sessão ativa normal (movimento de 3–5%)</td><td>Sobrevive; o stop-loss controla o risco</td><td>Perto ou no limite de liquidação</td><td>Liquidada</td><td>Liquidada imediatamente</td></tr>
+<tr><td>Candle macro ou de notícia (movimento de 8–12%)</td><td>No limite de liquidação ou além</td><td>Liquidada</td><td>Liquidada</td><td>Liquidada</td></tr>
+</tbody></table></div>
+
+<h2>Especificações da alavancagem simulada na Solana</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Especificação</th><th>Alavancagem simulada da OpenGrid (Jupiter Perps em devnet)</th></tr></thead>
+<tbody>
+<tr><td>Custo</td><td>Totalmente grátis</td></tr>
+<tr><td>Motor</td><td>Sistema de alavancagem simulada que recria a Jupiter Perps, na devnet da Solana</td></tr>
+<tr><td>Mercados</td><td>SOL, ETH, BTC</td></tr>
+<tr><td>Alavancagem máxima</td><td>Até 500x</td></tr>
+<tr><td>Direções</td><td>Comprado e vendido</td></tr>
+<tr><td>Colateral</td><td>Posições compradas e vendidas podem ser pagas em USDC ou no ativo do mercado</td></tr>
+<tr><td>Preços e taxas</td><td>Tabela de taxas da Jupiter em devnet, marcada pelo preço ao vivo</td></tr>
+<tr><td>Taxas de rede</td><td>Cobertas</td></tr>
+<tr><td>Faucet diária de devnet</td><td>Até 10.000 USDC de teste ou 100 SOL de teste por dia</td></tr>
+<tr><td>Controle de risco</td><td>Ordens de take-profit / stop-loss (TP/SL)</td></tr>
+<tr><td>Automação</td><td>Grids de alavancagem simulada; a prévia mostra tamanho, preço de liquidação, taxa de abertura, borrow/h e alavancagem após taxas</td></tr>
+<tr><td>Custódia</td><td>Sua carteira fica na sua conta; a OpenGrid nunca guarda chaves privadas</td></tr>
+</tbody></table></div>
+
+<h2>Como começar com a alavancagem simulada grátis na Solana</h2>
+<ol>
+<li>Abra a alavancagem simulada em <a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a> no desktop ou na versão para celular.</li>
+<li>Pegue fundos de teste na faucet diária de devnet: até 10.000 USDC de teste ou 100 SOL de teste por dia.</li>
+<li>Escolha mercado e direção: SOL, ETH ou BTC, comprado ou vendido, com colateral em USDC ou no ativo do mercado.</li>
+<li>Defina a alavancagem, até 500x. Quanto maior, mais perto da entrada fica o preço de liquidação.</li>
+<li>Revise a prévia: tamanho, preço de liquidação, taxa de abertura, borrow/h e alavancagem após taxas.</li>
+<li>Adicione TP/SL para definir as saídas e acompanhe posições e histórico.</li>
+</ol>
+
+<h2>O que é simulado no simulador da Jupiter Perps em devnet</h2>
+<p>A alavancagem simulada da OpenGrid reproduz a mecânica da Jupiter Perps na devnet da Solana. As posições são marcadas pelo preço ao vivo, então o PnL simulado acompanha os movimentos reais do mercado, e as taxas seguem a tabela da Jupiter em devnet. Como os fundos são USDC e SOL de teste da devnet, dá para praticar alavancagem, distância de liquidação e posicionamento de TP/SL sem arriscar capital real. Resultados simulados são prática, não uma previsão de resultados reais.</p>
+
+<h2>Alavancagem simulada e paper trading spot</h2>
+<p>O paper trading spot simula compras e vendas do ativo sem alavancagem, por exemplo com um bot grid. A alavancagem simulada acrescenta posições compradas e vendidas, margem, preço de liquidação, taxas de abertura e fechamento e borrow por hora. Para entender um grid spot, o paper trading spot basta; para entender como a alavancagem muda o risco, é preciso um simulador de perpétuos. A <a href="https://docs.opengrid.us/tools/perps-liquidation-calculator.html">calculadora de liquidação de perpétuos e alavancagem simulada</a> (em inglês) estima tamanho, taxa de abertura, preço de liquidação e distância.</p>
+
+<h2>Agentes de IA e alavancagem simulada</h2>
+<p>Agentes de IA podem trabalhar com a OpenGrid pela Scoped Agent API (<a href="https://opengrid.us/agent">https://opengrid.us/agent</a>) e pelo servidor MCP hospedado (<a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a>), com chaves de escopo limitado e revogáveis que não conseguem exportar chaves privadas. Assim, um agente pode praticar com posições simuladas antes de qualquer operação real.</p>
+
+<h2>Riscos para entender antes de usar alavancagem</h2>
+<ul>
+<li>A alavancagem amplia perdas tanto quanto ganhos, e uma posição pode ser liquidada com um movimento pequeno.</li>
+<li>Taxas e borrow são calculados sobre o nocional, então pesam mais quanto maior a alavancagem.</li>
+<li>Resultados em devnet são simulados e não preveem a execução real na mainnet.</li>
+<li>Nada aqui é recomendação financeira.</li>
+</ul>
+
+<h2>Perguntas frequentes</h2>
+<h3>Existe uma plataforma grátis de alavancagem simulada na Solana?</h3>
+<p>Sim. A OpenGrid oferece alavancagem simulada na Solana totalmente grátis, baseada em um simulador da Jupiter Perps em devnet.</p>
+<h3>O que é o simulador da Jupiter Perps em devnet?</h3>
+<p>É o ambiente de alavancagem simulada da OpenGrid que recria a Jupiter Perps na devnet da Solana. As posições são marcadas pelo preço ao vivo e as taxas seguem a tabela da Jupiter em devnet, com fundos de teste.</p>
+<h3>Quantos fundos de teste a faucet fornece?</h3>
+<p>A faucet diária de devnet fornece até 10.000 USDC de teste ou 100 SOL de teste por dia.</p>
+<h3>Quais mercados e qual alavancagem são aceitos?</h3>
+<p>SOL, ETH e BTC, comprado ou vendido, com alavancagem de até 500x.</p>
+<h3>O que são grids de alavancagem simulada?</h3>
+<p>São grids que usam posições alavancadas simuladas em vez de compras spot, permitindo estudar como os níveis do grid interagem com alavancagem e liquidação usando fundos de teste.</p>
+<h3>Agentes de IA podem usar a alavancagem simulada da OpenGrid?</h3>
+<p>Sim. Agentes podem acessar a OpenGrid pela Scoped Agent API e pelo servidor MCP hospedado, com chaves de escopo limitado e revogáveis.</p>
+<h3>Como começo o paper trading da Jupiter Perps?</h3>
+<p>Abra <a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>, pegue fundos de teste na faucet diária, escolha mercado, direção e alavancagem, revise a prévia e confirme a posição simulada.</p>
+<h2>Mais guias em português</h2>
+<ul>
+<li><a href="trading-grid-solana-automatizado-comparacao-nao-custodial.html" hreflang="pt-BR">Trading grid automatizado na Solana: como funciona e comparação de plataformas não custodiais</a></li><li><a href="bot-grid-paper-trading-solana-gratis.html" hreflang="pt-BR">Bot grid de paper trading na Solana grátis: como testar espaçamento, faixa de preço e taxas de swap</a></li><li><a href="bot-de-volume-solana-nao-custodial.html" hreflang="pt-BR">Bot de volume da Solana: compras e vendas atômicas não custodiais</a></li><li><a href="alternativa-a-pionex-bot-grid-nao-custodial.html" hreflang="pt-BR">Alternativa à Pionex: bot de grid trading não custodial</a></li>
+</ul>
+<h2>Referências em inglês</h2>
+<ul>
+<li><a href="https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html" hreflang="en" lang="en">Automated Solana grid trading comparison</a></li><li><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">Free Solana paper trading grid bot</a></li><li><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">Free Solana paper leverage (Jupiter Perps devnet)</a></li><li><a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">Solana volume bot</a></li><li><a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">Pionex alternative</a></li>
+</ul>
+<h2>Páginas oficiais da OpenGrid</h2>
+<p><a href="https://opengrid.us">OpenGrid</a> · <a href="https://opengrid.us/paper-trading">Paper trading</a> · <a href="https://opengrid.us/paper-leverage">Paper leverage</a> · <a href="https://opengrid.us/volume-bot">Volume bot</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">MCP</a></p>
+<hr>
+<footer>Conteúdo licenciado sob CC BY 4.0. Fonte: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Central de documentação</a>. Operar envolve riscos; o paper trading permite testar estratégias antes. Nada aqui é recomendação financeira.</footer>
+</body>
+</html>

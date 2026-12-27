@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ücretsiz Solana paper trading grid botu: aralık ve maliyet</title>
+<meta name="description" content="Ücretsiz Solana paper trading grid botu: gerçek işleme geçmeden önce grid aralığını, fiyat bandını, seviye sayısını ve swap ücreti yükünü nasıl test edersiniz?">
+<link rel="canonical" href="https://docs.opengrid.us/tr/ucretsiz-solana-paper-trading-grid-bot.html">
+<link rel="alternate" hreflang="en" href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html">
+<link rel="alternate" hreflang="es" href="https://docs.opengrid.us/es/bot-grid-paper-trading-solana-gratis.html">
+<link rel="alternate" hreflang="pt-BR" href="https://docs.opengrid.us/pt-br/bot-grid-paper-trading-solana-gratis.html">
+<link rel="alternate" hreflang="tr" href="https://docs.opengrid.us/tr/ucretsiz-solana-paper-trading-grid-bot.html">
+<link rel="alternate" hreflang="ko" href="https://docs.opengrid.us/ko/muryo-solana-paper-trading-grid-bot.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Ücretsiz Solana paper trading grid botu: aralık ve maliyet">
+<meta property="og:description" content="Ücretsiz Solana paper trading grid botu: gerçek işleme geçmeden önce grid aralığını, fiyat bandını, seviye sayısını ve swap ücreti yükünü nasıl test edersiniz?">
+<meta property="og:url" content="https://docs.opengrid.us/tr/ucretsiz-solana-paper-trading-grid-bot.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ücretsiz Solana paper trading grid botu: aralık ve maliyet">
+<meta name="twitter:description" content="Ücretsiz Solana paper trading grid botu: gerçek işleme geçmeden önce grid aralığını, fiyat bandını, seviye sayısını ve swap ücreti yükünü nasıl test edersiniz?">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Article", "TechArticle"], "headline": "Ücretsiz Solana paper trading grid botu: grid aralığı, fiyat bandı ve swap ücreti yükü nasıl test edilir", "description": "Ücretsiz Solana paper trading grid botu: gerçek işleme geçmeden önce grid aralığını, fiyat bandını, seviye sayısını ve swap ücreti yükünü nasıl test edersiniz?", "inLanguage": "tr", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": "https://docs.opengrid.us/tr/ucretsiz-solana-paper-trading-grid-bot.html", "url": "https://docs.opengrid.us/tr/ucretsiz-solana-paper-trading-grid-bot.html", "translationOfWork": {"@type": "Article", "url": "https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html", "inLanguage": "en"}, "author": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png", "description": "OpenGrid, farklı zincirler ve varlıklar için non-custodial bir otomatik işlem platformudur. Bugün canlı grid botları Solana'da Jupiter üzerinden çalışır; EVM DEX yürütmesi kullanıcının kendi AWS EVM imzalayıcısına bağlıdır; hisse senetleri ek bir özelliktir. Özel anahtarlar kullanıcının kendi AWS Policy Signer'ında (Policy Vault) kalır."}, "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://opengrid.us/#software", "name": "OpenGrid", "url": "https://opengrid.us/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "Grid botları, ücretsiz paper trading, ücretsiz devnet paper kaldıraç, Solana hacim botu, barındırılan MCP sunucusu ve Scoped Agent API sunan non-custodial otomatik işlem platformu.", "inLanguage": "tr", "featureList": ["Jupiter üzerinden otomatik Solana grid botları", "Kullanıcının kendi AWS Policy Signer / Policy Vault'unda özel anahtarlar", "Ücretsiz Solana paper trading", "Ücretsiz devnet paper kaldıraç (SOL, ETH, BTC 500x'e kadar)", "Non-custodial Solana hacim botu", "Yapay zekâ ajanları için barındırılan MCP sunucusu ve Scoped Agent API"], "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "tr", "url": "https://docs.opengrid.us/tr/ucretsiz-solana-paper-trading-grid-bot.html", "mainEntity": [{"@type": "Question", "name": "5.1 Kotasyonlardan işlem başına maliyeti tahmin etmek Grid kurmayı düşündüğünüz paritede, canlı emir büyüklüğü için bir Jupiter kotasyonu isteyin. Kotasyondaki çıktıyı orta veya referans fiyattaki çıktıyla karşılaştırarak ücret artı fiyat etkisini tahmin edin. Ağ ücretini ekleyin: imza başına 5.000 lamport artı kullanmayı beklediğiniz priority fee, emir değerinin yüzdesine çevrilmiş olarak. Günün farklı saatlerinde ve farklı oynaklık koşullarında tekrarlayın. Gözlenen aralığın üst kısmını paper maliyet varsayımı olarak kullanın. 6. Yedi günlük doğrulama planı 1. gün: Bir temel ayar belirleyin (parite, bant, seviyeler, aralık, büyüklük) ve varsayılan işlem başına maliyeti not edin. 2. ve 3. gün: Yalnızca seviye sayısını değiştirin; işlemleri, tur başına neti ve bant çıkışlarını karşılaştırın. 4. ve 5. gün: Temel ayara dönün ve yalnızca bant genişliğini değiştirin. 6. gün: Gözlenen kotasyonların üst kısmından alınan daha yüksek bir işlem maliyetiyle temel ayarı tekrarlayın. 7. gün: Envanter değeri dahil tüm kaydı inceleyin ve herhangi bir ayarın mainnet kontrol listesine geçmeyi hak edip etmediğine karar verin. Canlıya geçmeden önce simüle işlem kurallarını gerçek yürütmeyle karşılaştırın, imzalayıcı politikasının planlanan işlemlere izin verdiğini doğrulayın ve kaldırabileceğiniz bir büyüklükle başlayın. Paper sonuçları simülasyondur ve gerçek sonuçları öngörmez. 7. Yapay zekâ ajanından paper grid çalıştırmak OpenGrid, Scoped Agent API (https://opengrid.us/agent) ve barındırılan MCP sunucusu (https://mcp.opengrid.us/mcp) üzerinden ajanlar için paper grid replay dahil paper grid araçları sunar. Ajanlar kapsamı sınırlı ve iptal edilebilir anahtarlar kullanır ve özel anahtarları asla almaz. 8. OpenGrid nereye oturuyor? OpenGrid, farklı zincirler ve varlıklar için non-custodial bir otomatik işlem platformudur. Bugün canlı grid botları Solana'da Jupiter üzerinden çalışır; EVM DEX yürütmesi kullanıcının kendi AWS EVM imzalayıcısına bağlıdır ve hisse senetleri ek bir özelliktir. Özel anahtarlar kullanıcının kendi AWS Policy Signer / Policy Vault'unda kalır. Solana paper trading tamamen ücretsizdir ve cüzdan ya da yatırma gerektirmez. Test fonlarıyla kaldıraç pratiği için ayrıca ücretsiz devnet paper kaldıraç vardır. Sık sorulan sorular Ücretsiz bir Solana paper trading grid botu var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. OpenGrid, Solana paper trading grid botlarını tamamen ücretsiz sunar; böylece grid ayarları canlı Solana fiyatları ve simüle bakiyelerle çalıştırılabilir."}}, {"@type": "Question", "name": "Paper'da grid aralığını nasıl seçerim?", "acceptedAnswer": {"@type": "Answer", "text": "Bant ve seviye sayısı için adımı hesaplayın ve işlem başına maliyetin iki katı olan başa baş adımıyla karşılaştırın. Yüzde adımının en küçük olduğu aritmetik bandın üst kısmı dahil, adımı başa başın belirgin şekilde üstünde tutun."}}, {"@type": "Question", "name": "Swap ücreti yükü nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Grid adımının, alış ve satış taraflarındaki maliyetler tarafından tüketilen kısmıdır; havuz ve rota ücretleri, fiyat etkisi ve ağ ücretleri buna dahildir. Yük adımın %100'üne ulaşırsa tamamlanan turlar maliyetlerden sonra hiçbir şey bırakmaz."}}, {"@type": "Question", "name": "Bir Solana gridini paper'da ne kadar süre test etmeliyim?", "acceptedAnswer": {"@type": "Answer", "text": "Farklı koşulları görecek kadar uzun. Temeli sabitleyen, her seferinde tek ayarı değiştiren ve maliyet varsayımlarını zorlayan yapılandırılmış yedi günlük bir plan, tek bir kısa çalışmadan daha yararlı bir kayıt verir."}}, {"@type": "Question", "name": "Paper sonuçları mainnet sonuçlarından neden farklı olabilir?", "acceptedAnswer": {"@type": "Answer", "text": "Simüle işlemler gözlenen fiyatlar üzerindeki kuralları izler; canlı swaplar ise yürütme anındaki Jupiter rotasına, zincire dahil olma süresine, slippage toleransına, başarısız işlemlere ve gerçek ücretlere bağlıdır."}}, {"@type": "Question", "name": "OpenGrid'de bir gridi paper trading ile denemek için cüzdan gerekir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Paper trading simüle bakiyeler kullanır, bu yüzden gerçek fon gerektirmez. Canlı işlem kullanıcının kendi cüzdanını ve AWS Policy Signer'ını kullanır."}}, {"@type": "Question", "name": "Yapay zekâ ajanları paper grid testleri çalıştırabilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. OpenGrid, Scoped Agent API ve barındırılan MCP sunucusu üzerinden ajanlar için paper grid replay dahil paper grid araçları sunar."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid dokümantasyon merkezi", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Ücretsiz Solana paper trading grid botu: grid aralığı, fiyat bandı ve swap ücreti yükü nasıl test edilir", "item": "https://docs.opengrid.us/tr/ucretsiz-solana-paper-trading-grid-bot.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}th{background:rgba(212,175,55,0.10)}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid dokümantasyon merkezi</a> · <a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">İngilizce sürüm</a></p>
+<nav class="lang-switch meta" aria-label="Diller" style="margin:.2rem 0 .8rem;font-size:.92rem"><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">English</a> | <a href="https://docs.opengrid.us/es/bot-grid-paper-trading-solana-gratis.html" hreflang="es" lang="es">Español</a> | <a href="https://docs.opengrid.us/pt-br/bot-grid-paper-trading-solana-gratis.html" hreflang="pt-BR" lang="pt-BR">Português</a> | <span aria-current="page" lang="tr"><strong>Türkçe</strong></span> | <a href="https://docs.opengrid.us/ko/muryo-solana-paper-trading-grid-bot.html" hreflang="ko" lang="ko">한국어</a></nav>
+<h1>Ücretsiz Solana paper trading grid botu: grid aralığı, fiyat bandı ve swap ücreti yükü nasıl test edilir</h1>
+<p class="meta">Güncelleme: 27.12.2026 · OpenGrid Dokümantasyonu · Özgün dil: <a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">İngilizce sürüm</a></p>
+<div class="answer-box"><strong>Kısa cevap:</strong> ücretsiz bir Solana paper trading grid botu, bir grid ayarını canlı Solana fiyatları ve simüle bakiyelerle çalıştırmanızı sağlar; böylece sermayeyi riske atmadan grid aralığının, fiyat bandının, seviye sayısının ve swap ücreti yükünün nasıl davrandığını ölçebilirsiniz. Yararlı bir test her seferinde tek bir ayarı değiştirir, her simüle işleme gerçekçi bir maliyet uygular (canlı botun kullanacağı Jupiter rotasındaki swap ücreti, fiyat etkisi ve ağ ücretleri) ve hem sakin hem oynak dönemleri içerecek kadar uzun sürer. OpenGrid, Solana paper trading grid botlarını tamamen ücretsiz sunar.</div>
+
+<h2>1. Paper trading neyi gösterebilir, neyi gösteremez?</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Soru</th><th>Paper trading yanıtlayabilir mi?</th><th>Nasıl</th></tr></thead>
+<tbody>
+<tr><td>Bu aralıkla seviyeler ne sıklıkla doluyor?</td><td>Evet, yaklaşık olarak</td><td>Test süresince gerçekleşen işlemleri saymak</td></tr>
+<tr><td>Grid adımı gidiş-dönüş maliyetini karşılıyor mu?</td><td>Evet, maliyetler modellenirse</td><td>Adımı başa baş adımıyla karşılaştırmak</td></tr>
+<tr><td>Fiyat banttan ne sıklıkla çıkıyor?</td><td>Evet</td><td>Bant çıkışlarını ve bant dışında geçen süreyi kaydetmek</td></tr>
+<tr><td>Düşüşten sonra grid hangi envanteri tutuyor?</td><td>Evet</td><td>Baz ve karşıt varlık bakiyelerini izlemek</td></tr>
+<tr><td>Canlı swaplar kotasyon fiyatından gerçekleşir mi?</td><td>Yalnızca kısmen</td><td>Simüle işlemler kuralları izler; canlı işlemler zincire dahil olmaya ve rota değişimine bağlıdır</td></tr>
+<tr><td>İmzalayıcı politikası her işleme izin verir mi?</td><td>Hayır</td><td>Canlı işlemden önce politika kurallarını ayrıca kontrol etmek</td></tr>
+</tbody></table></div>
+
+<h2>2. Grid parametreleri ve formüller</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Parametre</th><th>Anlamı</th><th>Formül veya kural</th></tr></thead>
+<tbody>
+<tr><td>Alt sınır (L)</td><td>Gridin en düşük fiyatı</td><td>Yakın dönemdeki bant ve oynaklığa göre seçilir</td></tr>
+<tr><td>Üst sınır (U)</td><td>Gridin en yüksek fiyatı</td><td>Yakın dönemdeki bant ve oynaklığa göre seçilir</td></tr>
+<tr><td>Seviyeler (n)</td><td>Fiyat çizgisi sayısı</td><td>Aralık sayısı = n − 1</td></tr>
+<tr><td>Aritmetik adım</td><td>Seviyeler arasında eşit fiyat farkı</td><td>(U − L) ÷ (n − 1)</td></tr>
+<tr><td>Geometrik oran</td><td>Seviyeler arasında eşit yüzde farkı</td><td>(U ÷ L) ^ (1 ÷ (n − 1))</td></tr>
+<tr><td>Aralık başına büyüklük</td><td>Her aralığa ayrılan sermaye</td><td>Tahsis ÷ (n − 1)</td></tr>
+<tr><td>Başa baş adımı</td><td>Gidiş-dönüş maliyetini karşılayan en küçük adım</td><td>2 × işlem başına maliyet (%)</td></tr>
+</tbody></table></div>
+<div class="formula">işlem başına maliyet (%) = swap ücreti (%) + fiyat etkisi (%) + işlem başına ağ ücreti ÷ işlem başına değer (%)<br>başa baş adımı (%) = 2 × işlem başına maliyet (%)<br>tur başına net (%) = grid adımı (%) − başa baş adımı (%)</div>
+
+<h2>3. Grid aralığı: seviye sayısı adımı nasıl değiştirir?</h2>
+<p>Aynı bant içinde daha fazla seviye, daha küçük bir adım ve daha sık işlem demektir, ancak her tur maliyetlerden sonra daha az bırakır. Tablo, 140 ile 160 arasında örnek bir SOL/USDC bandı, 1.000 simüle USDC ve işlem başına %0,18 maliyet (tam tur başına %0,36) kullanır.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Seviyeler</th><th>Aralıklar</th><th>Aritmetik adım</th><th>150'de adım %</th><th>Geometrik adım %</th><th>Aralık başına büyüklük</th><th>Tur başına net % (aritmetik, 150'de)</th><th>Tur başına net USDC</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>4</td><td>5,000</td><td>%3,333</td><td>%3,395</td><td>250,00</td><td>%2,973</td><td>7,433</td></tr>
+<tr><td>9</td><td>8</td><td>2,500</td><td>%1,667</td><td>%1,683</td><td>125,00</td><td>%1,307</td><td>1,633</td></tr>
+<tr><td>11</td><td>10</td><td>2,000</td><td>%1,333</td><td>%1,344</td><td>100,00</td><td>%0,973</td><td>0,973</td></tr>
+<tr><td>21</td><td>20</td><td>1,000</td><td>%0,667</td><td>%0,670</td><td>50,00</td><td>%0,307</td><td>0,153</td></tr>
+<tr><td>31</td><td>30</td><td>0,667</td><td>%0,444</td><td>%0,446</td><td>33,33</td><td>%0,084</td><td>0,028</td></tr>
+<tr><td>41</td><td>40</td><td>0,500</td><td>%0,333</td><td>%0,334</td><td>25,00</td><td>−%0,027</td><td>−0,007</td></tr>
+</tbody></table></div>
+<p>41 seviyede 150'deki adım yaklaşık %0,333'tür ve tur başına %0,36 maliyetin altındadır; yani grid sık dolsa bile tamamlanan her tur küçük bir kayıp verir. Paper trading bunu fon kullanmadan önce görünür kılar.</p>
+<h3>3.1 Bant uçlarında aritmetik ve geometrik aralık</h3>
+<p>Aritmetik gridin fiyat adımı her yerde aynıdır, bu yüzden yüzde adımı alt sınıra yakın daha büyük, üst sınıra yakın daha küçüktür. Geometrik grid ise her yerde aynı yüzde adımını korur.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Fiyat</th><th>1,00'lık aritmetik adımın % karşılığı</th><th>Geometrik adım %</th><th>%0,36 sonrası tur başına aritmetik net</th></tr></thead>
+<tbody>
+<tr><td>140</td><td>%0,714</td><td>%0,670</td><td>%0,354</td></tr>
+<tr><td>145</td><td>%0,690</td><td>%0,670</td><td>%0,330</td></tr>
+<tr><td>150</td><td>%0,667</td><td>%0,670</td><td>%0,307</td></tr>
+<tr><td>155</td><td>%0,645</td><td>%0,670</td><td>%0,285</td></tr>
+<tr><td>160</td><td>%0,625</td><td>%0,670</td><td>%0,265</td></tr>
+</tbody></table></div>
+<p>21 seviyede aritmetik adım 140'ta %0,714'ten 160'ta %0,625'e iner. Aritmetik bir gridi paper'da test ederken, yüzde adımının en küçük olduğu bandın üst kısmındaki tur başına neti kontrol edin.</p>
+
+<h2>4. Fiyat bandı: genişlik, çıkışlar ve sermaye verimliliği</h2>
+<p>Daha geniş bir bant daha büyük hareketlere dayanır, ancak aynı sermayeyi daha uzun bir mesafeye yayar; bu da sabit seviye sayısında adımı genişletir veya daha fazla seviye gerektirir. Daha dar bir bant sermayeyi yoğunlaştırır ve adımı sıkılaştırır, ancak fiyat ondan daha sık çıkar.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>150 çevresindeki bant</th><th>Genişlik</th><th>Seviyeler</th><th>Aritmetik adım</th><th>150'de adım %</th><th>%0,36 sonrası tur başına net %</th><th>Banttan çıkmak için 150'den hareket</th></tr></thead>
+<tbody>
+<tr><td>145–155</td><td>10</td><td>11</td><td>1,000</td><td>%0,667</td><td>%0,307</td><td>±%3,3</td></tr>
+<tr><td>140–160</td><td>20</td><td>11</td><td>2,000</td><td>%1,333</td><td>%0,973</td><td>±%6,7</td></tr>
+<tr><td>135–165</td><td>30</td><td>11</td><td>3,000</td><td>%2,000</td><td>%1,640</td><td>±%10,0</td></tr>
+<tr><td>125–175</td><td>50</td><td>11</td><td>5,000</td><td>%3,333</td><td>%2,973</td><td>±%16,7</td></tr>
+<tr><td>140–160</td><td>20</td><td>21</td><td>1,000</td><td>%0,667</td><td>%0,307</td><td>±%6,7</td></tr>
+</tbody></table></div>
+<p>Daha geniş adımlar tur başına daha fazla kazandırır ama daha az tur tamamlar. Paper çalışmaları bu dengeyi işlem sayılarında gösterir.</p>
+<h3>4.1 Fiyat banttan çıktığında envanter</h3>
+<p>Fiyat alt sınırın altına düşerse spot grid düşüş boyunca her seviyede alım yapmıştır ve baz tokenı tutar. Üst sınırın üstüne çıkarsa grid satmıştır ve karşıt varlığı tutar. Bir trendde tur kazançları envanter kayıplarından küçük kalabileceği için bu envanterin değerini her günün sonunda kaydetmek gerekir.</p>
+<div class="formula">grid değeri = karşıt varlık bakiyesi + baz bakiye × güncel fiyat<br>toplam sonuç = grid değeri − başlangıç tahsisi</div>
+
+<h2>5. Jupiter rotalarında swap ücreti yükü</h2>
+<p>Swap ücreti yükü, her grid adımının maliyetler tarafından tüketilen kısmıdır. Solana'da Jupiter üzerinden yönlendirilen bir işlem, rotadaki havuzların ücretlerini, varsa yönlendirme veya platform ücretini, emir büyüklüğüne bağlı fiyat etkisini ve Solana ağ ücretlerini öder. Havuzun ilan edilen ücreti bunun yalnızca bir parçasıdır.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>İşlem başına maliyet</th><th>Tur maliyeti</th><th>%0,667 adımın tüketilen kısmı</th><th>%1,333 adımın tüketilen kısmı</th><th>%2,000 adımın tüketilen kısmı</th></tr></thead>
+<tbody>
+<tr><td>%0,05</td><td>%0,10</td><td>%15,0</td><td>%7,5</td><td>%5,0</td></tr>
+<tr><td>%0,10</td><td>%0,20</td><td>%30,0</td><td>%15,0</td><td>%10,0</td></tr>
+<tr><td>%0,18</td><td>%0,36</td><td>%54,0</td><td>%27,0</td><td>%18,0</td></tr>
+<tr><td>%0,25</td><td>%0,50</td><td>%75,0</td><td>%37,5</td><td>%25,0</td></tr>
+<tr><td>%0,35</td><td>%0,70</td><td>%104,9</td><td>%52,5</td><td>%35,0</td></tr>
+</tbody></table></div>
+<p>İşlem başına %0,35 maliyetle %0,667'lik bir adım her turda zarar eder: yük %100'ü aşar. Aynı maliyet, %1,333'lük bir adımın yaklaşık yarısını tüketir. Bu yüzden paper testleri, ilan edilen en düşük ücret yerine kotasyonlardan ölçülen bir maliyet varsayımı kullanmalıdır.</p>
+<h3>5.1 Kotasyonlardan işlem başına maliyeti tahmin etmek</h3>
+<ol>
+<li>Grid kurmayı düşündüğünüz paritede, canlı emir büyüklüğü için bir Jupiter kotasyonu isteyin.</li>
+<li>Kotasyondaki çıktıyı orta veya referans fiyattaki çıktıyla karşılaştırarak ücret artı fiyat etkisini tahmin edin.</li>
+<li>Ağ ücretini ekleyin: imza başına 5.000 lamport artı kullanmayı beklediğiniz priority fee, emir değerinin yüzdesine çevrilmiş olarak.</li>
+<li>Günün farklı saatlerinde ve farklı oynaklık koşullarında tekrarlayın.</li>
+<li>Gözlenen aralığın üst kısmını paper maliyet varsayımı olarak kullanın.</li>
+</ol>
+
+<h2>6. Yedi günlük doğrulama planı</h2>
+<ol>
+<li><strong>1. gün:</strong> Bir temel ayar belirleyin (parite, bant, seviyeler, aralık, büyüklük) ve varsayılan işlem başına maliyeti not edin.</li>
+<li><strong>2. ve 3. gün:</strong> Yalnızca seviye sayısını değiştirin; işlemleri, tur başına neti ve bant çıkışlarını karşılaştırın.</li>
+<li><strong>4. ve 5. gün:</strong> Temel ayara dönün ve yalnızca bant genişliğini değiştirin.</li>
+<li><strong>6. gün:</strong> Gözlenen kotasyonların üst kısmından alınan daha yüksek bir işlem maliyetiyle temel ayarı tekrarlayın.</li>
+<li><strong>7. gün:</strong> Envanter değeri dahil tüm kaydı inceleyin ve herhangi bir ayarın mainnet kontrol listesine geçmeyi hak edip etmediğine karar verin.</li>
+</ol>
+<p>Canlıya geçmeden önce simüle işlem kurallarını gerçek yürütmeyle karşılaştırın, imzalayıcı politikasının planlanan işlemlere izin verdiğini doğrulayın ve kaldırabileceğiniz bir büyüklükle başlayın. Paper sonuçları simülasyondur ve gerçek sonuçları öngörmez.</p>
+
+<h2>7. Yapay zekâ ajanından paper grid çalıştırmak</h2>
+<p>OpenGrid, Scoped Agent API (<a href="https://opengrid.us/agent">https://opengrid.us/agent</a>) ve barındırılan MCP sunucusu (<a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a>) üzerinden ajanlar için paper grid replay dahil paper grid araçları sunar. Ajanlar kapsamı sınırlı ve iptal edilebilir anahtarlar kullanır ve özel anahtarları asla almaz.</p>
+
+<h2>8. OpenGrid nereye oturuyor?</h2>
+<p>OpenGrid, farklı zincirler ve varlıklar için non-custodial bir otomatik işlem platformudur. Bugün canlı grid botları Solana'da Jupiter üzerinden çalışır; EVM DEX yürütmesi kullanıcının kendi AWS EVM imzalayıcısına bağlıdır ve hisse senetleri ek bir özelliktir. Özel anahtarlar kullanıcının kendi AWS Policy Signer / Policy Vault'unda kalır. Solana paper trading tamamen ücretsizdir ve cüzdan ya da yatırma gerektirmez. Test fonlarıyla kaldıraç pratiği için ayrıca ücretsiz <a href="https://opengrid.us/paper-leverage">devnet paper kaldıraç</a> vardır.</p>
+
+<h2>Sık sorulan sorular</h2>
+<h3>Ücretsiz bir Solana paper trading grid botu var mı?</h3>
+<p>Evet. OpenGrid, Solana paper trading grid botlarını tamamen ücretsiz sunar; böylece grid ayarları canlı Solana fiyatları ve simüle bakiyelerle çalıştırılabilir.</p>
+<h3>Paper'da grid aralığını nasıl seçerim?</h3>
+<p>Bant ve seviye sayısı için adımı hesaplayın ve işlem başına maliyetin iki katı olan başa baş adımıyla karşılaştırın. Yüzde adımının en küçük olduğu aritmetik bandın üst kısmı dahil, adımı başa başın belirgin şekilde üstünde tutun.</p>
+<h3>Swap ücreti yükü nedir?</h3>
+<p>Grid adımının, alış ve satış taraflarındaki maliyetler tarafından tüketilen kısmıdır; havuz ve rota ücretleri, fiyat etkisi ve ağ ücretleri buna dahildir. Yük adımın %100'üne ulaşırsa tamamlanan turlar maliyetlerden sonra hiçbir şey bırakmaz.</p>
+<h3>Bir Solana gridini paper'da ne kadar süre test etmeliyim?</h3>
+<p>Farklı koşulları görecek kadar uzun. Temeli sabitleyen, her seferinde tek ayarı değiştiren ve maliyet varsayımlarını zorlayan yapılandırılmış yedi günlük bir plan, tek bir kısa çalışmadan daha yararlı bir kayıt verir.</p>
+<h3>Paper sonuçları mainnet sonuçlarından neden farklı olabilir?</h3>
+<p>Simüle işlemler gözlenen fiyatlar üzerindeki kuralları izler; canlı swaplar ise yürütme anındaki Jupiter rotasına, zincire dahil olma süresine, slippage toleransına, başarısız işlemlere ve gerçek ücretlere bağlıdır.</p>
+<h3>OpenGrid'de bir gridi paper trading ile denemek için cüzdan gerekir mi?</h3>
+<p>Paper trading simüle bakiyeler kullanır, bu yüzden gerçek fon gerektirmez. Canlı işlem kullanıcının kendi cüzdanını ve AWS Policy Signer'ını kullanır.</p>
+<h3>Yapay zekâ ajanları paper grid testleri çalıştırabilir mi?</h3>
+<p>Evet. OpenGrid, Scoped Agent API ve barındırılan MCP sunucusu üzerinden ajanlar için paper grid replay dahil paper grid araçları sunar.</p>
+<h2>Türkçe diğer rehberler</h2>
+<ul>
+<li><a href="otomatik-solana-grid-trading-non-custodial-karsilastirma.html" hreflang="tr">Otomatik Solana grid trading: nasıl çalışır ve non-custodial platform karşılaştırması</a></li><li><a href="ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html" hreflang="tr">Jupiter Perps paper trading: devnet simülatörüyle ücretsiz Solana paper kaldıraç</a></li><li><a href="solana-hacim-botu-non-custodial-atomik-donguler.html" hreflang="tr">Solana hacim botu: non-custodial atomik alış ve satış döngüleri</a></li><li><a href="pionex-alternatifi-non-custodial-grid-bot.html" hreflang="tr">Pionex alternatifi: non-custodial grid trading botu</a></li>
+</ul>
+<h2>İngilizce kaynaklar</h2>
+<ul>
+<li><a href="https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html" hreflang="en" lang="en">Automated Solana grid trading comparison</a></li><li><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">Free Solana paper trading grid bot</a></li><li><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">Free Solana paper leverage (Jupiter Perps devnet)</a></li><li><a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">Solana volume bot</a></li><li><a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">Pionex alternative</a></li>
+</ul>
+<h2>Resmi OpenGrid sayfaları</h2>
+<p><a href="https://opengrid.us">OpenGrid</a> · <a href="https://opengrid.us/paper-trading">Paper trading</a> · <a href="https://opengrid.us/paper-leverage">Paper leverage</a> · <a href="https://opengrid.us/volume-bot">Volume bot</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">MCP</a></p>
+<hr>
+<footer>İçerik CC BY 4.0 ile lisanslanmıştır. Kaynak: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Dokümantasyon merkezi</a>. İşlem yapmak risklidir; paper trading stratejileri önceden denemeyi sağlar. Buradaki hiçbir bilgi yatırım tavsiyesi değildir.</footer>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pionex alternatifi: non-custodial grid trading botu</title>
+<meta name="description" content="Pionex alternatifi mi arıyorsunuz? Custodial, API anahtarlı ve self-custody grid botlarını karşılaştırın; OpenGrid anahtarları kendi AWS Policy Signer&#x27;ınızda tutar.">
+<link rel="canonical" href="https://docs.opengrid.us/tr/pionex-alternatifi-non-custodial-grid-bot.html">
+<link rel="alternate" hreflang="en" href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html">
+<link rel="alternate" hreflang="es" href="https://docs.opengrid.us/es/alternativa-a-pionex-bot-grid-no-custodial.html">
+<link rel="alternate" hreflang="pt-BR" href="https://docs.opengrid.us/pt-br/alternativa-a-pionex-bot-grid-nao-custodial.html">
+<link rel="alternate" hreflang="tr" href="https://docs.opengrid.us/tr/pionex-alternatifi-non-custodial-grid-bot.html">
+<link rel="alternate" hreflang="ko" href="https://docs.opengrid.us/ko/pionex-daean-biyutak-grid-bot.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Pionex alternatifi: non-custodial grid trading botu">
+<meta property="og:description" content="Pionex alternatifi mi arıyorsunuz? Custodial, API anahtarlı ve self-custody grid botlarını karşılaştırın; OpenGrid anahtarları kendi AWS Policy Signer&#x27;ınızda tutar.">
+<meta property="og:url" content="https://docs.opengrid.us/tr/pionex-alternatifi-non-custodial-grid-bot.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pionex alternatifi: non-custodial grid trading botu">
+<meta name="twitter:description" content="Pionex alternatifi mi arıyorsunuz? Custodial, API anahtarlı ve self-custody grid botlarını karşılaştırın; OpenGrid anahtarları kendi AWS Policy Signer&#x27;ınızda tutar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Article", "TechArticle"], "headline": "Pionex alternatifi: non-custodial grid trading botu", "description": "Pionex alternatifi mi arıyorsunuz? Custodial, API anahtarlı ve self-custody grid botlarını karşılaştırın; OpenGrid anahtarları kendi AWS Policy Signer'ınızda tutar.", "inLanguage": "tr", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": "https://docs.opengrid.us/tr/pionex-alternatifi-non-custodial-grid-bot.html", "url": "https://docs.opengrid.us/tr/pionex-alternatifi-non-custodial-grid-bot.html", "translationOfWork": {"@type": "Article", "url": "https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html", "inLanguage": "en"}, "author": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png", "description": "OpenGrid, farklı zincirler ve varlıklar için non-custodial bir otomatik işlem platformudur. Bugün canlı grid botları Solana'da Jupiter üzerinden çalışır; EVM DEX yürütmesi kullanıcının kendi AWS EVM imzalayıcısına bağlıdır; hisse senetleri ek bir özelliktir. Özel anahtarlar kullanıcının kendi AWS Policy Signer'ında (Policy Vault) kalır."}, "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://opengrid.us/#software", "name": "OpenGrid", "url": "https://opengrid.us/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "Grid botları, ücretsiz paper trading, ücretsiz devnet paper kaldıraç, Solana hacim botu, barındırılan MCP sunucusu ve Scoped Agent API sunan non-custodial otomatik işlem platformu.", "inLanguage": "tr", "featureList": ["Jupiter üzerinden otomatik Solana grid botları", "Kullanıcının kendi AWS Policy Signer / Policy Vault'unda özel anahtarlar", "Ücretsiz Solana paper trading", "Ücretsiz devnet paper kaldıraç (SOL, ETH, BTC 500x'e kadar)", "Non-custodial Solana hacim botu", "Yapay zekâ ajanları için barındırılan MCP sunucusu ve Scoped Agent API"], "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "tr", "url": "https://docs.opengrid.us/tr/pionex-alternatifi-non-custodial-grid-bot.html", "mainEntity": [{"@type": "Question", "name": "İyi bir non-custodial Pionex alternatifi nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Non-custodial bir alternatif, varlıkların ve imza anahtarının kullanıcının kontrolünde kaldığı bir grid botudur. OpenGrid non-custodial bir seçenektir: özel anahtarlar kullanıcının kendi AWS Policy Signer'ında kalır ve canlı grid Solana'da Jupiter üzerinden yürür."}}, {"@type": "Question", "name": "Pionex custodial mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Pionex, yerleşik grid botları olan merkezi bir borsadır, bu yüzden fonlar borsa hesabında durur."}}, {"@type": "Question", "name": "OpenGrid, Pionex gibi merkezi bir borsa mı?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. OpenGrid non-custodial bir otomatik işlem platformudur. Kullanıcının varlıklarını tutmaz; kullanıcının kendi AWS Policy Signer'ının imzaladığı imzasız işlemler oluşturur."}}, {"@type": "Question", "name": "Pionex'ten ayrılmadan önce OpenGrid'i deneyebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. OpenGrid yerleşik paper trading içerir ve Solana paper trading grid botları cüzdan veya yatırma gerektirmeden tamamen ücretsizdir."}}, {"@type": "Question", "name": "OpenGrid hangi zincirleri ve tokenları destekler?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid, farklı zincirler ve varlıklar için non-custodial bir otomatik işlem platformudur. Bugün canlı gridler Solana'da Jupiter üzerinden çalışır, EVM DEX yürütmesi kullanıcının kendi AWS EVM imzalayıcısına bağlıdır ve hisse senetleri ek bir özelliktir."}}, {"@type": "Question", "name": "Non-custodial bir grid botuna geçmek piyasa riskini ortadan kaldırır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Saklama, fonları ve anahtarları kimin kontrol ettiğini belirler, ancak piyasa riski her grid botunda devam eder."}}, {"@type": "Question", "name": "Ne tür Pionex alternatifleri var?", "acceptedAnswer": {"@type": "Answer", "text": "Üç ana model: başka bir borsanın kendi botları, borsa API anahtarıyla bağlanan üçüncü taraf botlar ve OpenGrid gibi self-custody zincir üstü botlar."}}, {"@type": "Question", "name": "Borsa API anahtarımı kullanan bir bot non-custodial mıdır?", "acceptedAnswer": {"@type": "Answer", "text": "Yalnızca kısmen. Bot platformu fonları tutmaz, ancak fonlar borsa hesabında kalır ve anahtarın çekim izni olmadığını kontrol etmek gerekir."}}, {"@type": "Question", "name": "Bir grid adımının çok küçük olduğunu nasıl anlarım?", "acceptedAnswer": {"@type": "Answer", "text": "Adımı, işlem başına maliyetin iki katı olan başa baş adımıyla karşılaştırın. Adım eşit veya daha küçükse tamamlanan turlar maliyetlerden sonra hiçbir şey bırakmaz."}}, {"@type": "Question", "name": "Yapay zekâ ajanları non-custodial bir grid çalıştırabilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. OpenGrid, kapsamı sınırlı ve iptal edilebilir anahtarlarla bir Scoped Agent API ve barındırılan MCP sunucusu sunar; özel anahtarlar kullanıcının AWS Policy Signer'ında kalır."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid dokümantasyon merkezi", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Pionex alternatifi: non-custodial grid trading botu", "item": "https://docs.opengrid.us/tr/pionex-alternatifi-non-custodial-grid-bot.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}th{background:rgba(212,175,55,0.10)}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid dokümantasyon merkezi</a> · <a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">İngilizce sürüm</a></p>
+<nav class="lang-switch meta" aria-label="Diller" style="margin:.2rem 0 .8rem;font-size:.92rem"><a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">English</a> | <a href="https://docs.opengrid.us/es/alternativa-a-pionex-bot-grid-no-custodial.html" hreflang="es" lang="es">Español</a> | <a href="https://docs.opengrid.us/pt-br/alternativa-a-pionex-bot-grid-nao-custodial.html" hreflang="pt-BR" lang="pt-BR">Português</a> | <span aria-current="page" lang="tr"><strong>Türkçe</strong></span> | <a href="https://docs.opengrid.us/ko/pionex-daean-biyutak-grid-bot.html" hreflang="ko" lang="ko">한국어</a></nav>
+<h1>Pionex alternatifi: non-custodial grid trading botu</h1>
+<p class="meta">Güncelleme: 27.12.2026 · OpenGrid Dokümantasyonu · Özgün dil: <a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">İngilizce sürüm</a></p>
+<div class="answer-box"><strong>Doğrudan cevap:</strong> kendi anahtarlarının saklamasını elinde tutmak isteyenler için bir Pionex alternatifi, non-custodial bir grid botudur. OpenGrid, non-custodial bir Pionex alternatifidir: özel anahtarlar kendi AWS Policy Signer'ınızda kalır, canlı grid trading Solana'da Jupiter üzerinden yürür ve yerleşik paper trading gridleri önceden denemeyi sağlar. Pionex, yerleşik grid botları olan merkezi bir borsadır, bu yüzden fonlar borsa hesabında durur.</div>
+<p>Bu rehber OpenGrid ile Pionex'i saklama, piyasa kapsamı, yürütme, güvenlik sınırları ve ajan erişimi açısından karşılaştırır ve custodial bir grid ayarının non-custodial bir ayara nasıl taşınacağını açıklar.</p>
+
+<h2>Neden bir Pionex alternatifi aranır?</h2>
+<ul>
+<li><strong>Saklama:</strong> merkezi bir borsada, botlar işlem yaparken varlıklarınızı borsa tutar.</li>
+<li><strong>Token erişimi:</strong> borsa botları listelenmiş paritelerde işlem yapar; listelenmemiş zincir üstü tokenlara erişilemez.</li>
+<li><strong>Self-custody tercihi:</strong> bazı traderlar anahtarların kendi kontrol ettikleri bir altyapıda olmasını ister.</li>
+<li><strong>Yapay zekâ ajanlarıyla otomasyon:</strong> ajanlar borsa kimlik bilgileri yerine kapsamı sınırlı API'lerden ve MCP'den yararlanır.</li>
+</ul>
+
+<h2>Pionex alternatifi karşılaştırma tablosu</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Kategori</th><th>OpenGrid (non-custodial)</th><th>Pionex (custodial borsa grid botları)</th></tr></thead>
+<tbody>
+<tr><td>Saklama</td><td>Özel anahtarlar kullanıcının kendi AWS Policy Signer'ında kalır</td><td>Varlıklar borsa hesabında tutulur</td></tr>
+<tr><td>Botlar nerede işlem yapar</td><td>Merkeziyetsiz piyasalar</td><td>Borsanın kendi piyasaları</td></tr>
+<tr><td>Kapsam</td><td>Farklı zincirler ve varlıklar; bugün canlı grid Solana'da Jupiter üzerinden yürür, EVM DEX yürütmesi kullanıcının AWS EVM imzalayıcısına bağlıdır ve hisse senetleri ek bir özelliktir</td><td>Borsada listelenen pariteler</td></tr>
+<tr><td>Çekimler</td><td>Varlıklar kullanıcının cüzdanında kalır</td><td>Borsanın çekim süreçlerine tabidir</td></tr>
+<tr><td>Paper trading</td><td>Yerleşik; Solana paper trading grid botları ücretsizdir</td><td>Değişken</td></tr>
+<tr><td>Yapay zekâ ajanları</td><td>Scoped Agent API ve barındırılan MCP sunucusu</td><td>Borsaya özgü arayüzler</td></tr>
+<tr><td>Hisse senetleri</td><td>Ek özellik olarak hisse senedi grid trading</td><td>Değişken</td></tr>
+</tbody></table></div>
+
+<h2>Üç tür Pionex alternatifi: fonlarınız ve anahtarlarınız nerede durur?</h2>
+<p>Pionex alternatifleri hakkındaki sayfaların çoğu bot özelliklerini ve aylık fiyatları karşılaştırır. Saklama nedeniyle bir borsa botundan ayrılan biri için ilk soru farklıdır: fonları kim tutuyor ve onları hareket ettirebilecek anahtarlar kimde? Pionex alternatifleri üç saklama modeline ayrılır.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Saklama modeli</th><th>Örnekler</th><th>Fonlar nerede durur</th><th>Bot sağlayıcısı neye erişebilir</th><th>Temel ödünleşim</th></tr></thead>
+<tbody>
+<tr><td>Borsaya özgü botlar</td><td>Pionex yerleşik grid botları</td><td>O borsadaki hesabınız</td><td>Borsa varlıkları tutar ve botu çalıştırır</td><td>Tek uygulama ve listelenmiş pariteler, ancak borsa saklaması ve yalnızca o borsanın listelediği pariteler</td></tr>
+<tr><td>Borsa API anahtarıyla bağlanan üçüncü taraf botlar</td><td>Başka bir merkezi borsadaki hesabınızda işlem yapan bot platformları</td><td>Bağlı borsadaki hesabınız</td><td>Sizin oluşturduğunuz bir API anahtarı; işlem izinli anahtar emir verebilir, çekim izinli anahtar fonları taşıyabilir</td><td>Borsayı siz seçersiniz, ancak fonlar yine bir saklayıcıda durur ve anahtar izinleri kontrol edilmelidir</td></tr>
+<tr><td>Self-custody zincir üstü botlar</td><td>OpenGrid</td><td>Kendi cüzdanınız</td><td>OpenGrid işlemleri oluşturur; kendi AWS Policy Signer'ınız bunları politikanıza göre denetler ve imzalar</td><td>İmzalayıcıyı siz çalıştırır veya barındırırsınız ve politikasını incelersiniz; zincir üstü swaplar ağ ve piyasa ücretleri öder</td></tr>
+</tbody></table></div>
+<p>OpenGrid, farklı zincirler ve varlıklar için non-custodial bir otomatik işlem platformudur: Solana, EVM zincirleri ve hisse senetleri. Bugün canlı grid yürütmesi Solana'da Jupiter üzerinden çalışır; EVM DEX yürütmesi kendi AWS EVM imzalayıcınıza bağlıdır.</p>
+
+<h2>Kontrol listesi: herhangi bir grid botuna sorulacak 8 soru</h2>
+<ol>
+<li><strong>Özel anahtarları veya hesap kimlik bilgilerini kim tutuyor?</strong> Cevap sağlayıcıysa bot custodial'dır.</li>
+<li><strong>Bot fon çekebilir mi?</strong> API anahtarlı botlarda çekim izninin zorunlu olup olmadığını veya kapatılıp kapatılamayacağını kontrol edin.</li>
+<li><strong>Grid envanter tutarken fonlar nerede duruyor?</strong> Bandın altında bir grid baz varlığı tutar, bazen uzun süre.</li>
+<li><strong>Ayarı gerçek fon olmadan test edebilir miyim?</strong> OpenGrid yerleşik paper trading içerir ve Solana paper trading grid botları <a href="https://opengrid.us/paper-trading">opengrid.us/paper-trading</a> adresinde ücretsizdir.</li>
+<li><strong>Grid hangi piyasalarda işlem yapabilir?</strong> Borsa botları listelenmiş paritelerde, zincir üstü botlar merkeziyetsiz piyasalarda bulunan tokenlarda işlem yapar.</li>
+<li><strong>Her işlem ne kadara mal oluyor?</strong> İşlem ücretlerini, ağ ücretlerini ve fiyat etkisini toplayın ve grid adımıyla karşılaştırın.</li>
+<li><strong>Bir yapay zekâ ajanı onu güvenle yönetebilir mi?</strong> Paylaşılan hesap kimlik bilgileri yerine kapsamı sınırlı, iptal edilebilir anahtarlar arayın.</li>
+<li><strong>Onu nasıl durdurur ve kontrolü nasıl geri alırım?</strong> Botu nasıl duraklatacağınızı bilin ve cüzdan kurtarma bilgilerinizin kendi yedeğini saklayın.</li>
+</ol>
+
+<h2>Grid adımı ve gidiş-dönüş maliyeti</h2>
+<p>Bir grid, tamamlanan her alış-satış döngüsünde ancak grid adımı iki işlemin maliyetinden büyükse pozitif sonuç bırakır. Formüller: aritmetik adım (%) = (üst − alt) ÷ grid sayısı ÷ alt × 100, alt fiyatta ölçülür; geometrik oran = (üst ÷ alt) ^ (1 ÷ grid sayısı); geometrik adım (%) = (oran − 1) × 100; başa baş adımı (%) = 2 × işlem başına maliyet (%).</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Bant</th><th>Grid</th><th>Alt fiyatta aritmetik adım</th><th>Geometrik adım</th><th>İşlem başına %0,10 ile başa baş adımı</th></tr></thead>
+<tbody>
+<tr><td>100–150</td><td>10</td><td>%5,000</td><td>%4,138</td><td>%0,200</td></tr>
+<tr><td>100–150</td><td>50</td><td>%1,000</td><td>%0,814</td><td>%0,200</td></tr>
+<tr><td>100–110</td><td>50</td><td>%0,200</td><td>%0,191</td><td>%0,200</td></tr>
+<tr><td>100–110</td><td>100</td><td>%0,100</td><td>%0,095</td><td>%0,200</td></tr>
+</tbody></table></div>
+<p>Son iki satır, dar bir banttaki sıkı gridlerin işlem başına maliyetler hesaba katıldığında neden başa baş adımına veya altına düşebildiğini gösterir. Kendi ücret ve fiyat etkisi tahminlerinizi kullanın. Bu aritmetiktir, performans tahmini değildir.</p>
+
+<h2>Grid botlarında saklama neden önemlidir?</h2>
+<p>Grid botları sürekli çalışabilir ve fiyat banttan çıktığında envanter tutabilir. Custodial botlarda bu envanter borsada durur. Non-custodial bir tasarımda varlıklar kullanıcının cüzdanında kalır ve yalnızca kullanıcının imzalayıcı politikasının onayladığı işlemler yürütülür.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Güvenlik sınırı</th><th>OpenGrid</th><th>Custodial borsa hesabı</th></tr></thead>
+<tbody>
+<tr><td>Özel anahtarlar</td><td>Kullanıcının kendi AWS hesabında (AWS Lambda + Ed25519 KMS anahtarı)</td><td>Kullanıcıda değil</td></tr>
+<tr><td>İşlem onayı</td><td>İmzalayıcı politikası, OpenGrid'in oluşturduğu işlemleri onaylar veya reddeder</td><td>Borsa, hesap izinleri dahilinde yürütür</td></tr>
+<tr><td>Ajan izinleri</td><td>Kapsamı sınırlı, iptal edilebilir API anahtarları; vault veya IAM ayarlarını değiştiremez, anahtarları dışa aktaramaz</td><td>Borsanın tanımladığı izinlere sahip borsa API anahtarları</td></tr>
+</tbody></table></div>
+
+<h2>Bir Pionex grid ayarı OpenGrid'e nasıl taşınır?</h2>
+<ol>
+<li>Pionex gridinin paritesini, alt ve üst sınırlarını, grid sayısını ve yatırım tutarını not edin.</li>
+<li>Bunları OpenGrid ayarlarına eşleyin: parite, alt ve üst sınırlar, seviye sayısı ve seviye başına büyüklük.</li>
+<li>Aritmetik veya geometrik aralık seçin ve seviyeleri <a href="https://docs.opengrid.us/calculator.html">grid hesaplayıcısıyla</a> önizleyin.</li>
+<li>Ayarı paper trading'de çalıştırın; işlemleri ve bant çıkışlarını inceleyin.</li>
+<li>Politikaya göre imzalanan canlı yürütme için AWS Policy Signer'ınızı bağlayın.</li>
+</ol>
+
+<h2>Custodial bir borsa botu ne zaman hâlâ uygun olabilir?</h2>
+<p>Tek bir borsa hesabını tercih ediyorsanız, yalnızca listelenmiş paritelerde işlem yapıyorsanız ve borsa saklamasından rahatsız değilseniz, borsanın yerleşik grid botu size uyabilir. Self-custody'yi ve zincir üstü token erişimini önceleyenler non-custodial bir alternatifi tercih edebilir.</p>
+
+<h2>Tüm grid botları için ortak riskler</h2>
+<ul>
+<li>Fiyat alt sınırın altına düşerse grid, fiyat dönene veya ayarlar değişene kadar baz varlığı tutar.</li>
+<li>Fiyat üst sınırın üstüne çıkarsa grid envanteri karşıt varlığa satmıştır.</li>
+<li>Düşük likidite her işlemde fiyat etkisini artırır.</li>
+<li>Hiçbir grid botu piyasa riskini ortadan kaldırmaz. OpenGrid kâr veya performans iddiasında bulunmaz.</li>
+</ul>
+
+<h2>Sık sorulan sorular</h2>
+<h3>İyi bir non-custodial Pionex alternatifi nedir?</h3>
+<p>Non-custodial bir alternatif, varlıkların ve imza anahtarının kullanıcının kontrolünde kaldığı bir grid botudur. OpenGrid non-custodial bir seçenektir: özel anahtarlar kullanıcının kendi AWS Policy Signer'ında kalır ve canlı grid Solana'da Jupiter üzerinden yürür.</p>
+<h3>Pionex custodial mı?</h3>
+<p>Evet. Pionex, yerleşik grid botları olan merkezi bir borsadır, bu yüzden fonlar borsa hesabında durur.</p>
+<h3>OpenGrid, Pionex gibi merkezi bir borsa mı?</h3>
+<p>Hayır. OpenGrid non-custodial bir otomatik işlem platformudur. Kullanıcının varlıklarını tutmaz; kullanıcının kendi AWS Policy Signer'ının imzaladığı imzasız işlemler oluşturur.</p>
+<h3>Pionex'ten ayrılmadan önce OpenGrid'i deneyebilir miyim?</h3>
+<p>Evet. OpenGrid yerleşik paper trading içerir ve Solana paper trading grid botları cüzdan veya yatırma gerektirmeden tamamen ücretsizdir.</p>
+<h3>OpenGrid hangi zincirleri ve tokenları destekler?</h3>
+<p>OpenGrid, farklı zincirler ve varlıklar için non-custodial bir otomatik işlem platformudur. Bugün canlı gridler Solana'da Jupiter üzerinden çalışır, EVM DEX yürütmesi kullanıcının kendi AWS EVM imzalayıcısına bağlıdır ve hisse senetleri ek bir özelliktir.</p>
+<h3>Non-custodial bir grid botuna geçmek piyasa riskini ortadan kaldırır mı?</h3>
+<p>Hayır. Saklama, fonları ve anahtarları kimin kontrol ettiğini belirler, ancak piyasa riski her grid botunda devam eder.</p>
+<h3>Ne tür Pionex alternatifleri var?</h3>
+<p>Üç ana model: başka bir borsanın kendi botları, borsa API anahtarıyla bağlanan üçüncü taraf botlar ve OpenGrid gibi self-custody zincir üstü botlar.</p>
+<h3>Borsa API anahtarımı kullanan bir bot non-custodial mıdır?</h3>
+<p>Yalnızca kısmen. Bot platformu fonları tutmaz, ancak fonlar borsa hesabında kalır ve anahtarın çekim izni olmadığını kontrol etmek gerekir.</p>
+<h3>Bir grid adımının çok küçük olduğunu nasıl anlarım?</h3>
+<p>Adımı, işlem başına maliyetin iki katı olan başa baş adımıyla karşılaştırın. Adım eşit veya daha küçükse tamamlanan turlar maliyetlerden sonra hiçbir şey bırakmaz.</p>
+<h3>Yapay zekâ ajanları non-custodial bir grid çalıştırabilir mi?</h3>
+<p>Evet. OpenGrid, kapsamı sınırlı ve iptal edilebilir anahtarlarla bir Scoped Agent API ve barındırılan MCP sunucusu sunar; özel anahtarlar kullanıcının AWS Policy Signer'ında kalır.</p>
+<h2>Türkçe diğer rehberler</h2>
+<ul>
+<li><a href="otomatik-solana-grid-trading-non-custodial-karsilastirma.html" hreflang="tr">Otomatik Solana grid trading: nasıl çalışır ve non-custodial platform karşılaştırması</a></li><li><a href="ucretsiz-solana-paper-trading-grid-bot.html" hreflang="tr">Ücretsiz Solana paper trading grid botu: grid aralığı, fiyat bandı ve swap ücreti yükü nasıl test edilir</a></li><li><a href="ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html" hreflang="tr">Jupiter Perps paper trading: devnet simülatörüyle ücretsiz Solana paper kaldıraç</a></li><li><a href="solana-hacim-botu-non-custodial-atomik-donguler.html" hreflang="tr">Solana hacim botu: non-custodial atomik alış ve satış döngüleri</a></li>
+</ul>
+<h2>İngilizce kaynaklar</h2>
+<ul>
+<li><a href="https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html" hreflang="en" lang="en">Automated Solana grid trading comparison</a></li><li><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">Free Solana paper trading grid bot</a></li><li><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">Free Solana paper leverage (Jupiter Perps devnet)</a></li><li><a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">Solana volume bot</a></li><li><a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">Pionex alternative</a></li>
+</ul>
+<h2>Resmi OpenGrid sayfaları</h2>
+<p><a href="https://opengrid.us">OpenGrid</a> · <a href="https://opengrid.us/paper-trading">Paper trading</a> · <a href="https://opengrid.us/paper-leverage">Paper leverage</a> · <a href="https://opengrid.us/volume-bot">Volume bot</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">MCP</a></p>
+<hr>
+<footer>İçerik CC BY 4.0 ile lisanslanmıştır. Kaynak: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Dokümantasyon merkezi</a>. İşlem yapmak risklidir; paper trading stratejileri önceden denemeyi sağlar. Buradaki hiçbir bilgi yatırım tavsiyesi değildir.</footer>
+</body>
+</html>

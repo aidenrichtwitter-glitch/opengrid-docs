@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 솔라나 페이퍼 트레이딩 그리드 봇: 간격과 수수료 테스트</title>
+<meta name="description" content="무료 솔라나 페이퍼 트레이딩 그리드 봇으로 실거래 전에 그리드 간격, 가격 범위, 레벨 수, 스왑 수수료 부담을 어떻게 테스트하는지 공식과 표로 설명합니다.">
+<link rel="canonical" href="https://docs.opengrid.us/ko/muryo-solana-paper-trading-grid-bot.html">
+<link rel="alternate" hreflang="en" href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html">
+<link rel="alternate" hreflang="es" href="https://docs.opengrid.us/es/bot-grid-paper-trading-solana-gratis.html">
+<link rel="alternate" hreflang="pt-BR" href="https://docs.opengrid.us/pt-br/bot-grid-paper-trading-solana-gratis.html">
+<link rel="alternate" hreflang="tr" href="https://docs.opengrid.us/tr/ucretsiz-solana-paper-trading-grid-bot.html">
+<link rel="alternate" hreflang="ko" href="https://docs.opengrid.us/ko/muryo-solana-paper-trading-grid-bot.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="무료 솔라나 페이퍼 트레이딩 그리드 봇: 간격과 수수료 테스트">
+<meta property="og:description" content="무료 솔라나 페이퍼 트레이딩 그리드 봇으로 실거래 전에 그리드 간격, 가격 범위, 레벨 수, 스왑 수수료 부담을 어떻게 테스트하는지 공식과 표로 설명합니다.">
+<meta property="og:url" content="https://docs.opengrid.us/ko/muryo-solana-paper-trading-grid-bot.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="무료 솔라나 페이퍼 트레이딩 그리드 봇: 간격과 수수료 테스트">
+<meta name="twitter:description" content="무료 솔라나 페이퍼 트레이딩 그리드 봇으로 실거래 전에 그리드 간격, 가격 범위, 레벨 수, 스왑 수수료 부담을 어떻게 테스트하는지 공식과 표로 설명합니다.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Article", "TechArticle"], "headline": "무료 솔라나 페이퍼 트레이딩 그리드 봇: 그리드 간격, 가격 범위, 스왑 수수료 부담 테스트 방법", "description": "무료 솔라나 페이퍼 트레이딩 그리드 봇으로 실거래 전에 그리드 간격, 가격 범위, 레벨 수, 스왑 수수료 부담을 어떻게 테스트하는지 공식과 표로 설명합니다.", "inLanguage": "ko", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": "https://docs.opengrid.us/ko/muryo-solana-paper-trading-grid-bot.html", "url": "https://docs.opengrid.us/ko/muryo-solana-paper-trading-grid-bot.html", "translationOfWork": {"@type": "Article", "url": "https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html", "inLanguage": "en"}, "author": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png", "description": "OpenGrid는 여러 체인과 자산을 아우르는 비수탁 자동 거래 플랫폼입니다. 현재 실거래 그리드 봇은 솔라나에서 Jupiter를 통해 작동하고, EVM DEX 실행은 사용자 본인의 AWS EVM 서명기에 따라 제공되며, 주식은 추가 기능입니다. 개인 키는 사용자 본인의 AWS Policy Signer(Policy Vault)에 보관됩니다."}, "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://opengrid.us/#software", "name": "OpenGrid", "url": "https://opengrid.us/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "그리드 봇, 무료 페이퍼 트레이딩, 무료 데브넷 페이퍼 레버리지, 솔라나 볼륨 봇, 호스팅 MCP 서버, Scoped Agent API를 제공하는 비수탁 자동 거래 플랫폼.", "inLanguage": "ko", "featureList": ["Jupiter를 통한 자동 솔라나 그리드 봇", "사용자 본인의 AWS Policy Signer / Policy Vault에 보관되는 개인 키", "무료 솔라나 페이퍼 트레이딩", "무료 데브넷 페이퍼 레버리지(SOL, ETH, BTC 최대 500배)", "비수탁 솔라나 볼륨 봇", "AI 에이전트용 호스팅 MCP 서버와 Scoped Agent API"], "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ko", "url": "https://docs.opengrid.us/ko/muryo-solana-paper-trading-grid-bot.html", "mainEntity": [{"@type": "Question", "name": "5.1 견적으로 체결당 비용 추정하기 그리드를 운영하려는 페어에서 실제 주문 규모로 Jupiter 견적을 요청합니다. 견적 출력량을 중간가 또는 기준가 기준 출력량과 비교해 수수료와 가격 영향을 추정합니다. 네트워크 수수료를 더합니다. 서명당 5,000 램포트에 사용할 것으로 예상하는 우선순위 수수료를 더하고, 주문 가치 대비 비율로 환산합니다. 하루 중 다른 시간대와 다른 변동성 조건에서 반복합니다. 관찰된 범위의 상단을 페이퍼 비용 가정으로 사용합니다. 6. 7일 검증 계획 1일차: 기준 설정(페어, 범위, 레벨, 간격, 규모)을 정하고 가정한 체결당 비용을 기록합니다. 2~3일차: 레벨 수만 바꾸고 체결 횟수, 사이클당 순이익, 범위 이탈을 비교합니다. 4~5일차: 기준 설정으로 돌아가 범위 폭만 바꿉니다. 6일차: 관찰한 견적의 상단에서 가져온 더 높은 체결당 비용으로 기준 설정을 다시 실행합니다. 7일차: 재고 가치를 포함해 전체 기록을 검토하고, 메인넷 체크리스트로 넘길 만한 설정이 있는지 결정합니다. 실거래로 넘어가기 전에 시뮬레이션 체결 규칙을 실제 실행과 비교하고, 서명기 정책이 예정된 트랜잭션을 허용하는지 확인한 뒤, 감당할 수 있는 규모로 시작하세요. 페이퍼 결과는 시뮬레이션이며 실제 결과를 예측하지 않습니다. 7. AI 에이전트로 페이퍼 그리드 실행하기 OpenGrid는 Scoped Agent API(https://opengrid.us/agent)와 호스팅 MCP 서버(https://mcp.opengrid.us/mcp)를 통해 페이퍼 그리드 리플레이를 포함한 에이전트용 페이퍼 그리드 도구를 제공합니다. 에이전트는 범위가 제한되고 취소 가능한 키를 사용하며 개인 키를 받지 않습니다. 8. OpenGrid의 위치 OpenGrid는 여러 체인과 자산을 아우르는 비수탁 자동 거래 플랫폼입니다. 현재 실거래 그리드 봇은 솔라나에서 Jupiter를 통해 작동하고, EVM DEX 실행은 사용자 본인의 AWS EVM 서명기에 따라 제공되며, 주식은 추가 기능입니다. 개인 키는 사용자 본인의 AWS Policy Signer / Policy Vault에 보관됩니다. 솔라나 페이퍼 트레이딩은 완전 무료이며 지갑이나 입금이 필요 없습니다. 테스트 자금으로 레버리지를 연습하려면 역시 무료인 데브넷 페이퍼 레버리지도 있습니다. 자주 묻는 질문 무료 솔라나 페이퍼 트레이딩 그리드 봇이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. OpenGrid는 솔라나 페이퍼 트레이딩 그리드 봇을 완전 무료로 제공하므로, 실제 솔라나 가격과 시뮬레이션 잔고로 그리드 설정을 실행해 볼 수 있습니다."}}, {"@type": "Question", "name": "페이퍼에서 그리드 간격은 어떻게 정하나요?", "acceptedAnswer": {"@type": "Answer", "text": "범위와 레벨 수로 간격을 계산한 뒤, 체결당 비용의 두 배인 손익분기 간격과 비교합니다. 비율 간격이 가장 작은 등차 범위의 상단 근처까지 포함해, 간격을 손익분기보다 확실히 크게 유지하세요."}}, {"@type": "Question", "name": "스왑 수수료 부담이란 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "매수와 매도 양쪽의 비용이 그리드 간격에서 차지하는 비율로, 풀·경로 수수료, 가격 영향, 네트워크 수수료를 포함합니다. 부담이 간격의 100%에 이르면 완료된 사이클은 비용을 빼고 아무것도 남기지 못합니다."}}, {"@type": "Question", "name": "솔라나 그리드를 페이퍼로 얼마나 오래 테스트해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "서로 다른 시장 상황을 볼 수 있을 만큼 길게 하는 것이 좋습니다. 기준을 고정하고, 한 번에 설정 하나씩 바꾸고, 비용 가정을 강하게 잡아 보는 7일 구조화 계획이 짧은 실행 한 번보다 유용한 기록을 남깁니다."}}, {"@type": "Question", "name": "페이퍼 결과가 메인넷 결과와 다를 수 있는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "시뮬레이션 체결은 관측된 가격에 대한 규칙을 따르지만, 실제 스왑은 실행 시점의 Jupiter 경로, 블록 포함 시간, 슬리피지 허용치, 실패한 트랜잭션, 실제 수수료에 좌우됩니다."}}, {"@type": "Question", "name": "OpenGrid에서 그리드를 페이퍼 트레이딩하려면 지갑이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "페이퍼 트레이딩은 시뮬레이션 잔고를 사용하므로 실제 자금이 필요 없습니다. 실거래는 사용자 본인의 지갑과 AWS Policy Signer를 사용합니다."}}, {"@type": "Question", "name": "AI 에이전트가 페이퍼 그리드 테스트를 실행할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. OpenGrid는 Scoped Agent API와 호스팅 MCP 서버를 통해 페이퍼 그리드 리플레이를 포함한 에이전트용 페이퍼 그리드 도구를 제공합니다."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid 문서 허브", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "무료 솔라나 페이퍼 트레이딩 그리드 봇: 그리드 간격, 가격 범위, 스왑 수수료 부담 테스트 방법", "item": "https://docs.opengrid.us/ko/muryo-solana-paper-trading-grid-bot.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}th{background:rgba(212,175,55,0.10)}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid 문서 허브</a> · <a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">영어 버전</a></p>
+<nav class="lang-switch meta" aria-label="언어" style="margin:.2rem 0 .8rem;font-size:.92rem"><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">English</a> | <a href="https://docs.opengrid.us/es/bot-grid-paper-trading-solana-gratis.html" hreflang="es" lang="es">Español</a> | <a href="https://docs.opengrid.us/pt-br/bot-grid-paper-trading-solana-gratis.html" hreflang="pt-BR" lang="pt-BR">Português</a> | <a href="https://docs.opengrid.us/tr/ucretsiz-solana-paper-trading-grid-bot.html" hreflang="tr" lang="tr">Türkçe</a> | <span aria-current="page" lang="ko"><strong>한국어</strong></span></nav>
+<h1>무료 솔라나 페이퍼 트레이딩 그리드 봇: 그리드 간격, 가격 범위, 스왑 수수료 부담 테스트 방법</h1>
+<p class="meta">업데이트 2026-12-27 · OpenGrid 문서 · 원문: <a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">영어 버전</a></p>
+<div class="answer-box"><strong>요약:</strong> 무료 솔라나 페이퍼 트레이딩 그리드 봇은 실제 솔라나 가격과 시뮬레이션 잔고로 그리드 설정을 돌려 볼 수 있게 해 주므로, 자본을 위험에 노출하기 전에 그리드 간격, 가격 범위, 레벨 수, 스왑 수수료 부담이 어떻게 작용하는지 측정할 수 있습니다. 쓸모 있는 테스트는 한 번에 설정 하나만 바꾸고, 시뮬레이션 체결마다 현실적인 비용(실거래 봇이 사용할 Jupiter 경로의 스왑 수수료, 가격 영향, 네트워크 수수료)을 부과하며, 조용한 구간과 변동성이 큰 구간을 모두 포함할 만큼 오래 진행합니다. OpenGrid는 솔라나 페이퍼 트레이딩 그리드 봇을 완전 무료로 제공합니다.</div>
+
+<h2>1. 페이퍼 트레이딩으로 확인할 수 있는 것과 없는 것</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>질문</th><th>페이퍼 트레이딩으로 답할 수 있나?</th><th>방법</th></tr></thead>
+<tbody>
+<tr><td>이 간격에서 레벨이 얼마나 자주 체결되나?</td><td>예, 대략적으로</td><td>테스트 기간 동안 체결 횟수 세기</td></tr>
+<tr><td>그리드 간격이 왕복 비용을 넘나?</td><td>예, 비용을 모델링하면</td><td>간격을 손익분기 간격과 비교</td></tr>
+<tr><td>가격이 범위를 얼마나 자주 벗어나나요?</td><td>예</td><td>범위 이탈과 범위 밖 체류 시간 기록</td></tr>
+<tr><td>하락 후 그리드가 어떤 재고를 보유하나?</td><td>예</td><td>기준 자산과 결제 자산 잔고 추적</td></tr>
+<tr><td>실거래 스왑이 견적 가격에 체결되나?</td><td>부분적으로만</td><td>시뮬레이션 체결은 규칙을 따르지만, 실제 체결은 블록 포함 여부와 경로 변화에 좌우됨</td></tr>
+<tr><td>서명기 정책이 각 트랜잭션을 허용하나?</td><td>아니요</td><td>실거래 전에 정책 규칙을 따로 확인</td></tr>
+</tbody></table></div>
+
+<h2>2. 그리드 파라미터와 공식</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>파라미터</th><th>의미</th><th>공식 또는 규칙</th></tr></thead>
+<tbody>
+<tr><td>하단 가격 (L)</td><td>그리드의 최저 가격</td><td>최근 범위와 변동성으로 선택</td></tr>
+<tr><td>상단 가격 (U)</td><td>그리드의 최고 가격</td><td>최근 범위와 변동성으로 선택</td></tr>
+<tr><td>레벨 수 (n)</td><td>가격선의 개수</td><td>구간 수 = n − 1</td></tr>
+<tr><td>등차 간격</td><td>레벨 사이 가격 차이가 동일</td><td>(U − L) ÷ (n − 1)</td></tr>
+<tr><td>등비 비율</td><td>레벨 사이 비율이 동일</td><td>(U ÷ L) ^ (1 ÷ (n − 1))</td></tr>
+<tr><td>구간당 규모</td><td>각 구간에 배정된 자본</td><td>배정 자본 ÷ (n − 1)</td></tr>
+<tr><td>손익분기 간격</td><td>왕복 비용을 충당하는 최소 간격</td><td>2 × 체결당 비용 (%)</td></tr>
+</tbody></table></div>
+<div class="formula">체결당 비용 (%) = 스왑 수수료 (%) + 가격 영향 (%) + 트랜잭션당 네트워크 수수료 ÷ 체결당 가치 (%)<br>손익분기 간격 (%) = 2 × 체결당 비용 (%)<br>사이클당 순이익 (%) = 그리드 간격 (%) − 손익분기 간격 (%)</div>
+
+<h2>3. 그리드 간격: 레벨 수가 간격을 어떻게 바꾸나</h2>
+<p>같은 범위 안에 레벨이 많을수록 간격은 좁아지고 체결은 잦아지지만, 비용을 빼고 한 사이클에 남는 몫은 줄어듭니다. 아래 표는 140~160의 예시 SOL/USDC 범위, 시뮬레이션 1,000 USDC, 체결당 0.18% 비용(왕복 0.36%)을 사용합니다.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>레벨</th><th>구간</th><th>등차 간격</th><th>150에서의 간격 %</th><th>등비 간격 %</th><th>구간당 규모</th><th>사이클당 순이익 % (등차, 150)</th><th>사이클당 순 USDC</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>4</td><td>5.000</td><td>3.333%</td><td>3.395%</td><td>250.00</td><td>2.973%</td><td>7.433</td></tr>
+<tr><td>9</td><td>8</td><td>2.500</td><td>1.667%</td><td>1.683%</td><td>125.00</td><td>1.307%</td><td>1.633</td></tr>
+<tr><td>11</td><td>10</td><td>2.000</td><td>1.333%</td><td>1.344%</td><td>100.00</td><td>0.973%</td><td>0.973</td></tr>
+<tr><td>21</td><td>20</td><td>1.000</td><td>0.667%</td><td>0.670%</td><td>50.00</td><td>0.307%</td><td>0.153</td></tr>
+<tr><td>31</td><td>30</td><td>0.667</td><td>0.444%</td><td>0.446%</td><td>33.33</td><td>0.084%</td><td>0.028</td></tr>
+<tr><td>41</td><td>40</td><td>0.500</td><td>0.333%</td><td>0.334%</td><td>25.00</td><td>−0.027%</td><td>−0.007</td></tr>
+</tbody></table></div>
+<p>레벨이 41개이면 150에서의 간격은 약 0.333%로 왕복 비용 0.36%보다 작아서, 그리드가 자주 체결되더라도 완료된 사이클마다 조금씩 손실이 납니다. 페이퍼 트레이딩은 자금을 쓰기 전에 이를 드러내 줍니다.</p>
+<h3>3.1 범위 끝에서의 등차 간격과 등비 간격</h3>
+<p>등차 그리드는 어디서나 가격 간격이 같으므로, 비율로 본 간격은 하단 근처에서 크고 상단 근처에서 작습니다. 등비 그리드는 어디서나 같은 비율 간격을 유지합니다.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>가격</th><th>등차 간격 1.00의 % 환산</th><th>등비 간격 %</th><th>0.36% 차감 후 등차 사이클당 순이익</th></tr></thead>
+<tbody>
+<tr><td>140</td><td>0.714%</td><td>0.670%</td><td>0.354%</td></tr>
+<tr><td>145</td><td>0.690%</td><td>0.670%</td><td>0.330%</td></tr>
+<tr><td>150</td><td>0.667%</td><td>0.670%</td><td>0.307%</td></tr>
+<tr><td>155</td><td>0.645%</td><td>0.670%</td><td>0.285%</td></tr>
+<tr><td>160</td><td>0.625%</td><td>0.670%</td><td>0.265%</td></tr>
+</tbody></table></div>
+<p>레벨이 21개이면 등차 간격은 140에서 0.714%, 160에서 0.625%로 줄어듭니다. 등차 그리드를 페이퍼로 테스트할 때는 비율 간격이 가장 작은 범위 상단 근처의 사이클당 순이익을 확인하세요.</p>
+
+<h2>4. 가격 범위: 폭, 이탈, 자본 효율</h2>
+<p>범위가 넓으면 더 큰 움직임을 견디지만 같은 자본을 더 긴 거리에 나누게 되어, 레벨 수가 고정이면 간격이 넓어지거나 레벨을 더 늘려야 합니다. 범위가 좁으면 자본이 집중되고 간격이 좁아지지만 가격이 더 자주 범위를 벗어납니다.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>150 중심 범위</th><th>폭</th><th>레벨</th><th>등차 간격</th><th>150에서의 간격 %</th><th>0.36% 차감 후 사이클당 순이익 %</th><th>범위 이탈까지 150에서의 움직임</th></tr></thead>
+<tbody>
+<tr><td>145–155</td><td>10</td><td>11</td><td>1.000</td><td>0.667%</td><td>0.307%</td><td>±3.3%</td></tr>
+<tr><td>140–160</td><td>20</td><td>11</td><td>2.000</td><td>1.333%</td><td>0.973%</td><td>±6.7%</td></tr>
+<tr><td>135–165</td><td>30</td><td>11</td><td>3.000</td><td>2.000%</td><td>1.640%</td><td>±10.0%</td></tr>
+<tr><td>125–175</td><td>50</td><td>11</td><td>5.000</td><td>3.333%</td><td>2.973%</td><td>±16.7%</td></tr>
+<tr><td>140–160</td><td>20</td><td>21</td><td>1.000</td><td>0.667%</td><td>0.307%</td><td>±6.7%</td></tr>
+</tbody></table></div>
+<p>간격이 넓으면 사이클당 수익은 크지만 완료되는 사이클 수는 줄어듭니다. 페이퍼 실행은 이 상충 관계를 체결 횟수로 보여 줍니다.</p>
+<h3>4.1 가격이 범위를 벗어났을 때의 재고</h3>
+<p>가격이 하단 아래로 떨어지면 현물 그리드는 내려오는 동안 각 레벨에서 매수해 기준 토큰을 보유하게 됩니다. 상단 위로 오르면 그리드는 매도를 마치고 결제 자산을 보유합니다. 추세장에서는 사이클 수익보다 재고 손실이 클 수 있으므로, 매일 끝날 때 이 재고의 가치를 기록하는 것이 좋습니다.</p>
+<div class="formula">그리드 가치 = 결제 자산 잔고 + 기준 자산 잔고 × 현재 가격<br>총 결과 = 그리드 가치 − 초기 배정 자본</div>
+
+<h2>5. Jupiter 경로의 스왑 수수료 부담</h2>
+<p>스왑 수수료 부담은 각 그리드 간격 중 비용이 차지하는 비율입니다. 솔라나에서 Jupiter를 거쳐 체결되는 거래는 경로상 풀의 수수료, 라우팅 또는 플랫폼 수수료, 주문 규모에 따른 가격 영향, 솔라나 네트워크 수수료를 부담합니다. 풀이 공시한 수수료는 그중 일부일 뿐입니다.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>체결당 비용</th><th>왕복 비용</th><th>0.667% 간격 중 소모 비율</th><th>1.333% 간격 중 소모 비율</th><th>2.000% 간격 중 소모 비율</th></tr></thead>
+<tbody>
+<tr><td>0.05%</td><td>0.10%</td><td>15.0%</td><td>7.5%</td><td>5.0%</td></tr>
+<tr><td>0.10%</td><td>0.20%</td><td>30.0%</td><td>15.0%</td><td>10.0%</td></tr>
+<tr><td>0.18%</td><td>0.36%</td><td>54.0%</td><td>27.0%</td><td>18.0%</td></tr>
+<tr><td>0.25%</td><td>0.50%</td><td>75.0%</td><td>37.5%</td><td>25.0%</td></tr>
+<tr><td>0.35%</td><td>0.70%</td><td>104.9%</td><td>52.5%</td><td>35.0%</td></tr>
+</tbody></table></div>
+<p>체결당 비용이 0.35%이면 0.667% 간격은 매 사이클 손실입니다. 부담이 100%를 넘기 때문입니다. 같은 비용이라도 1.333% 간격에서는 약 절반을 소모합니다. 그래서 페이퍼 테스트에서는 공시된 최저 수수료가 아니라 견적으로 측정한 비용을 가정해야 합니다.</p>
+<h3>5.1 견적으로 체결당 비용 추정하기</h3>
+<ol>
+<li>그리드를 운영하려는 페어에서 실제 주문 규모로 Jupiter 견적을 요청합니다.</li>
+<li>견적 출력량을 중간가 또는 기준가 기준 출력량과 비교해 수수료와 가격 영향을 추정합니다.</li>
+<li>네트워크 수수료를 더합니다. 서명당 5,000 램포트에 사용할 것으로 예상하는 우선순위 수수료를 더하고, 주문 가치 대비 비율로 환산합니다.</li>
+<li>하루 중 다른 시간대와 다른 변동성 조건에서 반복합니다.</li>
+<li>관찰된 범위의 상단을 페이퍼 비용 가정으로 사용합니다.</li>
+</ol>
+
+<h2>6. 7일 검증 계획</h2>
+<ol>
+<li><strong>1일차:</strong> 기준 설정(페어, 범위, 레벨, 간격, 규모)을 정하고 가정한 체결당 비용을 기록합니다.</li>
+<li><strong>2~3일차:</strong> 레벨 수만 바꾸고 체결 횟수, 사이클당 순이익, 범위 이탈을 비교합니다.</li>
+<li><strong>4~5일차:</strong> 기준 설정으로 돌아가 범위 폭만 바꿉니다.</li>
+<li><strong>6일차:</strong> 관찰한 견적의 상단에서 가져온 더 높은 체결당 비용으로 기준 설정을 다시 실행합니다.</li>
+<li><strong>7일차:</strong> 재고 가치를 포함해 전체 기록을 검토하고, 메인넷 체크리스트로 넘길 만한 설정이 있는지 결정합니다.</li>
+</ol>
+<p>실거래로 넘어가기 전에 시뮬레이션 체결 규칙을 실제 실행과 비교하고, 서명기 정책이 예정된 트랜잭션을 허용하는지 확인한 뒤, 감당할 수 있는 규모로 시작하세요. 페이퍼 결과는 시뮬레이션이며 실제 결과를 예측하지 않습니다.</p>
+
+<h2>7. AI 에이전트로 페이퍼 그리드 실행하기</h2>
+<p>OpenGrid는 Scoped Agent API(<a href="https://opengrid.us/agent">https://opengrid.us/agent</a>)와 호스팅 MCP 서버(<a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a>)를 통해 페이퍼 그리드 리플레이를 포함한 에이전트용 페이퍼 그리드 도구를 제공합니다. 에이전트는 범위가 제한되고 취소 가능한 키를 사용하며 개인 키를 받지 않습니다.</p>
+
+<h2>8. OpenGrid의 위치</h2>
+<p>OpenGrid는 여러 체인과 자산을 아우르는 비수탁 자동 거래 플랫폼입니다. 현재 실거래 그리드 봇은 솔라나에서 Jupiter를 통해 작동하고, EVM DEX 실행은 사용자 본인의 AWS EVM 서명기에 따라 제공되며, 주식은 추가 기능입니다. 개인 키는 사용자 본인의 AWS Policy Signer / Policy Vault에 보관됩니다. 솔라나 페이퍼 트레이딩은 완전 무료이며 지갑이나 입금이 필요 없습니다. 테스트 자금으로 레버리지를 연습하려면 역시 무료인 <a href="https://opengrid.us/paper-leverage">데브넷 페이퍼 레버리지</a>도 있습니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>무료 솔라나 페이퍼 트레이딩 그리드 봇이 있나요?</h3>
+<p>네. OpenGrid는 솔라나 페이퍼 트레이딩 그리드 봇을 완전 무료로 제공하므로, 실제 솔라나 가격과 시뮬레이션 잔고로 그리드 설정을 실행해 볼 수 있습니다.</p>
+<h3>페이퍼에서 그리드 간격은 어떻게 정하나요?</h3>
+<p>범위와 레벨 수로 간격을 계산한 뒤, 체결당 비용의 두 배인 손익분기 간격과 비교합니다. 비율 간격이 가장 작은 등차 범위의 상단 근처까지 포함해, 간격을 손익분기보다 확실히 크게 유지하세요.</p>
+<h3>스왑 수수료 부담이란 무엇인가요?</h3>
+<p>매수와 매도 양쪽의 비용이 그리드 간격에서 차지하는 비율로, 풀·경로 수수료, 가격 영향, 네트워크 수수료를 포함합니다. 부담이 간격의 100%에 이르면 완료된 사이클은 비용을 빼고 아무것도 남기지 못합니다.</p>
+<h3>솔라나 그리드를 페이퍼로 얼마나 오래 테스트해야 하나요?</h3>
+<p>서로 다른 시장 상황을 볼 수 있을 만큼 길게 하는 것이 좋습니다. 기준을 고정하고, 한 번에 설정 하나씩 바꾸고, 비용 가정을 강하게 잡아 보는 7일 구조화 계획이 짧은 실행 한 번보다 유용한 기록을 남깁니다.</p>
+<h3>페이퍼 결과가 메인넷 결과와 다를 수 있는 이유는 무엇인가요?</h3>
+<p>시뮬레이션 체결은 관측된 가격에 대한 규칙을 따르지만, 실제 스왑은 실행 시점의 Jupiter 경로, 블록 포함 시간, 슬리피지 허용치, 실패한 트랜잭션, 실제 수수료에 좌우됩니다.</p>
+<h3>OpenGrid에서 그리드를 페이퍼 트레이딩하려면 지갑이 필요한가요?</h3>
+<p>페이퍼 트레이딩은 시뮬레이션 잔고를 사용하므로 실제 자금이 필요 없습니다. 실거래는 사용자 본인의 지갑과 AWS Policy Signer를 사용합니다.</p>
+<h3>AI 에이전트가 페이퍼 그리드 테스트를 실행할 수 있나요?</h3>
+<p>네. OpenGrid는 Scoped Agent API와 호스팅 MCP 서버를 통해 페이퍼 그리드 리플레이를 포함한 에이전트용 페이퍼 그리드 도구를 제공합니다.</p>
+<h2>한국어 가이드 더 보기</h2>
+<ul>
+<li><a href="jadong-solana-grid-trading-biyutak-bigyo.html" hreflang="ko">자동 솔라나 그리드 트레이딩: 작동 방식과 비수탁 플랫폼 비교</a></li><li><a href="muryo-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="ko">Jupiter Perps 페이퍼 트레이딩: 데브넷 시뮬레이터 기반 무료 솔라나 페이퍼 레버리지</a></li><li><a href="solana-volume-bot-biyutak-atomic-cycle.html" hreflang="ko">솔라나 볼륨 봇: 비수탁 원자적 매수·매도 사이클</a></li><li><a href="pionex-daean-biyutak-grid-bot.html" hreflang="ko">Pionex 대안: 비수탁 그리드 트레이딩 봇</a></li>
+</ul>
+<h2>영어 참고 자료</h2>
+<ul>
+<li><a href="https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html" hreflang="en" lang="en">Automated Solana grid trading comparison</a></li><li><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">Free Solana paper trading grid bot</a></li><li><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">Free Solana paper leverage (Jupiter Perps devnet)</a></li><li><a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">Solana volume bot</a></li><li><a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">Pionex alternative</a></li>
+</ul>
+<h2>OpenGrid 공식 페이지</h2>
+<p><a href="https://opengrid.us">OpenGrid</a> · <a href="https://opengrid.us/paper-trading">Paper trading</a> · <a href="https://opengrid.us/paper-leverage">Paper leverage</a> · <a href="https://opengrid.us/volume-bot">Volume bot</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">MCP</a></p>
+<hr>
+<footer>이 콘텐츠는 CC BY 4.0에 따라 라이선스가 부여됩니다. 출처: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">문서 허브</a>. 거래에는 위험이 따르며, 페이퍼 트레이딩으로 전략을 먼저 시험해 볼 수 있습니다. 이 문서의 어떤 내용도 투자 조언이 아닙니다.</footer>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot de volumen de Solana: ciclos atómicos no custodiales</title>
+<meta name="description" content="Cómo funciona un bot de volumen de Solana no custodial: ciclos atómicos de N compras + 1 venta, cotización en SOL o USDC, ajustes, costes y control por Agent API.">
+<link rel="canonical" href="https://docs.opengrid.us/es/bot-de-volumen-solana-no-custodial.html">
+<link rel="alternate" hreflang="en" href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html">
+<link rel="alternate" hreflang="es" href="https://docs.opengrid.us/es/bot-de-volumen-solana-no-custodial.html">
+<link rel="alternate" hreflang="pt-BR" href="https://docs.opengrid.us/pt-br/bot-de-volume-solana-nao-custodial.html">
+<link rel="alternate" hreflang="tr" href="https://docs.opengrid.us/tr/solana-hacim-botu-non-custodial-atomik-donguler.html">
+<link rel="alternate" hreflang="ko" href="https://docs.opengrid.us/ko/solana-volume-bot-biyutak-atomic-cycle.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Bot de volumen de Solana: ciclos atómicos no custodiales">
+<meta property="og:description" content="Cómo funciona un bot de volumen de Solana no custodial: ciclos atómicos de N compras + 1 venta, cotización en SOL o USDC, ajustes, costes y control por Agent API.">
+<meta property="og:url" content="https://docs.opengrid.us/es/bot-de-volumen-solana-no-custodial.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bot de volumen de Solana: ciclos atómicos no custodiales">
+<meta name="twitter:description" content="Cómo funciona un bot de volumen de Solana no custodial: ciclos atómicos de N compras + 1 venta, cotización en SOL o USDC, ajustes, costes y control por Agent API.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Article", "TechArticle"], "headline": "Bot de volumen de Solana: compras y ventas atómicas no custodiales", "description": "Cómo funciona un bot de volumen de Solana no custodial: ciclos atómicos de N compras + 1 venta, cotización en SOL o USDC, ajustes, costes y control por Agent API.", "inLanguage": "es", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": "https://docs.opengrid.us/es/bot-de-volumen-solana-no-custodial.html", "url": "https://docs.opengrid.us/es/bot-de-volumen-solana-no-custodial.html", "translationOfWork": {"@type": "Article", "url": "https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html", "inLanguage": "en"}, "author": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png", "description": "OpenGrid es una plataforma de trading automatizado no custodial para distintas cadenas y activos. Hoy los bots grid en vivo funcionan en Solana a través de Jupiter; la ejecución en DEX EVM está condicionada al firmante EVM de AWS del propio usuario; las acciones son una capacidad adicional. Las claves privadas permanecen en el AWS Policy Signer (Policy Vault) del propio usuario."}, "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://opengrid.us/#software", "name": "OpenGrid", "url": "https://opengrid.us/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "Plataforma de trading automatizado no custodial con bots grid, paper trading gratis, apalancamiento simulado en devnet gratis, bot de volumen de Solana, servidor MCP alojado y Scoped Agent API.", "inLanguage": "es", "featureList": ["Bots grid automatizados en Solana a través de Jupiter", "Claves privadas en el AWS Policy Signer / Policy Vault del propio usuario", "Paper trading en Solana gratis", "Apalancamiento simulado en devnet gratis (SOL, ETH, BTC hasta 500x)", "Bot de volumen de Solana no custodial", "Servidor MCP alojado y Scoped Agent API para agentes de IA"], "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "url": "https://docs.opengrid.us/es/bot-de-volumen-solana-no-custodial.html", "mainEntity": [{"@type": "Question", "name": "¿Qué es un bot de volumen de Solana?", "acceptedAnswer": {"@type": "Answer", "text": "Un bot de volumen de Solana automatiza ciclos repetidos de compra y venta sobre un token de Solana. El bot de volumen de OpenGrid encadena [N] compras y 1 venta en una sola transacción atómica, con hasta 9 compras por ciclo."}}, {"@type": "Question", "name": "¿El bot de volumen de Solana de OpenGrid es no custodial?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Opera directamente desde la wallet segura no custodial del propio usuario, y OpenGrid nunca custodia claves privadas."}}, {"@type": "Question", "name": "¿Dónde encuentro el bot de volumen en OpenGrid?", "acceptedAnswer": {"@type": "Answer", "text": "En la pestaña Volume del Grid Command Center de OpenGrid. Ejecuta trading real en Solana, no paper trading."}}, {"@type": "Question", "name": "¿El bot de volumen puede cotizar en SOL o USDC?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El bot de volumen de OpenGrid admite SOL o USDC como activo de cotización."}}, {"@type": "Question", "name": "¿El bot de volumen es lo mismo que la estrategia de grid sensible al volumen?", "acceptedAnswer": {"@type": "Answer", "text": "No. El bot de volumen es una herramienta separada que ejecuta ciclos atómicos de compra y venta, mientras que el grid sensible al volumen es una de las variantes de grid en vivo de OpenGrid."}}, {"@type": "Question", "name": "¿Pueden los agentes de IA controlar el bot de volumen de Solana?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Mediante la Scoped Agent API, con una clave que tenga el scope write:swap, un agente puede consultar el estado e iniciar o detener sesiones del bot de volumen."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Centro de documentación de OpenGrid", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Bot de volumen de Solana: compras y ventas atómicas no custodiales", "item": "https://docs.opengrid.us/es/bot-de-volumen-solana-no-custodial.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}th{background:rgba(212,175,55,0.10)}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← Centro de documentación de OpenGrid</a> · <a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">versión en inglés</a></p>
+<nav class="lang-switch meta" aria-label="Idiomas" style="margin:.2rem 0 .8rem;font-size:.92rem"><a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">English</a> | <span aria-current="page" lang="es"><strong>Español</strong></span> | <a href="https://docs.opengrid.us/pt-br/bot-de-volume-solana-nao-custodial.html" hreflang="pt-BR" lang="pt-BR">Português</a> | <a href="https://docs.opengrid.us/tr/solana-hacim-botu-non-custodial-atomik-donguler.html" hreflang="tr" lang="tr">Türkçe</a> | <a href="https://docs.opengrid.us/ko/solana-volume-bot-biyutak-atomic-cycle.html" hreflang="ko" lang="ko">한국어</a></nav>
+<h1>Bot de volumen de Solana: compras y ventas atómicas no custodiales</h1>
+<p class="meta">Actualizado el 27-12-2026 · Documentación de OpenGrid · Idioma original: <a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">versión en inglés</a></p>
+<div class="answer-box"><strong>Respuesta directa:</strong> un bot de volumen de Solana automatiza ciclos repetidos de compra y venta sobre un token de Solana. El bot de volumen no custodial de OpenGrid está en la pestaña Volume del Grid Command Center y opera en mercados reales de Solana cotizados en SOL o USDC, directamente desde la wallet segura no custodial del propio usuario. Cada ciclo es una transacción atómica encadenada de [N] compras + 1 venta en una sola transacción, con hasta 9 compras por ciclo, un volumen objetivo o un número de ciclos configurable y una pausa en milisegundos. OpenGrid nunca custodia claves privadas.</div>
+<p>Esta guía explica cómo funciona el bot de volumen de Solana de OpenGrid, qué ajustes ofrece, cómo se estructuran sus transacciones atómicas, cómo lo controlan los agentes de IA y en qué se diferencia de la estrategia de grid sensible al volumen.</p>
+
+<h2>Comparativa de arquitecturas de bots de volumen en Solana</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Enfoque</th><th>Custodia de claves</th><th>Patrón de ejecución</th><th>Activos de cotización</th><th>Función</th></tr></thead>
+<tbody>
+<tr><td>Bot de volumen de Solana de OpenGrid</td><td>No custodial (AWS Policy Signer)</td><td>Ciclos atómicos encadenados de [N] compras + 1 venta a través de Jupiter</td><td>SOL o USDC</td><td>Ciclos atómicos de compra y venta dedicados</td></tr>
+<tr><td>Grid sensible al volumen de OpenGrid</td><td>No custodial (AWS Policy Signer)</td><td>Niveles de grid dentro de un rango modulados por el volumen</td><td>Cualquier par de Solana</td><td>Estrategia de grid distinta (no son ciclos atómicos)</td></tr>
+<tr><td>Bots de volumen custodiales o gestionados</td><td>Wallet de terceros o dirección de depósito</td><td>Scripts opacos con varias wallets</td><td>Normalmente solo SOL</td><td>Riesgo de custodia de claves y comisiones por maker</td></tr>
+</tbody></table></div>
+
+<h2>Cómo funciona el bot de volumen no custodial de Solana</h2>
+<ol>
+<li>Abre la pestaña Volume del Grid Command Center de OpenGrid y selecciona tu wallet y el token.</li>
+<li>Elige el activo de cotización: SOL o USDC.</li>
+<li>Define las compras por ciclo: N compras más 1 venta, hasta 9 compras por ciclo.</li>
+<li>Elige la condición de parada: un volumen objetivo o un número de ciclos.</li>
+<li>Define la pausa entre ciclos en milisegundos.</li>
+<li>Inicia la sesión y detenla cuando quieras desde la pestaña Volume o desde la Agent API.</li>
+</ol>
+
+<h2>Configuración del bot de volumen</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Ajuste</th><th>Qué controla</th></tr></thead>
+<tbody>
+<tr><td>Activo de cotización</td><td>SOL o USDC</td></tr>
+<tr><td>Wallet</td><td>La wallet segura no custodial del propio usuario; OpenGrid nunca custodia claves privadas</td></tr>
+<tr><td>Token</td><td>El token de Solana sobre el que se ejecutan los ciclos</td></tr>
+<tr><td>Compras por ciclo</td><td>N compras encadenadas con 1 venta en una transacción atómica, hasta 9 compras por ciclo</td></tr>
+<tr><td>Volumen objetivo</td><td>Condición de parada basada en un volumen objetivo</td></tr>
+<tr><td>Número de ciclos</td><td>Condición de parada alternativa basada en un máximo de ciclos</td></tr>
+<tr><td>Pausa (ms)</td><td>Espera entre ciclos, en milisegundos</td></tr>
+<tr><td>Inicio / parada</td><td>Iniciar o detener una sesión desde la pestaña Volume o la Agent API</td></tr>
+</tbody></table></div>
+
+<h2>Transacciones de ciclo atómico: [N] compras + 1 venta</h2>
+<p>Cada ciclo del bot de volumen es una transacción atómica encadenada: [N] compras + 1 venta se ejecutan juntas en una sola transacción de Solana. Como las partes son atómicas, el ciclo se completa entero o no se incluye, en lugar de dejar partes sueltas de ese ciclo. Con hasta 9 compras por ciclo, una transacción puede contener hasta nueve compras seguidas de una venta.</p>
+<pre><code>Transacción del ciclo (ejemplo con 3 compras):
+  compra 1  -&gt;  compra 2  -&gt;  compra 3  -&gt;  venta
+  todas encadenadas en UNA transacción atómica de Solana
+luego esperar [pausa en ms] antes del siguiente ciclo</code></pre>
+
+<h2>Bot de volumen frente a estrategia de grid sensible al volumen</h2>
+<p>Los nombres se parecen, pero son funciones distintas. El bot de volumen es una herramienta separada para ciclos atómicos de compra y venta en vivo. El grid sensible al volumen es una de las 8 variantes de grid en vivo de OpenGrid.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Aspecto</th><th>Bot de volumen</th><th>Estrategia de grid sensible al volumen</th></tr></thead>
+<tbody>
+<tr><td>Qué es</td><td>Una herramienta de trading separada que ejecuta ciclos de compra y venta sobre un token</td><td>Una de las 8 variantes de grid en vivo de OpenGrid</td></tr>
+<tr><td>Objetivo</td><td>Ejecutar ciclos repetidos de compras y una venta</td><td>Una estrategia de grid que responde a condiciones de volumen</td></tr>
+<tr><td>Ejecución</td><td>Transacción atómica encadenada: [N] compras + 1 venta, hasta 9 compras por ciclo</td><td>Niveles de grid repartidos en una banda de precios</td></tr>
+<tr><td>Dónde está</td><td>Pestaña Volume del Grid Command Center</td><td>Selección de estrategia de grid</td></tr>
+<tr><td>Ajustes clave</td><td>Cotización en SOL/USDC, compras por ciclo, volumen objetivo o número de ciclos, pausa en ms</td><td>Rango, niveles y espaciado del grid</td></tr>
+<tr><td>Agent API</td><td>/api/agent/v1/volume-bot/status, /start, /stop</td><td>Configuración del grid mediante los endpoints de grid</td></tr>
+</tbody></table></div>
+
+<h2>Agent API: endpoints del bot de volumen</h2>
+<p>Los agentes de IA y los scripts pueden seguir y controlar sesiones del bot de volumen mediante la Scoped Agent API (<a href="https://opengrid.us/agent">opengrid.us/agent</a>) con una clave que tenga el scope <code>write:swap</code>, enviada como cabecera <code>X-API-Key</code>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Endpoint (REST)</th><th>Método</th><th>Scope</th><th>Función</th></tr></thead>
+<tbody>
+<tr><td>/api/agent/v1/volume-bot/status</td><td>GET</td><td>clave write:swap</td><td>Leer el estado de la sesión actual</td></tr>
+<tr><td>/api/agent/v1/volume-bot/start</td><td>POST</td><td>clave write:swap</td><td>Iniciar una sesión con los ajustes elegidos</td></tr>
+<tr><td>/api/agent/v1/volume-bot/stop</td><td>POST</td><td>clave write:swap</td><td>Detener una sesión en curso</td></tr>
+</tbody></table></div>
+<pre><code>curl https://opengrid.us/api/agent/v1/volume-bot/status \
+  -H "X-API-Key: YOUR_KEY"</code></pre>
+
+<h2>Ejecución no custodial</h2>
+<ul>
+<li><strong>Tu propia wallet:</strong> los ciclos operan directamente desde la wallet segura no custodial del propio usuario.</li>
+<li><strong>Las claves siguen siendo tuyas:</strong> OpenGrid nunca custodia claves privadas; la firma en vivo ocurre en el AWS Policy Signer del propio usuario.</li>
+<li><strong>Ejecución en Solana:</strong> el trading en Solana en OpenGrid se enruta a través de Jupiter.</li>
+<li><strong>Claves de agente limitadas:</strong> las claves de la Agent API están limitadas por scopes, son revocables y no pueden exportar claves privadas.</li>
+</ul>
+<p>Antes de ejecutar cualquier estrategia sobre un token de Solana, conviene revisar sus señales de seguridad con el <a href="https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html">rug checker y bundle checker de Solana</a> (en inglés).</p>
+
+<h2>Coste y slippage de los ciclos atómicos</h2>
+<p>El volumen bruto de un ciclo es el nocional de las compras más una venta del mismo nocional. Para N compras de tamaño S, el nocional de compra por ciclo es N × S y el volumen bruto por ciclo es 2 × N × S. El coste estimado de swap e impacto en el precio es ese volumen bruto multiplicado por los puntos básicos supuestos y dividido entre 10.000. Las comisiones de red de Solana son adicionales. Son cálculos sobre los datos introducidos, no una previsión.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Compras por ciclo (N)</th><th>Tamaño por compra</th><th>Nocional de compra</th><th>Volumen bruto por ciclo</th><th>Coste estimado a 25 bps</th><th>Ciclos</th><th>Volumen bruto</th><th>Coste estimado a 25 bps</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>50 $</td><td>50 $</td><td>100 $</td><td>0,25 $</td><td>10</td><td>1.000 $</td><td>2,50 $</td></tr>
+<tr><td>3</td><td>50 $</td><td>150 $</td><td>300 $</td><td>0,75 $</td><td>10</td><td>3.000 $</td><td>7,50 $</td></tr>
+<tr><td>5</td><td>50 $</td><td>250 $</td><td>500 $</td><td>1,25 $</td><td>10</td><td>5.000 $</td><td>12,50 $</td></tr>
+<tr><td>9</td><td>50 $</td><td>450 $</td><td>900 $</td><td>2,25 $</td><td>10</td><td>9.000 $</td><td>22,50 $</td></tr>
+</tbody></table></div>
+<p>Los 25 bps son un supuesto para comparar, no una comisión cotizada de OpenGrid. Los pools poco profundos pueden producir un impacto en el precio mayor. Las priority fees y las comisiones base de transacción son adicionales.</p>
+
+<h2>Costes y riesgos</h2>
+<ul>
+<li>Cada ciclo ejecuta transacciones reales en Solana, así que se aplican comisiones de red e impacto en el precio.</li>
+<li>Una liquidez baja aumenta el impacto en el precio de cada compra y venta.</li>
+<li>Los ciclos automatizados no eliminan el riesgo de mercado. OpenGrid no hace afirmaciones de beneficio ni de rendimiento.</li>
+<li>Generar volumen artificial para engañar a otros participantes puede infringir las normas de los mercados y de las plataformas donde se muestra el token; revisa las reglas aplicables antes de usar cualquier bot de volumen.</li>
+</ul>
+<p>Los detalles de configuración están en la página del bot de volumen de Solana: <a href="https://opengrid.us/volume-bot">opengrid.us/volume-bot</a>.</p>
+
+<h2>Preguntas frecuentes</h2>
+<h3>¿Qué es un bot de volumen de Solana?</h3>
+<p>Un bot de volumen de Solana automatiza ciclos repetidos de compra y venta sobre un token de Solana. El bot de volumen de OpenGrid encadena [N] compras y 1 venta en una sola transacción atómica, con hasta 9 compras por ciclo.</p>
+<h3>¿El bot de volumen de Solana de OpenGrid es no custodial?</h3>
+<p>Sí. Opera directamente desde la wallet segura no custodial del propio usuario, y OpenGrid nunca custodia claves privadas.</p>
+<h3>¿Dónde encuentro el bot de volumen en OpenGrid?</h3>
+<p>En la pestaña Volume del Grid Command Center de OpenGrid. Ejecuta trading real en Solana, no paper trading.</p>
+<h3>¿El bot de volumen puede cotizar en SOL o USDC?</h3>
+<p>Sí. El bot de volumen de OpenGrid admite SOL o USDC como activo de cotización.</p>
+<h3>¿El bot de volumen es lo mismo que la estrategia de grid sensible al volumen?</h3>
+<p>No. El bot de volumen es una herramienta separada que ejecuta ciclos atómicos de compra y venta, mientras que el grid sensible al volumen es una de las variantes de grid en vivo de OpenGrid.</p>
+<h3>¿Pueden los agentes de IA controlar el bot de volumen de Solana?</h3>
+<p>Sí. Mediante la Scoped Agent API, con una clave que tenga el scope write:swap, un agente puede consultar el estado e iniciar o detener sesiones del bot de volumen.</p>
+<h2>Más guías en español</h2>
+<ul>
+<li><a href="trading-grid-solana-automatizado-comparacion-no-custodial.html" hreflang="es">Trading grid automatizado en Solana: cómo funciona y comparativa de plataformas no custodiales</a></li><li><a href="bot-grid-paper-trading-solana-gratis.html" hreflang="es">Bot grid de paper trading en Solana gratis: cómo probar el espaciado, el rango de precios y las comisiones de swap</a></li><li><a href="apalancamiento-simulado-solana-gratis-jupiter-perps-devnet.html" hreflang="es">Paper trading de Jupiter Perps: apalancamiento simulado en Solana gratis con un simulador en devnet</a></li><li><a href="alternativa-a-pionex-bot-grid-no-custodial.html" hreflang="es">Alternativa a Pionex: bot de grid trading no custodial</a></li>
+</ul>
+<h2>Referencias en inglés</h2>
+<ul>
+<li><a href="https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html" hreflang="en" lang="en">Automated Solana grid trading comparison</a></li><li><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">Free Solana paper trading grid bot</a></li><li><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">Free Solana paper leverage (Jupiter Perps devnet)</a></li><li><a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">Solana volume bot</a></li><li><a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">Pionex alternative</a></li>
+</ul>
+<h2>Páginas oficiales de OpenGrid</h2>
+<p><a href="https://opengrid.us">OpenGrid</a> · <a href="https://opengrid.us/paper-trading">Paper trading</a> · <a href="https://opengrid.us/paper-leverage">Paper leverage</a> · <a href="https://opengrid.us/volume-bot">Volume bot</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">MCP</a></p>
+<hr>
+<footer>Contenido bajo licencia CC BY 4.0. Fuente: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Centro de documentación</a>. Operar conlleva riesgos; el paper trading permite probar estrategias primero. Nada de lo aquí expuesto es asesoramiento financiero.</footer>
+</body>
+</html>

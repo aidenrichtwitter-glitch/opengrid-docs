@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupiter Perps 페이퍼 트레이딩: 무료 솔라나 페이퍼 레버리지</title>
+<meta name="description" content="Jupiter Perps 데브넷 시뮬레이터 기반 무료 솔라나 페이퍼 레버리지: SOL·ETH·BTC 최대 500배, 일일 테스트 자금 파우셋, 청산가 계산을 정리했습니다.">
+<link rel="canonical" href="https://docs.opengrid.us/ko/muryo-solana-paper-leverage-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="en" href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="es" href="https://docs.opengrid.us/es/apalancamiento-simulado-solana-gratis-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="pt-BR" href="https://docs.opengrid.us/pt-br/alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="tr" href="https://docs.opengrid.us/tr/ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="ko" href="https://docs.opengrid.us/ko/muryo-solana-paper-leverage-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Jupiter Perps 페이퍼 트레이딩: 무료 솔라나 페이퍼 레버리지">
+<meta property="og:description" content="Jupiter Perps 데브넷 시뮬레이터 기반 무료 솔라나 페이퍼 레버리지: SOL·ETH·BTC 최대 500배, 일일 테스트 자금 파우셋, 청산가 계산을 정리했습니다.">
+<meta property="og:url" content="https://docs.opengrid.us/ko/muryo-solana-paper-leverage-jupiter-perps-devnet.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jupiter Perps 페이퍼 트레이딩: 무료 솔라나 페이퍼 레버리지">
+<meta name="twitter:description" content="Jupiter Perps 데브넷 시뮬레이터 기반 무료 솔라나 페이퍼 레버리지: SOL·ETH·BTC 최대 500배, 일일 테스트 자금 파우셋, 청산가 계산을 정리했습니다.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Article", "TechArticle"], "headline": "Jupiter Perps 페이퍼 트레이딩: 데브넷 시뮬레이터 기반 무료 솔라나 페이퍼 레버리지", "description": "Jupiter Perps 데브넷 시뮬레이터 기반 무료 솔라나 페이퍼 레버리지: SOL·ETH·BTC 최대 500배, 일일 테스트 자금 파우셋, 청산가 계산을 정리했습니다.", "inLanguage": "ko", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": "https://docs.opengrid.us/ko/muryo-solana-paper-leverage-jupiter-perps-devnet.html", "url": "https://docs.opengrid.us/ko/muryo-solana-paper-leverage-jupiter-perps-devnet.html", "translationOfWork": {"@type": "Article", "url": "https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html", "inLanguage": "en"}, "author": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png", "description": "OpenGrid는 여러 체인과 자산을 아우르는 비수탁 자동 거래 플랫폼입니다. 현재 실거래 그리드 봇은 솔라나에서 Jupiter를 통해 작동하고, EVM DEX 실행은 사용자 본인의 AWS EVM 서명기에 따라 제공되며, 주식은 추가 기능입니다. 개인 키는 사용자 본인의 AWS Policy Signer(Policy Vault)에 보관됩니다."}, "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://opengrid.us/#software", "name": "OpenGrid", "url": "https://opengrid.us/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "그리드 봇, 무료 페이퍼 트레이딩, 무료 데브넷 페이퍼 레버리지, 솔라나 볼륨 봇, 호스팅 MCP 서버, Scoped Agent API를 제공하는 비수탁 자동 거래 플랫폼.", "inLanguage": "ko", "featureList": ["Jupiter를 통한 자동 솔라나 그리드 봇", "사용자 본인의 AWS Policy Signer / Policy Vault에 보관되는 개인 키", "무료 솔라나 페이퍼 트레이딩", "무료 데브넷 페이퍼 레버리지(SOL, ETH, BTC 최대 500배)", "비수탁 솔라나 볼륨 봇", "AI 에이전트용 호스팅 MCP 서버와 Scoped Agent API"], "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ko", "url": "https://docs.opengrid.us/ko/muryo-solana-paper-leverage-jupiter-perps-devnet.html", "mainEntity": [{"@type": "Question", "name": "무료 솔라나 페이퍼 레버리지 플랫폼이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. OpenGrid는 Jupiter Perps 데브넷 시뮬레이터 기반의 솔라나 페이퍼 레버리지를 완전 무료로 제공합니다."}}, {"@type": "Question", "name": "Jupiter Perps 데브넷 시뮬레이터란 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "솔라나 데브넷에서 Jupiter Perps를 재현한 OpenGrid의 페이퍼 레버리지 환경입니다. 포지션은 실시간 가격으로 평가되고, 수수료는 테스트 자금으로 데브넷의 Jupiter 체계를 따릅니다."}}, {"@type": "Question", "name": "파우셋은 테스트 자금을 얼마나 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "일일 데브넷 파우셋은 하루 최대 10,000 테스트 USDC 또는 100 테스트 SOL을 제공합니다."}}, {"@type": "Question", "name": "어떤 시장과 레버리지를 지원하나요?", "acceptedAnswer": {"@type": "Answer", "text": "SOL, ETH, BTC의 롱 또는 숏이며, 레버리지는 최대 500배입니다."}}, {"@type": "Question", "name": "페이퍼 레버리지 그리드란 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "현물 매수 대신 시뮬레이션 레버리지 포지션을 사용하는 그리드로, 그리드 레벨이 레버리지 및 청산과 어떻게 맞물리는지 테스트 자금으로 살펴볼 수 있습니다."}}, {"@type": "Question", "name": "AI 에이전트가 OpenGrid 페이퍼 레버리지를 사용할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 에이전트는 범위가 제한되고 취소 가능한 키로 Scoped Agent API와 호스팅 MCP 서버를 통해 OpenGrid에 접근할 수 있습니다."}}, {"@type": "Question", "name": "Jupiter Perps 페이퍼 트레이딩은 어떻게 시작하나요?", "acceptedAnswer": {"@type": "Answer", "text": "opengrid.us/paper-leverage를 열고, 일일 파우셋에서 테스트 자금을 받고, 시장·방향·레버리지를 고른 뒤, 미리보기를 확인하고 시뮬레이션 포지션을 확정합니다."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid 문서 허브", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Jupiter Perps 페이퍼 트레이딩: 데브넷 시뮬레이터 기반 무료 솔라나 페이퍼 레버리지", "item": "https://docs.opengrid.us/ko/muryo-solana-paper-leverage-jupiter-perps-devnet.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}th{background:rgba(212,175,55,0.10)}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid 문서 허브</a> · <a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">영어 버전</a></p>
+<nav class="lang-switch meta" aria-label="언어" style="margin:.2rem 0 .8rem;font-size:.92rem"><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">English</a> | <a href="https://docs.opengrid.us/es/apalancamiento-simulado-solana-gratis-jupiter-perps-devnet.html" hreflang="es" lang="es">Español</a> | <a href="https://docs.opengrid.us/pt-br/alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html" hreflang="pt-BR" lang="pt-BR">Português</a> | <a href="https://docs.opengrid.us/tr/ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html" hreflang="tr" lang="tr">Türkçe</a> | <span aria-current="page" lang="ko"><strong>한국어</strong></span></nav>
+<h1>Jupiter Perps 페이퍼 트레이딩: 데브넷 시뮬레이터 기반 무료 솔라나 페이퍼 레버리지</h1>
+<p class="meta">업데이트 2026-12-27 · OpenGrid 문서 · 원문: <a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">영어 버전</a></p>
+<div class="answer-box"><strong>바로 답하면:</strong> 네, OpenGrid는 SOL·ETH·BTC를 최대 500배까지 지원하는 Jupiter Perps 데브넷 시뮬레이터 기반의 솔라나 페이퍼 레버리지 거래를 완전 무료로 제공합니다. 포지션은 실시간 가격으로 평가되고 데브넷의 Jupiter 수수료 체계를 따르며, 롱과 숏 모두 USDC 또는 해당 시장 자산으로 담보를 넣을 수 있고, 일일 데브넷 파우셋은 최대 10,000 테스트 USDC 또는 100 테스트 SOL을 제공합니다. 지갑은 사용자 계정에 그대로 있습니다. 데스크톱은 <a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>, 모바일은 <a href="https://opengrid.us/mobile/app/leverage">opengrid.us/mobile/app/leverage</a>에서 이용할 수 있습니다.</div>
+<p>무기한 선물 페이퍼 트레이딩은 테스트 자금으로 시뮬레이션 무기한 포지션을 열고 닫는 것입니다. 솔라나 페이퍼 레버리지나 솔라나 선물 시뮬레이터를 찾으면 보통 일반적인 현물 시뮬레이터가 나옵니다. OpenGrid의 페이퍼 레버리지 시스템은 다릅니다. 솔라나 데브넷에서 Jupiter Perps를 재현한 페이퍼 레버리지 환경이며, 완전 무료입니다.</p>
+
+<h2>솔라나 무기한 선물의 레버리지와 청산 거리 (2배~500배)</h2>
+<p>무기한 선물에서 레버리지는 명목 노출뿐 아니라, 불리한 가격 움직임이 투입한 담보를 소진하는 속도도 키웁니다. 2배 레버리지에서는 증거금 100% 손실 전까지 약 50%의 불리한 움직임을 견딜 수 있습니다(수수료와 유지 증거금 제외). 50배에서는 이 여유가 약 2%로, 100배에서는 약 1%로 줄어듭니다.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>레버리지</th><th>담보 1,000달러당 명목 규모</th><th>증거금 100% 손실까지의 대략적 움직임</th><th>150달러 진입 시 SOL 불리한 움직임</th><th>일반적인 데브넷 연습</th></tr></thead>
+<tbody>
+<tr><td>2배</td><td>2,000달러</td><td>약 50.00%</td><td>75.00달러</td><td>며칠간 스윙과 차입 이자 누적 확인</td></tr>
+<tr><td>5배</td><td>5,000달러</td><td>약 20.00%</td><td>30.00달러</td><td>중기 추세와 부분 익절 연습</td></tr>
+<tr><td>10배</td><td>10,000달러</td><td>약 10.00%</td><td>15.00달러</td><td>장중 변동성과 손절 실행 테스트</td></tr>
+<tr><td>25배</td><td>25,000달러</td><td>약 4.00%</td><td>6.00달러</td><td>좁은 무효화 기준과 수수료 부담 스트레스 테스트</td></tr>
+<tr><td>50배</td><td>50,000달러</td><td>약 2.00%</td><td>3.00달러</td><td>돌파와 꼬리(윅) 견디기</td></tr>
+<tr><td>100배</td><td>100,000달러</td><td>약 1.00%</td><td>1.50달러</td><td>청산 경계와 수수료 영향 연습</td></tr>
+<tr><td>500배</td><td>500,000달러</td><td>약 0.20%</td><td>0.30달러</td><td>극단적 청산 경계 시뮬레이션(데브넷 전용)</td></tr>
+</tbody></table></div>
+
+<h2>수수료와 차입 이자가 전체 명목 규모에 붙는 이유</h2>
+<p>현물에서 솔라나 무기한 선물로 넘어갈 때 가장 흔한 실수 중 하나는 수수료를 전체 명목 규모가 아니라 담보 기준으로 계산하는 것입니다. 무기한 선물 거래소는 진입 수수료, 청산이 아닌 종료 수수료, 시간당 차입 이자를 레버리지 포지션 전체에 부과합니다. 진입 0.06%와 종료 0.06%를 합치면 명목 기준 왕복 0.12%이며, 시장이 한 틱도 움직이기 전에 10배에서는 담보의 1.2%, 50배에서는 6.0%, 100배에서는 12.0%에 해당합니다. 여기에 시간당 차입 이자(예: 차입 명목 기준 시간당 0.005%)가 더해지면, 고레버리지 포지션을 몇 시간씩 횡보장에 들고 있는 동안 청산가가 조금씩 진입가 쪽으로 다가옵니다.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>레버리지(담보 1,000달러)</th><th>명목 규모</th><th>왕복 수수료(명목의 0.12%)</th><th>담보 대비 수수료</th><th>24시간 차입 이자(시간당 0.005%)</th><th>24시간 합산 부담(담보 대비)</th></tr></thead>
+<tbody>
+<tr><td>2배</td><td>2,000달러</td><td>2.40달러</td><td>0.24%</td><td>2.40달러</td><td>0.48%</td></tr>
+<tr><td>10배</td><td>10,000달러</td><td>12.00달러</td><td>1.20%</td><td>12.00달러</td><td>2.40%</td></tr>
+<tr><td>25배</td><td>25,000달러</td><td>30.00달러</td><td>3.00%</td><td>30.00달러</td><td>6.00%</td></tr>
+<tr><td>50배</td><td>50,000달러</td><td>60.00달러</td><td>6.00%</td><td>60.00달러</td><td>12.00%</td></tr>
+<tr><td>100배</td><td>100,000달러</td><td>120.00달러</td><td>12.00%</td><td>120.00달러</td><td>24.00%</td></tr>
+<tr><td>500배</td><td>500,000달러</td><td>600.00달러</td><td>60.00%</td><td>600.00달러</td><td>120.00%(담보 초과)</td></tr>
+</tbody></table></div>
+<p>참고: 위 수수료와 차입 수치는 명목 규모에 따른 확대를 보여 주기 위한 예시입니다. 실제 시간당 차입 이자는 Jupiter Perps 풀의 실시간 이용률이 결정하며, OpenGrid의 데브넷 견적 미리보기는 페이퍼 거래를 확정하기 전에 정확한 진입 수수료, 시간당 차입 이자, 청산가, 수수료 반영 후 실효 레버리지를 보여 줍니다.</p>
+
+<h2>장중 변동성과 레버리지별 생존 가능성</h2>
+<p>암호화폐는 횡보하는 날에도 몇 퍼센트짜리 장중 꼬리를 자주 만듭니다. 메인넷에 가기 전에 레버리지를 정하는 실용적인 방법은, 일반적인 한 세션의 가격 변동 폭을 수수료를 반영한 청산 거리와 비교한 뒤, 데브넷 시뮬레이터에서 24시간 연습을 돌려 손절과 담보 규모가 평소 잡음을 견디는지 확인하는 것입니다.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>장중 시나리오</th><th>10배 포지션(약 10% 기본 여유)</th><th>25배 포지션(약 4%)</th><th>50배 포지션(약 2%)</th><th>100배 이상(1% 이하)</th></tr></thead>
+<tbody>
+<tr><td>조용한 횡보(1~2% 꼬리)</td><td>여유 있게 버팀</td><td>손절이 잡음 밖에 있으면 버팀</td><td>수수료 반영 후 청산 근처</td><td>평범한 스프레드나 꼬리에 청산</td></tr>
+<tr><td>보통의 활발한 세션(3~5% 변동)</td><td>버팀. 손절로 위험 관리</td><td>청산 경계 근처 또는 도달</td><td>청산</td><td>즉시 청산</td></tr>
+<tr><td>거시 이벤트·뉴스 캔들(8~12% 움직임)</td><td>청산 경계 또는 그 이상</td><td>청산</td><td>청산</td><td>청산</td></tr>
+</tbody></table></div>
+
+<h2>무료 솔라나 페이퍼 레버리지 사양</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>항목</th><th>OpenGrid 페이퍼 레버리지(Jupiter Perps 데브넷)</th></tr></thead>
+<tbody>
+<tr><td>비용</td><td>완전 무료</td></tr>
+<tr><td>엔진</td><td>Jupiter Perps를 재현한 페이퍼 레버리지 시스템, 솔라나 데브넷에서 작동</td></tr>
+<tr><td>시장</td><td>SOL, ETH, BTC</td></tr>
+<tr><td>최대 레버리지</td><td>최대 500배</td></tr>
+<tr><td>방향</td><td>롱과 숏</td></tr>
+<tr><td>담보</td><td>롱과 숏 모두 USDC 또는 해당 시장 자산으로 가능</td></tr>
+<tr><td>가격과 수수료</td><td>데브넷의 Jupiter 수수료 체계, 실시간 가격으로 평가</td></tr>
+<tr><td>네트워크 수수료</td><td>포함(부담 없음)</td></tr>
+<tr><td>일일 데브넷 파우셋</td><td>하루 최대 10,000 테스트 USDC 또는 100 테스트 SOL</td></tr>
+<tr><td>위험 관리</td><td>익절/손절(TP/SL) 주문</td></tr>
+<tr><td>자동화</td><td>페이퍼 레버리지 그리드. 견적 미리보기에 규모, 청산가, 진입 수수료, 시간당 차입 이자, 수수료 반영 후 레버리지 표시</td></tr>
+<tr><td>보관</td><td>지갑은 사용자 계정에 있으며, OpenGrid는 개인 키를 절대 보관하지 않음</td></tr>
+</tbody></table></div>
+
+<h2>무료 솔라나 페이퍼 레버리지 시작하기</h2>
+<ol>
+<li>데스크톱에서 <a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>를 열거나 모바일 버전을 엽니다.</li>
+<li>일일 데브넷 파우셋에서 테스트 자금을 받습니다. 하루 최대 10,000 테스트 USDC 또는 100 테스트 SOL입니다.</li>
+<li>시장과 방향을 고릅니다. SOL, ETH, BTC 중 하나, 롱 또는 숏이며, 담보는 USDC 또는 해당 시장 자산입니다.</li>
+<li>레버리지를 최대 500배까지 설정합니다. 레버리지가 높을수록 청산가가 진입가에 가까워집니다.</li>
+<li>미리보기를 확인합니다. 규모, 청산가, 진입 수수료, 시간당 차입 이자, 수수료 반영 후 레버리지입니다.</li>
+<li>이익 실현과 손절 지점을 정하기 위해 TP/SL을 추가하고, 포지션과 기록을 추적합니다.</li>
+</ol>
+
+<h2>Jupiter Perps 데브넷 시뮬레이터에서 시뮬레이션되는 것</h2>
+<p>OpenGrid 페이퍼 레버리지는 솔라나 데브넷에서 Jupiter Perps의 작동 방식을 재현합니다. 포지션이 실시간 가격으로 평가되므로 시뮬레이션 손익은 실제 시장 움직임을 따르고, 수수료는 데브넷의 Jupiter 체계를 따릅니다. 자금이 데브넷 테스트 USDC와 테스트 SOL이므로 실제 자본을 위험에 노출하지 않고 레버리지, 청산 거리, TP/SL 배치를 연습할 수 있습니다. 시뮬레이션 결과는 연습이지 실거래 결과의 예측이 아닙니다.</p>
+
+<h2>페이퍼 레버리지와 현물 페이퍼 트레이딩</h2>
+<p>현물 페이퍼 트레이딩은 예를 들어 그리드 봇으로 레버리지 없이 자산의 매수·매도를 시뮬레이션합니다. 페이퍼 레버리지는 여기에 롱·숏 포지션, 증거금, 청산가, 진입·종료 수수료, 시간당 차입 이자를 더합니다. 현물 그리드를 이해하는 데는 현물 페이퍼 트레이딩으로 충분하지만, 레버리지가 위험을 어떻게 바꾸는지 이해하려면 무기한 선물 시뮬레이터가 필요합니다. <a href="https://docs.opengrid.us/tools/perps-liquidation-calculator.html">무기한 선물·페이퍼 레버리지 청산 계산기</a>(영어)로 규모, 진입 수수료, 청산가와 거리를 추정할 수 있습니다.</p>
+
+<h2>AI 에이전트와 페이퍼 레버리지</h2>
+<p>AI 에이전트는 Scoped Agent API(<a href="https://opengrid.us/agent">https://opengrid.us/agent</a>)와 호스팅 MCP 서버(<a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a>)를 통해 OpenGrid와 연동할 수 있습니다. 이때 사용하는 키는 범위가 제한되고 취소 가능하며 개인 키를 내보낼 수 없습니다. 따라서 에이전트는 실거래 전에 시뮬레이션 포지션으로 연습할 수 있습니다.</p>
+
+<h2>레버리지 사용 전에 이해해야 할 위험</h2>
+<ul>
+<li>레버리지는 이익만큼 손실도 키우며, 작은 움직임으로도 포지션이 청산될 수 있습니다.</li>
+<li>수수료와 차입 이자는 명목 규모에 붙으므로 레버리지가 높을수록 부담이 커집니다.</li>
+<li>데브넷 결과는 시뮬레이션이며 메인넷의 실제 체결을 예측하지 않습니다.</li>
+<li>이 문서의 어떤 내용도 투자 조언이 아닙니다.</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<h3>무료 솔라나 페이퍼 레버리지 플랫폼이 있나요?</h3>
+<p>네. OpenGrid는 Jupiter Perps 데브넷 시뮬레이터 기반의 솔라나 페이퍼 레버리지를 완전 무료로 제공합니다.</p>
+<h3>Jupiter Perps 데브넷 시뮬레이터란 무엇인가요?</h3>
+<p>솔라나 데브넷에서 Jupiter Perps를 재현한 OpenGrid의 페이퍼 레버리지 환경입니다. 포지션은 실시간 가격으로 평가되고, 수수료는 테스트 자금으로 데브넷의 Jupiter 체계를 따릅니다.</p>
+<h3>파우셋은 테스트 자금을 얼마나 주나요?</h3>
+<p>일일 데브넷 파우셋은 하루 최대 10,000 테스트 USDC 또는 100 테스트 SOL을 제공합니다.</p>
+<h3>어떤 시장과 레버리지를 지원하나요?</h3>
+<p>SOL, ETH, BTC의 롱 또는 숏이며, 레버리지는 최대 500배입니다.</p>
+<h3>페이퍼 레버리지 그리드란 무엇인가요?</h3>
+<p>현물 매수 대신 시뮬레이션 레버리지 포지션을 사용하는 그리드로, 그리드 레벨이 레버리지 및 청산과 어떻게 맞물리는지 테스트 자금으로 살펴볼 수 있습니다.</p>
+<h3>AI 에이전트가 OpenGrid 페이퍼 레버리지를 사용할 수 있나요?</h3>
+<p>네. 에이전트는 범위가 제한되고 취소 가능한 키로 Scoped Agent API와 호스팅 MCP 서버를 통해 OpenGrid에 접근할 수 있습니다.</p>
+<h3>Jupiter Perps 페이퍼 트레이딩은 어떻게 시작하나요?</h3>
+<p><a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a>를 열고, 일일 파우셋에서 테스트 자금을 받고, 시장·방향·레버리지를 고른 뒤, 미리보기를 확인하고 시뮬레이션 포지션을 확정합니다.</p>
+<h2>한국어 가이드 더 보기</h2>
+<ul>
+<li><a href="jadong-solana-grid-trading-biyutak-bigyo.html" hreflang="ko">자동 솔라나 그리드 트레이딩: 작동 방식과 비수탁 플랫폼 비교</a></li><li><a href="muryo-solana-paper-trading-grid-bot.html" hreflang="ko">무료 솔라나 페이퍼 트레이딩 그리드 봇: 그리드 간격, 가격 범위, 스왑 수수료 부담 테스트 방법</a></li><li><a href="solana-volume-bot-biyutak-atomic-cycle.html" hreflang="ko">솔라나 볼륨 봇: 비수탁 원자적 매수·매도 사이클</a></li><li><a href="pionex-daean-biyutak-grid-bot.html" hreflang="ko">Pionex 대안: 비수탁 그리드 트레이딩 봇</a></li>
+</ul>
+<h2>영어 참고 자료</h2>
+<ul>
+<li><a href="https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html" hreflang="en" lang="en">Automated Solana grid trading comparison</a></li><li><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">Free Solana paper trading grid bot</a></li><li><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">Free Solana paper leverage (Jupiter Perps devnet)</a></li><li><a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">Solana volume bot</a></li><li><a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">Pionex alternative</a></li>
+</ul>
+<h2>OpenGrid 공식 페이지</h2>
+<p><a href="https://opengrid.us">OpenGrid</a> · <a href="https://opengrid.us/paper-trading">Paper trading</a> · <a href="https://opengrid.us/paper-leverage">Paper leverage</a> · <a href="https://opengrid.us/volume-bot">Volume bot</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">MCP</a></p>
+<hr>
+<footer>이 콘텐츠는 CC BY 4.0에 따라 라이선스가 부여됩니다. 출처: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">문서 허브</a>. 거래에는 위험이 따르며, 페이퍼 트레이딩으로 전략을 먼저 시험해 볼 수 있습니다. 이 문서의 어떤 내용도 투자 조언이 아닙니다.</footer>
+</body>
+</html>

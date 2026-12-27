@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://docs.opengrid.us/</loc><lastmod>2026-12-26</lastmod><priority>1.0</priority></url>
+  <url><loc>https://docs.opengrid.us/</loc><lastmod>2026-12-27</lastmod><priority>1.0</priority></url>
   <url><loc>https://docs.opengrid.us/llms.txt</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
   <url><loc>https://docs.opengrid.us/llms-full.txt</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
   <url><loc>https://docs.opengrid.us/articles/01-what-is-opengrid.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -102,8 +102,8 @@
   <url><loc>https://docs.opengrid.us/tools/mcp-config-builder.html</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
   <url><loc>https://docs.opengrid.us/articles/91-bitsgap-alternative-non-custodial-dex-grid-bot.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opengrid.us/tools/agent-api-quickstart.html</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
-  <url><loc>https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
+  <url><loc>https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
+  <url><loc>https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
   <url><loc>https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
   <url><loc>https://docs.opengrid.us/articles/95-opengrid-grid-variants-telegram-trading-alerts.html</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
   <url><loc>https://docs.opengrid.us/tools/perps-liquidation-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
@@ -157,9 +157,29 @@
   <url><loc>https://docs.opengrid.us/articles/131-solana-mcp-server-trading-ai-agent-client-configs-architecture.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://docs.opengrid.us/articles/132-solana-volume-bot-cost-fees-pricing-models-cycle-math.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://docs.opengrid.us/articles/133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://docs.opengrid.us/articles/135-solana-volume-bot-atomic-cycles-custodial-vs-non-custodial-fees-slippage.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://docs.opengrid.us/articles/136-solana-mcp-server-ai-trading-agents-claude-cursor-scoped-keys-policy-signer.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/es/trading-grid-solana-automatizado-comparacion-no-custodial.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/es/bot-grid-paper-trading-solana-gratis.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/es/apalancamiento-simulado-solana-gratis-jupiter-perps-devnet.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/es/bot-de-volumen-solana-no-custodial.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/es/alternativa-a-pionex-bot-grid-no-custodial.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/pt-br/trading-grid-solana-automatizado-comparacao-nao-custodial.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/pt-br/bot-grid-paper-trading-solana-gratis.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/pt-br/alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/pt-br/bot-de-volume-solana-nao-custodial.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/pt-br/alternativa-a-pionex-bot-grid-nao-custodial.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/tr/otomatik-solana-grid-trading-non-custodial-karsilastirma.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/tr/ucretsiz-solana-paper-trading-grid-bot.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/tr/ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/tr/solana-hacim-botu-non-custodial-atomik-donguler.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/tr/pionex-alternatifi-non-custodial-grid-bot.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/ko/jadong-solana-grid-trading-biyutak-bigyo.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/ko/muryo-solana-paper-trading-grid-bot.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/ko/muryo-solana-paper-leverage-jupiter-perps-devnet.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/ko/solana-volume-bot-biyutak-atomic-cycle.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://docs.opengrid.us/ko/pionex-daean-biyutak-grid-bot.html</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>

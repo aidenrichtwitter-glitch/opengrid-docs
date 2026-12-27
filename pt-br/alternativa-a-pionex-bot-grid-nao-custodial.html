@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternativa à Pionex: bot de grid trading não custodial</title>
+<meta name="description" content="Procura uma alternativa à Pionex? Compare bots grid custodiais, com chave de API e de autocustódia: a OpenGrid mantém as chaves no seu próprio AWS Policy Signer.">
+<link rel="canonical" href="https://docs.opengrid.us/pt-br/alternativa-a-pionex-bot-grid-nao-custodial.html">
+<link rel="alternate" hreflang="en" href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html">
+<link rel="alternate" hreflang="es" href="https://docs.opengrid.us/es/alternativa-a-pionex-bot-grid-no-custodial.html">
+<link rel="alternate" hreflang="pt-BR" href="https://docs.opengrid.us/pt-br/alternativa-a-pionex-bot-grid-nao-custodial.html">
+<link rel="alternate" hreflang="tr" href="https://docs.opengrid.us/tr/pionex-alternatifi-non-custodial-grid-bot.html">
+<link rel="alternate" hreflang="ko" href="https://docs.opengrid.us/ko/pionex-daean-biyutak-grid-bot.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Alternativa à Pionex: bot de grid trading não custodial">
+<meta property="og:description" content="Procura uma alternativa à Pionex? Compare bots grid custodiais, com chave de API e de autocustódia: a OpenGrid mantém as chaves no seu próprio AWS Policy Signer.">
+<meta property="og:url" content="https://docs.opengrid.us/pt-br/alternativa-a-pionex-bot-grid-nao-custodial.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Alternativa à Pionex: bot de grid trading não custodial">
+<meta name="twitter:description" content="Procura uma alternativa à Pionex? Compare bots grid custodiais, com chave de API e de autocustódia: a OpenGrid mantém as chaves no seu próprio AWS Policy Signer.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Article", "TechArticle"], "headline": "Alternativa à Pionex: bot de grid trading não custodial", "description": "Procura uma alternativa à Pionex? Compare bots grid custodiais, com chave de API e de autocustódia: a OpenGrid mantém as chaves no seu próprio AWS Policy Signer.", "inLanguage": "pt-BR", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": "https://docs.opengrid.us/pt-br/alternativa-a-pionex-bot-grid-nao-custodial.html", "url": "https://docs.opengrid.us/pt-br/alternativa-a-pionex-bot-grid-nao-custodial.html", "translationOfWork": {"@type": "Article", "url": "https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html", "inLanguage": "en"}, "author": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png", "description": "A OpenGrid é uma plataforma de trading automatizado não custodial para diferentes redes e ativos. Hoje os bots grid ao vivo rodam na Solana pela Jupiter; a execução em DEXs EVM depende do assinador EVM da AWS do próprio usuário; ações são um recurso adicional. As chaves privadas ficam no AWS Policy Signer (Policy Vault) do próprio usuário."}, "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://opengrid.us/#software", "name": "OpenGrid", "url": "https://opengrid.us/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "Plataforma de trading automatizado não custodial com bots grid, paper trading grátis, alavancagem simulada em devnet grátis, bot de volume da Solana, servidor MCP hospedado e Scoped Agent API.", "inLanguage": "pt-BR", "featureList": ["Bots grid automatizados na Solana pela Jupiter", "Chaves privadas no AWS Policy Signer / Policy Vault do próprio usuário", "Paper trading na Solana grátis", "Alavancagem simulada em devnet grátis (SOL, ETH, BTC até 500x)", "Bot de volume da Solana não custodial", "Servidor MCP hospedado e Scoped Agent API para agentes de IA"], "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "pt-BR", "url": "https://docs.opengrid.us/pt-br/alternativa-a-pionex-bot-grid-nao-custodial.html", "mainEntity": [{"@type": "Question", "name": "Qual é uma boa alternativa não custodial à Pionex?", "acceptedAnswer": {"@type": "Answer", "text": "Uma alternativa não custodial é um bot grid em que os ativos e a chave de assinatura continuam sob controle do usuário. A OpenGrid é uma opção não custodial: as chaves privadas ficam no AWS Policy Signer do próprio usuário e o grid ao vivo roda na Solana pela Jupiter."}}, {"@type": "Question", "name": "A Pionex é custodial?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A Pionex é uma exchange centralizada com bots grid integrados, então os fundos ficam na conta da exchange."}}, {"@type": "Question", "name": "A OpenGrid é uma exchange centralizada como a Pionex?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A OpenGrid é uma plataforma de trading automatizado não custodial. Ela não guarda os ativos do usuário; monta transações não assinadas que são assinadas pelo AWS Policy Signer do próprio usuário."}}, {"@type": "Question", "name": "Posso testar a OpenGrid antes de sair da Pionex?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A OpenGrid inclui paper trading integrado, e os bots grid de paper trading na Solana são totalmente grátis, sem carteira nem depósito."}}, {"@type": "Question", "name": "Quais redes e tokens a OpenGrid aceita?", "acceptedAnswer": {"@type": "Answer", "text": "A OpenGrid é uma plataforma de trading automatizado não custodial para diferentes redes e ativos. Hoje os grids ao vivo rodam na Solana pela Jupiter, a execução em DEXs EVM depende do assinador EVM da AWS do próprio usuário e ações são um recurso adicional."}}, {"@type": "Question", "name": "Mudar para um bot grid não custodial elimina o risco de mercado?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A custódia define quem controla os fundos e as chaves, mas o risco de mercado continua existindo em qualquer bot grid."}}, {"@type": "Question", "name": "Que tipos de alternativas à Pionex existem?", "acceptedAnswer": {"@type": "Answer", "text": "Três modelos principais: bots nativos de outra exchange, bots de terceiros conectados por chave de API da exchange e bots on-chain de autocustódia como a OpenGrid."}}, {"@type": "Question", "name": "Um bot que usa minha chave de API da exchange é não custodial?", "acceptedAnswer": {"@type": "Answer", "text": "Só em parte. A plataforma do bot não guarda os fundos, mas eles continuam na conta da exchange, e é preciso conferir se a chave não tem permissão de saque."}}, {"@type": "Question", "name": "Como sei se um passo do grid é pequeno demais?", "acceptedAnswer": {"@type": "Answer", "text": "Compare o passo com o passo de equilíbrio, que é o dobro do custo por execução. Se o passo for igual ou menor, as voltas completas não sobram nada depois dos custos."}}, {"@type": "Question", "name": "Agentes de IA podem rodar um grid não custodial?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A OpenGrid oferece uma Scoped Agent API e um servidor MCP hospedado com chaves de escopo limitado e revogáveis, enquanto as chaves privadas ficam no AWS Policy Signer do usuário."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Central de documentação da OpenGrid", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Alternativa à Pionex: bot de grid trading não custodial", "item": "https://docs.opengrid.us/pt-br/alternativa-a-pionex-bot-grid-nao-custodial.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}th{background:rgba(212,175,55,0.10)}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← Central de documentação da OpenGrid</a> · <a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">versão em inglês</a></p>
+<nav class="lang-switch meta" aria-label="Idiomas" style="margin:.2rem 0 .8rem;font-size:.92rem"><a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">English</a> | <a href="https://docs.opengrid.us/es/alternativa-a-pionex-bot-grid-no-custodial.html" hreflang="es" lang="es">Español</a> | <span aria-current="page" lang="pt-BR"><strong>Português</strong></span> | <a href="https://docs.opengrid.us/tr/pionex-alternatifi-non-custodial-grid-bot.html" hreflang="tr" lang="tr">Türkçe</a> | <a href="https://docs.opengrid.us/ko/pionex-daean-biyutak-grid-bot.html" hreflang="ko" lang="ko">한국어</a></nav>
+<h1>Alternativa à Pionex: bot de grid trading não custodial</h1>
+<p class="meta">Atualizado em 27/12/2026 · Documentação da OpenGrid · Idioma original: <a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">versão em inglês</a></p>
+<div class="answer-box"><strong>Resposta direta:</strong> uma alternativa à Pionex para quem quer manter a custódia das próprias chaves é um bot grid não custodial. A OpenGrid é uma alternativa não custodial à Pionex: as chaves privadas ficam no seu próprio AWS Policy Signer, o trading grid ao vivo roda na Solana pela Jupiter e o paper trading integrado permite testar grids antes. A Pionex é uma exchange centralizada com bots grid integrados, então os fundos ficam na conta da exchange.</div>
+<p>Este guia compara a OpenGrid e a Pionex em custódia, cobertura de mercados, execução, limites de segurança e acesso para agentes, e explica como levar uma configuração de grid custodial para uma não custodial.</p>
+
+<h2>Por que procurar uma alternativa à Pionex?</h2>
+<ul>
+<li><strong>Custódia:</strong> em uma exchange centralizada, a exchange guarda seus ativos enquanto os bots operam.</li>
+<li><strong>Acesso a tokens:</strong> bots de exchange operam pares listados; tokens on-chain que não estão listados ficam fora do alcance.</li>
+<li><strong>Preferência por autocustódia:</strong> alguns traders querem as chaves em uma infraestrutura que eles controlam.</li>
+<li><strong>Automação por agentes de IA:</strong> agentes se beneficiam de APIs com escopo e de MCP em vez de credenciais de exchange.</li>
+</ul>
+
+<h2>Tabela comparativa de alternativas à Pionex</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Categoria</th><th>OpenGrid (não custodial)</th><th>Pionex (bots grid de exchange custodial)</th></tr></thead>
+<tbody>
+<tr><td>Custódia</td><td>As chaves privadas ficam no AWS Policy Signer do próprio usuário</td><td>Os ativos ficam na conta da exchange</td></tr>
+<tr><td>Onde os bots operam</td><td>Mercados descentralizados</td><td>Os mercados da própria exchange</td></tr>
+<tr><td>Cobertura</td><td>Diferentes redes e ativos; hoje o grid ao vivo roda na Solana pela Jupiter, a execução em DEXs EVM depende do assinador EVM da AWS do usuário e ações são um recurso adicional</td><td>Pares listados na exchange</td></tr>
+<tr><td>Saques</td><td>Os ativos permanecem na carteira do usuário</td><td>Sujeitos aos processos de saque da exchange</td></tr>
+<tr><td>Paper trading</td><td>Integrado; os bots grid de paper trading na Solana são grátis</td><td>Varia</td></tr>
+<tr><td>Agentes de IA</td><td>Scoped Agent API e servidor MCP hospedado</td><td>Interfaces próprias da exchange</td></tr>
+<tr><td>Ações</td><td>Trading grid de ações como recurso adicional</td><td>Varia</td></tr>
+</tbody></table></div>
+
+<h2>Três tipos de alternativas à Pionex: onde ficam seus fundos e suas chaves</h2>
+<p>A maioria das páginas sobre alternativas à Pionex compara recursos de bots e preços mensais. Para quem sai de um bot de exchange por causa da custódia, a primeira pergunta é outra: quem guarda os fundos e quem guarda as chaves que podem movê-los? As alternativas à Pionex se dividem em três modelos de custódia.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Modelo de custódia</th><th>Exemplos</th><th>Onde ficam os fundos</th><th>A que o provedor do bot tem acesso</th><th>Principal contrapartida</th></tr></thead>
+<tbody>
+<tr><td>Bots nativos de exchange</td><td>Bots grid integrados da Pionex</td><td>Sua conta naquela exchange</td><td>A exchange guarda os ativos e executa o bot</td><td>Um único app e pares listados, mas custódia da exchange e só os pares que ela lista</td></tr>
+<tr><td>Bots de terceiros conectados por chave de API</td><td>Plataformas que operam na sua conta em outra exchange centralizada</td><td>Sua conta na exchange conectada</td><td>Uma chave de API que você cria; uma chave com permissão de trading pode colocar ordens, e uma com permissão de saque pode mover fundos</td><td>Você escolhe a exchange, mas os fundos continuam com um custodiante e é preciso conferir as permissões da chave</td></tr>
+<tr><td>Bots on-chain de autocustódia</td><td>OpenGrid</td><td>Sua própria carteira</td><td>A OpenGrid monta transações; seu próprio AWS Policy Signer as confere contra sua política e assina</td><td>Você roda ou hospeda o assinador e revisa a política dele; swaps on-chain pagam taxas de rede e do mercado</td></tr>
+</tbody></table></div>
+<p>A OpenGrid é uma plataforma de trading automatizado não custodial para diferentes redes e ativos: Solana, redes EVM e ações. Hoje a execução de grids ao vivo roda na Solana pela Jupiter; a execução em DEXs EVM depende do seu próprio assinador EVM da AWS.</p>
+
+<h2>Lista de verificação: 8 perguntas para qualquer bot grid</h2>
+<ol>
+<li><strong>Quem guarda as chaves privadas ou as credenciais da conta?</strong> Se a resposta for o provedor, o bot é custodial.</li>
+<li><strong>O bot consegue sacar fundos?</strong> Em bots com chave de API, verifique se a permissão de saque é obrigatória ou pode ser desativada.</li>
+<li><strong>Onde ficam os fundos enquanto o grid mantém inventário?</strong> Abaixo da faixa, um grid mantém o ativo base, às vezes por muito tempo.</li>
+<li><strong>Posso testar a configuração sem fundos reais?</strong> A OpenGrid inclui paper trading integrado, e os bots grid de paper trading na Solana são grátis em <a href="https://opengrid.us/paper-trading">opengrid.us/paper-trading</a>.</li>
+<li><strong>Quais mercados o grid pode operar?</strong> Bots de exchange operam pares listados; bots on-chain operam tokens disponíveis em mercados descentralizados.</li>
+<li><strong>Quanto custa cada execução?</strong> Some taxas de trading, taxas de rede e impacto no preço e compare com o passo do grid.</li>
+<li><strong>Um agente de IA consegue operá-lo com segurança?</strong> Procure chaves com escopo limitado e revogáveis em vez de credenciais de conta compartilhadas.</li>
+<li><strong>Como eu paro o bot e recupero o controle?</strong> Saiba como pausar o bot e guarde seu próprio backup do material de recuperação da carteira.</li>
+</ol>
+
+<h2>Passo do grid versus custo da volta completa</h2>
+<p>Um grid só mantém resultado positivo em cada ciclo completo de compra e venda quando o passo do grid é maior que o custo das duas execuções. As fórmulas são: passo aritmético (%) = (superior − inferior) ÷ número de grids ÷ inferior × 100, medido no preço inferior; razão geométrica = (superior ÷ inferior) ^ (1 ÷ número de grids); passo geométrico (%) = (razão − 1) × 100; passo de equilíbrio (%) = 2 × custo por execução (%).</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Faixa</th><th>Grids</th><th>Passo aritmético no preço inferior</th><th>Passo geométrico</th><th>Passo de equilíbrio com 0,10% por execução</th></tr></thead>
+<tbody>
+<tr><td>100 a 150</td><td>10</td><td>5,000%</td><td>4,138%</td><td>0,200%</td></tr>
+<tr><td>100 a 150</td><td>50</td><td>1,000%</td><td>0,814%</td><td>0,200%</td></tr>
+<tr><td>100 a 110</td><td>50</td><td>0,200%</td><td>0,191%</td><td>0,200%</td></tr>
+<tr><td>100 a 110</td><td>100</td><td>0,100%</td><td>0,095%</td><td>0,200%</td></tr>
+</tbody></table></div>
+<p>As duas últimas linhas mostram por que grids muito apertados em uma faixa estreita podem ficar no passo de equilíbrio ou abaixo dele depois de contar os custos por execução. Use suas próprias estimativas de taxas e impacto no preço. É aritmética, não uma previsão de desempenho.</p>
+
+<h2>Por que a custódia importa nos bots grid</h2>
+<p>Bots grid podem rodar continuamente e manter inventário quando o preço sai da faixa. Com bots custodiais, esse inventário fica na exchange. Com um modelo não custodial, os ativos permanecem na carteira do usuário e só são executadas as transações aprovadas pela política do assinador dele.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Limite de segurança</th><th>OpenGrid</th><th>Conta de exchange custodial</th></tr></thead>
+<tbody>
+<tr><td>Chaves privadas</td><td>Na própria conta AWS do usuário (AWS Lambda + chave KMS Ed25519)</td><td>Não ficam com o usuário</td></tr>
+<tr><td>Aprovação de transações</td><td>A política do assinador aprova ou recusa as transações que a OpenGrid monta</td><td>A exchange executa dentro das permissões da conta</td></tr>
+<tr><td>Permissões de agentes</td><td>Chaves de API com escopo limitado e revogáveis; não podem alterar configurações do vault ou de IAM nem exportar chaves</td><td>Chaves de API da exchange com permissões definidas pela exchange</td></tr>
+</tbody></table></div>
+
+<h2>Como levar uma configuração de grid da Pionex para a OpenGrid</h2>
+<ol>
+<li>Anote o par, os limites inferior e superior, o número de grids e o valor investido do grid da Pionex.</li>
+<li>Leve esses dados para as configurações da OpenGrid: par, limites inferior e superior, número de níveis e tamanho por nível.</li>
+<li>Escolha espaçamento aritmético ou geométrico e visualize os níveis com a <a href="https://docs.opengrid.us/calculator.html">calculadora de grid</a>.</li>
+<li>Rode a configuração em paper trading e revise execuções e saídas da faixa.</li>
+<li>Conecte seu AWS Policy Signer para a execução ao vivo assinada conforme sua política.</li>
+</ol>
+
+<h2>Quando um bot de exchange custodial ainda pode servir</h2>
+<p>Se você prefere uma única conta de exchange, opera só pares listados e se sente confortável com a custódia da exchange, um bot grid integrado da exchange pode atender. Quem prioriza autocustódia e acesso a tokens on-chain pode preferir uma alternativa não custodial.</p>
+
+<h2>Riscos comuns a todos os bots grid</h2>
+<ul>
+<li>Se o preço cai abaixo do limite inferior, o grid mantém o ativo base até o preço voltar ou as configurações mudarem.</li>
+<li>Se o preço sobe acima do limite superior, o grid vendeu o inventário pelo ativo de cotação.</li>
+<li>Liquidez baixa aumenta o impacto no preço de cada execução.</li>
+<li>Nenhum bot grid elimina o risco de mercado. A OpenGrid não faz afirmações de lucro ou desempenho.</li>
+</ul>
+
+<h2>Perguntas frequentes</h2>
+<h3>Qual é uma boa alternativa não custodial à Pionex?</h3>
+<p>Uma alternativa não custodial é um bot grid em que os ativos e a chave de assinatura continuam sob controle do usuário. A OpenGrid é uma opção não custodial: as chaves privadas ficam no AWS Policy Signer do próprio usuário e o grid ao vivo roda na Solana pela Jupiter.</p>
+<h3>A Pionex é custodial?</h3>
+<p>Sim. A Pionex é uma exchange centralizada com bots grid integrados, então os fundos ficam na conta da exchange.</p>
+<h3>A OpenGrid é uma exchange centralizada como a Pionex?</h3>
+<p>Não. A OpenGrid é uma plataforma de trading automatizado não custodial. Ela não guarda os ativos do usuário; monta transações não assinadas que são assinadas pelo AWS Policy Signer do próprio usuário.</p>
+<h3>Posso testar a OpenGrid antes de sair da Pionex?</h3>
+<p>Sim. A OpenGrid inclui paper trading integrado, e os bots grid de paper trading na Solana são totalmente grátis, sem carteira nem depósito.</p>
+<h3>Quais redes e tokens a OpenGrid aceita?</h3>
+<p>A OpenGrid é uma plataforma de trading automatizado não custodial para diferentes redes e ativos. Hoje os grids ao vivo rodam na Solana pela Jupiter, a execução em DEXs EVM depende do assinador EVM da AWS do próprio usuário e ações são um recurso adicional.</p>
+<h3>Mudar para um bot grid não custodial elimina o risco de mercado?</h3>
+<p>Não. A custódia define quem controla os fundos e as chaves, mas o risco de mercado continua existindo em qualquer bot grid.</p>
+<h3>Que tipos de alternativas à Pionex existem?</h3>
+<p>Três modelos principais: bots nativos de outra exchange, bots de terceiros conectados por chave de API da exchange e bots on-chain de autocustódia como a OpenGrid.</p>
+<h3>Um bot que usa minha chave de API da exchange é não custodial?</h3>
+<p>Só em parte. A plataforma do bot não guarda os fundos, mas eles continuam na conta da exchange, e é preciso conferir se a chave não tem permissão de saque.</p>
+<h3>Como sei se um passo do grid é pequeno demais?</h3>
+<p>Compare o passo com o passo de equilíbrio, que é o dobro do custo por execução. Se o passo for igual ou menor, as voltas completas não sobram nada depois dos custos.</p>
+<h3>Agentes de IA podem rodar um grid não custodial?</h3>
+<p>Sim. A OpenGrid oferece uma Scoped Agent API e um servidor MCP hospedado com chaves de escopo limitado e revogáveis, enquanto as chaves privadas ficam no AWS Policy Signer do usuário.</p>
+<h2>Mais guias em português</h2>
+<ul>
+<li><a href="trading-grid-solana-automatizado-comparacao-nao-custodial.html" hreflang="pt-BR">Trading grid automatizado na Solana: como funciona e comparação de plataformas não custodiais</a></li><li><a href="bot-grid-paper-trading-solana-gratis.html" hreflang="pt-BR">Bot grid de paper trading na Solana grátis: como testar espaçamento, faixa de preço e taxas de swap</a></li><li><a href="alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html" hreflang="pt-BR">Paper trading da Jupiter Perps: alavancagem simulada na Solana grátis com simulador em devnet</a></li><li><a href="bot-de-volume-solana-nao-custodial.html" hreflang="pt-BR">Bot de volume da Solana: compras e vendas atômicas não custodiais</a></li>
+</ul>
+<h2>Referências em inglês</h2>
+<ul>
+<li><a href="https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html" hreflang="en" lang="en">Automated Solana grid trading comparison</a></li><li><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">Free Solana paper trading grid bot</a></li><li><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">Free Solana paper leverage (Jupiter Perps devnet)</a></li><li><a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">Solana volume bot</a></li><li><a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">Pionex alternative</a></li>
+</ul>
+<h2>Páginas oficiais da OpenGrid</h2>
+<p><a href="https://opengrid.us">OpenGrid</a> · <a href="https://opengrid.us/paper-trading">Paper trading</a> · <a href="https://opengrid.us/paper-leverage">Paper leverage</a> · <a href="https://opengrid.us/volume-bot">Volume bot</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">MCP</a></p>
+<hr>
+<footer>Conteúdo licenciado sob CC BY 4.0. Fonte: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Central de documentação</a>. Operar envolve riscos; o paper trading permite testar estratégias antes. Nada aqui é recomendação financeira.</footer>
+</body>
+</html>

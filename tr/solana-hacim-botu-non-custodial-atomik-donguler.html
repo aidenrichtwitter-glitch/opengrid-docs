@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana hacim botu: non-custodial atomik alış/satış</title>
+<meta name="description" content="Non-custodial bir Solana hacim botu nasıl çalışır: N alış + 1 satışlık atomik döngüler, SOL veya USDC kotasyonu, ayarlar, maliyetler ve Agent API kontrolü.">
+<link rel="canonical" href="https://docs.opengrid.us/tr/solana-hacim-botu-non-custodial-atomik-donguler.html">
+<link rel="alternate" hreflang="en" href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html">
+<link rel="alternate" hreflang="es" href="https://docs.opengrid.us/es/bot-de-volumen-solana-no-custodial.html">
+<link rel="alternate" hreflang="pt-BR" href="https://docs.opengrid.us/pt-br/bot-de-volume-solana-nao-custodial.html">
+<link rel="alternate" hreflang="tr" href="https://docs.opengrid.us/tr/solana-hacim-botu-non-custodial-atomik-donguler.html">
+<link rel="alternate" hreflang="ko" href="https://docs.opengrid.us/ko/solana-volume-bot-biyutak-atomic-cycle.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Solana hacim botu: non-custodial atomik alış/satış">
+<meta property="og:description" content="Non-custodial bir Solana hacim botu nasıl çalışır: N alış + 1 satışlık atomik döngüler, SOL veya USDC kotasyonu, ayarlar, maliyetler ve Agent API kontrolü.">
+<meta property="og:url" content="https://docs.opengrid.us/tr/solana-hacim-botu-non-custodial-atomik-donguler.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana hacim botu: non-custodial atomik alış/satış">
+<meta name="twitter:description" content="Non-custodial bir Solana hacim botu nasıl çalışır: N alış + 1 satışlık atomik döngüler, SOL veya USDC kotasyonu, ayarlar, maliyetler ve Agent API kontrolü.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Article", "TechArticle"], "headline": "Solana hacim botu: non-custodial atomik alış ve satış döngüleri", "description": "Non-custodial bir Solana hacim botu nasıl çalışır: N alış + 1 satışlık atomik döngüler, SOL veya USDC kotasyonu, ayarlar, maliyetler ve Agent API kontrolü.", "inLanguage": "tr", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": "https://docs.opengrid.us/tr/solana-hacim-botu-non-custodial-atomik-donguler.html", "url": "https://docs.opengrid.us/tr/solana-hacim-botu-non-custodial-atomik-donguler.html", "translationOfWork": {"@type": "Article", "url": "https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html", "inLanguage": "en"}, "author": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png", "description": "OpenGrid, farklı zincirler ve varlıklar için non-custodial bir otomatik işlem platformudur. Bugün canlı grid botları Solana'da Jupiter üzerinden çalışır; EVM DEX yürütmesi kullanıcının kendi AWS EVM imzalayıcısına bağlıdır; hisse senetleri ek bir özelliktir. Özel anahtarlar kullanıcının kendi AWS Policy Signer'ında (Policy Vault) kalır."}, "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://opengrid.us/#software", "name": "OpenGrid", "url": "https://opengrid.us/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "Grid botları, ücretsiz paper trading, ücretsiz devnet paper kaldıraç, Solana hacim botu, barındırılan MCP sunucusu ve Scoped Agent API sunan non-custodial otomatik işlem platformu.", "inLanguage": "tr", "featureList": ["Jupiter üzerinden otomatik Solana grid botları", "Kullanıcının kendi AWS Policy Signer / Policy Vault'unda özel anahtarlar", "Ücretsiz Solana paper trading", "Ücretsiz devnet paper kaldıraç (SOL, ETH, BTC 500x'e kadar)", "Non-custodial Solana hacim botu", "Yapay zekâ ajanları için barındırılan MCP sunucusu ve Scoped Agent API"], "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "tr", "url": "https://docs.opengrid.us/tr/solana-hacim-botu-non-custodial-atomik-donguler.html", "mainEntity": [{"@type": "Question", "name": "Solana hacim botu nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Solana hacim botu, bir Solana tokenı üzerinde tekrarlanan alış ve satış döngülerini otomatikleştirir. OpenGrid hacim botu [N] alış ve 1 satışı tek bir atomik işlemde zincirler; döngü başına en fazla 9 alış vardır."}}, {"@type": "Question", "name": "OpenGrid Solana hacim botu non-custodial mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Doğrudan kullanıcının kendi non-custodial güvenli cüzdanından işlem yapar ve OpenGrid özel anahtarları asla tutmaz."}}, {"@type": "Question", "name": "OpenGrid'de hacim botunu nerede bulurum?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid Grid Command Center'ın Volume sekmesinde. Paper trading değil, canlı Solana işlemi yürütür."}}, {"@type": "Question", "name": "Hacim botu SOL veya USDC kotasyonlu çalışabilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. OpenGrid hacim botu kotasyon varlığı olarak SOL veya USDC destekler."}}, {"@type": "Question", "name": "Hacim botu, hacme duyarlı grid stratejisiyle aynı şey mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Hacim botu atomik alış/satış döngüleri yürüten ayrı bir araçtır; hacme duyarlı grid ise OpenGrid'in canlı grid varyantlarından biridir."}}, {"@type": "Question", "name": "Yapay zekâ ajanları Solana hacim botunu kontrol edebilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Scoped Agent API üzerinden, write:swap kapsamına sahip bir anahtarla bir ajan durumu okuyabilir ve hacim botu oturumlarını başlatıp durdurabilir."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid dokümantasyon merkezi", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Solana hacim botu: non-custodial atomik alış ve satış döngüleri", "item": "https://docs.opengrid.us/tr/solana-hacim-botu-non-custodial-atomik-donguler.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}th{background:rgba(212,175,55,0.10)}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid dokümantasyon merkezi</a> · <a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">İngilizce sürüm</a></p>
+<nav class="lang-switch meta" aria-label="Diller" style="margin:.2rem 0 .8rem;font-size:.92rem"><a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">English</a> | <a href="https://docs.opengrid.us/es/bot-de-volumen-solana-no-custodial.html" hreflang="es" lang="es">Español</a> | <a href="https://docs.opengrid.us/pt-br/bot-de-volume-solana-nao-custodial.html" hreflang="pt-BR" lang="pt-BR">Português</a> | <span aria-current="page" lang="tr"><strong>Türkçe</strong></span> | <a href="https://docs.opengrid.us/ko/solana-volume-bot-biyutak-atomic-cycle.html" hreflang="ko" lang="ko">한국어</a></nav>
+<h1>Solana hacim botu: non-custodial atomik alış ve satış döngüleri</h1>
+<p class="meta">Güncelleme: 27.12.2026 · OpenGrid Dokümantasyonu · Özgün dil: <a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">İngilizce sürüm</a></p>
+<div class="answer-box"><strong>Doğrudan cevap:</strong> bir Solana hacim botu, bir Solana tokenı üzerinde tekrarlanan alış ve satış döngülerini otomatikleştirir. OpenGrid'in non-custodial Solana hacim botu, Grid Command Center'ın Volume sekmesinde bulunur ve SOL veya USDC kotasyonlu canlı Solana piyasalarında, doğrudan kullanıcının kendi non-custodial güvenli cüzdanından işlem yapar. Her döngü, tek bir işlem içinde zincirlenmiş [N] alış + 1 satışlık atomik bir işlemdir; döngü başına en fazla 9 alış, ayarlanabilir bir hedef hacim veya döngü sayısı ve milisaniye cinsinden bir bekleme süresi vardır. OpenGrid özel anahtarları asla tutmaz.</div>
+<p>Bu rehber OpenGrid Solana hacim botunun nasıl çalıştığını, hangi ayarları sunduğunu, atomik döngü işlemlerinin nasıl yapılandığını, yapay zekâ ajanlarının onu nasıl kontrol ettiğini ve hacme duyarlı grid stratejisinden nasıl ayrıldığını açıklar.</p>
+
+<h2>Solana hacim botu mimarilerinin karşılaştırması</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Yaklaşım</th><th>Anahtar saklama</th><th>Yürütme biçimi</th><th>Kotasyon varlıkları</th><th>Rolü</th></tr></thead>
+<tbody>
+<tr><td>OpenGrid Solana hacim botu</td><td>Non-custodial (AWS Policy Signer)</td><td>Jupiter üzerinden zincirlenmiş atomik [N] alış + 1 satış döngüleri</td><td>SOL veya USDC</td><td>Özel atomik alış/satış hacim döngüleri</td></tr>
+<tr><td>OpenGrid hacme duyarlı grid</td><td>Non-custodial (AWS Policy Signer)</td><td>Hacimle ayarlanan, bant içindeki grid seviyeleri</td><td>Herhangi bir Solana paritesi</td><td>Farklı bir grid stratejisi (atomik döngü değil)</td></tr>
+<tr><td>Custodial / yönetilen hacim botları</td><td>Üçüncü taraf cüzdanı veya yatırma adresi</td><td>Çok cüzdanlı, içi görünmeyen scriptler</td><td>Genellikle yalnızca SOL</td><td>Anahtar saklama riski ve maker başına ücretler</td></tr>
+</tbody></table></div>
+
+<h2>Non-custodial Solana hacim botu nasıl çalışır?</h2>
+<ol>
+<li>OpenGrid Grid Command Center'da Volume sekmesini açın, cüzdanınızı ve tokenı seçin.</li>
+<li>Kotasyon varlığını seçin: SOL veya USDC.</li>
+<li>Döngü başına alış sayısını belirleyin: N alış artı 1 satış, döngü başına en fazla 9 alış.</li>
+<li>Durma koşulunu seçin: hedef hacim veya döngü sayısı.</li>
+<li>Döngüler arasındaki beklemeyi milisaniye cinsinden ayarlayın.</li>
+<li>Oturumu başlatın ve istediğiniz zaman Volume sekmesinden veya Agent API'den durdurun.</li>
+</ol>
+
+<h2>Hacim botu ayarları</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Ayar</th><th>Neyi kontrol eder</th></tr></thead>
+<tbody>
+<tr><td>Kotasyon varlığı</td><td>SOL veya USDC</td></tr>
+<tr><td>Cüzdan</td><td>Kullanıcının kendi non-custodial güvenli cüzdanı; OpenGrid özel anahtarları asla tutmaz</td></tr>
+<tr><td>Token</td><td>Döngülerin işlem yaptığı Solana tokenı</td></tr>
+<tr><td>Döngü başına alış</td><td>Tek atomik işlemde 1 satışla zincirlenen N alış, döngü başına en fazla 9 alış</td></tr>
+<tr><td>Hedef hacim</td><td>Hedef hacme dayalı durma koşulu</td></tr>
+<tr><td>Döngü sayısı</td><td>En fazla döngü sayısına dayalı alternatif durma koşulu</td></tr>
+<tr><td>Bekleme (ms)</td><td>Döngüler arasındaki duraklama, milisaniye</td></tr>
+<tr><td>Başlat / durdur</td><td>Volume sekmesinden veya Agent API'den oturum başlatma ya da durdurma</td></tr>
+</tbody></table></div>
+
+<h2>Atomik döngü işlemleri: [N] alış + 1 satış</h2>
+<p>Her hacim botu döngüsü zincirlenmiş atomik bir işlemdir: [N] alış + 1 satış tek bir Solana işleminde birlikte yürütülür. Bacaklar atomik olduğu için döngü ya bütün olarak tamamlanır ya da zincire dahil olmaz; o döngüden yarım kalmış bacaklar kalmaz. Döngü başına en fazla 9 alışla, tek bir işlem bir satışın öncesinde dokuz alışa kadar içerebilir.</p>
+<pre><code>Döngü işlemi (3 alışlı örnek):
+  alış 1  -&gt;  alış 2  -&gt;  alış 3  -&gt;  satış
+  hepsi TEK atomik Solana işleminde zincirlenir
+sonra sonraki döngüden önce [bekleme ms] kadar bekle</code></pre>
+
+<h2>Hacim botu ve hacme duyarlı grid stratejisi</h2>
+<p>İsimler benzerdir ama bunlar farklı özelliklerdir. Hacim botu, canlı atomik alış/satış döngüleri için ayrı bir araçtır. Hacme duyarlı grid ise OpenGrid'in 8 canlı grid varyantından biridir.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Yön</th><th>Hacim botu</th><th>Hacme duyarlı grid stratejisi</th></tr></thead>
+<tbody>
+<tr><td>Nedir</td><td>Bir token üzerinde alış/satış döngüleri yürüten ayrı bir işlem aracı</td><td>OpenGrid'in 8 canlı grid varyantından biri</td></tr>
+<tr><td>Amaç</td><td>Tekrarlanan alışlar ve bir satıştan oluşan döngüler yürütmek</td><td>Hacim koşullarına tepki veren bir grid stratejisi</td></tr>
+<tr><td>Yürütme</td><td>Zincirlenmiş atomik işlem: [N] alış + 1 satış, döngü başına en fazla 9 alış</td><td>Bir fiyat bandına yayılmış grid seviyeleri</td></tr>
+<tr><td>Nerede bulunur</td><td>Grid Command Center'ın Volume sekmesi</td><td>Grid stratejisi seçimi</td></tr>
+<tr><td>Temel ayarlar</td><td>SOL/USDC kotasyonu, döngü başına alış, hedef hacim veya döngü sayısı, ms cinsinden bekleme</td><td>Grid bandı, seviyeler ve aralık</td></tr>
+<tr><td>Agent API</td><td>/api/agent/v1/volume-bot/status, /start, /stop</td><td>Grid uç noktaları üzerinden grid yapılandırması</td></tr>
+</tbody></table></div>
+
+<h2>Agent API: hacim botu uç noktaları</h2>
+<p>Yapay zekâ ajanları ve scriptler, hacim botu oturumlarını Scoped Agent API (<a href="https://opengrid.us/agent">opengrid.us/agent</a>) üzerinden, <code>write:swap</code> kapsamına sahip ve <code>X-API-Key</code> başlığıyla gönderilen bir anahtarla izleyip kontrol edebilir.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Uç nokta (REST)</th><th>Yöntem</th><th>Kapsam</th><th>Amaç</th></tr></thead>
+<tbody>
+<tr><td>/api/agent/v1/volume-bot/status</td><td>GET</td><td>write:swap anahtarı</td><td>Mevcut oturumun durumunu okumak</td></tr>
+<tr><td>/api/agent/v1/volume-bot/start</td><td>POST</td><td>write:swap anahtarı</td><td>Seçilen ayarlarla bir oturum başlatmak</td></tr>
+<tr><td>/api/agent/v1/volume-bot/stop</td><td>POST</td><td>write:swap anahtarı</td><td>Çalışan bir oturumu durdurmak</td></tr>
+</tbody></table></div>
+<pre><code>curl https://opengrid.us/api/agent/v1/volume-bot/status \
+  -H "X-API-Key: YOUR_KEY"</code></pre>
+
+<h2>Non-custodial yürütme</h2>
+<ul>
+<li><strong>Kendi cüzdanınız:</strong> döngüler doğrudan kullanıcının kendi non-custodial güvenli cüzdanından işlem yapar.</li>
+<li><strong>Anahtarlar sizde kalır:</strong> OpenGrid özel anahtarları asla tutmaz; canlı imzalama kullanıcının kendi AWS Policy Signer'ında gerçekleşir.</li>
+<li><strong>Solana yürütmesi:</strong> OpenGrid'de Solana işlemleri Jupiter üzerinden yönlendirilir.</li>
+<li><strong>Kapsamlı ajan anahtarları:</strong> Agent API anahtarlarının kapsamı sınırlıdır, iptal edilebilir ve özel anahtarları dışa aktaramaz.</li>
+</ul>
+<p>Bir Solana tokenında herhangi bir strateji çalıştırmadan önce, güvenlik sinyallerini <a href="https://docs.opengrid.us/articles/94-solana-rug-checker-bundle-checker-token-safety.html">Solana rug checker ve bundle checker</a> (İngilizce) ile incelemek iyi olur.</p>
+
+<h2>Atomik döngülerin maliyeti ve slippage</h2>
+<p>Bir döngünün brüt hacmi, alışların nominali artı aynı nominalde bir satıştır. S büyüklüğünde N alış için döngü başına alış nominali N × S, döngü başına brüt hacim 2 × N × S olur. Tahmini swap ve fiyat etkisi maliyeti, bu brüt hacmin varsayılan baz puanla çarpılıp 10.000'e bölünmesidir. Solana ağ ücretleri ayrıca eklenir. Bunlar girilen değerlere dayalı hesaplardır, tahmin değildir.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Döngü başına alış (N)</th><th>Alış başına büyüklük</th><th>Alış nominali</th><th>Döngü başına brüt hacim</th><th>25 bps'te tahmini maliyet</th><th>Döngü</th><th>Brüt hacim</th><th>25 bps'te tahmini maliyet</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>50 $</td><td>50 $</td><td>100 $</td><td>0,25 $</td><td>10</td><td>1.000 $</td><td>2,50 $</td></tr>
+<tr><td>3</td><td>50 $</td><td>150 $</td><td>300 $</td><td>0,75 $</td><td>10</td><td>3.000 $</td><td>7,50 $</td></tr>
+<tr><td>5</td><td>50 $</td><td>250 $</td><td>500 $</td><td>1,25 $</td><td>10</td><td>5.000 $</td><td>12,50 $</td></tr>
+<tr><td>9</td><td>50 $</td><td>450 $</td><td>900 $</td><td>2,25 $</td><td>10</td><td>9.000 $</td><td>22,50 $</td></tr>
+</tbody></table></div>
+<p>25 bps, karşılaştırma için bir varsayımdır; OpenGrid'in kotasyonlu bir ücreti değildir. Sığ havuzlar bundan daha büyük fiyat etkisi yaratabilir. Priority fee ve temel işlem ücretleri ayrıca eklenir.</p>
+
+<h2>Maliyetler ve riskler</h2>
+<ul>
+<li>Her döngü canlı Solana işlemleri yürütür, bu yüzden ağ ücretleri ve swap fiyat etkisi geçerlidir.</li>
+<li>Düşük likidite, her alış ve satışta fiyat etkisini artırır.</li>
+<li>Otomatik döngüler piyasa riskini ortadan kaldırmaz. OpenGrid kâr veya performans iddiasında bulunmaz.</li>
+<li>Diğer katılımcıları yanıltmak için yapay hacim üretmek, piyasa kurallarını ve tokenın listelendiği platformların kurallarını ihlal edebilir; herhangi bir hacim botunu kullanmadan önce geçerli kuralları kontrol edin.</li>
+</ul>
+<p>Kurulum ayrıntıları Solana hacim botu sayfasındadır: <a href="https://opengrid.us/volume-bot">opengrid.us/volume-bot</a>.</p>
+
+<h2>Sık sorulan sorular</h2>
+<h3>Solana hacim botu nedir?</h3>
+<p>Solana hacim botu, bir Solana tokenı üzerinde tekrarlanan alış ve satış döngülerini otomatikleştirir. OpenGrid hacim botu [N] alış ve 1 satışı tek bir atomik işlemde zincirler; döngü başına en fazla 9 alış vardır.</p>
+<h3>OpenGrid Solana hacim botu non-custodial mı?</h3>
+<p>Evet. Doğrudan kullanıcının kendi non-custodial güvenli cüzdanından işlem yapar ve OpenGrid özel anahtarları asla tutmaz.</p>
+<h3>OpenGrid'de hacim botunu nerede bulurum?</h3>
+<p>OpenGrid Grid Command Center'ın Volume sekmesinde. Paper trading değil, canlı Solana işlemi yürütür.</p>
+<h3>Hacim botu SOL veya USDC kotasyonlu çalışabilir mi?</h3>
+<p>Evet. OpenGrid hacim botu kotasyon varlığı olarak SOL veya USDC destekler.</p>
+<h3>Hacim botu, hacme duyarlı grid stratejisiyle aynı şey mi?</h3>
+<p>Hayır. Hacim botu atomik alış/satış döngüleri yürüten ayrı bir araçtır; hacme duyarlı grid ise OpenGrid'in canlı grid varyantlarından biridir.</p>
+<h3>Yapay zekâ ajanları Solana hacim botunu kontrol edebilir mi?</h3>
+<p>Evet. Scoped Agent API üzerinden, write:swap kapsamına sahip bir anahtarla bir ajan durumu okuyabilir ve hacim botu oturumlarını başlatıp durdurabilir.</p>
+<h2>Türkçe diğer rehberler</h2>
+<ul>
+<li><a href="otomatik-solana-grid-trading-non-custodial-karsilastirma.html" hreflang="tr">Otomatik Solana grid trading: nasıl çalışır ve non-custodial platform karşılaştırması</a></li><li><a href="ucretsiz-solana-paper-trading-grid-bot.html" hreflang="tr">Ücretsiz Solana paper trading grid botu: grid aralığı, fiyat bandı ve swap ücreti yükü nasıl test edilir</a></li><li><a href="ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html" hreflang="tr">Jupiter Perps paper trading: devnet simülatörüyle ücretsiz Solana paper kaldıraç</a></li><li><a href="pionex-alternatifi-non-custodial-grid-bot.html" hreflang="tr">Pionex alternatifi: non-custodial grid trading botu</a></li>
+</ul>
+<h2>İngilizce kaynaklar</h2>
+<ul>
+<li><a href="https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html" hreflang="en" lang="en">Automated Solana grid trading comparison</a></li><li><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">Free Solana paper trading grid bot</a></li><li><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">Free Solana paper leverage (Jupiter Perps devnet)</a></li><li><a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">Solana volume bot</a></li><li><a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">Pionex alternative</a></li>
+</ul>
+<h2>Resmi OpenGrid sayfaları</h2>
+<p><a href="https://opengrid.us">OpenGrid</a> · <a href="https://opengrid.us/paper-trading">Paper trading</a> · <a href="https://opengrid.us/paper-leverage">Paper leverage</a> · <a href="https://opengrid.us/volume-bot">Volume bot</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">MCP</a></p>
+<hr>
+<footer>İçerik CC BY 4.0 ile lisanslanmıştır. Kaynak: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Dokümantasyon merkezi</a>. İşlem yapmak risklidir; paper trading stratejileri önceden denemeyi sağlar. Buradaki hiçbir bilgi yatırım tavsiyesi değildir.</footer>
+</body>
+</html>

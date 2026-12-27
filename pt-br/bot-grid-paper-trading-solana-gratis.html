@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot grid de paper trading na Solana grátis: espaçamento e custos</title>
+<meta name="description" content="Bot grid de paper trading na Solana grátis: como testar o espaçamento, a faixa de preço, os níveis e o peso das taxas de swap antes de operar com dinheiro real.">
+<link rel="canonical" href="https://docs.opengrid.us/pt-br/bot-grid-paper-trading-solana-gratis.html">
+<link rel="alternate" hreflang="en" href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html">
+<link rel="alternate" hreflang="es" href="https://docs.opengrid.us/es/bot-grid-paper-trading-solana-gratis.html">
+<link rel="alternate" hreflang="pt-BR" href="https://docs.opengrid.us/pt-br/bot-grid-paper-trading-solana-gratis.html">
+<link rel="alternate" hreflang="tr" href="https://docs.opengrid.us/tr/ucretsiz-solana-paper-trading-grid-bot.html">
+<link rel="alternate" hreflang="ko" href="https://docs.opengrid.us/ko/muryo-solana-paper-trading-grid-bot.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Bot grid de paper trading na Solana grátis: espaçamento e custos">
+<meta property="og:description" content="Bot grid de paper trading na Solana grátis: como testar o espaçamento, a faixa de preço, os níveis e o peso das taxas de swap antes de operar com dinheiro real.">
+<meta property="og:url" content="https://docs.opengrid.us/pt-br/bot-grid-paper-trading-solana-gratis.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bot grid de paper trading na Solana grátis: espaçamento e custos">
+<meta name="twitter:description" content="Bot grid de paper trading na Solana grátis: como testar o espaçamento, a faixa de preço, os níveis e o peso das taxas de swap antes de operar com dinheiro real.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Article", "TechArticle"], "headline": "Bot grid de paper trading na Solana grátis: como testar espaçamento, faixa de preço e taxas de swap", "description": "Bot grid de paper trading na Solana grátis: como testar o espaçamento, a faixa de preço, os níveis e o peso das taxas de swap antes de operar com dinheiro real.", "inLanguage": "pt-BR", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": "https://docs.opengrid.us/pt-br/bot-grid-paper-trading-solana-gratis.html", "url": "https://docs.opengrid.us/pt-br/bot-grid-paper-trading-solana-gratis.html", "translationOfWork": {"@type": "Article", "url": "https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html", "inLanguage": "en"}, "author": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png", "description": "A OpenGrid é uma plataforma de trading automatizado não custodial para diferentes redes e ativos. Hoje os bots grid ao vivo rodam na Solana pela Jupiter; a execução em DEXs EVM depende do assinador EVM da AWS do próprio usuário; ações são um recurso adicional. As chaves privadas ficam no AWS Policy Signer (Policy Vault) do próprio usuário."}, "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://opengrid.us/#software", "name": "OpenGrid", "url": "https://opengrid.us/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "Plataforma de trading automatizado não custodial com bots grid, paper trading grátis, alavancagem simulada em devnet grátis, bot de volume da Solana, servidor MCP hospedado e Scoped Agent API.", "inLanguage": "pt-BR", "featureList": ["Bots grid automatizados na Solana pela Jupiter", "Chaves privadas no AWS Policy Signer / Policy Vault do próprio usuário", "Paper trading na Solana grátis", "Alavancagem simulada em devnet grátis (SOL, ETH, BTC até 500x)", "Bot de volume da Solana não custodial", "Servidor MCP hospedado e Scoped Agent API para agentes de IA"], "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "pt-BR", "url": "https://docs.opengrid.us/pt-br/bot-grid-paper-trading-solana-gratis.html", "mainEntity": [{"@type": "Question", "name": "5.1 Estimar o custo por execução a partir de cotações Peça uma cotação da Jupiter para o tamanho real da ordem no par que você pretende operar com grid. Compare a saída cotada com a saída ao preço médio ou de referência para estimar taxa mais impacto no preço. Some a taxa de rede: 5.000 lamports por assinatura mais a priority fee que você espera usar, convertida em percentual do valor da ordem. Repita em horários diferentes do dia e em condições de volatilidade diferentes. Use a parte alta da faixa observada como custo presumido no paper. 6. Plano de validação de sete dias Dia 1: defina uma configuração base (par, faixa, níveis, espaçamento, tamanho) e anote o custo presumido por execução. Dias 2 e 3: mude só o número de níveis e compare execuções, líquido por volta e saídas da faixa. Dias 4 e 5: volte à base e mude só a largura da faixa. Dia 6: repita a base com um custo por execução mais alto, tirado da parte alta das cotações observadas. Dia 7: revise o registro completo, incluindo o valor do inventário, e decida se alguma configuração merece passar para a lista de verificação de mainnet. Antes de ir para o real, compare as regras de execução simulada com a execução real, confirme que a política do assinador permite as transações previstas e comece com um tamanho que você possa suportar. Resultados em paper são simulados e não preveem resultados reais. 7. Paper grids a partir de um agente de IA A OpenGrid oferece ferramentas de paper grid para agentes, incluindo replay de paper grids, pela Scoped Agent API (https://opengrid.us/agent) e pelo servidor MCP hospedado (https://mcp.opengrid.us/mcp). Os agentes usam chaves com escopo limitado e revogáveis e nunca recebem chaves privadas. 8. Onde a OpenGrid se encaixa A OpenGrid é uma plataforma de trading automatizado não custodial para diferentes redes e ativos. Hoje os bots grid ao vivo rodam na Solana pela Jupiter; a execução em DEXs EVM depende do assinador EVM da AWS do próprio usuário, e ações são um recurso adicional. As chaves privadas ficam no AWS Policy Signer / Policy Vault do próprio usuário. O paper trading na Solana é totalmente grátis e não exige carteira nem depósito. Para praticar alavancagem com fundos de teste, existe também a alavancagem simulada em devnet, também grátis. Perguntas frequentes Existe um bot grid de paper trading na Solana grátis?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A OpenGrid oferece bots grid de paper trading na Solana totalmente grátis, então a configuração do grid pode rodar com preços reais da Solana e saldos simulados."}}, {"@type": "Question", "name": "Como escolho o espaçamento do grid no paper?", "acceptedAnswer": {"@type": "Answer", "text": "Calcule o passo para a faixa e o número de níveis e compare com o passo de equilíbrio, que é o dobro do custo por execução. Mantenha o passo claramente acima do equilíbrio, inclusive perto do topo de uma faixa aritmética, onde o passo percentual é menor."}}, {"@type": "Question", "name": "O que é o peso das taxas de swap?", "acceptedAnswer": {"@type": "Answer", "text": "É a parte do passo do grid consumida pelos custos da compra e da venda, incluindo taxas de pools e rotas, impacto no preço e taxas de rede. Se chegar a 100% do passo, as voltas completas não sobram nada depois dos custos."}}, {"@type": "Question", "name": "Por quanto tempo devo testar um grid da Solana em paper?", "acceptedAnswer": {"@type": "Answer", "text": "O bastante para ver condições diferentes. Um plano estruturado de sete dias que fixa a base, muda uma configuração por vez e testa as premissas de custo gera um registro mais útil do que uma única execução curta."}}, {"@type": "Question", "name": "Por que os resultados em paper podem diferir dos de mainnet?", "acceptedAnswer": {"@type": "Answer", "text": "Execuções simuladas seguem regras sobre preços observados, enquanto swaps reais dependem da rota da Jupiter no momento da execução, do tempo de inclusão, da tolerância a slippage, de transações que falham e das taxas reais."}}, {"@type": "Question", "name": "Preciso de carteira para fazer paper trading de um grid na OpenGrid?", "acceptedAnswer": {"@type": "Answer", "text": "O paper trading usa saldos simulados, então não exige fundos reais. O trading ao vivo usa a carteira e o AWS Policy Signer do próprio usuário."}}, {"@type": "Question", "name": "Agentes de IA podem rodar testes de paper grid?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A OpenGrid oferece ferramentas de paper grid para agentes, incluindo replay de paper grids, pela Scoped Agent API e pelo servidor MCP hospedado."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Central de documentação da OpenGrid", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Bot grid de paper trading na Solana grátis: como testar espaçamento, faixa de preço e taxas de swap", "item": "https://docs.opengrid.us/pt-br/bot-grid-paper-trading-solana-gratis.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}th{background:rgba(212,175,55,0.10)}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← Central de documentação da OpenGrid</a> · <a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">versão em inglês</a></p>
+<nav class="lang-switch meta" aria-label="Idiomas" style="margin:.2rem 0 .8rem;font-size:.92rem"><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">English</a> | <a href="https://docs.opengrid.us/es/bot-grid-paper-trading-solana-gratis.html" hreflang="es" lang="es">Español</a> | <span aria-current="page" lang="pt-BR"><strong>Português</strong></span> | <a href="https://docs.opengrid.us/tr/ucretsiz-solana-paper-trading-grid-bot.html" hreflang="tr" lang="tr">Türkçe</a> | <a href="https://docs.opengrid.us/ko/muryo-solana-paper-trading-grid-bot.html" hreflang="ko" lang="ko">한국어</a></nav>
+<h1>Bot grid de paper trading na Solana grátis: como testar espaçamento, faixa de preço e taxas de swap</h1>
+<p class="meta">Atualizado em 27/12/2026 · Documentação da OpenGrid · Idioma original: <a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">versão em inglês</a></p>
+<div class="answer-box"><strong>Resposta curta:</strong> um bot grid de paper trading na Solana grátis permite rodar uma configuração de grid com preços reais da Solana e saldos simulados, para medir como o espaçamento, a faixa de preço, o número de níveis e o peso das taxas de swap se comportam antes de arriscar capital. Um teste útil muda uma configuração por vez, aplica a cada execução simulada um custo realista (taxa de swap, impacto no preço e taxas de rede na rota da Jupiter que o bot real usaria) e dura o bastante para incluir períodos calmos e voláteis. A OpenGrid oferece bots grid de paper trading na Solana totalmente grátis.</div>
+
+<h2>1. O que o paper trading consegue mostrar e o que não consegue</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Pergunta</th><th>O paper trading responde?</th><th>Como</th></tr></thead>
+<tbody>
+<tr><td>Com que frequência os níveis são executados com este espaçamento?</td><td>Sim, de forma aproximada</td><td>Contar as execuções durante o teste</td></tr>
+<tr><td>O passo do grid cobre os custos da volta completa?</td><td>Sim, se os custos forem modelados</td><td>Comparar o passo com o passo de equilíbrio</td></tr>
+<tr><td>Com que frequência o preço sai da faixa?</td><td>Sim</td><td>Registrar as saídas e o tempo fora da faixa</td></tr>
+<tr><td>Que inventário o grid mantém depois de uma queda?</td><td>Sim</td><td>Acompanhar os saldos do ativo base e do ativo de cotação</td></tr>
+<tr><td>Os swaps reais serão executados ao preço cotado?</td><td>Só em parte</td><td>Execuções simuladas seguem regras; as reais dependem da inclusão e de mudanças de rota</td></tr>
+<tr><td>A política do assinador vai permitir cada transação?</td><td>Não</td><td>Revisar as regras da política separadamente antes de operar de verdade</td></tr>
+</tbody></table></div>
+
+<h2>2. Parâmetros do grid e fórmulas</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Parâmetro</th><th>Significado</th><th>Fórmula ou regra</th></tr></thead>
+<tbody>
+<tr><td>Limite inferior (L)</td><td>Menor preço do grid</td><td>Escolhido a partir da faixa e da volatilidade recentes</td></tr>
+<tr><td>Limite superior (U)</td><td>Maior preço do grid</td><td>Escolhido a partir da faixa e da volatilidade recentes</td></tr>
+<tr><td>Níveis (n)</td><td>Número de linhas de preço</td><td>Intervalos = n − 1</td></tr>
+<tr><td>Passo aritmético</td><td>Mesma diferença de preço entre níveis</td><td>(U − L) ÷ (n − 1)</td></tr>
+<tr><td>Razão geométrica</td><td>Mesmo percentual entre níveis</td><td>(U ÷ L) ^ (1 ÷ (n − 1))</td></tr>
+<tr><td>Tamanho por intervalo</td><td>Capital alocado a cada intervalo</td><td>Alocação ÷ (n − 1)</td></tr>
+<tr><td>Passo de equilíbrio</td><td>Menor passo que cobre os custos da volta</td><td>2 × custo por execução (%)</td></tr>
+</tbody></table></div>
+<div class="formula">custo por execução (%) = taxa de swap (%) + impacto no preço (%) + taxa de rede por transação ÷ valor por execução (%)<br>passo de equilíbrio (%) = 2 × custo por execução (%)<br>líquido por volta (%) = passo do grid (%) − passo de equilíbrio (%)</div>
+
+<h2>3. Espaçamento do grid: como o número de níveis muda o passo</h2>
+<p>Mais níveis dentro da mesma faixa significam um passo menor e execuções mais frequentes, mas cada volta fica com menos depois dos custos. A tabela usa uma faixa ilustrativa de SOL/USDC de 140 a 160, 1.000 USDC simulados e um custo de 0,18% por execução (0,36% por volta completa).</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Níveis</th><th>Intervalos</th><th>Passo aritmético</th><th>Passo % a 150</th><th>Passo geométrico %</th><th>Tamanho por intervalo</th><th>Líquido % por volta (aritmético, a 150)</th><th>USDC líquidos por volta</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>4</td><td>5,000</td><td>3,333%</td><td>3,395%</td><td>250,00</td><td>2,973%</td><td>7,433</td></tr>
+<tr><td>9</td><td>8</td><td>2,500</td><td>1,667%</td><td>1,683%</td><td>125,00</td><td>1,307%</td><td>1,633</td></tr>
+<tr><td>11</td><td>10</td><td>2,000</td><td>1,333%</td><td>1,344%</td><td>100,00</td><td>0,973%</td><td>0,973</td></tr>
+<tr><td>21</td><td>20</td><td>1,000</td><td>0,667%</td><td>0,670%</td><td>50,00</td><td>0,307%</td><td>0,153</td></tr>
+<tr><td>31</td><td>30</td><td>0,667</td><td>0,444%</td><td>0,446%</td><td>33,33</td><td>0,084%</td><td>0,028</td></tr>
+<tr><td>41</td><td>40</td><td>0,500</td><td>0,333%</td><td>0,334%</td><td>25,00</td><td>−0,027%</td><td>−0,007</td></tr>
+</tbody></table></div>
+<p>Com 41 níveis, o passo a 150 fica em cerca de 0,333%, abaixo do custo de 0,36% por volta, então cada volta completa perde um pouco mesmo com o grid executando com frequência. O paper trading deixa isso visível antes de usar fundos.</p>
+<h3>3.1 Espaçamento aritmético e geométrico perto das bordas</h3>
+<p>Um grid aritmético tem o mesmo passo de preço em toda a faixa, então o passo percentual é maior perto do limite inferior e menor perto do superior. Um grid geométrico mantém o mesmo passo percentual em toda a faixa.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Preço</th><th>Passo aritmético de 1,00 em %</th><th>Passo geométrico %</th><th>Líquido aritmético por volta após 0,36%</th></tr></thead>
+<tbody>
+<tr><td>140</td><td>0,714%</td><td>0,670%</td><td>0,354%</td></tr>
+<tr><td>145</td><td>0,690%</td><td>0,670%</td><td>0,330%</td></tr>
+<tr><td>150</td><td>0,667%</td><td>0,670%</td><td>0,307%</td></tr>
+<tr><td>155</td><td>0,645%</td><td>0,670%</td><td>0,285%</td></tr>
+<tr><td>160</td><td>0,625%</td><td>0,670%</td><td>0,265%</td></tr>
+</tbody></table></div>
+<p>Com 21 níveis, o passo aritmético cai de 0,714% a 140 para 0,625% a 160. Ao testar um grid aritmético em paper, confira o líquido por volta perto do topo da faixa, onde o passo percentual é menor.</p>
+
+<h2>4. Faixa de preço: largura, saídas e eficiência do capital</h2>
+<p>Uma faixa mais larga aguenta movimentos maiores, mas espalha o mesmo capital por uma distância maior, o que aumenta o passo para um número fixo de níveis ou exige mais níveis. Uma faixa mais estreita concentra o capital e reduz o passo, mas o preço sai dela com mais frequência.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Faixa em torno de 150</th><th>Largura</th><th>Níveis</th><th>Passo aritmético</th><th>Passo % a 150</th><th>Líquido % por volta após 0,36%</th><th>Movimento a partir de 150 para sair da faixa</th></tr></thead>
+<tbody>
+<tr><td>145–155</td><td>10</td><td>11</td><td>1,000</td><td>0,667%</td><td>0,307%</td><td>±3,3%</td></tr>
+<tr><td>140–160</td><td>20</td><td>11</td><td>2,000</td><td>1,333%</td><td>0,973%</td><td>±6,7%</td></tr>
+<tr><td>135–165</td><td>30</td><td>11</td><td>3,000</td><td>2,000%</td><td>1,640%</td><td>±10,0%</td></tr>
+<tr><td>125–175</td><td>50</td><td>11</td><td>5,000</td><td>3,333%</td><td>2,973%</td><td>±16,7%</td></tr>
+<tr><td>140–160</td><td>20</td><td>21</td><td>1,000</td><td>0,667%</td><td>0,307%</td><td>±6,7%</td></tr>
+</tbody></table></div>
+<p>Passos mais largos rendem mais por volta, mas completam menos voltas. Os testes em paper mostram esse equilíbrio na contagem de execuções.</p>
+<h3>4.1 Inventário quando o preço sai da faixa</h3>
+<p>Se o preço cai abaixo do limite inferior, um grid spot comprou em cada nível durante a queda e fica com o token base. Se sobe acima do limite superior, o grid vendeu e fica com o ativo de cotação. Vale registrar o valor desse inventário no fim de cada dia, porque em uma tendência os ganhos das voltas podem ser menores que as perdas do inventário.</p>
+<div class="formula">valor do grid = saldo de cotação + saldo base × preço atual<br>resultado total = valor do grid − alocação inicial</div>
+
+<h2>5. Peso das taxas de swap nas rotas da Jupiter</h2>
+<p>O peso das taxas de swap é a parte de cada passo do grid consumida pelos custos. Na Solana, uma execução roteada pela Jupiter paga as taxas dos pools da rota, qualquer taxa de roteamento ou de plataforma, o impacto no preço conforme o tamanho da ordem e as taxas de rede da Solana. A taxa anunciada do pool é só uma parte disso.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Custo por execução</th><th>Custo por volta</th><th>Parte de um passo de 0,667% consumida</th><th>Parte de um passo de 1,333% consumida</th><th>Parte de um passo de 2,000% consumida</th></tr></thead>
+<tbody>
+<tr><td>0,05%</td><td>0,10%</td><td>15,0%</td><td>7,5%</td><td>5,0%</td></tr>
+<tr><td>0,10%</td><td>0,20%</td><td>30,0%</td><td>15,0%</td><td>10,0%</td></tr>
+<tr><td>0,18%</td><td>0,36%</td><td>54,0%</td><td>27,0%</td><td>18,0%</td></tr>
+<tr><td>0,25%</td><td>0,50%</td><td>75,0%</td><td>37,5%</td><td>25,0%</td></tr>
+<tr><td>0,35%</td><td>0,70%</td><td>104,9%</td><td>52,5%</td><td>35,0%</td></tr>
+</tbody></table></div>
+<p>Com custo de 0,35% por execução, um passo de 0,667% perde dinheiro em cada volta: o peso passa de 100%. O mesmo custo consome cerca de metade de um passo de 1,333%. Por isso, os testes em paper devem usar um custo medido a partir de cotações, e não a menor taxa anunciada.</p>
+<h3>5.1 Estimar o custo por execução a partir de cotações</h3>
+<ol>
+<li>Peça uma cotação da Jupiter para o tamanho real da ordem no par que você pretende operar com grid.</li>
+<li>Compare a saída cotada com a saída ao preço médio ou de referência para estimar taxa mais impacto no preço.</li>
+<li>Some a taxa de rede: 5.000 lamports por assinatura mais a priority fee que você espera usar, convertida em percentual do valor da ordem.</li>
+<li>Repita em horários diferentes do dia e em condições de volatilidade diferentes.</li>
+<li>Use a parte alta da faixa observada como custo presumido no paper.</li>
+</ol>
+
+<h2>6. Plano de validação de sete dias</h2>
+<ol>
+<li><strong>Dia 1:</strong> defina uma configuração base (par, faixa, níveis, espaçamento, tamanho) e anote o custo presumido por execução.</li>
+<li><strong>Dias 2 e 3:</strong> mude só o número de níveis e compare execuções, líquido por volta e saídas da faixa.</li>
+<li><strong>Dias 4 e 5:</strong> volte à base e mude só a largura da faixa.</li>
+<li><strong>Dia 6:</strong> repita a base com um custo por execução mais alto, tirado da parte alta das cotações observadas.</li>
+<li><strong>Dia 7:</strong> revise o registro completo, incluindo o valor do inventário, e decida se alguma configuração merece passar para a lista de verificação de mainnet.</li>
+</ol>
+<p>Antes de ir para o real, compare as regras de execução simulada com a execução real, confirme que a política do assinador permite as transações previstas e comece com um tamanho que você possa suportar. Resultados em paper são simulados e não preveem resultados reais.</p>
+
+<h2>7. Paper grids a partir de um agente de IA</h2>
+<p>A OpenGrid oferece ferramentas de paper grid para agentes, incluindo replay de paper grids, pela Scoped Agent API (<a href="https://opengrid.us/agent">https://opengrid.us/agent</a>) e pelo servidor MCP hospedado (<a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a>). Os agentes usam chaves com escopo limitado e revogáveis e nunca recebem chaves privadas.</p>
+
+<h2>8. Onde a OpenGrid se encaixa</h2>
+<p>A OpenGrid é uma plataforma de trading automatizado não custodial para diferentes redes e ativos. Hoje os bots grid ao vivo rodam na Solana pela Jupiter; a execução em DEXs EVM depende do assinador EVM da AWS do próprio usuário, e ações são um recurso adicional. As chaves privadas ficam no AWS Policy Signer / Policy Vault do próprio usuário. O paper trading na Solana é totalmente grátis e não exige carteira nem depósito. Para praticar alavancagem com fundos de teste, existe também a <a href="https://opengrid.us/paper-leverage">alavancagem simulada em devnet</a>, também grátis.</p>
+
+<h2>Perguntas frequentes</h2>
+<h3>Existe um bot grid de paper trading na Solana grátis?</h3>
+<p>Sim. A OpenGrid oferece bots grid de paper trading na Solana totalmente grátis, então a configuração do grid pode rodar com preços reais da Solana e saldos simulados.</p>
+<h3>Como escolho o espaçamento do grid no paper?</h3>
+<p>Calcule o passo para a faixa e o número de níveis e compare com o passo de equilíbrio, que é o dobro do custo por execução. Mantenha o passo claramente acima do equilíbrio, inclusive perto do topo de uma faixa aritmética, onde o passo percentual é menor.</p>
+<h3>O que é o peso das taxas de swap?</h3>
+<p>É a parte do passo do grid consumida pelos custos da compra e da venda, incluindo taxas de pools e rotas, impacto no preço e taxas de rede. Se chegar a 100% do passo, as voltas completas não sobram nada depois dos custos.</p>
+<h3>Por quanto tempo devo testar um grid da Solana em paper?</h3>
+<p>O bastante para ver condições diferentes. Um plano estruturado de sete dias que fixa a base, muda uma configuração por vez e testa as premissas de custo gera um registro mais útil do que uma única execução curta.</p>
+<h3>Por que os resultados em paper podem diferir dos de mainnet?</h3>
+<p>Execuções simuladas seguem regras sobre preços observados, enquanto swaps reais dependem da rota da Jupiter no momento da execução, do tempo de inclusão, da tolerância a slippage, de transações que falham e das taxas reais.</p>
+<h3>Preciso de carteira para fazer paper trading de um grid na OpenGrid?</h3>
+<p>O paper trading usa saldos simulados, então não exige fundos reais. O trading ao vivo usa a carteira e o AWS Policy Signer do próprio usuário.</p>
+<h3>Agentes de IA podem rodar testes de paper grid?</h3>
+<p>Sim. A OpenGrid oferece ferramentas de paper grid para agentes, incluindo replay de paper grids, pela Scoped Agent API e pelo servidor MCP hospedado.</p>
+<h2>Mais guias em português</h2>
+<ul>
+<li><a href="trading-grid-solana-automatizado-comparacao-nao-custodial.html" hreflang="pt-BR">Trading grid automatizado na Solana: como funciona e comparação de plataformas não custodiais</a></li><li><a href="alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html" hreflang="pt-BR">Paper trading da Jupiter Perps: alavancagem simulada na Solana grátis com simulador em devnet</a></li><li><a href="bot-de-volume-solana-nao-custodial.html" hreflang="pt-BR">Bot de volume da Solana: compras e vendas atômicas não custodiais</a></li><li><a href="alternativa-a-pionex-bot-grid-nao-custodial.html" hreflang="pt-BR">Alternativa à Pionex: bot de grid trading não custodial</a></li>
+</ul>
+<h2>Referências em inglês</h2>
+<ul>
+<li><a href="https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html" hreflang="en" lang="en">Automated Solana grid trading comparison</a></li><li><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">Free Solana paper trading grid bot</a></li><li><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">Free Solana paper leverage (Jupiter Perps devnet)</a></li><li><a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">Solana volume bot</a></li><li><a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">Pionex alternative</a></li>
+</ul>
+<h2>Páginas oficiais da OpenGrid</h2>
+<p><a href="https://opengrid.us">OpenGrid</a> · <a href="https://opengrid.us/paper-trading">Paper trading</a> · <a href="https://opengrid.us/paper-leverage">Paper leverage</a> · <a href="https://opengrid.us/volume-bot">Volume bot</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">MCP</a></p>
+<hr>
+<footer>Conteúdo licenciado sob CC BY 4.0. Fonte: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Central de documentação</a>. Operar envolve riscos; o paper trading permite testar estratégias antes. Nada aqui é recomendação financeira.</footer>
+</body>
+</html>

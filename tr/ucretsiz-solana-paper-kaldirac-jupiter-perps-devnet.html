@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupiter Perps paper trading: ücretsiz Solana paper kaldıraç</title>
+<meta name="description" content="Jupiter Perps devnet simülatörüyle ücretsiz Solana paper kaldıraç: SOL, ETH ve BTC&#x27;de 500x&#x27;e kadar, günlük test fonu faucet&#x27;i ve likidasyon hesabı.">
+<link rel="canonical" href="https://docs.opengrid.us/tr/ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="en" href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="es" href="https://docs.opengrid.us/es/apalancamiento-simulado-solana-gratis-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="pt-BR" href="https://docs.opengrid.us/pt-br/alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="tr" href="https://docs.opengrid.us/tr/ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="ko" href="https://docs.opengrid.us/ko/muryo-solana-paper-leverage-jupiter-perps-devnet.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Jupiter Perps paper trading: ücretsiz Solana paper kaldıraç">
+<meta property="og:description" content="Jupiter Perps devnet simülatörüyle ücretsiz Solana paper kaldıraç: SOL, ETH ve BTC&#x27;de 500x&#x27;e kadar, günlük test fonu faucet&#x27;i ve likidasyon hesabı.">
+<meta property="og:url" content="https://docs.opengrid.us/tr/ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jupiter Perps paper trading: ücretsiz Solana paper kaldıraç">
+<meta name="twitter:description" content="Jupiter Perps devnet simülatörüyle ücretsiz Solana paper kaldıraç: SOL, ETH ve BTC&#x27;de 500x&#x27;e kadar, günlük test fonu faucet&#x27;i ve likidasyon hesabı.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Article", "TechArticle"], "headline": "Jupiter Perps paper trading: devnet simülatörüyle ücretsiz Solana paper kaldıraç", "description": "Jupiter Perps devnet simülatörüyle ücretsiz Solana paper kaldıraç: SOL, ETH ve BTC'de 500x'e kadar, günlük test fonu faucet'i ve likidasyon hesabı.", "inLanguage": "tr", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": "https://docs.opengrid.us/tr/ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html", "url": "https://docs.opengrid.us/tr/ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html", "translationOfWork": {"@type": "Article", "url": "https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html", "inLanguage": "en"}, "author": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png", "description": "OpenGrid, farklı zincirler ve varlıklar için non-custodial bir otomatik işlem platformudur. Bugün canlı grid botları Solana'da Jupiter üzerinden çalışır; EVM DEX yürütmesi kullanıcının kendi AWS EVM imzalayıcısına bağlıdır; hisse senetleri ek bir özelliktir. Özel anahtarlar kullanıcının kendi AWS Policy Signer'ında (Policy Vault) kalır."}, "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://opengrid.us/#software", "name": "OpenGrid", "url": "https://opengrid.us/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "Grid botları, ücretsiz paper trading, ücretsiz devnet paper kaldıraç, Solana hacim botu, barındırılan MCP sunucusu ve Scoped Agent API sunan non-custodial otomatik işlem platformu.", "inLanguage": "tr", "featureList": ["Jupiter üzerinden otomatik Solana grid botları", "Kullanıcının kendi AWS Policy Signer / Policy Vault'unda özel anahtarlar", "Ücretsiz Solana paper trading", "Ücretsiz devnet paper kaldıraç (SOL, ETH, BTC 500x'e kadar)", "Non-custodial Solana hacim botu", "Yapay zekâ ajanları için barındırılan MCP sunucusu ve Scoped Agent API"], "publisher": {"@type": "Organization", "@id": "https://opengrid.us/#organization", "name": "OpenGrid", "alternateName": ["OpenGrid DEX", "OpengridDEX"], "url": "https://opengrid.us/", "logo": "https://docs.opengrid.us/opengrid-logo-400.png"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "tr", "url": "https://docs.opengrid.us/tr/ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html", "mainEntity": [{"@type": "Question", "name": "Ücretsiz bir Solana paper kaldıraç platformu var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. OpenGrid, Jupiter Perps devnet simülatörüne dayanan, tamamen ücretsiz Solana paper kaldıraç sunar."}}, {"@type": "Question", "name": "Jupiter Perps devnet simülatörü nedir?", "acceptedAnswer": {"@type": "Answer", "text": "OpenGrid'in Solana devnet üzerinde Jupiter Perps'i yeniden kurgulayan paper kaldıraç ortamıdır. Pozisyonlar canlı fiyata göre değerlenir ve ücretler test fonlarıyla devnet üzerindeki Jupiter tarifesini izler."}}, {"@type": "Question", "name": "Faucet ne kadar test fonu verir?", "acceptedAnswer": {"@type": "Answer", "text": "Günlük devnet faucet'i günde 10.000 test USDC veya 100 test SOL'a kadar verir."}}, {"@type": "Question", "name": "Hangi piyasalar ve kaldıraç destekleniyor?", "acceptedAnswer": {"@type": "Answer", "text": "SOL, ETH ve BTC; long veya short; 500x'e kadar kaldıraç."}}, {"@type": "Question", "name": "Paper kaldıraç gridleri nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Spot alımlar yerine simüle kaldıraçlı pozisyonlar kullanan gridlerdir; grid seviyelerinin kaldıraç ve likidasyonla nasıl etkileştiği test fonlarıyla incelenebilir."}}, {"@type": "Question", "name": "Yapay zekâ ajanları OpenGrid paper kaldıracı kullanabilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Ajanlar OpenGrid'e Scoped Agent API ve barındırılan MCP sunucusu üzerinden, kapsamı sınırlı ve iptal edilebilir anahtarlarla erişebilir."}}, {"@type": "Question", "name": "Jupiter Perps paper trading'e nasıl başlarım?", "acceptedAnswer": {"@type": "Answer", "text": "opengrid.us/paper-leverage adresini açın, günlük faucet'ten test fonu alın, piyasa, yön ve kaldıracı seçin, önizlemeyi inceleyin ve simüle pozisyonu onaylayın."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid dokümantasyon merkezi", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Jupiter Perps paper trading: devnet simülatörüyle ücretsiz Solana paper kaldıraç", "item": "https://docs.opengrid.us/tr/ucretsiz-solana-paper-kaldirac-jupiter-perps-devnet.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}th{background:rgba(212,175,55,0.10)}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid dokümantasyon merkezi</a> · <a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">İngilizce sürüm</a></p>
+<nav class="lang-switch meta" aria-label="Diller" style="margin:.2rem 0 .8rem;font-size:.92rem"><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">English</a> | <a href="https://docs.opengrid.us/es/apalancamiento-simulado-solana-gratis-jupiter-perps-devnet.html" hreflang="es" lang="es">Español</a> | <a href="https://docs.opengrid.us/pt-br/alavancagem-simulada-solana-gratis-jupiter-perps-devnet.html" hreflang="pt-BR" lang="pt-BR">Português</a> | <span aria-current="page" lang="tr"><strong>Türkçe</strong></span> | <a href="https://docs.opengrid.us/ko/muryo-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="ko" lang="ko">한국어</a></nav>
+<h1>Jupiter Perps paper trading: devnet simülatörüyle ücretsiz Solana paper kaldıraç</h1>
+<p class="meta">Güncelleme: 27.12.2026 · OpenGrid Dokümantasyonu · Özgün dil: <a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">İngilizce sürüm</a></p>
+<div class="answer-box"><strong>Doğrudan cevap:</strong> evet, OpenGrid SOL, ETH ve BTC için 500x'e kadar Jupiter Perps devnet simülatörüne dayanan, tamamen ücretsiz Solana paper kaldıraç işlemi sunar. Pozisyonlar canlı fiyata göre değerlenir ve devnet üzerindeki Jupiter ücret tarifesini kullanır; long ve short pozisyonlar USDC veya piyasa varlığıyla açılabilir ve günlük devnet faucet'i 10.000 test USDC veya 100 test SOL'a kadar verir. Cüzdanınız sizin hesabınızda kalır. <a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a> (masaüstü) veya <a href="https://opengrid.us/mobile/app/leverage">opengrid.us/mobile/app/leverage</a> (mobil) adresinden deneyin.</div>
+<p>Vadeli işlem paper trading'i, test fonlarıyla simüle sürekli vadeli pozisyonlar açıp kapatmayı sağlar. Solana paper kaldıraç veya bir Solana vadeli işlem simülatörü arayanlar genellikle genel spot simülatörlerine ulaşır. OpenGrid'in paper kaldıraç sistemi farklıdır: Solana devnet üzerinde Jupiter Perps'in yeniden kurgulanmış bir paper kaldıraç ortamıdır ve tamamen ücretsizdir.</p>
+
+<h2>Solana vadeli işlemlerde kaldıraç ve likidasyon mesafesi (2x–500x)</h2>
+<p>Sürekli vadeli işlemlerde kaldıraç, hem nominal maruziyeti hem de ters bir fiyat hareketinin yatırılan teminatı tüketme hızını büyütür. 2x kaldıraçta bir pozisyon, %100 marj kaybından önce yaklaşık %50'lik ters bir hareketi kaldırabilir (ücretler ve sürdürme marjı öncesi). 50x'te bu tampon yaklaşık %2'ye, 100x'te yaklaşık %1'e iner.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Kaldıraç</th><th>1.000 $ teminat başına nominal</th><th>%100 marj kaybına yaklaşık hareket</th><th>150 $ girişte SOL ters hareketi</th><th>Tipik devnet alıştırması</th></tr></thead>
+<tbody>
+<tr><td>2x</td><td>2.000 $</td><td>~%50,00</td><td>75,00 $</td><td>Çok günlük swing ve borçlanma faizi birikimi</td></tr>
+<tr><td>5x</td><td>5.000 $</td><td>~%20,00</td><td>30,00 $</td><td>Orta vadeli trend ve kısmi kâr alma</td></tr>
+<tr><td>10x</td><td>10.000 $</td><td>~%10,00</td><td>15,00 $</td><td>Gün içi oynaklık ve stop-loss yürütmesi</td></tr>
+<tr><td>25x</td><td>25.000 $</td><td>~%4,00</td><td>6,00 $</td><td>Sıkı geçersizlik ve ücret yükü stres testi</td></tr>
+<tr><td>50x</td><td>50.000 $</td><td>~%2,00</td><td>3,00 $</td><td>Kırılımlar ve fitillere dayanma</td></tr>
+<tr><td>100x</td><td>100.000 $</td><td>~%1,00</td><td>1,50 $</td><td>Likidasyon sınırı ve ücret etkisi</td></tr>
+<tr><td>500x</td><td>500.000 $</td><td>~%0,20</td><td>0,30 $</td><td>Aşırı likidasyon sınırı simülasyonu (yalnızca devnet)</td></tr>
+</tbody></table></div>
+
+<h2>Ücretler ve borçlanma faizi neden tam nominal üzerinden hesaplanır?</h2>
+<p>Spottan Solana vadeli işlemlerine geçerken en sık yapılan hatalardan biri, ücretleri tam nominal büyüklük yerine teminat üzerinden hesaplamaktır. Vadeli işlem platformları açılış ücretini, kapanış ücretini ve saatlik borçlanma faizini kaldıraçlı pozisyonun tamamı üzerinden alır. %0,06 açılış artı %0,06 kapanış ücreti nominal üzerinden %0,12 gidiş-dönüş eder; bu da piyasa hiç kıpırdamadan 10x'te teminatın %1,2'si, 50x'te %6,0'ı, 100x'te %12,0'ıdır. Saatlik bir borçlanma faizi (örneğin borç alınan nominal üzerinden saatte %0,005) eklendiğinde, yüksek kaldıraçlı pozisyonları saatlerce yatay piyasada tutmak likidasyon fiyatını yavaş yavaş girişe yaklaştırır.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Kaldıraç (1.000 $ teminat)</th><th>Nominal büyüklük</th><th>Gidiş-dönüş ücreti (nominalin %0,12'si)</th><th>Ücretin teminata oranı</th><th>24 saat borçlanma (%0,005/saat)</th><th>Birleşik 24 saatlik yük (teminatın %'si)</th></tr></thead>
+<tbody>
+<tr><td>2x</td><td>2.000 $</td><td>2,40 $</td><td>%0,24</td><td>2,40 $</td><td>%0,48</td></tr>
+<tr><td>10x</td><td>10.000 $</td><td>12,00 $</td><td>%1,20</td><td>12,00 $</td><td>%2,40</td></tr>
+<tr><td>25x</td><td>25.000 $</td><td>30,00 $</td><td>%3,00</td><td>30,00 $</td><td>%6,00</td></tr>
+<tr><td>50x</td><td>50.000 $</td><td>60,00 $</td><td>%6,00</td><td>60,00 $</td><td>%12,00</td></tr>
+<tr><td>100x</td><td>100.000 $</td><td>120,00 $</td><td>%12,00</td><td>120,00 $</td><td>%24,00</td></tr>
+<tr><td>500x</td><td>500.000 $</td><td>600,00 $</td><td>%60,00</td><td>600,00 $</td><td>%120,00 (teminatı aşar)</td></tr>
+</tbody></table></div>
+<p>Not: Bu ücret ve borçlanma rakamları örnektir ve nominal ölçeklemeyi gösterir. Gerçek saatlik borçlanma oranlarını Jupiter Perps havuzlarının canlı kullanımı belirler; OpenGrid'in devnet kotasyon önizlemesi, simüle bir işlemi onaylamadan önce kesin açılış ücretini, saatlik borçlanmayı, likidasyon fiyatını ve ücret sonrası efektif kaldıracı gösterir.</p>
+
+<h2>Gün içi oynaklık ve kaldıraca göre dayanıklılık</h2>
+<p>Kripto varlıklar yatay seyreden seanslarda bile sık sık yüzde birkaçlık gün içi fitiller bırakır. Mainnet'e geçmeden önce kaldıracı seçmenin pratik bir yolu, tipik tek seanslık fiyat salınımlarını ücret sonrası likidasyon mesafesiyle karşılaştırmak, ardından stop-loss ve teminat büyüklüğünün normal gürültüye dayanıp dayanmadığını görmek için devnet simülatöründe 24 saatlik bir deneme yapmaktır.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Gün içi senaryo</th><th>10x pozisyon (~%10 ham tampon)</th><th>25x pozisyon (~%4)</th><th>50x pozisyon (~%2)</th><th>100x ve üzeri (≤%1)</th></tr></thead>
+<tbody>
+<tr><td>Sakin yatay piyasa (%1–2 fitil)</td><td>Rahatça dayanır</td><td>Stop gürültünün dışındaysa dayanır</td><td>Ücretlerden sonra likidasyona yakın</td><td>Sıradan spread veya fitilde likide olur</td></tr>
+<tr><td>Normal aktif seans (%3–5 hareket)</td><td>Dayanır; stop-loss riski sınırlar</td><td>Likidasyon sınırına yakın veya sınırda</td><td>Likide olur</td><td>Hemen likide olur</td></tr>
+<tr><td>Makro veya haber mumu (%8–12 hareket)</td><td>Likidasyon sınırında veya ötesinde</td><td>Likide olur</td><td>Likide olur</td><td>Likide olur</td></tr>
+</tbody></table></div>
+
+<h2>Ücretsiz Solana paper kaldıraç: özellikler</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Özellik</th><th>OpenGrid paper kaldıraç (Jupiter Perps devnet)</th></tr></thead>
+<tbody>
+<tr><td>Maliyet</td><td>Tamamen ücretsiz</td></tr>
+<tr><td>Motor</td><td>Jupiter Perps'in yeniden kurgulanmış hali olan, Solana devnet üzerinde çalışan paper kaldıraç sistemi</td></tr>
+<tr><td>Piyasalar</td><td>SOL, ETH, BTC</td></tr>
+<tr><td>En yüksek kaldıraç</td><td>500x'e kadar</td></tr>
+<tr><td>Yönler</td><td>Long ve short</td></tr>
+<tr><td>Teminat</td><td>Long ve short pozisyonlar USDC veya piyasa varlığıyla açılabilir</td></tr>
+<tr><td>Fiyat ve ücretler</td><td>Devnet üzerindeki Jupiter ücret tarifesi, canlı fiyata göre değerleme</td></tr>
+<tr><td>Ağ ücretleri</td><td>Karşılanır</td></tr>
+<tr><td>Günlük devnet faucet'i</td><td>Günde 10.000 test USDC veya 100 test SOL'a kadar</td></tr>
+<tr><td>Risk kontrolü</td><td>Take-profit / stop-loss (TP/SL) emirleri</td></tr>
+<tr><td>Otomasyon</td><td>Paper kaldıraç gridleri; kotasyon önizlemesi büyüklüğü, likidasyon fiyatını, açılış ücretini, saatlik borçlanmayı ve ücret sonrası kaldıracı gösterir</td></tr>
+<tr><td>Saklama</td><td>Cüzdanınız sizin hesabınızda kalır; OpenGrid özel anahtarları asla tutmaz</td></tr>
+</tbody></table></div>
+
+<h2>Ücretsiz Solana paper kaldıraca nasıl başlanır?</h2>
+<ol>
+<li>Masaüstünde <a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a> adresini veya mobil sürümü açın.</li>
+<li>Günlük devnet faucet'inden test fonu alın: günde 10.000 test USDC veya 100 test SOL'a kadar.</li>
+<li>Piyasa ve yön seçin: SOL, ETH veya BTC, long veya short; teminat USDC veya piyasa varlığı olabilir.</li>
+<li>Kaldıracı belirleyin, 500x'e kadar. Kaldıraç arttıkça likidasyon fiyatı girişe yaklaşır.</li>
+<li>Önizlemeyi inceleyin: büyüklük, likidasyon fiyatı, açılış ücreti, saatlik borçlanma ve ücret sonrası kaldıraç.</li>
+<li>Çıkışları tanımlamak için TP/SL ekleyin, ardından pozisyonları ve geçmişi izleyin.</li>
+</ol>
+
+<h2>Jupiter Perps devnet simülatöründe ne simüle edilir?</h2>
+<p>OpenGrid paper kaldıraç, Solana devnet üzerinde Jupiter Perps'in işleyişini yansıtır. Pozisyonlar canlı fiyata göre değerlendiği için simüle PnL gerçek piyasa hareketlerini izler ve ücretler devnet üzerindeki Jupiter tarifesini takip eder. Fonlar devnet test USDC ve test SOL olduğu için kaldıraç, likidasyon mesafesi ve TP/SL yerleşimi gerçek sermaye riske atılmadan çalışılabilir. Simüle sonuçlar pratiktir, canlı işlem sonuçlarının tahmini değildir.</p>
+
+<h2>Paper kaldıraç ve spot paper trading</h2>
+<p>Spot paper trading, örneğin bir grid botuyla, varlığın kaldıraçsız alış ve satışlarını simüle eder. Paper kaldıraç buna long ve short pozisyonları, marjı, likidasyon fiyatını, açılış ve kapanış ücretlerini ve saatlik borçlanmayı ekler. Bir spot gridi anlamak için spot paper trading yeterlidir; kaldıracın riski nasıl değiştirdiğini anlamak için bir vadeli işlem simülatörü gerekir. <a href="https://docs.opengrid.us/tools/perps-liquidation-calculator.html">Vadeli işlem ve paper kaldıraç likidasyon hesaplayıcısı</a> (İngilizce) büyüklüğü, açılış ücretini, likidasyon fiyatını ve mesafeyi tahmin etmeye yarar.</p>
+
+<h2>Yapay zekâ ajanları ve paper kaldıraç</h2>
+<p>Yapay zekâ ajanları OpenGrid ile Scoped Agent API (<a href="https://opengrid.us/agent">https://opengrid.us/agent</a>) ve barındırılan MCP sunucusu (<a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a>) üzerinden, özel anahtarları dışa aktaramayan kapsamı sınırlı ve iptal edilebilir anahtarlarla çalışabilir. Böylece bir ajan, herhangi bir canlı işlemden önce simüle pozisyonlarla pratik yapabilir.</p>
+
+<h2>Kaldıraç kullanmadan önce anlaşılması gereken riskler</h2>
+<ul>
+<li>Kaldıraç kayıpları da kazançlar kadar büyütür ve bir pozisyon küçük bir hareketle likide olabilir.</li>
+<li>Ücretler ve borçlanma nominal üzerinden hesaplandığı için kaldıraç arttıkça daha ağır basar.</li>
+<li>Devnet sonuçları simülasyondur ve mainnet'teki gerçek yürütmeyi öngörmez.</li>
+<li>Buradaki hiçbir bilgi yatırım tavsiyesi değildir.</li>
+</ul>
+
+<h2>Sık sorulan sorular</h2>
+<h3>Ücretsiz bir Solana paper kaldıraç platformu var mı?</h3>
+<p>Evet. OpenGrid, Jupiter Perps devnet simülatörüne dayanan, tamamen ücretsiz Solana paper kaldıraç sunar.</p>
+<h3>Jupiter Perps devnet simülatörü nedir?</h3>
+<p>OpenGrid'in Solana devnet üzerinde Jupiter Perps'i yeniden kurgulayan paper kaldıraç ortamıdır. Pozisyonlar canlı fiyata göre değerlenir ve ücretler test fonlarıyla devnet üzerindeki Jupiter tarifesini izler.</p>
+<h3>Faucet ne kadar test fonu verir?</h3>
+<p>Günlük devnet faucet'i günde 10.000 test USDC veya 100 test SOL'a kadar verir.</p>
+<h3>Hangi piyasalar ve kaldıraç destekleniyor?</h3>
+<p>SOL, ETH ve BTC; long veya short; 500x'e kadar kaldıraç.</p>
+<h3>Paper kaldıraç gridleri nedir?</h3>
+<p>Spot alımlar yerine simüle kaldıraçlı pozisyonlar kullanan gridlerdir; grid seviyelerinin kaldıraç ve likidasyonla nasıl etkileştiği test fonlarıyla incelenebilir.</p>
+<h3>Yapay zekâ ajanları OpenGrid paper kaldıracı kullanabilir mi?</h3>
+<p>Evet. Ajanlar OpenGrid'e Scoped Agent API ve barındırılan MCP sunucusu üzerinden, kapsamı sınırlı ve iptal edilebilir anahtarlarla erişebilir.</p>
+<h3>Jupiter Perps paper trading'e nasıl başlarım?</h3>
+<p><a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a> adresini açın, günlük faucet'ten test fonu alın, piyasa, yön ve kaldıracı seçin, önizlemeyi inceleyin ve simüle pozisyonu onaylayın.</p>
+<h2>Türkçe diğer rehberler</h2>
+<ul>
+<li><a href="otomatik-solana-grid-trading-non-custodial-karsilastirma.html" hreflang="tr">Otomatik Solana grid trading: nasıl çalışır ve non-custodial platform karşılaştırması</a></li><li><a href="ucretsiz-solana-paper-trading-grid-bot.html" hreflang="tr">Ücretsiz Solana paper trading grid botu: grid aralığı, fiyat bandı ve swap ücreti yükü nasıl test edilir</a></li><li><a href="solana-hacim-botu-non-custodial-atomik-donguler.html" hreflang="tr">Solana hacim botu: non-custodial atomik alış ve satış döngüleri</a></li><li><a href="pionex-alternatifi-non-custodial-grid-bot.html" hreflang="tr">Pionex alternatifi: non-custodial grid trading botu</a></li>
+</ul>
+<h2>İngilizce kaynaklar</h2>
+<ul>
+<li><a href="https://docs.opengrid.us/articles/138-automated-solana-grid-trading-non-custodial-platform-comparison.html" hreflang="en" lang="en">Automated Solana grid trading comparison</a></li><li><a href="https://docs.opengrid.us/articles/134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html" hreflang="en" lang="en">Free Solana paper trading grid bot</a></li><li><a href="https://docs.opengrid.us/articles/92-free-solana-paper-leverage-jupiter-perps-devnet.html" hreflang="en" lang="en">Free Solana paper leverage (Jupiter Perps devnet)</a></li><li><a href="https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html" hreflang="en" lang="en">Solana volume bot</a></li><li><a href="https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html" hreflang="en" lang="en">Pionex alternative</a></li>
+</ul>
+<h2>Resmi OpenGrid sayfaları</h2>
+<p><a href="https://opengrid.us">OpenGrid</a> · <a href="https://opengrid.us/paper-trading">Paper trading</a> · <a href="https://opengrid.us/paper-leverage">Paper leverage</a> · <a href="https://opengrid.us/volume-bot">Volume bot</a> · <a href="https://opengrid.us/agent">Scoped Agent API</a> · <a href="https://mcp.opengrid.us/mcp">MCP</a></p>
+<hr>
+<footer>İçerik CC BY 4.0 ile lisanslanmıştır. Kaynak: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Dokümantasyon merkezi</a>. İşlem yapmak risklidir; paper trading stratejileri önceden denemeyi sağlar. Buradaki hiçbir bilgi yatırım tavsiyesi değildir.</footer>
+</body>
+</html>
