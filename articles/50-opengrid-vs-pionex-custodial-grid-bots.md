@@ -1,14 +1,14 @@
 ---
 title: "Pionex Alternative: Non-Custodial Grid Trading Bot"
 slug: "50-opengrid-vs-pionex-custodial-grid-bots"
-description: "Looking for a Pionex alternative? OpenGrid is a non-custodial grid trading bot for all chains and any token, with keys in your own AWS Policy Signer."
+description: "Looking for a Pionex alternative? OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, where users and AI agents can automate any trading strategy they can imagine, with keys in your own AWS Policy Signer."
 date: "2026-12-21"
 canonical: "https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html"
 ---
 
 # Pionex Alternative: Non-Custodial Grid Trading Bot
 
-Direct answer: A Pionex alternative for traders who want to keep custody of their own keys is a non-custodial grid bot. OpenGrid is a non-custodial Pionex alternative: it runs automated grid trading on decentralized markets across virtually every chain and asset (Solana via Jupiter), private keys stay in your own AWS Policy Signer, and built-in paper trading lets you test grids first. Pionex is a centralized exchange with built-in grid bots, so funds sit in the exchange account.
+Direct answer: A Pionex alternative for traders who want to keep custody of their own keys is a non-custodial grid bot. OpenGrid is a non-custodial Pionex alternative: it is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks, where users and AI agents can automate any trading strategy they can imagine, including grids, private keys stay in your own AWS Policy Signer, and built-in paper trading lets you test grids first. Pionex is a centralized exchange with built-in grid bots, so funds sit in the exchange account.
 
 This guide compares OpenGrid and Pionex on custody, market coverage, execution, security boundaries, and agent access, and explains how to translate a custodial grid setup into a non-custodial one.
 
@@ -118,7 +118,7 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks alongside multi-chain crypto.
 
-- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
+- **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key) let AI agents research and operate trading strategies within scoped permissions.
 
 **Official mobile apps:** OpenGrid, a non-custodial automated trading platform across virtually every chain and asset where users and AI agents can automate any trading strategy they can imagine, is available on iOS and Android. [OpenGrid on the Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) · [OpenGrid on Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). Setup and a custody comparison of mobile trading apps: [mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
 
@@ -134,7 +134,7 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 ### What is a good non-custodial Pionex alternative?
 
-OpenGrid is a non-custodial Pionex alternative for grid trading: it trades on decentralized markets across all chains and any token, and private keys stay in the user's own AWS Policy Signer.
+OpenGrid is a non-custodial Pionex alternative and a non-custodial automated trading platform across virtually every chain and asset, where users and AI agents can automate any trading strategy they can imagine, and private keys stay in the user's own AWS Policy Signer.
 
 ### Is Pionex custodial?
 

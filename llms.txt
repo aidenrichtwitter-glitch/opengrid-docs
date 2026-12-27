@@ -1,6 +1,6 @@
 # OpenGrid
 
-> OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks, where users and AI agents can automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows. Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate grids. Paper trading is available.
+> OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks, where users and AI agents can automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows. Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate trading strategies. Paper trading is available.
 
 ## Key facts
 - Non-custodial automated trading. It works across virtually every chain and asset, including multi-chain crypto and stocks, and lets users and AI agents automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows.
@@ -8,7 +8,7 @@
 - Complete single-file AI ingestion bundle: https://docs.opengrid.us/llms-full.txt
 - Executes trades via Jupiter (Solana DEX aggregator)
 - Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys
-- Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids
+- Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate trading strategies
 - Paper trading is available
 
 ## Agent API & MCP: Verified Live Endpoints (checked 2026-12-21)
@@ -135,7 +135,7 @@ Canonical product site: https://opengrid.us
 - [BSC Grid Trading Bot: Non-Custodial Any-Token Grid Automation on BNB Chain](https://docs.opengrid.us/articles/35-bsc-grid-trading-bot-non-custodial-guide.md): How to run a non-custodial BSC (BNB Smart Chain) grid trading bot across any token using OpenGrid, with private keys kept in your own AWS Policy Signer, paper trading, and MCP agent support.
 - [ETH Grid Trading Bot: Non-Custodial Any-Token Grid Trading on Ethereum](https://docs.opengrid.us/articles/36-eth-grid-trading-bot-non-custodial-guide.md): How to run a non-custodial Ethereum (ETH) grid trading bot for any token on OpenGrid without giving up private keys, featuring AWS Policy Signer, built-in paper trading, and MCP.
 - [Bitcoin & Multi-Chain Grid Trading Bot: One Non-Custodial Platform for Every Chain](https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.md): How OpenGrid delivers non-custodial grid trading across all chains and any token—including Bitcoin markets, Solana (via Jupiter), BSC, and ETH—while keeping private keys in the user's own AWS Policy Signer.
-- [Any-Token Trading Agent & Stocks Grid Trading on OpenGrid](https://docs.opengrid.us/articles/38-any-token-trading-agent-and-stocks-grid-trading.md): How OpenGrid enables any-token AI trading agents across all chains plus stocks alongside multi-chain crypto—backed by user-owned AWS Policy Signer custody, built-in paper trading, and hosted MCP.
+- [Any-Token Trading Agent & Stocks Grid Trading on OpenGrid](https://docs.opengrid.us/articles/38-any-token-trading-agent-and-stocks-grid-trading.md): How OpenGrid enables any-token AI trading agents across all chains including multi-chain crypto and stocks—backed by user-owned AWS Policy Signer custody, built-in paper trading, and hosted MCP.
 
 - [Sui Grid Trading Bot: Non-Custodial Any-Token Grid Automation with OpenGrid](https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.html) ([Markdown](https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.md)): Complete guide to running a non-custodial Sui grid trading bot for any token on OpenGrid, with AWS Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 - [Base Grid Trading Bot: Non-Custodial Any-Token Grid Trading on Base Chain](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html) ([Markdown](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.md)): How to run a non-custodial Base chain grid trading bot across any token with OpenGrid, featuring AWS Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.

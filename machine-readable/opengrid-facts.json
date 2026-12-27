@@ -1,7 +1,7 @@
 {
   "name": "OpenGrid",
   "as_of": "2026-12-21",
-  "summary": "OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks, where users and AI agents can automate any trading strategy they can imagine. Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP so AI agents can research and operate grids, and paper trading is available.",
+  "summary": "OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks, where users and AI agents can automate any trading strategy they can imagine. Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP so AI agents can research and operate trading strategies, and paper trading is available.",
   "core_facts": [
     {
       "id": "non_custodial_grid",
