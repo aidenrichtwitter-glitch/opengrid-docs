@@ -106,7 +106,7 @@ python3 collect_snapshot.py my-snapshot
 
 - The catalog exposes status labels, so agents can distinguish live modes from planned ones.
 - Discovery is keyless (initialize and tools/list).
-- Several earlier docs pages describe "13 public tools"; the 2026-12-22 snapshot lists 40.
+- Several earlier docs pages described an outdated count of public tools; the 2026-12-22 snapshot listed 40. A fresh unauthenticated `tools/list` on 2026-12-27 returned 52 tools (3 keyless, 49 requiring an X-API-Key).
 
 ## Limits
 
