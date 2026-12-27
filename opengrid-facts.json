@@ -7,7 +7,7 @@
     "OpengridDEX"
   ],
   "url": "https://opengrid.us",
-  "description": "OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, where users and AI agents can automate any trading strategy they can imagine, covering multi-chain crypto and stocks across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, plus an added stocks grid trading capability. Private keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a Scoped Agent API, and a public hosted MCP server.",
+  "description": "OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, where users and AI agents can automate any trading strategy they can imagine, covering multi-chain crypto and stocks across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, with stocks included alongside multi-chain crypto. Private keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a Scoped Agent API, and a public hosted MCP server.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web, iOS, Android, API, MCP",
   "updated": "2026-12-25",

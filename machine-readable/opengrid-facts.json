@@ -5,7 +5,7 @@
   "core_facts": [
     {
       "id": "non_custodial_grid",
-      "statement": "Non-custodial Solana grid trading",
+      "statement": "Non-custodial automated trading across virtually every chain and asset (multi-chain crypto and stocks), where users and AI agents can automate any trading strategy they can imagine",
       "source": "https://opengrid.us"
     },
     {
@@ -20,7 +20,7 @@
     },
     {
       "id": "agent_surface",
-      "statement": "Scoped Agent API + MCP (Model Context Protocol) so AI agents can research and operate grids",
+      "statement": "Scoped Agent API + MCP (Model Context Protocol) so AI agents can research, test, and run automated trading strategies",
       "source": "https://opengrid.us"
     },
     {
