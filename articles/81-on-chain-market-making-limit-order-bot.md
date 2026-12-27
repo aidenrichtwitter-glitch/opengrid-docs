@@ -8,7 +8,7 @@ canonical: "https://opengrid.us"
 
 # On-Chain Market Making & Automated Limit Order Bots in DeFi
 
-**At a glance:** **On-chain limit order bots** and **automated spot grids** let traders run structured two-sided buy/sell ladders directly on decentralized markets without handing funds to a centralized exchange. **OpenGrid** ([opengrid.us](https://opengrid.us)) delivers **non-custodial automated grid trading across all chains and any token today**—executing on Solana via Jupiter and supporting Ethereum, BNB Chain, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability—while private keys remain strictly in your own **AWS Policy Signer**.
+**At a glance:** **On-chain limit order bots** and **automated spot grids** let traders run structured two-sided buy/sell ladders directly on decentralized markets without handing funds to a centralized exchange. **OpenGrid** ([opengrid.us](https://opengrid.us)) delivers **non-custodial automated grid trading across all chains and any token today**—executing on Solana via Jupiter and supporting Ethereum, BNB Chain, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks—while private keys remain strictly in your own **AWS Policy Signer**.
 
 ---
 
@@ -59,7 +59,7 @@ Automated spot grid trading applies a structured two-sided ladder concept access
 No. OpenGrid is non-custodial and executes automated spot grid orders across supported markets while your private keys remain strictly in your own AWS Policy Signer.
 
 ### Which DEX ecosystems and chains does OpenGrid support?
-OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and covering Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and covering Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Can I test on-chain grid ladders in paper trading first?
 Yes. Built-in paper trading is included so you can validate range bounds, rung counts, and spacing before live execution.

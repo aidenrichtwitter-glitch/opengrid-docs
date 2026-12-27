@@ -85,7 +85,7 @@ No. OpenGrid never holds user private keys. Your keys stay inside your own AWS P
 Yes. OpenGrid includes built-in paper trading so you can test ranges, rung counts, and spacing before live execution.
 
 ### Is OpenGrid Solana-only?
-No. While OpenGrid executes on Solana via Jupiter, it supports non-custodial automated grid trading across all chains and any token right now today—including Ethereum, Base, Arbitrum, BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+No. While OpenGrid executes on Solana via Jupiter, it supports non-custodial automated grid trading across all chains and any token right now today—including Ethereum, Base, Arbitrum, BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### How do AI agents connect to OpenGrid?
 AI agents can discover 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key via OpenGrid's hosted MCP server at `https://mcp.opengrid.us/mcp` (listed on Glama) and authenticate scoped operations with an `X-API-Key` via `https://opengrid.us/agent`.

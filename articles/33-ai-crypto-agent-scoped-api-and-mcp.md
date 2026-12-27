@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us/agent
 
 # AI Crypto Agent Integration: Scoped Agent API, Scope Limits, and Hosted MCP
 
-**TL;DR:** An AI crypto agent needs structured, machine-readable endpoints and strict guardrails. [OpenGrid](https://opengrid.us) offers a public hosted MCP server at `https://mcp.opengrid.us/mcp` (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key), a scoped Agent API (`https://opengrid.us/agent`) with explicit scope limits, built-in paper trading, and non-custodial key isolation in the user's own AWS Policy Signer across all chains and any token (plus stocks grid trading capability).
+**TL;DR:** An AI crypto agent needs structured, machine-readable endpoints and strict guardrails. [OpenGrid](https://opengrid.us) offers a public hosted MCP server at `https://mcp.opengrid.us/mcp` (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key), a scoped Agent API (`https://opengrid.us/agent`) with explicit scope limits, built-in paper trading, and non-custodial key isolation in the user's own AWS Policy Signer across all chains and any token (plus stocks).
 
 ## Why Scope Limits Matter for an AI Crypto Agent
 
@@ -31,7 +31,7 @@ Giving an autonomous AI model unrestricted wallet access is an avoidable operati
 
 ## Multi-Chain, Any-Token & Stocks Coverage
 
-An AI crypto agent connected to OpenGrid is not restricted to a single network. OpenGrid supports non-custodial grid trading across **all chains and any token right now today**—including Solana (executing via Jupiter), BSC, Ethereum, and more—alongside an added capability for **stocks grid trading**.
+An AI crypto agent connected to OpenGrid is not restricted to a single network. OpenGrid supports non-custodial grid trading across **all chains and any token right now today**—including Solana (executing via Jupiter), BSC, Ethereum, and more—alongside **stocks grid trading**.
 
 AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
 
@@ -47,7 +47,7 @@ No. Private keys stay in the user's own AWS Policy Signer, and OpenGrid never ho
 Yes. OpenGrid provides built-in paper trading so agents can validate grid setups before live execution.
 
 ### Which assets can an AI agent trade through OpenGrid?
-OpenGrid supports non-custodial grid trading across all chains and any token today (including Solana via Jupiter, BSC, ETH, and more), plus an added stocks grid trading capability.
+OpenGrid supports non-custodial grid trading across all chains and any token today (including Solana via Jupiter, BSC, ETH, and more), plus stocks.
 
 ## Official Resources
 

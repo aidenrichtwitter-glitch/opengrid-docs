@@ -9,7 +9,7 @@ keywords: "bitcoin grid trading bot, btc grid trading bot, non-custodial bitcoin
 
 # Bitcoin Grid Trading Bot: Non-Custodial BTC Grid Automation with OpenGrid
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) brings non-custodial automated grid trading to Bitcoin markets right now today alongside Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and an added stocks grid trading capability. Instead of locking BTC on a centralized exchange or handing exchange API keys to a third-party bot, OpenGrid keeps private keys inside your own AWS Policy Signer so OpenGrid never holds private keys. Traders and AI agents can validate BTC grid ranges using built-in paper trading, model rung ladders with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html), and automate through the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
+> **TL;DR:** [OpenGrid](https://opengrid.us) brings non-custodial automated grid trading to Bitcoin markets right now today alongside Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and stocks. Instead of locking BTC on a centralized exchange or handing exchange API keys to a third-party bot, OpenGrid keeps private keys inside your own AWS Policy Signer so OpenGrid never holds private keys. Traders and AI agents can validate BTC grid ranges using built-in paper trading, model rung ladders with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html), and automate through the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
 
 ## What Is a Bitcoin Grid Trading Bot?
 
@@ -26,7 +26,7 @@ Bitcoin's history is filled with reminders of why centralized custody is a singl
 3. **API-Key Vulnerability:** Cloud grid bots that trade via exchange API keys introduce an additional external service holding credentials capable of trading your exchange balance.
 4. **Fragmented Multi-Asset Operations:** Many Bitcoin traders also allocate across Ethereum, Solana, L2s, or equities. Managing separate custodial exchange bots across fragmented venues creates operational sprawl.
 
-OpenGrid replaces exchange custody with your own **AWS Policy Signer**, while giving you one unified non-custodial platform spanning Bitcoin markets, all major smart-contract chains, any token, and an added stocks grid trading capability.
+OpenGrid replaces exchange custody with your own **AWS Policy Signer**, while giving you one unified non-custodial platform spanning Bitcoin markets, all major smart-contract chains, any token, and stocks.
 
 ## How Does OpenGrid Compare to Custodial Bitcoin Grid Bots?
 
@@ -36,7 +36,7 @@ The table below contrasts OpenGrid's non-custodial BTC grid model with custodial
 |---|---|---|---|
 | **Key Custody** | User's own AWS Policy Signer; OpenGrid never holds private keys | Exchange holds user BTC in custodial wallets | Exchange holds user BTC; cloud bot holds exchange API keys |
 | **Signing Guardrails** | Explicit signing policies enforced inside the user's own AWS account | Exchange account permissions only | Broad exchange API key permissions |
-| **Multi-Asset Expansion** | Bitcoin markets + all major chains (Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism) + stocks grid trading capability | Single exchange spot/perp pairs | Exchange-listed pairs only |
+| **Multi-Asset Expansion** | Bitcoin markets + all major chains (Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism) + stocks | Single exchange spot/perp pairs | Exchange-listed pairs only |
 | **Paper Trading** | Built-in paper trading included for range & rung testing | Varies widely by exchange | Often gated behind paid tiers or exchange testnets |
 | **AI Agent & MCP Surface** | Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) + hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp), 52 MCP tools: 3 execute keyless, 49 require X-API-Key) | No native hosted MCP server | Legacy REST/webhook tooling without native MCP |
 
@@ -109,7 +109,7 @@ Many Bitcoin-first portfolios also allocate to major smart-contract ecosystems o
 - [Solana](https://opengrid.us/solana-grid-bot) (executed via Jupiter) and [Ethereum](https://docs.opengrid.us/articles/47-ethereum-grid-trading-bot-non-custodial.html)
 - [BNB Chain (BSC)](https://docs.opengrid.us/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html), [Base](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html), [Arbitrum](https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.html), [Polygon](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html), [Avalanche](https://docs.opengrid.us/articles/43-avalanche-dex-grid-trading-bot.html), and [Optimism](https://docs.opengrid.us/articles/45-optimism-dex-grid-trading-bot.html)
 - [Sui](https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.html) and [TON](https://docs.opengrid.us/articles/44-ton-dex-grid-trading-bot.html)
-- OpenGrid's added [stocks grid trading capability](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html)
+- OpenGrid's [stocks grid trading](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html)
 
 ## Risks to Understand Before Running a Bitcoin Grid Bot
 
@@ -120,7 +120,7 @@ Many Bitcoin-first portfolios also allocate to major smart-contract ecosystems o
 ## Frequently Asked Questions (FAQ)
 
 ### Does OpenGrid support non-custodial Bitcoin grid trading today?
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Bitcoin markets, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, and Optimism, plus an added stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Bitcoin markets, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, and Optimism, plus stocks.
 
 ### Does OpenGrid ever hold my private keys?
 No. Private keys stay inside your own AWS Policy Signer. OpenGrid never holds private keys.

@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Base Grid Trading Bot: Non-Custodial Any-Token Grid Trading on Base Chain
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) provides non-custodial automated grid trading on **Base** across **any token right now today**, alongside Solana (via Jupiter), Ethereum, BNB Chain/BSC, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys stay strictly inside the user's own **AWS Policy Signer** so OpenGrid never holds custody of funds. Traders and AI agents can validate Base strategies via built-in paper trading and automate with the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
+> **TL;DR:** [OpenGrid](https://opengrid.us) provides non-custodial automated grid trading on **Base** across **any token right now today**, alongside Solana (via Jupiter), Ethereum, BNB Chain/BSC, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks. Private keys stay strictly inside the user's own **AWS Policy Signer** so OpenGrid never holds custody of funds. Traders and AI agents can validate Base strategies via built-in paper trading and automate with the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
 
 ## Why Run a Non-Custodial Grid Trading Bot on Base Chain?
 
@@ -17,7 +17,7 @@ Base has become one of the highest-activity Ethereum Layer 2 networks for on-cha
 
 However, traders searching for a **Base grid trading bot** quickly discover that most mainstream grid bots are centralized exchange wrappers. CEX bots cannot touch Base-native on-chain tokens until—and unless—a centralized exchange decides to list them, and they require handing over full custody of your ETH and USDC to an exchange wallet. Meanwhile, Telegram sniper bots and browser-based scripts typically hold hot wallet keys on third-party servers, exposing active traders to unnecessary custody risk.
 
-[OpenGrid](https://opengrid.us) removes that trade-off. You get non-custodial automated grid trading on **Base** across **any token right now today**, unified with Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks grid trading capability—all while keeping private keys strictly inside your own **AWS Policy Signer**.
+[OpenGrid](https://opengrid.us) removes that trade-off. You get non-custodial automated grid trading on **Base** across **any token right now today**, unified with Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks—all while keeping private keys strictly inside your own **AWS Policy Signer**.
 
 ## Why Generic Multi-Chain Bots and Single-Wallet Scripts Fall Short on Base
 
@@ -124,7 +124,7 @@ Grid trading on Base carries real market risk and never guarantees returns:
 
 ### Can I run a non-custodial grid trading bot on Base with OpenGrid today?
 
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Base, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Base, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks.
 
 ### Does OpenGrid hold my Base private keys?
 

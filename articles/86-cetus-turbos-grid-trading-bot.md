@@ -68,7 +68,7 @@ Centralized exchange grid bots require depositing funds into exchange custody an
 Yes. OpenGrid provides built-in paper trading so you can test range width, rung counts, and spacing before live execution.
 
 ### Does OpenGrid support both Sui and other chains like Solana, Ethereum, and Aptos?
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today—including Sui, Solana (via Jupiter), Aptos, Ethereum, Base, Arbitrum, BNB Chain, Avalanche, TON, and more, plus stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today—including Sui, Solana (via Jupiter), Aptos, Ethereum, Base, Arbitrum, BNB Chain, Avalanche, TON, and more, plus stocks.
 
 ### How do AI agents interact with OpenGrid?
 AI agents connect to OpenGrid's public hosted MCP server at `https://mcp.opengrid.us/mcp` (52 MCP tools: 3 execute keyless, 49 require X-API-Key) and authenticate scoped operations using an `X-API-Key` from the Scoped Agent API at `https://opengrid.us/agent`.

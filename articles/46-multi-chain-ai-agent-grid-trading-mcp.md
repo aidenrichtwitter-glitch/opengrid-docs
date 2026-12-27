@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us/agent
 
 # Multi-Chain AI Agent Grid Trading & Hosted Crypto Trading MCP Server Guide
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) is a non-custodial multi-chain grid trading platform built for both human traders and autonomous AI agents, supporting **all chains and any token right now today**—Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Its **public hosted MCP server (`https://mcp.opengrid.us/mcp`) exposes 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key**, paired with a **scoped Agent API (`https://opengrid.us/agent`)** and built-in paper trading. Private keys remain strictly inside the user's own **AWS Policy Signer** so neither OpenGrid nor an AI agent ever holds raw private keys.
+> **TL;DR:** [OpenGrid](https://opengrid.us) is a non-custodial multi-chain grid trading platform built for both human traders and autonomous AI agents, supporting **all chains and any token right now today**—Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks. Its **public hosted MCP server (`https://mcp.opengrid.us/mcp`) exposes 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key**, paired with a **scoped Agent API (`https://opengrid.us/agent`)** and built-in paper trading. Private keys remain strictly inside the user's own **AWS Policy Signer** so neither OpenGrid nor an AI agent ever holds raw private keys.
 
 ## Why Do AI Agents Need a Dedicated Non-Custodial Crypto Trading MCP Server?
 
@@ -30,7 +30,7 @@ Most existing "AI crypto trading MCP" projects fall into one of two traps:
 - **Local-Only Toy Wrappers:** Many GitHub MCP repositories require cloning a local Node/Python server, manually wiring RPC endpoints, and pasting a raw wallet private key into an environment variable—leaving users with zero policy enforcement and single-chain coverage.
 - **Custodial Exchange Connectors:** Other tools simply wrap a centralized exchange REST API, locking the AI agent to CEX-listed pairs and custodial exchange balances.
 
-OpenGrid's **public hosted MCP server (`https://mcp.opengrid.us/mcp`)** requires zero local infrastructure to discover: any MCP client can connect directly, inspect all 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key, read machine-readable documentation from [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt), simulate strategies in built-in paper trading, and scale to non-custodial live grid trading across **all chains and any token right now today** (including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, plus stocks grid trading capability).
+OpenGrid's **public hosted MCP server (`https://mcp.opengrid.us/mcp`)** requires zero local infrastructure to discover: any MCP client can connect directly, inspect all 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key, read machine-readable documentation from [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt), simulate strategies in built-in paper trading, and scale to non-custodial live grid trading across **all chains and any token right now today** (including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, plus stocks).
 
 ## The 52 MCP Tools on OpenGrid's Hosted MCP Server (https://mcp.opengrid.us/mcp)
 
@@ -144,7 +144,7 @@ No. All 52 MCP tools (3 execute keyless, 49 require X-API-Key) on https://mcp.op
 
 ### Which chains can AI agents trade using OpenGrid?
 
-OpenGrid supports non-custodial grid trading across all chains and any token right now today—including Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets—plus an added stocks grid trading capability.
+OpenGrid supports non-custodial grid trading across all chains and any token right now today—including Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets—plus stocks.
 
 ### Does an AI agent ever have access to my private keys on OpenGrid?
 

@@ -85,7 +85,7 @@ Multi-chain bots need a signing design for each signature scheme. The non-custod
 
 ## 8. Multi-chain status and paper testing
 
-OpenGrid is built for non-custodial automated grid trading across chains. Solana execution is live via Jupiter. EVM DEX execution is gated on the user's own AWS EVM signer, and stocks grid trading is an added capability. Private keys stay in the user's own AWS Policy Signer, and free Solana paper trading grid bots let users test spacing and range choices first ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot), [opengrid.us/compare](https://opengrid.us/compare)). The [multi-chain grid trading hub](../chains.html) links per-chain guides.
+OpenGrid is built for non-custodial automated grid trading across chains. Solana execution is live via Jupiter. EVM DEX execution is gated on the user's own AWS EVM signer, and stocks grid trading is supported. Private keys stay in the user's own AWS Policy Signer, and free Solana paper trading grid bots let users test spacing and range choices first ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot), [opengrid.us/compare](https://opengrid.us/compare)). The [multi-chain grid trading hub](../chains.html) links per-chain guides.
 
 ## Related references
 

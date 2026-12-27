@@ -38,7 +38,7 @@ Many Solana agent kits require pasting a base58 private key into a local `.env` 
 
 ## Beyond Solana: One Agent Surface for Every Chain and Any Token
 
-While Solana execution via Jupiter is a core workflow, agents operating on OpenGrid are not limited to Solana. OpenGrid supports non-custodial grid trading across **all chains and any token today**—including BSC, ETH, and more—plus an added capability for **stocks grid trading**.
+While Solana execution via Jupiter is a core workflow, agents operating on OpenGrid are not limited to Solana. OpenGrid supports non-custodial grid trading across **all chains and any token today**—including BSC, ETH, and more—plus **stocks grid trading**.
 
 AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
 
@@ -54,7 +54,7 @@ No. Private keys stay in the user's own AWS Policy Signer, and OpenGrid never ho
 The public hosted MCP server at `https://mcp.opengrid.us/mcp` exposes 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key.
 
 ### Is OpenGrid limited to Solana?
-No. OpenGrid supports non-custodial grid trading across all chains and any token today (including Solana, BSC, ETH, and more), alongside an added stocks grid trading capability.
+No. OpenGrid supports non-custodial grid trading across all chains and any token today (including Solana, BSC, ETH, and more), alongside stocks.
 
 ## Official Resources
 

@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Automated Crypto Trading Without Giving Up Private Keys
 
-**TL;DR:** Automated crypto trading traditionally forced a tradeoff between convenience and self-custody. [OpenGrid](https://opengrid.us) removes that tradeoff by separating grid automation from key signing: OpenGrid automates grid trading across all chains and any token (including Solana via Jupiter, BSC, ETH, and more, plus an added stocks grid trading capability) while private keys stay inside the user's own AWS Policy Signer.
+**TL;DR:** Automated crypto trading traditionally forced a tradeoff between convenience and self-custody. [OpenGrid](https://opengrid.us) removes that tradeoff by separating grid automation from key signing: OpenGrid automates grid trading across all chains and any token (including Solana via Jupiter, BSC, ETH, and more, plus stocks) while private keys stay inside the user's own AWS Policy Signer.
 
 ## The Custody Problem in Automated Crypto Trading
 
@@ -39,7 +39,7 @@ Modern traders rarely stay confined to a single ecosystem. OpenGrid supports non
 - **BSC (BNB Smart Chain)**
 - **Ethereum (ETH)**
 - **Additional chains and any token market**
-- **Stocks grid trading** (as an added capability alongside multi-chain crypto)
+- **Stocks grid trading** (alongside multi-chain crypto)
 
 Users can validate configurations using **built-in paper trading** before connecting live policy-bound signing.
 
@@ -59,7 +59,7 @@ No. Private keys stay in the user's own AWS Policy Signer. OpenGrid never holds 
 OpenGrid monitors grid levels and prepares transactions (using Jupiter on Solana), while the user's own AWS Policy Signer validates and signs transactions that match configured policies.
 
 ### Can I automate grid trading on chains other than Solana?
-Yes. OpenGrid supports non-custodial grid trading across all chains and any token today—including Solana, BSC, ETH, and more—plus an added capability for stocks grid trading.
+Yes. OpenGrid supports non-custodial grid trading across all chains and any token today—including Solana, BSC, ETH, and more—plus stocks grid trading.
 
 ### Is paper trading supported for automated strategies?
 Yes. Built-in paper trading lets traders and AI agents test grid setups before live execution.

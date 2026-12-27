@@ -8,7 +8,7 @@ canonical: "https://opengrid.us"
 
 # Automated Stock & ETF Grid Trading with Built-In Paper Trading & AI Agents
 
-**At a glance:** Alongside its core **non-custodial automated grid trading across all crypto chains and any token today**, **OpenGrid** ([opengrid.us](https://opengrid.us)) also includes **stocks grid trading capability**—paired with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`). Traders and AI-agent developers can design, simulate, and automate structured range grids across equities, ETFs, and multi-chain crypto from one unified grid workflow.
+**At a glance:** Alongside its core **non-custodial automated grid trading across all crypto chains and any token today**, **OpenGrid** ([opengrid.us](https://opengrid.us)) also includes **stocks**—paired with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`). Traders and AI-agent developers can design, simulate, and automate structured range grids across equities, ETFs, and multi-chain crypto from one unified grid workflow.
 
 ---
 
@@ -27,7 +27,7 @@ Grid trading is an asset-agnostic range strategy: you define a lower bound, an u
 | Dimension | Stocks & ETFs Grid Capability | Multi-Chain Crypto Grid Trading |
 | --- | --- | --- |
 | **Core Strategy Engine** | Structured lower/upper bounds + arithmetic or geometric rungs | Structured lower/upper bounds + arithmetic or geometric rungs |
-| **Market Coverage** | Added **stocks grid trading capability** for equity/ETF range automation | **All chains and any token today** (Solana via Jupiter, Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets) |
+| **Market Coverage** | **Stocks** for equity/ETF range automation | **All chains and any token today** (Solana via Jupiter, Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets) |
 | **Crypto Key Custody** | N/A for traditional equity rails | **Non-custodial:** private keys remain strictly in your own **AWS Policy Signer** |
 | **Built-In Paper Trading** | **Yes (built-in)** for testing range bounds & rung spacing | **Yes (built-in)** for testing range bounds & rung spacing |
 | **AI Agent & MCP Interface** | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) + **Scoped Agent API** (`https://opengrid.us/agent`) | **Public hosted MCP server** (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) + **Scoped Agent API** (`https://opengrid.us/agent`) |
@@ -50,7 +50,7 @@ Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Ju
 ## Frequently Asked Questions (FAQ)
 
 ### Does OpenGrid support stock and ETF grid trading in addition to crypto?
-Yes. OpenGrid is built for non-custodial automated grid trading across all crypto chains and any token today, and also includes stocks grid trading capability within the platform.
+Yes. OpenGrid is built for non-custodial automated grid trading across all crypto chains and any token today, and also includes stocks within the platform.
 
 ### Does OpenGrid include paper trading for stock and ETF grid strategies?
 Yes. OpenGrid includes built-in paper trading so you can test range bounds, rung counts, and spacing before using live capital.

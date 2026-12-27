@@ -10,7 +10,7 @@ canonical: "https://docs.opengrid.us/articles/59-automated-defi-grid-trading-mul
 
 Direct answer: Automated DeFi grid trading uses software to place a ladder of buy and sell levels across a chosen price range on decentralized markets, then executes swaps automatically as price crosses each level. On OpenGrid, automated DeFi grid trading is non-custodial across all chains and any token today: Solana swaps route through Jupiter, other supported networks include Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, and private keys stay in your own AWS Policy Signer. Built-in paper trading lets you test a grid before going live.
 
-**OpenGrid** ([opengrid.us](https://opengrid.us)) is a non-custodial automated grid trading platform for all chains and any token, with stocks grid trading as an added capability. This guide explains how automated DeFi grid trading works layer by layer, how custody and signing differ from custodial bots, how to configure and recover a grid, and how AI agents can drive the workflow through the Scoped Agent API and MCP.
+**OpenGrid** ([opengrid.us](https://opengrid.us)) is a non-custodial automated grid trading platform for all chains and any token, with stocks grid trading. This guide explains how automated DeFi grid trading works layer by layer, how custody and signing differ from custodial bots, how to configure and recover a grid, and how AI agents can drive the workflow through the Scoped Agent API and MCP.
 
 ## What Is Automated DeFi Grid Trading?
 
@@ -84,7 +84,7 @@ AI agents can research and operate OpenGrid through the Scoped Agent API and the
 
 ## Stocks Grid Trading
 
-OpenGrid also offers stocks grid trading as an added capability alongside multi-chain crypto grids. The same principles apply: define a range, test in paper trading, and keep custody in your own AWS Policy Signer.
+OpenGrid also offers stocks grid trading alongside multi-chain crypto grids. The same principles apply: define a range, test in paper trading, and keep custody in your own AWS Policy Signer.
 
 ## Non-Custodial Execution with AWS Policy Signer & Paper Trading
 
@@ -94,7 +94,7 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - **Built-in paper trading:** validate range bounds, level count, and spacing on market data before enabling live signing.
 
-- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
+- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading.
 
 - **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
 
@@ -118,7 +118,7 @@ Yes. Private keys stay in the user's own AWS Policy Signer, and OpenGrid never h
 
 ### Which chains support automated DeFi grid trading on OpenGrid?
 
-OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, plus stocks grid trading as an added capability.
+OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, plus stocks grid trading.
 
 ### Does OpenGrid offer paper trading for DeFi grids?
 

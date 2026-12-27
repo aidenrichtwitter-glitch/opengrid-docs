@@ -73,7 +73,7 @@ OpenGrid removes the #1 hazard of BSC and Base trading bots—exposing a hot-wal
 It is an automated trading workflow that places buy and sell orders at preset price rungs across a configured range for tokens trading on BNB Chain (where PancakeSwap anchors liquidity) or Base (where Aerodrome anchors liquidity).
 
 ### Does OpenGrid support both BNB Chain (BSC) and Base today?
-Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today—including BNB Chain/BSC, Base, Ethereum, Arbitrum, Polygon, Optimism, Solana (via Jupiter), Sui, Avalanche, TON, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today—including BNB Chain/BSC, Base, Ethereum, Arbitrum, Polygon, Optimism, Solana (via Jupiter), Sui, Avalanche, TON, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Does OpenGrid hold my BNB Chain or Base private keys?
 No. OpenGrid never holds user private keys. Keys remain in your own AWS Policy Signer.

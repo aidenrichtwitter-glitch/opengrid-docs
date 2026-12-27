@@ -58,7 +58,7 @@ Developers migrating from HaasScript or TradingView webhooks often want programm
 HaasOnline, Shrimpy, and WunderTrading connect to custodial centralized exchange accounts using exchange API keys. OpenGrid is non-custodial: your private keys remain in your own AWS Policy Signer, and OpenGrid never holds private keys.
 
 ### Can OpenGrid trade any token across multiple chains without waiting for a CEX listing?
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and supporting Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and supporting Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### How does OpenGrid support developers and algorithmic traders?
 OpenGrid provides a Scoped Agent API (`https://opengrid.us/agent`) and a public hosted MCP server (`https://mcp.opengrid.us/mcp`, Streamable HTTP v1.3.0 with 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key), letting scripts and AI agents inspect and manage grid workflows while keeping signing keys isolated in your AWS Policy Signer.

@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Optimism DEX Grid Trading Bot: Non-Custodial Any-Token OP Grid Automation
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated DEX grid trading on **Optimism (OP)** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside the user's own **AWS Policy Signer**; OpenGrid never holds private keys. Traders and AI agents can validate Optimism grids via built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
+> **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated DEX grid trading on **Optimism (OP)** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Bitcoin markets, and stocks. Private keys remain strictly inside the user's own **AWS Policy Signer**; OpenGrid never holds private keys. Traders and AI agents can validate Optimism grids via built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
 
 ## Why Run a Non-Custodial DEX Grid Trading Bot on Optimism?
 
@@ -17,7 +17,7 @@ Optimism (OP Mainnet) is a foundational Ethereum Layer 2 and the core of the Sup
 
 When traders search for an **Optimism grid trading bot** or **Optimism DEX grid bot**, however, the current results are heavily skewed toward centralized exchange OP/USDT bots or generic GitHub repositories that require exposing raw private keys in local configuration files.
 
-[OpenGrid](https://opengrid.us) gives Optimism traders a dedicated, non-custodial grid trading platform supporting **any token across all chains right now today**—including Optimism, Base, Arbitrum, Ethereum, Solana (via Jupiter), BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Bitcoin markets, and stocks grid trading capability—while keeping private keys inside your own **AWS Policy Signer**.
+[OpenGrid](https://opengrid.us) gives Optimism traders a dedicated, non-custodial grid trading platform supporting **any token across all chains right now today**—including Optimism, Base, Arbitrum, Ethereum, Solana (via Jupiter), BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Bitcoin markets, and stocks—while keeping private keys inside your own **AWS Policy Signer**.
 
 ## Where Existing Optimism Grid Bot Options Fall Short
 
@@ -124,7 +124,7 @@ Automated grid trading on Optimism carries real market risk and does not guarant
 
 ### Does OpenGrid support non-custodial Optimism DEX grid trading today?
 
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Optimism (OP), Base, Arbitrum, Ethereum, Solana (via Jupiter), BNB Chain/BSC, Polygon, Sui, Avalanche, TON, and Bitcoin markets, plus stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Optimism (OP), Base, Arbitrum, Ethereum, Solana (via Jupiter), BNB Chain/BSC, Polygon, Sui, Avalanche, TON, and Bitcoin markets, plus stocks.
 
 ### Does OpenGrid hold my Optimism private keys?
 

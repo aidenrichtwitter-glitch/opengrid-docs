@@ -61,7 +61,7 @@ Banana Gun, Maestro, and Trojan are Telegram trading bots centered on fast manua
 No. OpenGrid never asks you to import a private key into a chat bot or platform server. Your keys stay strictly inside your own AWS Policy Signer.
 
 ### Can OpenGrid trade Solana tokens as well as EVM and emerging chains?
-Yes. OpenGrid executes Solana grid trades via Jupiter and supports non-custodial automated grid trading across all chains and any token today—including Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid executes Solana grid trades via Jupiter and supports non-custodial automated grid trading across all chains and any token today—including Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Does OpenGrid have built-in paper trading?
 Yes. You can test grid range bounds and rung spacing in OpenGrid's built-in paper trading mode before enabling live policy-signed execution.

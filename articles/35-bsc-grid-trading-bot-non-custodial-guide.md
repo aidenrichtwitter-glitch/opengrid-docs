@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # BSC Grid Trading Bot: Non-Custodial Any-Token Grid Automation on BNB Chain
 
-**TL;DR:** [OpenGrid](https://opengrid.us) supports non-custodial grid trading on **BSC (BNB Smart Chain)** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, and all other supported chains—plus an added stocks grid trading capability. Private keys remain strictly inside the user's own **AWS Policy Signer**; OpenGrid never holds private keys.
+**TL;DR:** [OpenGrid](https://opengrid.us) supports non-custodial grid trading on **BSC (BNB Smart Chain)** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, and all other supported chains—plus stocks. Private keys remain strictly inside the user's own **AWS Policy Signer**; OpenGrid never holds private keys.
 
 ## Why Non-Custodial Matters for a BSC Grid Trading Bot
 
@@ -22,7 +22,7 @@ OpenGrid takes a non-custodial approach for BSC grid trading:
 | Key custody | Bot backend holds hot wallet key | User's own AWS Policy Signer |
 | Token coverage | Restricted to curated pair lists | Any token on BSC (and across all chains today) |
 | Testing before live | Often live-only | Built-in paper trading |
-| Multi-chain reach | BSC-only or exchange-locked | All chains & any token (BSC, ETH, Solana via Jupiter, and more) + stocks grid trading capability |
+| Multi-chain reach | BSC-only or exchange-locked | All chains & any token (BSC, ETH, Solana via Jupiter, and more) + stocks |
 | AI agent integration | Unstructured scripts | Scoped Agent API + public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) |
 
 ## Setting Up a BSC Grid Workflow with OpenGrid

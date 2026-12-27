@@ -47,7 +47,7 @@ Understanding the structural differences between on-chain perpetuals venues and 
 
 ## Why Spot Grid Traders Often Prefer OpenGrid Over Single-Venue Perp Bots
 
-1. **No single-venue lock-in:** Hyperliquid, dYdX, and GMX only list a curated set of markets. OpenGrid supports **all chains and any token right now today**, letting you run consistent grid workflows across Solana (via Jupiter), EVM L1/L2s, emerging chains (including Hyperliquid, Berachain, Sonic, Aptos, Sei, Blast, Linea, zkSync), Bitcoin markets, and stocks grid trading capability.
+1. **No single-venue lock-in:** Hyperliquid, dYdX, and GMX only list a curated set of markets. OpenGrid supports **all chains and any token right now today**, letting you run consistent grid workflows across Solana (via Jupiter), EVM L1/L2s, emerging chains (including Hyperliquid, Berachain, Sonic, Aptos, Sei, Blast, Linea, zkSync), Bitcoin markets, and stocks.
 2. **Policy-enforced AWS custody:** Many third-party Hyperliquid or dYdX grid bots require exporting an API wallet private key to a hosted server. OpenGrid keeps your keys inside your own **AWS Policy Signer**—OpenGrid never holds private keys.
 3. **Built-in paper trading:** Test range bounds, rung spacing, and market behavior in paper mode before committing live capital.
 4. **Native AI-agent interoperability:** Connect Claude, Cursor, Windsurf, or custom agents directly via OpenGrid's Streamable HTTP MCP server (`https://mcp.opengrid.us/mcp`).
@@ -85,7 +85,7 @@ Beyond spot grids, OpenGrid offers completely free Solana paper leverage on a Ju
 Hyperliquid, dYdX, and GMX are individual on-chain venues best known for decentralized perpetuals (plus spot on Hyperliquid/GMX), restricted to each venue's listed markets. OpenGrid is a non-custodial multi-chain automated spot grid trading platform supporting all chains and any token today, with keys kept in your own AWS Policy Signer.
 
 ### Does OpenGrid support emerging chains like Hyperliquid, Berachain, and Sonic?
-Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today—including emerging L1/L2 ecosystems alongside Solana (via Jupiter), Ethereum, Base, Arbitrum, BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today—including emerging L1/L2 ecosystems alongside Solana (via Jupiter), Ethereum, Base, Arbitrum, BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Bitcoin markets, and stocks.
 
 ### Does OpenGrid ever hold my private keys?
 No. OpenGrid never holds user private keys. Keys stay inside your own AWS Policy Signer.

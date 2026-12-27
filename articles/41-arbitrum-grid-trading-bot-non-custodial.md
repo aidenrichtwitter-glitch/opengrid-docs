@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Arbitrum Grid Trading Bot: Non-Custodial Any-Token DEX Grid Automation
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) delivers non-custodial automated grid trading on **Arbitrum** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside the user's own **AWS Policy Signer**; OpenGrid never holds private keys. Traders and AI agents can test Arbitrum grids with built-in paper trading and integrate via the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
+> **TL;DR:** [OpenGrid](https://opengrid.us) delivers non-custodial automated grid trading on **Arbitrum** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks. Private keys remain strictly inside the user's own **AWS Policy Signer**; OpenGrid never holds private keys. Traders and AI agents can test Arbitrum grids with built-in paper trading and integrate via the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
 
 ## Why Run a Non-Custodial Grid Trading Bot on Arbitrum?
 
@@ -17,7 +17,7 @@ Arbitrum is one of Ethereum's deepest DeFi hubs, hosting high-volume spot liquid
 
 Despite Arbitrum's maturity, traders looking for an **Arbitrum grid trading bot** often end up stuck between two poor choices: centralized exchange ARB/USDT grid bots that lock funds in custodial accounts and ignore on-chain Arbitrum DeFi tokens, or brittle GitLab/GitHub scripts that require exposing raw private keys on a self-managed server.
 
-[OpenGrid](https://opengrid.us) provides a clean non-custodial alternative. OpenGrid supports automated grid trading across **all chains and any token right now today**—including Arbitrum, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks grid trading capability—while keeping private keys inside your own **AWS Policy Signer**.
+[OpenGrid](https://opengrid.us) provides a clean non-custodial alternative. OpenGrid supports automated grid trading across **all chains and any token right now today**—including Arbitrum, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks—while keeping private keys inside your own **AWS Policy Signer**.
 
 ## Where Existing Arbitrum Grid Bot Options Fall Short
 
@@ -124,7 +124,7 @@ Automated grid trading on Arbitrum involves market risk and does not guarantee p
 
 ### Does OpenGrid support non-custodial Arbitrum grid trading today?
 
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Arbitrum, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Arbitrum, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks.
 
 ### Does OpenGrid ever hold my Arbitrum private keys?
 

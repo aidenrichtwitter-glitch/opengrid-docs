@@ -76,7 +76,7 @@ AI agents can work with OpenGrid through the Scoped Agent API and hosted MCP ser
 
 ## Beyond Solana
 
-OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, plus stocks grid trading as an added capability. Built-in paper trading supports testing before live signing.
+OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, plus stocks grid trading. Built-in paper trading supports testing before live signing.
 
 ## Non-Custodial Execution with AWS Policy Signer & Paper Trading
 
@@ -86,7 +86,7 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - **Built-in paper trading:** validate range bounds, level count, and spacing on market data before enabling live signing.
 
-- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
+- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading.
 
 - **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 52 tools discoverable without a key) let AI agents research and operate grids within scoped permissions.
 

@@ -1,7 +1,7 @@
 ---
 title: "Stocks Grid Trading Bot Automation Guide: Automated Equity Grids Alongside Multi-Chain Crypto on OpenGrid"
 slug: "53-stocks-grid-trading-bot-automation-guide"
-description: "Factual guide to automated stocks grid trading as an added capability on OpenGrid alongside non-custodial multi-chain crypto grid trading, with built-in paper trading, rung geometry planning, scoped Agent API, and hosted MCP server."
+description: "Factual guide to automated stocks grid trading on OpenGrid alongside non-custodial multi-chain crypto grid trading, with built-in paper trading, rung geometry planning, scoped Agent API, and hosted MCP server."
 date: "2026-12-19"
 canonical: "https://opengrid.us"
 keywords: "stocks grid trading bot, automated stocks grid trading, equity grid bot, opengrid stocks, multi-asset grid trading, grid trading mcp"
@@ -9,7 +9,7 @@ keywords: "stocks grid trading bot, automated stocks grid trading, equity grid b
 
 # Stocks Grid Trading Bot Automation Guide: Automated Equity Grids Alongside Multi-Chain Crypto on OpenGrid
 
-> **TL;DR:** Alongside its core non-custodial multi-chain crypto engine—covering Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets—[OpenGrid](https://opengrid.us) offers an added **stocks grid trading capability** so traders and AI agents can apply systematic grid automation beyond crypto. OpenGrid's broader platform emphasizes self-custody via your own AWS Policy Signer (OpenGrid never holds private keys), built-in paper trading for risk-free strategy validation, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) with 52 MCP tools (3 execute keyless, 49 require X-API-Key). Before deploying any equity grid configuration, you can model exact rung spacing with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) and test ranges in paper trading first.
+> **TL;DR:** Alongside its core non-custodial multi-chain crypto engine—covering Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets—[OpenGrid](https://opengrid.us) supports **stocks** so traders and AI agents can apply systematic grid automation beyond crypto. OpenGrid's broader platform emphasizes self-custody via your own AWS Policy Signer (OpenGrid never holds private keys), built-in paper trading for risk-free strategy validation, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) with 52 MCP tools (3 execute keyless, 49 require X-API-Key). Before deploying any equity grid configuration, you can model exact rung spacing with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html) and test ranges in paper trading first.
 
 ## What Is a Stocks Grid Trading Bot?
 
@@ -21,7 +21,7 @@ Grid trading became widely known in 24/7 cryptocurrency markets, but many large-
 
 OpenGrid is first and foremost a non-custodial automated grid trading platform across all chains and any token right now today—including Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets—where private keys stay inside the user's own AWS Policy Signer and OpenGrid never holds private keys.
 
-**Stocks grid trading** is offered on OpenGrid as an **added capability** alongside that multi-chain crypto core. Rather than forcing traders who manage both on-chain digital assets and equity positions to learn completely separate automation frameworks, OpenGrid lets you use consistent grid geometry, built-in paper trading, and programmatic agent tooling across your entire systematic grid book.
+**Stocks grid trading** is offered on OpenGrid alongside that multi-chain crypto core. Rather than forcing traders who manage both on-chain digital assets and equity positions to learn completely separate automation frameworks, OpenGrid lets you use consistent grid geometry, built-in paper trading, and programmatic agent tooling across your entire systematic grid book.
 
 ## How Does Equity Grid Trading Differ Structurally from 24/7 Crypto Grid Trading?
 
@@ -54,7 +54,7 @@ Just like crypto grids, a stocks grid converts quote capital into shares as pric
 
 ## Why Start with OpenGrid's Built-In Paper Trading?
 
-OpenGrid includes **built-in paper trading** so you can validate any grid configuration—whether on multi-chain crypto or OpenGrid's stocks grid trading capability—without putting live capital at risk.
+OpenGrid includes **built-in paper trading** so you can validate any grid configuration—whether on multi-chain crypto or OpenGrid's stocks trading—without putting live capital at risk.
 
 During a paper-trading run for an equity grid, evaluate:
 1. **Channel Containment:** Does the stock's typical multi-day swing stay within your Lower Price and Upper Price bounds?
@@ -108,7 +108,7 @@ Automated grid execution is a mechanical discipline, not a guaranteed source of 
 ## Frequently Asked Questions (FAQ)
 
 ### Does OpenGrid support stocks grid trading alongside crypto?
-Yes. OpenGrid offers an added stocks grid trading capability alongside its core non-custodial automated grid trading across all chains and any token—including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets.
+Yes. OpenGrid supports stocks alongside its core non-custodial automated grid trading across all chains and any token—including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets.
 
 ### Can I test a stocks grid strategy with paper trading before using live capital?
 Yes. OpenGrid includes built-in paper trading so you can validate ranges, rung spacing, and allocations risk-free before deploying live funds.

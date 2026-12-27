@@ -84,7 +84,7 @@ See the [MCP Quickstart & Config Generator](https://docs.opengrid.us/mcp-quickst
 A Blast grid trading bot automates buy and sell orders across preset price intervals on Blast L2 markets (such as BLAST/ETH, ETH/USDB, or Blast-native tokens), capturing range-bound price swings automatically.
 
 ### Does OpenGrid support Blast L2 grid trading right now?
-Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today, including Blast L2 alongside Ethereum, Base, Arbitrum, Optimism, Linea, zkSync, Solana (via Jupiter), BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today, including Blast L2 alongside Ethereum, Base, Arbitrum, Optimism, Linea, zkSync, Solana (via Jupiter), BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Does OpenGrid hold my Blast wallet private keys?
 No. OpenGrid never holds user private keys. Keys remain in your own AWS Policy Signer.

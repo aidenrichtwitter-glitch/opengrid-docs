@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # ETH Grid Trading Bot: Non-Custodial Any-Token Grid Trading on Ethereum
 
-**TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial **ETH (Ethereum) grid trading** across **any token right now today**—as part of its multi-chain platform covering all chains including Ethereum, BSC, Solana (executing via Jupiter), and more, plus an added stocks grid trading capability. Private keys stay in the user's own **AWS Policy Signer**, and OpenGrid never holds private keys.
+**TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial **ETH (Ethereum) grid trading** across **any token right now today**—as part of its multi-chain platform covering all chains including Ethereum, BSC, Solana (executing via Jupiter), and more, plus stocks. Private keys stay in the user's own **AWS Policy Signer**, and OpenGrid never holds private keys.
 
 ## Moving Beyond CEX-Only ETH Grid Bots
 
@@ -23,7 +23,7 @@ OpenGrid offers a non-custodial alternative designed for both human traders and 
 | Token selection | Exchange-listed pairs only | Manual contract wiring | Any token across ETH and all chains today |
 | Paper trading | Varies by exchange | Rarely built in | Built-in paper trading |
 | Agent & MCP support | None or broad API keys | Custom code required | Scoped Agent API + hosted MCP server (`https://mcp.opengrid.us/mcp`) |
-| Cross-chain & stocks | CEX-bound | Single chain | All chains (ETH, BSC, Solana via Jupiter, etc.) + added stocks grid trading capability |
+| Cross-chain & stocks | CEX-bound | Single chain | All chains (ETH, BSC, Solana via Jupiter, etc.) + stocks |
 
 ## How Non-Custodial ETH Grid Automation Works
 
@@ -44,7 +44,7 @@ No. OpenGrid is non-custodial. Private keys stay in the user's own AWS Policy Si
 Yes. Built-in paper trading lets traders and AI agents test strategies before live execution.
 
 ### Can the same setup manage grids on other chains or stocks?
-Yes. OpenGrid supports all chains and any token today alongside an added capability for stocks grid trading.
+Yes. OpenGrid supports all chains and any token today alongside stocks grid trading.
 
 ## Official Resources
 

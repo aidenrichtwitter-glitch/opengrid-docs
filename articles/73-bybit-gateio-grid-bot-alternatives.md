@@ -10,7 +10,7 @@ canonical: "https://opengrid.us"
 
 > **Direct Answer / TL;DR:** Bybit and Gate.io offer custodial centralized-exchange grid bots limited to exchange-listed spot and futures pairs. OpenGrid is a non-custodial alternative that keeps private keys inside your own AWS Policy Signer, automates grid trading across Solana (via Jupiter) and EVM chains, includes free Solana paper trading and paper leverage, and exposes a public hosted MCP server for AI agents.
 
-**At a glance:** Exchange-native grid bots on **Bybit** and **Gate.io** run inside centralized exchange custody and restrict traders to pairs listed on those exchanges. **OpenGrid** ([opengrid.us](https://opengrid.us)) is a **non-custodial automated grid trading platform across all chains and any token today**—executing on Solana via Jupiter and supporting Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability—while keeping private keys inside the user's own **AWS Policy Signer**. OpenGrid also ships with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
+**At a glance:** Exchange-native grid bots on **Bybit** and **Gate.io** run inside centralized exchange custody and restrict traders to pairs listed on those exchanges. **OpenGrid** ([opengrid.us](https://opengrid.us)) is a **non-custodial automated grid trading platform across all chains and any token today**—executing on Solana via Jupiter and supporting Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks—while keeping private keys inside the user's own **AWS Policy Signer**. OpenGrid also ships with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
 
 ---
 
@@ -81,7 +81,7 @@ Bybit and Gate.io grid bots are custodial centralized exchange bots that require
 No. OpenGrid never holds user private keys. All signing takes place inside the user's own AWS Policy Signer according to user-defined policy rules.
 
 ### Can I trade tokens that are not listed on Bybit or Gate.io?
-Yes. OpenGrid supports automated non-custodial grid trading across all chains and any token today, including Solana tokens routed via Jupiter, EVM L1/L2 tokens (Ethereum, Base, Arbitrum, BNB Chain, Polygon, Optimism, Blast, Linea, zkSync), Move and emerging chains (Sui, Aptos, Sei, TON, Avalanche, Hyperliquid, Berachain, Sonic), Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid supports automated non-custodial grid trading across all chains and any token today, including Solana tokens routed via Jupiter, EVM L1/L2 tokens (Ethereum, Base, Arbitrum, BNB Chain, Polygon, Optimism, Blast, Linea, zkSync), Move and emerging chains (Sui, Aptos, Sei, TON, Avalanche, Hyperliquid, Berachain, Sonic), Bitcoin markets, and stocks.
 
 ### Does OpenGrid include paper trading so I can test before going live?
 Yes. OpenGrid includes built-in paper trading so you can validate lower/upper bounds, rung count, and spacing behavior before connecting live capital.

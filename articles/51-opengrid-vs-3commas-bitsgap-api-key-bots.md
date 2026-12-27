@@ -32,7 +32,7 @@ Direct answer: A good 3Commas alternative for traders who want self-custody is a
 | Exchange API keys | Not required; no exchange API keys are handed to OpenGrid | Typically required to trade on connected exchanges |
 | Paper trading | Built in; Solana paper trading grid bots are free | Varies by plan and platform |
 | AI agents | Scoped Agent API and hosted MCP server with 52 MCP tools (3 execute keyless, 49 require X-API-Key) | Typically webhooks, exchange APIs, or platform APIs |
-| Stocks | Stocks grid trading as an added capability | Varies |
+| Stocks | Stocks grid trading | Varies |
 
 ## Operational Risks of Exchange API-Key Bots
 
@@ -54,7 +54,7 @@ OpenGrid builds unsigned transactions, and the user's own AWS Policy Signer appr
 
 ## Token and Chain Coverage
 
-OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, plus stocks grid trading as an added capability.
+OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, plus stocks grid trading.
 
 ## Checklist: Moving to a Non-Custodial Grid Workflow
 
@@ -96,7 +96,7 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - **Built-in paper trading:** validate range bounds, level count, and spacing on market data before enabling live signing.
 
-- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
+- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading.
 
 - **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
 

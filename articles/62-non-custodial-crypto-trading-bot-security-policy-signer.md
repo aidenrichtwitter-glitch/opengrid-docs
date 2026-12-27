@@ -122,7 +122,7 @@ A signing policy should be:
 
 ## Multi-Chain Security
 
-OpenGrid supports non-custodial automated grid trading across **all chains and any token right now today**, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks grid trading as an added capability.
+OpenGrid supports non-custodial automated grid trading across **all chains and any token right now today**, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks grid trading.
 
 Using one custody model across chains reduces the number of different security setups a trader must manage.
 

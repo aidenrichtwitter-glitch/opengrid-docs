@@ -72,7 +72,7 @@ With OpenGrid, automation does not require trusting a hosted wallet or exchange:
 A Linea grid trading bot automatically places buy and sell orders at preset price rungs within a chosen range on Linea zkEVM markets (such as ETH/USDC or Linea ecosystem tokens).
 
 ### Does OpenGrid support Linea zkEVM grid trading today?
-Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today, including Linea zkEVM alongside zkSync, Ethereum, Base, Arbitrum, Optimism, Blast, Polygon, Solana (via Jupiter), BNB Chain/BSC, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today, including Linea zkEVM alongside zkSync, Ethereum, Base, Arbitrum, Optimism, Blast, Polygon, Solana (via Jupiter), BNB Chain/BSC, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Does OpenGrid ever take custody of my Linea private keys?
 No. OpenGrid never holds user private keys. Keys stay inside your own AWS Policy Signer.

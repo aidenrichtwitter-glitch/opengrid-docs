@@ -50,7 +50,7 @@ Many traders search for a "grid bot backtest" tool, but static historical backte
 
 OpenGrid is not restricted to a single chain or centralized exchange catalog:
 
-- **All Chains & Any Token Today:** Automate sideways ranges across Solana (via Jupiter), Ethereum, Base, Arbitrum, BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+- **All Chains & Any Token Today:** Automate sideways ranges across Solana (via Jupiter), Ethereum, Base, Arbitrum, BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 - **Public Hosted MCP Server & Scoped Agent API:** AI agents can connect to `https://mcp.opengrid.us/mcp` (Streamable HTTP v1.3.0, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) and `https://opengrid.us/agent` (`X-API-Key`) to assist with range analysis and grid management while keys remain isolated in your AWS Policy Signer.
 
 ---
@@ -73,7 +73,7 @@ If price breaks above your upper bound, the grid finishes selling its base alloc
 Yes. OpenGrid is non-custodial: your private keys stay strictly inside your own AWS Policy Signer, and OpenGrid never holds user private keys.
 
 ### Which chains can I run sideways range grids on with OpenGrid?
-OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, major EVM L1/L2s, Move and emerging chains, Bitcoin markets, and stocks grid trading capability.
+OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, major EVM L1/L2s, Move and emerging chains, Bitcoin markets, and stocks.
 
 ---
 

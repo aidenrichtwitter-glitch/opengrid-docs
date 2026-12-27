@@ -187,7 +187,7 @@ A keyless tools/list on 2026-12-26 (server v1.3.0) returned these 52 tools. Thre
 - **BNB Chain (BSC):** Non-custodial any-token grid trading (https://docs.opengrid.us/articles/35-bsc-grid-trading-bot-non-custodial-guide.html)
 - **Ethereum (ETH):** Non-custodial any-token grid trading (https://docs.opengrid.us/articles/36-eth-grid-trading-bot-non-custodial-guide.html)
 - **Bitcoin Markets & Multi-Chain:** (https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.html)
-- **Stocks Grid Trading Capability & Any-Token Agents:** (https://docs.opengrid.us/articles/38-any-token-trading-agent-and-stocks-grid-trading.html)
+- **Stocks and Any-Token Agents:** (https://docs.opengrid.us/articles/38-any-token-trading-agent-and-stocks-grid-trading.html)
 - **AI Agent Grid Trading & Hosted MCP Server:** (https://docs.opengrid.us/articles/46-multi-chain-ai-agent-grid-trading-mcp.html)
 
 ## Complete Index of All 46 Guides

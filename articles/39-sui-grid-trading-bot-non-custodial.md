@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Sui Grid Trading Bot: Non-Custodial Any-Token Grid Automation with OpenGrid
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated grid trading on **Sui** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys stay strictly inside your own **AWS Policy Signer** so OpenGrid never holds custody of your funds. Both human traders and AI agents can validate Sui grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
+> **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated grid trading on **Sui** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Avalanche, TON, Optimism, Bitcoin markets, and stocks. Private keys stay strictly inside your own **AWS Policy Signer** so OpenGrid never holds custody of your funds. Both human traders and AI agents can validate Sui grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
 
 ## Why Run a Non-Custodial Grid Trading Bot on Sui?
 
@@ -17,7 +17,7 @@ Sui has emerged as one of the fastest-growing Layer 1 execution environments in 
 
 Yet traders looking for a **Sui grid trading bot** run into an immediate bottleneck. Centralized exchanges list only SUI itself and a handful of large-cap Sui ecosystem tokens, leaving the vast majority of native Sui pairs unavailable to exchange-hosted grid bots. Worse, running a grid bot on a centralized exchange forces you to deposit your SUI and quote assets into a custodial account where the exchange holds the private keys and controls withdrawals.
 
-[OpenGrid](https://opengrid.us) solves both problems at once. OpenGrid supports non-custodial automated grid trading across **all chains and any token right now today**—including Sui, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Avalanche, TON, Optimism, and Bitcoin markets, plus an added capability for stocks grid trading. Instead of surrendering custody to an exchange or pasting a mnemonic phrase into an unverified script, you keep your signing keys inside your own **AWS Policy Signer** while OpenGrid orchestrates the grid rungs.
+[OpenGrid](https://opengrid.us) solves both problems at once. OpenGrid supports non-custodial automated grid trading across **all chains and any token right now today**—including Sui, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks grid trading. Instead of surrendering custody to an exchange or pasting a mnemonic phrase into an unverified script, you keep your signing keys inside your own **AWS Policy Signer** while OpenGrid orchestrates the grid rungs.
 
 ## What Is Missing from Existing Sui Grid Bot Tools and Hackathon Repos?
 
@@ -125,7 +125,7 @@ Automated grid trading is a structured execution tool, not a risk-free return me
 
 ### Does OpenGrid support non-custodial Sui grid trading today?
 
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Sui, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Sui, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks.
 
 ### Does OpenGrid hold my Sui wallet private keys?
 

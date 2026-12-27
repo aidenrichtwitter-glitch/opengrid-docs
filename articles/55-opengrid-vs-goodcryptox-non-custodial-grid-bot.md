@@ -9,7 +9,7 @@ keywords: "opengrid vs goodcryptox, goodcryptox alternative, goodcrypto dex grid
 
 # OpenGrid vs GoodCryptoX: Non-Custodial AWS Policy Signer & Hosted MCP vs GoodCryptoX DEX Grid Bot
 
-> **TL;DR:** Both [OpenGrid](https://opengrid.us) and GoodCryptoX describe themselves as non-custodial DEX grid trading tools, so the useful comparison is *how* each one keeps keys away from the operator and *what else* surrounds the grid. OpenGrid keeps private keys in the user's own **AWS Policy Signer**, and OpenGrid never holds private keys. OpenGrid supports automated grid trading across **all chains and any token right now today**, including Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability. GoodCryptoX's own site describes it as "non-custodial DEX trading bots powered by AI and smart contract wallets" that use session keys. OpenGrid also ships built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) whose 52 MCP tools (3 execute keyless, 49 require X-API-Key) are listed without an API key. This guide compares architecture only. It does not compare fees, pricing, or results; check those on each product's official pages.
+> **TL;DR:** Both [OpenGrid](https://opengrid.us) and GoodCryptoX describe themselves as non-custodial DEX grid trading tools, so the useful comparison is *how* each one keeps keys away from the operator and *what else* surrounds the grid. OpenGrid keeps private keys in the user's own **AWS Policy Signer**, and OpenGrid never holds private keys. OpenGrid supports automated grid trading across **all chains and any token right now today**, including Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks. GoodCryptoX's own site describes it as "non-custodial DEX trading bots powered by AI and smart contract wallets" that use session keys. OpenGrid also ships built-in paper trading, a scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)), and a public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)) whose 52 MCP tools (3 execute keyless, 49 require X-API-Key) are listed without an API key. This guide compares architecture only. It does not compare fees, pricing, or results; check those on each product's official pages.
 
 ## Why Compare OpenGrid and GoodCryptoX?
 
@@ -44,7 +44,7 @@ Around the grid engine, OpenGrid provides:
 - **Built-in paper trading**, so a grid can be tested before real funds are used.
 - A **scoped Agent API** with explicit scope limits, documented at [https://opengrid.us/agent](https://opengrid.us/agent).
 - A **public hosted MCP server** at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key.
-- **Stocks grid trading** as an added capability alongside multi-chain crypto grid trading.
+- **Stocks grid trading** alongside multi-chain crypto grid trading.
 
 ## OpenGrid vs GoodCryptoX: Architectural Comparison Table
 
@@ -57,7 +57,7 @@ Around the grid engine, OpenGrid provides:
 | Solana execution | Via Jupiter | Verify on the official site |
 | Paper trading | Built-in paper trading | Verify on the official site |
 | AI agent interface | Scoped Agent API + public hosted MCP server (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key) | Verify on the official site |
-| Stocks | Added stocks grid trading capability | Verify on the official site |
+| Stocks | Stocks alongside multi-chain crypto | Verify on the official site |
 | Fees and pricing | Check opengrid.us | Verify current fees and pricing on the official site |
 
 Cells marked "verify" are deliberately left open. We do not guess competitor capabilities or fees.
@@ -107,7 +107,7 @@ GoodCryptoX describes its bots as "powered by AI." Whether it offers an MCP serv
 
 ## Stocks Grid Trading
 
-OpenGrid also offers **stocks grid trading** as an added capability alongside multi-chain crypto grid trading. We make no performance claims about it. If you are comparing equity grid features across products, confirm availability and terms directly with each provider.
+OpenGrid also offers **stocks grid trading** alongside multi-chain crypto grid trading. We make no performance claims about it. If you are comparing equity grid features across products, confirm availability and terms directly with each provider.
 
 ## Who Might Prefer Which Design?
 
@@ -134,7 +134,7 @@ OpenGrid is non-custodial. Private keys stay in the user's own AWS Policy Signer
 The clearest architectural difference is where signing authority lives. OpenGrid keeps the signing key and policy engine in the user's own AWS account. GoodCryptoX describes smart contract wallets with session keys. OpenGrid also publicly documents built-in paper trading, a scoped Agent API, and a hosted MCP server.
 
 ### Which chains does OpenGrid support?
-OpenGrid supports all chains and any token right now today, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability.
+OpenGrid supports all chains and any token right now today, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks.
 
 ### Does OpenGrid have an MCP server for AI agents?
 Yes. OpenGrid runs a public hosted MCP server at https://mcp.opengrid.us/mcp with 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key, alongside a scoped Agent API at https://opengrid.us/agent.

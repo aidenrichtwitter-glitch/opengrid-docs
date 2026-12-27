@@ -9,7 +9,7 @@ keywords: "bsc grid trading bot, bnb chain grid trading bot, non-custodial bsc g
 
 # BNB Chain (BSC) Grid Trading Bot: Non-Custodial Any-Token Grid Automation with OpenGrid
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) provides non-custodial automated grid trading on BNB Chain (BSC) for BNB and any BEP-20 token right now today, alongside Solana (via Jupiter), Ethereum, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain inside your own AWS Policy Signer—OpenGrid never holds private keys—eliminating centralized exchange custody and API-key risk. Traders and AI agents can simulate BSC grid strategies with built-in paper trading, plan rung ladders with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html), and automate via the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
+> **TL;DR:** [OpenGrid](https://opengrid.us) provides non-custodial automated grid trading on BNB Chain (BSC) for BNB and any BEP-20 token right now today, alongside Solana (via Jupiter), Ethereum, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks. Private keys remain inside your own AWS Policy Signer—OpenGrid never holds private keys—eliminating centralized exchange custody and API-key risk. Traders and AI agents can simulate BSC grid strategies with built-in paper trading, plan rung ladders with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html), and automate via the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
 
 ## What Is a BNB Chain (BSC) Grid Trading Bot?
 
@@ -111,7 +111,7 @@ Traders who specialize in high-activity DeFi ecosystems rarely stay on a single 
 - [Solana](https://opengrid.us/solana-grid-bot) SPL token grids (executed via Jupiter)
 - [Ethereum](https://docs.opengrid.us/articles/47-ethereum-grid-trading-bot-non-custodial.html) and EVM L2 grids on [Base](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html), [Arbitrum](https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.html), [Polygon](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html), [Avalanche](https://docs.opengrid.us/articles/43-avalanche-dex-grid-trading-bot.html), and [Optimism](https://docs.opengrid.us/articles/45-optimism-dex-grid-trading-bot.html)
 - Non-EVM grids on [Sui](https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.html), [TON](https://docs.opengrid.us/articles/44-ton-dex-grid-trading-bot.html), and [Bitcoin markets](https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html)
-- Traditional equity automation via OpenGrid's added [stocks grid trading capability](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html)
+- Traditional equity automation via OpenGrid's [stocks grid trading](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html)
 
 ## Key Risks of BNB Chain Grid Trading
 
@@ -124,7 +124,7 @@ Every automated grid strategy carries market and on-chain risks that traders sho
 ## Frequently Asked Questions (FAQ)
 
 ### Does OpenGrid support BNB Chain (BSC) grid trading right now?
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including BNB Chain (BSC), Solana (via Jupiter), Ethereum, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including BNB Chain (BSC), Solana (via Jupiter), Ethereum, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks.
 
 ### Does OpenGrid hold my BNB Chain wallet private keys?
 No. Private keys stay in your own AWS Policy Signer. OpenGrid never holds private keys.

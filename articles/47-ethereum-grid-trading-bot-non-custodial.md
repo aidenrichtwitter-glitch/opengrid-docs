@@ -9,7 +9,7 @@ keywords: "ethereum grid trading bot, eth grid trading bot, non-custodial eth gr
 
 # Ethereum Grid Trading Bot: Non-Custodial Any-Token ETH Grid Automation with OpenGrid
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) is a non-custodial automated grid trading platform that supports Ethereum and any ERC-20 token right now today alongside Solana (via Jupiter), BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Unlike centralized exchange grid bots that hold your ETH in omnibus accounts or request exchange API keys, OpenGrid keeps private keys inside your own AWS Policy Signer so OpenGrid never holds private keys. Traders and AI agents can validate Ethereum grid ranges with built-in paper trading, model rungs with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html), and automate execution through the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
+> **TL;DR:** [OpenGrid](https://opengrid.us) is a non-custodial automated grid trading platform that supports Ethereum and any ERC-20 token right now today alongside Solana (via Jupiter), BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks. Unlike centralized exchange grid bots that hold your ETH in omnibus accounts or request exchange API keys, OpenGrid keeps private keys inside your own AWS Policy Signer so OpenGrid never holds private keys. Traders and AI agents can validate Ethereum grid ranges with built-in paper trading, model rungs with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html), and automate execution through the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and public hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
 
 ## What Is an Ethereum Grid Trading Bot and How Does It Work?
 
@@ -125,7 +125,7 @@ Add OpenGrid's hosted MCP endpoint to your MCP-compatible agent client configura
 Many traders do not run Ethereum in isolation. With OpenGrid supporting **all chains and any token right now today**, you can manage a coordinated multi-chain grid book under one non-custodial security model:
 - Run macro ETH and blue-chip ERC-20 grids on **Ethereum** mainnet.
 - Run tighter-spaced EVM rollup grids on [Base](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html), [Arbitrum](https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.html), [Polygon](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html), and [Optimism](https://docs.opengrid.us/articles/45-optimism-dex-grid-trading-bot.html).
-- Pair EVM positions with high-throughput grids on [Solana](https://opengrid.us/solana-grid-bot) (executing via Jupiter), [Sui](https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.html), [BNB Chain (BSC)](https://docs.opengrid.us/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html), [Avalanche](https://docs.opengrid.us/articles/43-avalanche-dex-grid-trading-bot.html), [TON](https://docs.opengrid.us/articles/44-ton-dex-grid-trading-bot.html), [Bitcoin markets](https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html), and OpenGrid's added [stocks grid trading capability](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html).
+- Pair EVM positions with high-throughput grids on [Solana](https://opengrid.us/solana-grid-bot) (executing via Jupiter), [Sui](https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.html), [BNB Chain (BSC)](https://docs.opengrid.us/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html), [Avalanche](https://docs.opengrid.us/articles/43-avalanche-dex-grid-trading-bot.html), [TON](https://docs.opengrid.us/articles/44-ton-dex-grid-trading-bot.html), [Bitcoin markets](https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html), and OpenGrid's [stocks grid trading](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html).
 
 ## What Risks Should You Understand Before Running an Ethereum Grid Bot?
 
@@ -139,7 +139,7 @@ Grid trading is a mechanical execution framework, not a guaranteed profit engine
 ## Frequently Asked Questions (FAQ)
 
 ### Does OpenGrid support non-custodial Ethereum grid trading today?
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Ethereum, Solana (via Jupiter), BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Ethereum, Solana (via Jupiter), BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks.
 
 ### Does OpenGrid hold my Ethereum private keys?
 No. Private keys stay inside your own AWS Policy Signer. OpenGrid never holds private keys.

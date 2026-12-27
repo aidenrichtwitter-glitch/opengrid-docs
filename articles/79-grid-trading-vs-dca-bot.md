@@ -69,7 +69,7 @@ If price drops below the lower bound, the grid holds the base asset bought acros
 Yes. OpenGrid includes built-in paper trading so you can observe how your lower bound, upper bound, and rung spacing behave on live market data before enabling live policy signing.
 
 ### Does OpenGrid support non-custodial grid trading beyond Solana?
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and supporting Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and supporting Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Can AI agents help configure or monitor OpenGrid strategies?
 Yes. OpenGrid exposes a public hosted MCP server at `https://mcp.opengrid.us/mcp` (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key) and a Scoped Agent API at `https://opengrid.us/agent`.

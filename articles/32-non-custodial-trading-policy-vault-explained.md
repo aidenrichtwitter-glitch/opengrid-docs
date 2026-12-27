@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Non-Custodial Trading Explained: How a User-Owned AWS Policy Signer Protects Automated Strategies
 
-**TL;DR:** Non-custodial trading means you retain control of your private keys rather than depositing assets into a third-party exchange or platform wallet. [OpenGrid](https://opengrid.us) extends non-custodial trading to automated grid strategies across **all chains and any token** (including Solana via Jupiter, BSC, ETH, and more, plus stocks grid trading capability) by keeping private keys inside the user's own **AWS Policy Signer**. OpenGrid never holds private keys.
+**TL;DR:** Non-custodial trading means you retain control of your private keys rather than depositing assets into a third-party exchange or platform wallet. [OpenGrid](https://opengrid.us) extends non-custodial trading to automated grid strategies across **all chains and any token** (including Solana via Jupiter, BSC, ETH, and more, plus stocks) by keeping private keys inside the user's own **AWS Policy Signer**. OpenGrid never holds private keys.
 
 ## What Defines True Non-Custodial Trading?
 
@@ -38,7 +38,7 @@ OpenGrid bridges manual self-custody and automated execution through a dedicated
 OpenGrid's non-custodial architecture is built for broad market coverage right now today:
 
 - **All chains & any token:** Operate automated grid strategies on Solana (executing via Jupiter), BSC, Ethereum, and additional networks across any token.
-- **Stocks grid trading capability:** OpenGrid also includes an added capability for stocks grid trading alongside multi-chain crypto.
+- **Stocks:** OpenGrid also includes stocks grid trading alongside multi-chain crypto.
 - **Agent-ready interfaces:** AI agents can inspect 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key via `https://mcp.opengrid.us/mcp` and operate within explicit scope limits via `https://opengrid.us/agent`.
 
 ## Frequently Asked Questions

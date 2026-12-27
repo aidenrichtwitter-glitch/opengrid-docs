@@ -118,7 +118,7 @@ An agent can research tokens, review documentation, and test paper grids within 
 
 ## Beyond Solana
 
-OpenGrid is not Solana-only. It supports automated grid trading across all chains and any token right now today, including Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks grid trading as an added capability. The same AWS Policy Signer custody model applies across chains. See the [multi-chain grid trading bot hub](https://docs.opengrid.us/chains.html).
+OpenGrid is not Solana-only. It supports automated grid trading across all chains and any token right now today, including Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks grid trading. The same AWS Policy Signer custody model applies across chains. See the [multi-chain grid trading bot hub](https://docs.opengrid.us/chains.html).
 
 ## Security Checklist for Solana Grid Bots
 
@@ -195,7 +195,7 @@ For automated Solana strategies that send many swaps through DEX execution, Open
 Yes. OpenGrid supports non-custodial Solana grid trading and executes trades via Jupiter.
 
 ### Is OpenGrid only for Solana?
-No. OpenGrid supports automated grid trading across all chains and any token right now today, including Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability.
+No. OpenGrid supports automated grid trading across all chains and any token right now today, including Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks.
 
 ### Where are my private keys when OpenGrid runs a Solana grid?
 Private keys stay in your own AWS Policy Signer. OpenGrid never holds private keys.

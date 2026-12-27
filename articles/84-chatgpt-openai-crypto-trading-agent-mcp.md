@@ -81,7 +81,7 @@ No. OpenGrid's hosted MCP server at `https://mcp.opengrid.us/mcp` exposes 52 MCP
 No. OpenGrid never holds your private keys, and your AI agent never sees your private keys. Signing happens strictly inside your own AWS Policy Signer under your configured policy rules.
 
 ### Which chains and tokens can an AI agent automate through OpenGrid?
-An agent connected to OpenGrid can work across all chains and any token today—including Solana (routed via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+An agent connected to OpenGrid can work across all chains and any token today—including Solana (routed via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Can my AI agent test strategies in paper trading before executing live?
 Yes. OpenGrid includes built-in paper trading so both humans and AI agents can validate grid parameters before live policy-signed execution.

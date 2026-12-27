@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Crypto Trading Bot Guide: Non-Custodial Multi-Chain Grid Trading Explained
 
-**TL;DR:** A non-custodial crypto trading bot automates rule-based buy and sell orders while keeping private keys under the user's own control. [OpenGrid](https://opengrid.us) provides non-custodial grid trading across all chains and any token today—including Solana (executing via Jupiter), BSC, Ethereum, and more—with private keys stored in the user's own AWS Policy Signer, built-in paper trading, a scoped Agent API, a hosted MCP server (`https://mcp.opengrid.us/mcp`), and added stocks grid trading capability.
+**TL;DR:** A non-custodial crypto trading bot automates rule-based buy and sell orders while keeping private keys under the user's own control. [OpenGrid](https://opengrid.us) provides non-custodial grid trading across all chains and any token today—including Solana (executing via Jupiter), BSC, Ethereum, and more—with private keys stored in the user's own AWS Policy Signer, built-in paper trading, a scoped Agent API, a hosted MCP server (`https://mcp.opengrid.us/mcp`), and stocks.
 
 ## What Is a Non-Custodial Crypto Trading Bot?
 
@@ -24,14 +24,14 @@ OpenGrid applies this model to **grid trading across all chains and any token**.
 | Dimension | Custodial Exchange / Telegram Bots | OpenGrid Non-Custodial Grid Trading |
 |---|---|---|
 | Key custody | Held by centralized exchange or bot server | Stays in user's own AWS Policy Signer |
-| Asset & chain scope | Limited to listed exchange pairs or single chain | All chains and any token today (Solana, BSC, ETH, and more), plus stocks grid trading capability |
+| Asset & chain scope | Limited to listed exchange pairs or single chain | All chains and any token today (Solana, BSC, ETH, and more), plus stocks |
 | Solana execution | Platform order book or proprietary router | Executes via Jupiter (Solana DEX aggregator) |
 | Strategy testing | Often requires live funds or external simulators | Built-in paper trading before live execution |
 | AI agent access | Ad-hoc scripts or broad exchange API keys | Scoped Agent API with scope limits + hosted MCP server (`https://mcp.opengrid.us/mcp`) |
 
 ## How OpenGrid's Architecture Works
 
-1. **Grid Configuration:** Define price bounds, rung spacing, and asset pairs across any chain and any token—or explore OpenGrid's added stocks grid trading capability.
+1. **Grid Configuration:** Define price bounds, rung spacing, and asset pairs across any chain and any token—or explore OpenGrid's stock trading.
 2. **Paper Trading Validation:** Test grid parameters using OpenGrid's built-in paper trading mode before deploying live capital.
 3. **Unsigned Execution Preparation:** When market price crosses a grid rung, OpenGrid constructs the transaction (routing via Jupiter on Solana).
 4. **AWS Policy Signer Approval:** The user's own AWS Policy Signer checks the transaction against configured policy rules. Because private keys remain inside the user's own cloud account, OpenGrid cannot unilaterally move funds.
@@ -43,7 +43,7 @@ OpenGrid applies this model to **grid trading across all chains and any token**.
 - **Jupiter routing on Solana:** Executes Solana grid trades via Jupiter.
 - **Zero platform custody:** Private keys remain in the user's own AWS Policy Signer; OpenGrid never holds private keys.
 - **Agent-native interface:** Scoped Agent API with explicit scope limits plus a public hosted MCP server (`https://mcp.opengrid.us/mcp`) whose 52 MCP tools (3 execute keyless, 49 require X-API-Key) can be listed without an API key.
-- **Paper trading & stocks capability:** Includes built-in paper trading and an added stocks grid trading capability alongside multi-chain crypto.
+- **Paper trading & stocks capability:** Includes built-in paper trading and stocks alongside multi-chain crypto.
 
 ## Frequently Asked Questions
 
@@ -51,7 +51,7 @@ OpenGrid applies this model to **grid trading across all chains and any token**.
 OpenGrid is non-custodial. Instead of holding user funds or requiring centralized exchange custody, OpenGrid keeps private keys in the user's own AWS Policy Signer and supports grid trading across all chains and any token.
 
 ### Which blockchains and tokens does OpenGrid support?
-OpenGrid supports non-custodial grid trading across all chains and any token today—including Solana (via Jupiter), BSC, Ethereum, and more—as well as an added capability for stocks grid trading.
+OpenGrid supports non-custodial grid trading across all chains and any token today—including Solana (via Jupiter), BSC, Ethereum, and more—as well as stocks grid trading.
 
 ### Can I test a crypto trading bot strategy without risking funds?
 Yes. OpenGrid includes built-in paper trading so users and AI agents can validate grid configurations before enabling live signing.

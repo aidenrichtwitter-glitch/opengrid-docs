@@ -88,7 +88,7 @@ Developers and AI agents can discover OpenGrid's 52 MCP tools (3 execute keyless
 A Sei grid trading bot places automated buy and sell orders at structured price intervals across a chosen range for SEI or Sei-network tokens, systematically capturing price oscillations without manual order management.
 
 ### Can I use OpenGrid for Sei grid trading today?
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Sei alongside Solana (via Jupiter), Ethereum, Base, Arbitrum, BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Sei alongside Solana (via Jupiter), Ethereum, Base, Arbitrum, BNB Chain/BSC, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Who holds my private keys when running a Sei grid bot on OpenGrid?
 You do. Private keys remain inside your own AWS Policy Signer. OpenGrid never holds user private keys.

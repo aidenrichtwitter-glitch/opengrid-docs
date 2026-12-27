@@ -69,7 +69,7 @@ Yes. Unlike Cryptohopper and Coinrule, which rely on centralized exchanges and s
 No. OpenGrid does not rely on custodial CEX API keys. Instead, transaction signing happens inside your own AWS Policy Signer under your explicit policy bounds.
 
 ### Which chains and tokens can I automate on OpenGrid compared to Cryptohopper or Coinrule?
-OpenGrid supports non-custodial automated grid trading across all chains and any token today—including Solana (routed via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+OpenGrid supports non-custodial automated grid trading across all chains and any token today—including Solana (routed via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Does OpenGrid support paper trading like SaaS trading bots?
 Yes. Built-in paper trading is included so you can test range bounds and rung spacing before running live grids.

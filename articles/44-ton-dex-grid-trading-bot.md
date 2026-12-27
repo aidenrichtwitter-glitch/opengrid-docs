@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # TON DEX Grid Trading Bot: Non-Custodial Any-Token Grid Automation on TON
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) supports non-custodial automated DEX grid trading on **TON** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside your own **AWS Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate TON grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
+> **TL;DR:** [OpenGrid](https://opengrid.us) supports non-custodial automated DEX grid trading on **TON** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Optimism, Bitcoin markets, and stocks. Private keys remain strictly inside your own **AWS Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate TON grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
 
 ## Why Run a Non-Custodial DEX Grid Trading Bot on TON?
 
@@ -17,7 +17,7 @@ The Open Network (TON) has rapidly built a massive retail and on-chain trading f
 
 Yet traders searching for a **TON grid trading bot** or **TON DEX grid bot** face an ecosystem heavy on custodial risk. Centralized exchanges restrict TON grid bots to TON/USDT in exchange-controlled accounts, while many Telegram-native TON bots generate and hold user private keys on vendor servers. Meanwhile, developer search results for TON DEX automation mostly surface raw Python repos or bespoke agency pitches.
 
-[OpenGrid](https://opengrid.us) changes the equation by bringing production non-custodial grid trading to **TON** across **any token right now today**, under the same **AWS Policy Signer** architecture that powers OpenGrid across Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Optimism, Bitcoin markets, and stocks grid trading capability.
+[OpenGrid](https://opengrid.us) changes the equation by bringing production non-custodial grid trading to **TON** across **any token right now today**, under the same **AWS Policy Signer** architecture that powers OpenGrid across Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Optimism, Bitcoin markets, and stocks.
 
 ## Why Custodial Telegram Bots and CEX TON Bots Fall Short
 
@@ -124,7 +124,7 @@ Automated TON DEX grid trading involves real market risk and never guarantees pr
 
 ### Does OpenGrid support non-custodial TON DEX grid trading today?
 
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including TON, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Optimism, and Bitcoin markets, plus stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including TON, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Optimism, and Bitcoin markets, plus stocks.
 
 ### Does OpenGrid hold my TON wallet private keys?
 

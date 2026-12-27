@@ -80,7 +80,7 @@ A Uniswap grid trading bot automates discrete buy and sell orders across preset 
 Providing concentrated liquidity makes you a passive LP earning swap fees while facing impermanent loss as pool ratios shift continuously. A grid trading bot executes explicit buy and sell orders at discrete price rungs without locking capital into an AMM LP position.
 
 ### Does OpenGrid support automated grid trading across Ethereum, Base, Arbitrum, Polygon, and Optimism?
-Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today—including Ethereum, Base, Arbitrum, Polygon, Optimism, Blast, Linea, zkSync, Solana (via Jupiter), BNB Chain/BSC, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today—including Ethereum, Base, Arbitrum, Polygon, Optimism, Blast, Linea, zkSync, Solana (via Jupiter), BNB Chain/BSC, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Does OpenGrid ever hold my EVM private keys?
 No. OpenGrid never holds user private keys. Private keys remain inside your own AWS Policy Signer.

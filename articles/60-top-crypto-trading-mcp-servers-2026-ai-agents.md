@@ -112,7 +112,7 @@ This means an agent can help research and configure strategies without being giv
 
 ## Multi-Chain Grid Trading for Agents
 
-OpenGrid supports automated grid trading across **all chains and any token right now today**, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets. It also offers stocks grid trading as an added capability.
+OpenGrid supports automated grid trading across **all chains and any token right now today**, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets. It also offers stocks grid trading.
 
 Agents can research chain-specific guides in the [multi-chain grid trading bot hub](https://docs.opengrid.us/chains.html).
 
@@ -208,7 +208,7 @@ No. Private keys stay in the user's own AWS Policy Signer, and OpenGrid never ho
 Yes. OpenGrid includes built-in paper trading, and MCP tools include paper grid replay and listing paper grids.
 
 ### Which chains does OpenGrid support?
-All chains and any token right now today, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability.
+All chains and any token right now today, including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks.
 
 ---
 

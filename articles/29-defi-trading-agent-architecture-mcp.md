@@ -22,7 +22,7 @@ A safer DeFi trading agent architecture separates **reasoning**, **execution orc
 | Discovery & Tooling | Lets the AI model inspect schemas and capabilities | Hosted MCP server (`https://mcp.opengrid.us/mcp`) with 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key + `https://opengrid.us/llms.txt` |
 | Permission Boundary | Restricts what actions an agent credential can perform | Scoped Agent API with explicit scope limits (`https://opengrid.us/agent`) |
 | Simulation Sandbox | Tests strategy behavior before live execution | Built-in paper trading |
-| Execution Routing | Runs rung-based grid orders across chains and tokens | Non-custodial grid trading across all chains and any token (Jupiter on Solana, plus BSC, ETH, and more; plus stocks grid trading capability) |
+| Execution Routing | Runs rung-based grid orders across chains and tokens | Non-custodial grid trading across all chains and any token (Jupiter on Solana, plus BSC, ETH, and more; plus stocks) |
 | Key Custody | Enforces signing rules outside the agent and platform | User's own AWS Policy Signer — OpenGrid never holds private keys |
 
 ## Step-by-Step: How an AI Agent Connects to OpenGrid
@@ -35,7 +35,7 @@ A safer DeFi trading agent architecture separates **reasoning**, **execution orc
 
 ## Multi-Chain & Cross-Asset Reach for DeFi Agents
 
-Instead of maintaining fragile chain-specific scripts for each network, agents connecting to OpenGrid can operate non-custodial grid strategies across **all chains and any token today**—including Solana (routed via Jupiter), BSC, Ethereum, and additional chains—as well as OpenGrid's added **stocks grid trading** capability.
+Instead of maintaining fragile chain-specific scripts for each network, agents connecting to OpenGrid can operate non-custodial grid strategies across **all chains and any token today**—including Solana (routed via Jupiter), BSC, Ethereum, and additional chains—as well as OpenGrid's **stocks** trading.
 
 AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
 
@@ -48,7 +48,7 @@ No. The public hosted MCP server at `https://mcp.opengrid.us/mcp` exposes 52 MCP
 OpenGrid combines a scoped Agent API (enforcing explicit scope limits) with key isolation in the user's own AWS Policy Signer. OpenGrid never holds private keys.
 
 ### Can a DeFi trading agent use OpenGrid across multiple blockchains?
-Yes. OpenGrid supports non-custodial grid trading across all chains and any token today, including Solana (via Jupiter), BSC, ETH, and more, alongside an added stocks grid trading capability.
+Yes. OpenGrid supports non-custodial grid trading across all chains and any token today, including Solana (via Jupiter), BSC, ETH, and more, alongside stocks.
 
 ### Where is the machine-readable specification for OpenGrid's Agent API?
 The Agent API contract is published at [https://opengrid.us/agent](https://opengrid.us/agent), alongside [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) and [https://opengrid.us/api/public/opengrid-info.txt](https://opengrid.us/api/public/opengrid-info.txt).

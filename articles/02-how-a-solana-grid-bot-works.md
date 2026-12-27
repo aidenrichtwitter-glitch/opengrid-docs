@@ -34,7 +34,7 @@ A SOL grid trading bot is the common case: it buys and sells SOL, usually agains
 | Solana execution | Jupiter | Varies | Varies |
 | Paper trading | Built in; Solana paper trading grid bots are free | Varies | Varies |
 | Interface | Web app, Scoped Agent API, hosted MCP server | Chat commands | Command line or code |
-| Other chains | All chains and any token, plus stocks grid trading as an added capability | Usually Solana-focused | Depends on integrations |
+| Other chains | All chains and any token, plus stocks grid trading | Usually Solana-focused | Depends on integrations |
 
 Telegram bot designs differ by product; always check where a bot stores keys before funding it.
 
@@ -88,7 +88,7 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - **Built-in paper trading:** validate range bounds, level count, and spacing on market data before enabling live signing.
 
-- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
+- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading.
 
 - **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
 

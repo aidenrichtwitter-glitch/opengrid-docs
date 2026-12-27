@@ -60,7 +60,7 @@ OpenGrid separates **strategy orchestration** from **key custody**:
 1. **Your keys stay in your own AWS Policy Signer.** OpenGrid never receives, stores, or sees your raw private key.
 2. **Policy-bounded execution.** Signing requests are checked against explicit policy rules you control in your own AWS environment.
 3. **Built-in paper trading.** You can test APT/USDC or any-token grid configurations in paper mode before committing live capital.
-4. **Cross-chain continuity.** Because OpenGrid supports **all chains and any token right now today** (including Solana via Jupiter, Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability), you do not need a separate bot vendor for each chain.
+4. **Cross-chain continuity.** Because OpenGrid supports **all chains and any token right now today** (including Solana via Jupiter, Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks), you do not need a separate bot vendor for each chain.
 
 ---
 
@@ -93,7 +93,7 @@ Generate ready-to-paste client configs for Claude Desktop, Cursor, and Windsurf 
 An Aptos grid trading bot automates buy and sell orders at preset price intervals across a configured range on Aptos markets (such as APT/USDC or Move ecosystem tokens). Instead of manually placing limit orders around volatility, the grid reacts systematically as price oscillates across rungs.
 
 ### Does OpenGrid support Aptos grid trading today?
-Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today, including Aptos alongside Solana (executed via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today, including Aptos alongside Solana (executed via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Does OpenGrid ever hold my Aptos private keys?
 No. OpenGrid never holds user private keys. Private keys remain inside your own AWS Policy Signer, where policy rules govern signing requests.

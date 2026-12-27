@@ -20,7 +20,7 @@ BonkBot (Telegram), Photon (web trading terminal), and GMGN (analytics and fast-
 
 1. **Automated Continuous Rungs vs. Manual Clicking:** Rather than manually timing every dip and bounce, a grid bot places structured buy and sell rungs across a configured range and operates continuously.
 2. **Self-Custodial Cloud Policy Signer:** OpenGrid never holds your private keys. Signing happens inside your own **AWS Policy Signer** with explicit policy guardrails.
-3. **True Multi-Chain & Any-Token Coverage:** Instead of locking your workflow to Solana-only or meme-terminal listings, OpenGrid supports **all chains and any token today**—including Jupiter-routed Solana pairs, EVM L1/L2s, Move chains, Bitcoin markets, and stocks grid trading capability.
+3. **True Multi-Chain & Any-Token Coverage:** Instead of locking your workflow to Solana-only or meme-terminal listings, OpenGrid supports **all chains and any token today**—including Jupiter-routed Solana pairs, EVM L1/L2s, Move chains, Bitcoin markets, and stocks.
 4. **Built-In Paper Trading & AI-Agent MCP:** Validate strategies in paper trading first, or connect AI agents via `https://mcp.opengrid.us/mcp` and `https://opengrid.us/agent`.
 
 ---

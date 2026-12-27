@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Avalanche DEX Grid Trading Bot: Non-Custodial Any-Token AVAX Grid Automation
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) provides non-custodial automated DEX grid trading on **Avalanche (AVAX)** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside your own **AWS Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate Avalanche grids using built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
+> **TL;DR:** [OpenGrid](https://opengrid.us) provides non-custodial automated DEX grid trading on **Avalanche (AVAX)** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, TON, Optimism, Bitcoin markets, and stocks. Private keys remain strictly inside your own **AWS Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate Avalanche grids using built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
 
 ## Why Run a Non-Custodial DEX Grid Trading Bot on Avalanche?
 
@@ -17,7 +17,7 @@ Avalanche's C-Chain and broader ecosystem offer fast finality, deep DEX liquidit
 
 However, traders searching for an **Avalanche grid trading bot** or **AVAX DEX grid bot** quickly run into a thin market of weak options. Centralized exchanges only offer custodial AVAX/USDT grid bots that lock your funds in exchange wallets and ignore Avalanche-native DEX tokens. Meanwhile, search results for Avalanche DEX grid bots often surface one-off GitHub repos that require pasting raw private keys into a local script and provide neither paper trading nor AI agent controls.
 
-[OpenGrid](https://opengrid.us) delivers non-custodial automated grid trading on **Avalanche** across **any token right now today**, unified with Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, TON, Optimism, Bitcoin markets, and stocks grid trading capability—all secured by your own **AWS Policy Signer**.
+[OpenGrid](https://opengrid.us) delivers non-custodial automated grid trading on **Avalanche** across **any token right now today**, unified with Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, TON, Optimism, Bitcoin markets, and stocks—all secured by your own **AWS Policy Signer**.
 
 ## Why Existing AVAX Grid Bot Tools Leave Traders Exposed
 
@@ -124,7 +124,7 @@ Grid trading on Avalanche carries real market risk and never guarantees profits:
 
 ### Does OpenGrid support non-custodial Avalanche DEX grid trading today?
 
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Avalanche (AVAX), Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, TON, Optimism, and Bitcoin markets, plus stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Avalanche (AVAX), Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, TON, Optimism, and Bitcoin markets, plus stocks.
 
 ### Does OpenGrid hold my Avalanche wallet private keys?
 

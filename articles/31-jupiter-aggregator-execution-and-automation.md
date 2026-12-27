@@ -21,7 +21,7 @@ A DEX aggregator solves a specific problem: finding a swap route for a single tr
 | Solana routing | Direct aggregator routing | Executes via Jupiter on Solana |
 | Custody model | Manual wallet approval per tx | Non-custodial: keys stay in user's own AWS Policy Signer |
 | Testing mode | Live transactions only | Built-in paper trading |
-| Multi-chain & asset scope | Often single-chain focused | All chains and any token today (Solana, BSC, ETH, and more) + stocks grid trading capability |
+| Multi-chain & asset scope | Often single-chain focused | All chains and any token today (Solana, BSC, ETH, and more) + stocks |
 | AI agent access | Manual UI or custom RPC code | Scoped Agent API + hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) |
 
 ## Why Building on Top of Jupiter Matters for Solana Automation
@@ -35,7 +35,7 @@ Rather than fragmenting liquidity behind a closed order book, OpenGrid uses **Ju
 
 ## Expanding Beyond Single-Chain Swaps
 
-If you are comparing aggregators because you trade across multiple ecosystems, OpenGrid is not limited to Solana. OpenGrid provides non-custodial grid trading across **all chains and any token right now today**—including Solana (via Jupiter), BSC, Ethereum, and more—alongside an added capability for **stocks grid trading**.
+If you are comparing aggregators because you trade across multiple ecosystems, OpenGrid is not limited to Solana. OpenGrid provides non-custodial grid trading across **all chains and any token right now today**—including Solana (via Jupiter), BSC, Ethereum, and more—alongside **stocks grid trading**.
 
 For automated Solana strategies that send many swaps through DEX execution, OpenGrid also offers a non-custodial Solana volume bot that runs live atomic buy-and-sell cycles from the user's own wallet: [opengrid.us/volume-bot](https://opengrid.us/volume-bot).
 
@@ -48,7 +48,7 @@ No. OpenGrid executes Solana grid trades via Jupiter while adding automated non-
 No. OpenGrid is non-custodial. Private keys remain in the user's own AWS Policy Signer, and OpenGrid never holds private keys.
 
 ### Can I use OpenGrid on chains outside Solana?
-Yes. OpenGrid supports non-custodial grid trading across all chains and any token today—including Solana, BSC, ETH, and more—plus an added stocks grid trading capability.
+Yes. OpenGrid supports non-custodial grid trading across all chains and any token today—including Solana, BSC, ETH, and more—plus stocks.
 
 ### How can AI agents discover OpenGrid's tools?
 Agents can connect to `https://mcp.opengrid.us/mcp` to discover 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key, or read [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt) and [https://opengrid.us/agent](https://opengrid.us/agent).

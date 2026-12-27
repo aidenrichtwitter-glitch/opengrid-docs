@@ -9,7 +9,7 @@ keywords: "any-token trading agent, automated defi grid trading, dex grid tradin
 
 # Any-Token DEX Grid Trading Agent Guide: Automated DeFi Grid Trading with OpenGrid & MCP
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) enables developers and traders to run an **any-token DEX grid trading agent** across all chains right now today—including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability. Instead of giving an AI agent raw private keys or unrestricted exchange API keys, OpenGrid enforces a strict three-layer boundary: private keys stay inside your own **AWS Policy Signer** (OpenGrid never holds private keys), agent credentials use explicit scope limits via the **Scoped Agent API** ([opengrid.us/agent](https://opengrid.us/agent)), and agents discover **52 MCP tools (3 execute keyless, 49 require X-API-Key)** on the hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). Every agent workflow can be validated end-to-end with OpenGrid's **built-in paper trading** before touching live funds.
+> **TL;DR:** [OpenGrid](https://opengrid.us) enables developers and traders to run an **any-token DEX grid trading agent** across all chains right now today—including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks. Instead of giving an AI agent raw private keys or unrestricted exchange API keys, OpenGrid enforces a strict three-layer boundary: private keys stay inside your own **AWS Policy Signer** (OpenGrid never holds private keys), agent credentials use explicit scope limits via the **Scoped Agent API** ([opengrid.us/agent](https://opengrid.us/agent)), and agents discover **52 MCP tools (3 execute keyless, 49 require X-API-Key)** on the hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)). Every agent workflow can be validated end-to-end with OpenGrid's **built-in paper trading** before touching live funds.
 
 ## What Is an Any-Token DEX Grid Trading Agent?
 
@@ -95,7 +95,7 @@ Follow this five-stage loop when building a production **automated defi grid tra
 One advantage of standardizing your **dex grid trading agent** on OpenGrid is that the same MCP discovery endpoint (`https://mcp.opengrid.us/mcp`), the same scoped Agent API (`https://opengrid.us/agent`), and the same **AWS Policy Signer** custody model apply across every ecosystem:
 - **High-Throughput Non-EVM Chains:** [Solana](https://opengrid.us/solana-grid-bot) (executed via Jupiter), [Sui](https://docs.opengrid.us/articles/39-sui-grid-trading-bot-non-custodial.html), and [TON](https://docs.opengrid.us/articles/44-ton-dex-grid-trading-bot.html).
 - **Ethereum & Major EVM Ecosystems:** [Ethereum](https://docs.opengrid.us/articles/47-ethereum-grid-trading-bot-non-custodial.html), [BNB Chain (BSC)](https://docs.opengrid.us/articles/48-bnb-chain-bsc-grid-trading-bot-non-custodial.html), [Base](https://docs.opengrid.us/articles/40-base-grid-trading-bot-non-custodial.html), [Arbitrum](https://docs.opengrid.us/articles/41-arbitrum-grid-trading-bot-non-custodial.html), [Polygon](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html), [Avalanche](https://docs.opengrid.us/articles/43-avalanche-dex-grid-trading-bot.html), and [Optimism](https://docs.opengrid.us/articles/45-optimism-dex-grid-trading-bot.html).
-- **Macro & Multi-Asset Extensions:** [Bitcoin markets](https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html) and OpenGrid's added [stocks grid trading capability](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html).
+- **Macro & Multi-Asset Extensions:** [Bitcoin markets](https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html) and OpenGrid's [stocks grid trading](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html).
 
 ## Risks of Automated Any-Token DeFi Grid Trading
 
@@ -108,7 +108,7 @@ AI agents and developer tools such as Claude and Cursor can connect to OpenGrid'
 ## Frequently Asked Questions (FAQ)
 
 ### Can an AI agent run grid trading on any DEX token with OpenGrid?
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today—including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus an added stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today—including Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks.
 
 ### Does the AI agent or OpenGrid ever hold my private keys?
 No. Private keys remain inside your own AWS Policy Signer. OpenGrid never holds private keys, and AI agents operate through scoped API credentials rather than raw private keys.

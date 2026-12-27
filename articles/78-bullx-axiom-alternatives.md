@@ -58,7 +58,7 @@ BullX and Axiom are interactive web terminals built for manual discretionary tra
 No. OpenGrid never holds private keys. All signing occurs inside your own AWS Policy Signer under your configured policy rules.
 
 ### Can OpenGrid run automated grids on Solana as well as EVM and emerging chains?
-Yes. OpenGrid executes Solana trades via Jupiter and supports automated non-custodial grid trading across all chains and any token today—including Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid executes Solana trades via Jupiter and supports automated non-custodial grid trading across all chains and any token today—including Ethereum, Base, Arbitrum, BNB Chain, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Does OpenGrid include built-in paper trading?
 Yes. Built-in paper trading is included so you can test range bounds and rung spacing before going live.

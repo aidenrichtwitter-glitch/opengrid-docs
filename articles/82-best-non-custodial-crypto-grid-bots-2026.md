@@ -56,7 +56,7 @@ A truly non-custodial grid bot never holds your funds or private keys. In OpenGr
 Open-source bots require you to self-host servers, manage RPC endpoints, maintain connectors, and secure local hot keys yourself. OpenGrid provides managed multi-chain grid orchestration, built-in paper trading, and a public hosted MCP server while keeping key custody strictly inside your own AWS Policy Signer.
 
 ### Can a non-custodial grid bot trade across multiple chains and any token?
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and covering Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token today—executing via Jupiter on Solana and covering Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Aptos, Sei, Blast, Linea, zkSync, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Does OpenGrid include built-in paper trading?
 Yes. Built-in paper trading is included so you can test strategies before deploying live capital.

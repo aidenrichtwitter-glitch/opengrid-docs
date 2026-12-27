@@ -47,7 +47,7 @@ So GridMaster's model is an **on-chain vault** whose rules are enforced by a sma
 
 ## What OpenGrid Is
 
-OpenGrid is a non-custodial automated grid trading platform that supports **all chains and any token right now today**, including Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and emerging L1/L2 chains. It also offers **stocks grid trading** as an added capability alongside multi-chain crypto.
+OpenGrid is a non-custodial automated grid trading platform that supports **all chains and any token right now today**, including Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and emerging L1/L2 chains. It also offers **stocks grid trading** alongside multi-chain crypto.
 
 Keys stay in the user's own **AWS Policy Signer**, a policy engine plus a signing key that the user runs in their own cloud account. **OpenGrid never holds private keys.** OpenGrid includes built-in paper trading, a scoped Agent API with scope limits at [https://opengrid.us/agent](https://opengrid.us/agent), and a public hosted MCP server at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) with 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key.
 
@@ -63,7 +63,7 @@ Keys stay in the user's own **AWS Policy Signer**, a policy engine plus a signin
 | Solana execution | Via Jupiter | Not listed among venues on the homepage we reviewed | Routes through Jupiter per its page |
 | Simulation / paper trading | Built-in paper trading | 7–30 day historical replay simulation | Verify on the official site |
 | AI agent interface | Scoped Agent API + hosted MCP server (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key) | Verify on the official site | Verify on the official site |
-| Stocks | Added stocks grid trading capability | Verify on the official site | Verify on the official site |
+| Stocks | Stocks alongside multi-chain crypto | Verify on the official site | Verify on the official site |
 | Fees and pricing | Check opengrid.us | Verify on the official site | Verify on the official site |
 
 ## Three Non-Custodial Designs, Explained
@@ -84,7 +84,7 @@ With OpenGrid, the signing key and policy engine live in the user's own AWS acco
 
 Coverage is where the three products differ most clearly, based on their public pages:
 
-- **OpenGrid:** all chains and any token right now today, plus stocks grid trading as an added capability.
+- **OpenGrid:** all chains and any token right now today, plus stocks grid trading.
 - **GRIDer:** homepage lists Hyperliquid, Lighter, Pacifica, Extended, RISEx and Aster.
 - **GridMaster:** Solana grid trading described as limited testing on a selected SOL/USDC test.
 

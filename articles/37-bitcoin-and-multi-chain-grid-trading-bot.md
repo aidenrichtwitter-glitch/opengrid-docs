@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Bitcoin & Multi-Chain Grid Trading Bot: One Non-Custodial Platform for Every Chain
 
-**TL;DR:** Traders looking for a Bitcoin grid bot or multi-chain trading bot often end up juggling separate custodial exchange accounts and chain-specific Telegram bots. [OpenGrid](https://opengrid.us) unifies non-custodial grid trading across **all chains and any token right now today**—including Solana (executing via Jupiter), BSC, Ethereum, Bitcoin markets, and more, plus an added stocks grid trading capability—while private keys stay inside the user's own **AWS Policy Signer**.
+**TL;DR:** Traders looking for a Bitcoin grid bot or multi-chain trading bot often end up juggling separate custodial exchange accounts and chain-specific Telegram bots. [OpenGrid](https://opengrid.us) unifies non-custodial grid trading across **all chains and any token right now today**—including Solana (executing via Jupiter), BSC, Ethereum, Bitcoin markets, and more, plus stocks—while private keys stay inside the user's own **AWS Policy Signer**.
 
 ## The Problem with Fragmented Multi-Chain Trading Bots
 
@@ -24,7 +24,7 @@ Running automated grids across multiple ecosystems typically introduces three he
 | Capability | Fragmented Bot Stack | OpenGrid Unified Platform |
 |---|---|---|
 | Chain & token coverage | Separate bots per network | All chains and any token today (Solana via Jupiter, BSC, ETH, Bitcoin markets, and more) |
-| Asset class reach | Crypto only | Multi-chain crypto + added stocks grid trading capability |
+| Asset class reach | Crypto only | Multi-chain crypto + stocks |
 | Key custody | Multiple custodial exchanges / hot wallets | User's own AWS Policy Signer (OpenGrid never holds private keys) |
 | Testing workflow | Inconsistent or live-only | Built-in paper trading |
 | AI agent access | Custom glue code per bot | Scoped Agent API with scope limits + hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key) |
@@ -42,7 +42,7 @@ Yes. OpenGrid supports non-custodial grid trading across all chains and any toke
 Yes. OpenGrid supports non-custodial grid trading across all chains and any token while keeping private keys in the user's own AWS Policy Signer, plus built-in paper trading.
 
 ### Does OpenGrid also support stocks grid trading?
-Yes. OpenGrid includes an added capability for stocks grid trading alongside its multi-chain crypto grid trading.
+Yes. OpenGrid includes stocks grid trading alongside its multi-chain crypto grid trading.
 
 ### How do AI agents connect to OpenGrid across multiple chains?
 Agents can discover 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key via the hosted MCP server at `https://mcp.opengrid.us/mcp` and authenticate with scoped credentials via [https://opengrid.us/agent](https://opengrid.us/agent).

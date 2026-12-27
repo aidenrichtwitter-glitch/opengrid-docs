@@ -74,7 +74,7 @@ OpenGrid decouples strategy execution from private key custody:
 A zkSync grid trading bot automates buy and sell orders at structured price intervals across a chosen range on zkSync Era markets (such as ZK/ETH, ETH/USDC, or zkSync ecosystem tokens).
 
 ### Does OpenGrid support zkSync Era grid trading right now?
-Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today, including zkSync Era alongside Linea, Ethereum, Base, Arbitrum, Optimism, Blast, Polygon, Solana (via Jupiter), BNB Chain/BSC, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks grid trading capability.
+Yes. OpenGrid provides non-custodial automated grid trading across all chains and any token right now today, including zkSync Era alongside Linea, Ethereum, Base, Arbitrum, Optimism, Blast, Polygon, Solana (via Jupiter), BNB Chain/BSC, Sui, Avalanche, TON, Aptos, Sei, Hyperliquid, Berachain, Sonic, Bitcoin markets, and stocks.
 
 ### Does OpenGrid ever hold my zkSync private keys?
 No. OpenGrid never holds user private keys. Your keys remain inside your own AWS Policy Signer.

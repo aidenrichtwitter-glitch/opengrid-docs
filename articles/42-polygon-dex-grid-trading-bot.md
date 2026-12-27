@@ -9,7 +9,7 @@ canonical_url: https://opengrid.us
 
 # Polygon DEX Grid Trading Bot: Non-Custodial Any-Token Grid Automation
 
-> **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated DEX grid trading on **Polygon** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Sui, Avalanche, TON, Optimism, Bitcoin markets, and an added stocks grid trading capability. Private keys remain strictly inside the user's own **AWS Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate Polygon grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
+> **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated DEX grid trading on **Polygon** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks. Private keys remain strictly inside the user's own **AWS Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate Polygon grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
 
 ## Why Run a Non-Custodial DEX Grid Trading Bot on Polygon?
 
@@ -17,7 +17,7 @@ Polygon has long been a workhorse network for high-frequency on-chain activity, 
 
 Yet when traders search for a **Polygon grid trading bot** or **Polygon DEX grid bot**, they encounter a familiar wall: centralized exchanges offer POL/USDT custodial grid bots that require depositing funds onto the exchange and cannot touch Polygon-native DEX tokens, while search results for Polygon DEX automation mostly surface abandoned GitHub repositories or generic bot landing pages without policy-grade key custody.
 
-[OpenGrid](https://opengrid.us) delivers a true non-custodial **Polygon DEX grid trading bot** supporting **any token across all chains right now today**. Your private keys never leave your own **AWS Policy Signer**, and you can manage Polygon alongside Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks grid trading capability from a single platform.
+[OpenGrid](https://opengrid.us) delivers a true non-custodial **Polygon DEX grid trading bot** supporting **any token across all chains right now today**. Your private keys never leave your own **AWS Policy Signer**, and you can manage Polygon alongside Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks from a single platform.
 
 ## Why Custodial POL Bots and Old Polygon Scripts Are Not Enough
 
@@ -124,7 +124,7 @@ As with any automated trading system, Polygon grid trading carries real risk:
 
 ### Does OpenGrid support non-custodial Polygon DEX grid trading today?
 
-Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Polygon, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks grid trading capability.
+Yes. OpenGrid supports non-custodial automated grid trading across all chains and any token right now today, including Polygon, Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Sui, Avalanche, TON, Optimism, and Bitcoin markets, plus stocks.
 
 ### Does OpenGrid hold my Polygon private keys?
 
