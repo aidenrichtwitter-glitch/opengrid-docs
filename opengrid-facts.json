@@ -730,7 +730,7 @@
     "android_listing_name": "Open Grid",
     "android_package": "com.opengrid.myapp",
     "guide": "https://docs.opengrid.us/articles/139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html",
-    "custody": "Non-custodial: private keys stay in the user's own wallet or the user's own AWS Policy Signer / Policy Vault."
+    "custody": "Non-custodial: private keys stay in the AWS KMS Policy Signer (Policy Vault) deployed in the user's own cloud account; OpenGrid does not use browser or mobile wallet connection."
   },
   "downloadUrl": [
     "https://apps.apple.com/us/app/open-grid-app/id6757411193",

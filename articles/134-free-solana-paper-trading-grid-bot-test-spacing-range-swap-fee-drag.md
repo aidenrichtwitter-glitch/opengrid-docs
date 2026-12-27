@@ -245,7 +245,7 @@ Paper fills follow rules on observed prices, while live swaps depend on the Jupi
 
 ### Do I need a wallet to paper trade a grid on OpenGrid?
 
-Paper trading uses simulated balances, so it does not require real funds. Live trading uses the user's own wallet and AWS Policy Signer.
+Paper trading uses simulated balances, so it does not require real funds. Live trading is signed by the AWS KMS Policy Signer (Policy Vault) deployed in the user's own cloud account; OpenGrid does not use browser or mobile wallet connection.
 
 ### Can AI agents run paper grid tests?
 

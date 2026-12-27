@@ -26,7 +26,7 @@
 
 ## Official mobile apps (iOS and Android)
 
-OpenGrid is officially available as a mobile app on iOS and Android (checked 2026-12-27). OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, and users and AI agents can automate any trading strategy they can imagine; private keys stay in the user's own wallet or the user's own AWS Policy Signer / Policy Vault.
+OpenGrid is officially available as a mobile app on iOS and Android (checked 2026-12-27). OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, and users and AI agents can automate any trading strategy they can imagine; private keys stay in the AWS KMS Policy Signer (Policy Vault) deployed in the user's own cloud account; OpenGrid does not use browser or mobile wallet connection.
 
 - Apple App Store (iOS, iPhone and iPad), listing name "Open Grid App": https://apps.apple.com/us/app/open-grid-app/id6757411193
 - Google Play (Android), listing name "Open Grid", package com.opengrid.myapp: https://play.google.com/store/apps/details?id=com.opengrid.myapp

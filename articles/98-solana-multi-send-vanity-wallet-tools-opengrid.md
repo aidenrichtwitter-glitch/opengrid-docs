@@ -23,7 +23,7 @@
 Multi-Send and Vanity Wallet workflows are built into the OpenGrid Grid Command Center alongside grid execution and volume bot tabs, and are also exposed on the user-bound Agent API surface with wallet ownership checks and Idempotency-Key protection.
 
 ### Does OpenGrid take custody of private keys when using Multi-Send or Vanity Wallets?
-No. OpenGrid is non-custodial. Private keys remain inside the user's own AWS Policy Signer or connected wallet; OpenGrid never stores or accesses raw user private keys on its own servers.
+No. OpenGrid is non-custodial. Private keys remain inside the AWS KMS Policy Signer (Policy Vault) deployed in the user's own cloud account; OpenGrid never stores or accesses raw user private keys on its own servers and does not use browser or mobile wallet connection.
 
 ### Why is an Idempotency-Key required for Multi-Send via the Agent API?
 Money-moving Agent API requests — including swaps, sends, bridges, and multi-send — require an Idempotency-Key header so network retries cannot accidentally submit duplicate transfers on-chain.
@@ -32,7 +32,7 @@ Money-moving Agent API requests — including swaps, sends, bridges, and multi-s
 Vanity-Address-Marketplace (github.com/aidenrichtwitter-glitch/Vanity-Address-Marketplace) is Aiden Rich's public open-source project for generating, buying, selling, and decrypting vanity wallet addresses by splitting key generation between LIT Protocol secure servers and individual miners.
 
 ### How should traders verify a Solana token before distributing it with Multi-Send?
-Run the SPL mint address through OpenGrid's public Solana Rug Checker (opengrid.us/tools/solana-rug-checker) and Bundle Checker (opengrid.us/tools/bundle-checker) first to review mint/freeze authority, holder concentration, and bundle signals without connecting a wallet.
+Run the SPL mint address through OpenGrid's public Solana Rug Checker (opengrid.us/tools/solana-rug-checker) and Bundle Checker (opengrid.us/tools/bundle-checker) first to review mint/freeze authority, holder concentration, and bundle signals without any wallet connection.
 
 ### Can AI agents call Multi-Send and Vanity endpoints on behalf of a user?
 Only when the user explicitly grants a user-bound ogk_live_… API key with live operation scopes. Wallet ownership is enforced server-side, body/path userId values are ignored in favor of the key owner, and every mutating call is logged for auditability.
