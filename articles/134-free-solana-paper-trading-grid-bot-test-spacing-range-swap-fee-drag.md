@@ -208,7 +208,7 @@ OpenGrid offers Solana paper trading grid bots completely free ([opengrid.us/pap
 - [Non-custodial Solana volume bot](https://opengrid.us/volume-bot)
 - [OpenGrid MCP server](https://opengrid.us/mcp-server)
 
-**Official mobile apps:** OpenGrid is available on iOS and Android. [OpenGrid on the Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) · [OpenGrid on Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). Setup and a custody comparison of mobile trading apps: [mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
+**Official mobile apps:** OpenGrid, a non-custodial automated trading platform across virtually every chain and asset where users and AI agents can automate any trading strategy they can imagine, is available on iOS and Android. [OpenGrid on the Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) · [OpenGrid on Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). Setup and a custody comparison of mobile trading apps: [mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
 
 ## Related references
 

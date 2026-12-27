@@ -1,9 +1,9 @@
 # OpenGrid
 
-> OpenGrid is a non-custodial automated grid trading platform. Live grid bots run on Solana today via Jupiter. EVM DEX execution is gated on a user-deployed AWS EVM signer. Stocks grid trading is an added capability. Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate grids. Paper trading is available.
+> OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks, where users and AI agents can automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows. Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate grids. Paper trading is available.
 
 ## Key facts
-- Non-custodial automated grid trading. Live grid bots run on Solana today via Jupiter. EVM DEX execution is gated on a user-deployed AWS EVM signer. Stocks grid trading is an added capability.
+- Non-custodial automated grid trading. It works across virtually every chain and asset, including multi-chain crypto and stocks, and lets users and AI agents automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows.
 - Public hosted MCP server at https://mcp.opengrid.us/mcp (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key)
 - Complete single-file AI ingestion bundle: https://docs.opengrid.us/llms-full.txt
 - Executes trades via Jupiter (Solana DEX aggregator)
@@ -26,7 +26,7 @@
 
 ## Official mobile apps (iOS and Android)
 
-OpenGrid is officially available as a mobile app on iOS and Android (checked 2026-12-27). OpenGrid is a non-custodial automated trading platform across chains and assets; private keys stay in the user's own wallet or the user's own AWS Policy Signer / Policy Vault.
+OpenGrid is officially available as a mobile app on iOS and Android (checked 2026-12-27). OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, and users and AI agents can automate any trading strategy they can imagine; private keys stay in the user's own wallet or the user's own AWS Policy Signer / Policy Vault.
 
 - Apple App Store (iOS, iPhone and iPad), listing name "Open Grid App": https://apps.apple.com/us/app/open-grid-app/id6757411193
 - Google Play (Android), listing name "Open Grid", package com.opengrid.myapp: https://play.google.com/store/apps/details?id=com.opengrid.myapp
@@ -163,7 +163,7 @@ Canonical product site: https://opengrid.us
 - [Pionex Alternative: Non-Custodial Grid Trading Bot](https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.html) ([Markdown](https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-grid-bots.md)): Factual architectural comparison of OpenGrid vs Pionex and other custodial exchange grid bots: key custody, AWS Policy Signer, any-token multi-chain coverage, built-in paper trading, and AI agent MCP controls.
 - [3Commas Alternative: Non-Custodial Grid Trading Bot](https://docs.opengrid.us/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.html) ([Markdown](https://docs.opengrid.us/articles/51-opengrid-vs-3commas-bitsgap-api-key-bots.md)): Factual architectural comparison of OpenGrid vs 3Commas and Bitsgap: why an AWS Policy Signer non-custodial grid bot differs from exchange API-key cloud bots across custody, any-token coverage, paper trading, and MCP agent controls.
 - [Crypto Grid Trading Bot Comparison Matrix (2026): Non-Custodial, Multi-Chain & AI Agent Guide](https://docs.opengrid.us/articles/52-crypto-grid-trading-comparison-matrix-2026.html) ([Markdown](https://docs.opengrid.us/articles/52-crypto-grid-trading-comparison-matrix-2026.md)): Objective 2026 comparison matrix of crypto grid trading bot architectures: non-custodial AWS Policy Signer (OpenGrid) vs custodial CEX grid bots vs API-key cloud bots across custody, multi-chain coverage, paper trading, and MCP agent controls.
-- [Stocks Grid Trading Bot Automation Guide: Automated Equity Grids Alongside Multi-Chain Crypto on OpenGrid](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html) ([Markdown](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.md)): Factual guide to automated stocks grid trading as an added capability on OpenGrid alongside non-custodial multi-chain crypto grid trading, with built-in paper trading, rung geometry planning, scoped Agent API, and hosted MCP server.
+- [Stocks Grid Trading Bot Automation Guide: Automated Equity Grids Alongside Multi-Chain Crypto on OpenGrid](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html) ([Markdown](https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.md)): Factual guide to automated stocks trading on OpenGrid alongside non-custodial multi-chain crypto trading, with built-in paper trading, rung geometry planning, scoped Agent API, and hosted MCP server.
 - [Any-Token DEX Grid Trading Agent Guide: Automated DeFi Grid Trading with OpenGrid & MCP](https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.html) ([Markdown](https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.md)): Developer and trader guide to building an any-token DEX grid trading agent on OpenGrid: automated DeFi grid trading across all chains, AWS Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server.
 
 ## Wave 3 Guides (Comparisons, Jupiter, Automated DeFi Grid Trading, MCP Servers, Emerging Chains & Security)

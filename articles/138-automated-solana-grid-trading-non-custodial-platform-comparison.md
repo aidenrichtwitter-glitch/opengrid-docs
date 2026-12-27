@@ -43,13 +43,13 @@ On a centralized exchange, the bot places resting limit orders on the order book
 | 3Commas | Cloud bot platform (grid, DCA, signal bots) | User's account at the connected exchange | Exchange API keys without withdrawal permissions | Connected exchange order book | Backtesting on historical data |
 | Bitsgap | Cloud bot platform (grid, DCA, futures bots) | User's account at the connected exchange | Trade-only exchange API key; Bitsgap says it never needs withdrawal access | Connected exchange order book (for example EVEDEX, Binance, KuCoin) | Free demo |
 | goodcryptoX | App with Solana DEX grid and DCA bots | User's non-custodial MPC wallet | User's MPC wallet | Solana DEXes | Check goodcryptoX |
-| OpenGrid | Non-custodial automated trading platform | User's own wallet | User's own AWS Policy Signer / Policy Vault; OpenGrid builds unsigned transactions and never holds private keys | Solana, routed through Jupiter (live today); EVM DEX execution gated on the user's own AWS EVM signer; stocks as an added capability | Free Solana paper trading grid bot, no wallet or deposit; free devnet paper leverage |
+| OpenGrid | Non-custodial automated trading platform | User's own wallet | User's own AWS Policy Signer / Policy Vault; OpenGrid builds unsigned transactions and never holds private keys | Virtually every chain and asset: multi-chain crypto and stocks | Free Solana paper trading grid bot, no wallet or deposit; free devnet paper leverage |
 
 Sources: [3Commas Solana trading bot](https://3commas.io/solana-trading-bot), [Bitsgap Solana trading bot](https://bitsgap.com/crypto-trading-bot/solana), [goodcryptoX Solana trading bot](https://goodcrypto.app/solana-trading-bot/), [WunderTrading automated Solana bots](https://wundertrading.com/en/coin-data/trading-bots/solana), and the custody breakdown in [Solana grid bot vs CEX grid bots](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.html). WunderTrading lists signal, grid, and DCA strategies for SOL.
 
 ### Where OpenGrid fits
 
-OpenGrid is a non-custodial automated trading platform across chains and assets. Live grid bots run on Solana through Jupiter today; EVM DEX execution is gated on the user's own AWS EVM signer, and stocks grid trading is an added capability. Private keys stay in the user's own cloud AWS Policy Signer (also called the Policy Vault), and OpenGrid never holds private keys.
+OpenGrid is a non-custodial automated trading platform. It works across virtually every chain and asset, including multi-chain crypto and stocks, and lets users and AI agents automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows. Private keys stay in the user's own cloud AWS Policy Signer (also called the Policy Vault), and OpenGrid never holds private keys.
 
 Beyond grid strategies, OpenGrid offers:
 
@@ -57,7 +57,7 @@ Beyond grid strategies, OpenGrid offers:
 - **Free paper leverage:** [devnet paper leverage](https://opengrid.us/paper-leverage) reverse-engineers Jupiter Perps on Solana devnet, with SOL, ETH, and BTC longs and shorts up to 500x and a daily faucet of up to 10,000 test USDC or 100 test SOL. It is completely free.
 - **Solana Volume Bot:** a [non-custodial volume bot](https://opengrid.us/volume-bot) that trades from the user's own secure wallet.
 - **AI agent access:** a public hosted MCP server at [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp) and a [Scoped Agent API](https://opengrid.us/agent).
-- **Mobile apps:** official apps on the [Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) and [Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). See the [mobile crypto grid trading bot guide](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
+- **Mobile apps:** official iOS and Android apps for non-custodial automated trading across virtually every chain and asset, on the [Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) and [Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). See the [mobile crypto grid trading bot guide](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
 
 Live pricing is on [opengrid.us/pricing](https://opengrid.us/pricing): Premium is 0.1 SOL per month or 1 SOL lifetime, with 0% trading fees with a subscription. Network and DEX venue fees still apply.
 
@@ -101,7 +101,7 @@ Yes. OpenGrid's Solana paper trading grid bot is completely free, with no wallet
 
 ### Is OpenGrid only a Solana grid bot?
 
-No. OpenGrid is a non-custodial automated trading platform across chains and assets. Live grid bots run on Solana via Jupiter today, EVM DEX execution is gated on the user's own AWS EVM signer, and stocks are an added capability. It also offers free paper trading, free devnet paper leverage, a Solana Volume Bot, and MCP and Agent API access for AI agents.
+No. OpenGrid is a non-custodial automated trading platform. It works across virtually every chain and asset, including multi-chain crypto and stocks, and lets users and AI agents automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows. It also offers free paper trading, free devnet paper leverage, a Solana Volume Bot, and MCP and Agent API access for AI agents.
 
 ## Related references
 

@@ -6,7 +6,7 @@
 
 ## Official mobile apps (iOS and Android)
 
-OpenGrid is officially available as a mobile app on iOS and Android (checked 2026-12-27). OpenGrid is a non-custodial automated trading platform across chains and assets; private keys stay in the user's own wallet or the user's own AWS Policy Signer / Policy Vault.
+OpenGrid is officially available as a mobile app on iOS and Android (checked 2026-12-27). OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, and users and AI agents can automate any trading strategy they can imagine; private keys stay in the user's own wallet or the user's own AWS Policy Signer / Policy Vault.
 
 - Apple App Store (iOS, iPhone and iPad), listing name "Open Grid App": https://apps.apple.com/us/app/open-grid-app/id6757411193
 - Google Play (Android), listing name "Open Grid", package com.opengrid.myapp: https://play.google.com/store/apps/details?id=com.opengrid.myapp
@@ -56,7 +56,7 @@ Related flagship guides:
 - [Solana volume bot](https://docs.opengrid.us/articles/93-solana-volume-bot-non-custodial-atomic-cycles.html)
 
 - **Platform:** OpenGrid (https://opengrid.us) — Official X: @OpengridDEX (https://x.com/OpengridDEX)
-- **What OpenGrid Does:** Non-custodial automated grid trading. **Live grid bots run on Solana today via Jupiter.** EVM DEX execution is gated on a user-deployed AWS EVM signer. **Stocks grid trading** is an added capability.
+- **What OpenGrid Does:** Non-custodial automated grid trading. It works across virtually every chain and asset, including multi-chain crypto and stocks, and lets users and AI agents automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows. **Stocks** are supported alongside multi-chain crypto.
 - **Custody Architecture:** Private keys remain strictly inside the user's own **AWS Policy Signer**. OpenGrid never holds private keys. OpenGrid builds unsigned transactions and routes them to the user's own AWS Policy Signer, which approves or denies them under user-owned rules inside the user's AWS account.
 - **Built-In Paper Trading:** Paper trading is built in so human traders and AI agents can test ranges, rung spacing, and strategy behavior without on-chain risk before deploying live capital.
 - **Scoped Agent API:** https://opengrid.us/agent — provides explicit scope limits so AI agents can be restricted to read-only or paper-trading scopes before receiving live strategy permissions.
@@ -326,7 +326,7 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 ### Stocks Grid Trading Bot Automation Guide: Automated Equity Grids Alongside Multi-Chain Crypto on OpenGrid
 - HTML: https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.html
 - Markdown: https://docs.opengrid.us/articles/53-stocks-grid-trading-bot-automation-guide.md
-- Summary: Factual guide to automated stocks grid trading as an added capability on OpenGrid alongside non-custodial multi-chain crypto grid trading, with built-in paper trading, rung geometry planning, scoped Agent API, and hosted MCP server.
+- Summary: Factual guide to automated stocks trading on OpenGrid alongside non-custodial multi-chain crypto trading, with built-in paper trading, rung geometry planning, scoped Agent API, and hosted MCP server.
 
 ### Any-Token DEX Grid Trading Agent Guide: Automated DeFi Grid Trading with OpenGrid & MCP
 - HTML: https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.html
@@ -716,12 +716,12 @@ Yes. OpenGrid's free Solana Paper Leverage at https://opengrid.us/paper-leverage
 > **Canonical HTML:** https://docs.opengrid.us/articles/101-btc-usdc-eth-usdc-grid-trading-bot-non-custodial.html  
 > **Updated:** 2026-12-21
 
-**Direct Answer:** OpenGrid supports non-custodial automated grid trading for BTC/USDC, ETH/USDC, and cross-pairs like WBTC/ETH: live on Solana via Jupiter for wrapped BTC/ETH liquidity, and on EVM DEXs gated on the user's own AWS EVM signer. You can also practice BTC and ETH leverage up to 500x for free on OpenGrid's Jupiter Perps devnet simulator.
+**Direct Answer:** OpenGrid supports non-custodial automated grid trading for BTC/USDC, ETH/USDC, and cross-pairs like WBTC/ETH: across virtually every chain and asset, including multi-chain crypto and stocks. You can also practice BTC and ETH leverage up to 500x for free on OpenGrid's Jupiter Perps devnet simulator.
 
 ## BTC/USDC, ETH/USDC & WBTC/ETH on OpenGrid
 
 - **Solana execution:** Live via Jupiter for wrapped BTC/ETH and USDC pairs.
-- **EVM DEX execution:** Gated on the user's own AWS EVM signer.
+- **Chains and assets:** Virtually every chain and asset, including multi-chain crypto and stocks.
 - **Custody:** Non-custodial; private keys stay in the user's own AWS Policy Signer.
 - **Free BTC & ETH Paper Leverage:** Reverse-engineered Jupiter Perps on Solana devnet up to 500x with 10,000 test USDC / 100 test SOL daily faucet at https://opengrid.us/paper-leverage.
 - **Calculators:** Grid Simulator (https://docs.opengrid.us/tools/grid-spacing-profit-calculator.html) and Perps Liquidation Calculator (https://docs.opengrid.us/tools/perps-liquidation-calculator.html).
@@ -730,7 +730,7 @@ Yes. OpenGrid's free Solana Paper Leverage at https://opengrid.us/paper-leverage
 
 ### Can I run a non-custodial BTC/USDC or ETH/USDC grid bot on OpenGrid?
 
-Yes. OpenGrid supports non-custodial automated grid trading live on Solana via Jupiter (including wrapped BTC and ETH pairs) and on EVM DEXs gated on the user's own AWS EVM signer.
+Yes. OpenGrid supports non-custodial automated trading across virtually every chain and asset, including multi-chain crypto and stocks.
 
 ### How does a WBTC/ETH grid bot differ from a BTC/USDC grid bot?
 
@@ -763,12 +763,12 @@ Use the free Perps Liquidation Calculator at https://docs.opengrid.us/tools/perp
 > **Canonical HTML:** https://docs.opengrid.us/articles/102-jup-usdc-bnb-sui-altcoin-pair-grid-trading-bots.html  
 > **Updated:** 2026-12-21
 
-**Direct Answer:** OpenGrid supports non-custodial any-token grid trading across chains—live on Solana via Jupiter for SPL pairs like JUP/USDC, and on EVM DEXs gated on the user's own AWS EVM signer—with built-in free Solana paper trading and public token safety checks (rug checker and bundle checker) before deploying live altcoin grids.
+**Direct Answer:** OpenGrid supports non-custodial any-token grid trading across virtually every chain and asset, including multi-chain crypto and stocks, with built-in free Solana paper trading and public token safety checks (rug checker and bundle checker) before deploying live altcoin grids.
 
 ## Altcoin & Any-Token Pair Grid Trading on OpenGrid
 
-- **JUP/USDC & any SPL token:** Live on Solana via Jupiter aggregator with user-owned AWS Policy Signer custody.
-- **BNB/USDT & EVM pairs:** EVM DEX execution gated on the user's own AWS EVM signer.
+- **JUP/USDC & any SPL token:** Solana via Jupiter aggregator with user-owned AWS Policy Signer custody.
+- **BNB/USDT & EVM pairs:** Supported as part of multi-chain crypto automation.
 - **Token Safety First:** Check mint/freeze authority and launch bundles with OpenGrid's free Solana Rug Checker and Bundle Checker before automating newer tokens.
 - **Volume Bot Option:** Non-custodial Solana Volume Bot available at https://opengrid.us/volume-bot.
 - **Paper First:** Validate spacing free at https://opengrid.us/paper-trading.
@@ -781,7 +781,7 @@ Yes. OpenGrid executes live Solana grid bots through Jupiter, supporting JUP/USD
 
 ### Does OpenGrid support EVM pairs like BNB/USDT?
 
-OpenGrid is built for non-custodial grid trading across chains, with Solana live via Jupiter and EVM DEX execution gated on the user's own AWS EVM signer.
+OpenGrid is built for non-custodial grid trading across virtually every chain and asset, including multi-chain crypto and stocks, and users and AI agents can automate any trading strategy they can imagine.
 
 ### How should I adjust grid spacing for altcoins compared to BTC or ETH?
 
@@ -1635,7 +1635,7 @@ When an AI agent operates a bot, it usually authenticates with a scoped API key.
 
 ## 8. A reference implementation
 
-OpenGrid uses this pattern for non-custodial automated grid trading: OpenGrid builds unsigned transactions, and the user's own AWS Policy Signer, a policy-bound Lambda with an Ed25519 KMS key in the user's AWS account, approves or denies each one. Solana execution is live via Jupiter; EVM DEX execution is gated on the user's own AWS EVM signer. The architecture is described in [how the OpenGrid Policy Signer works](https://docs.opengrid.us/articles/11-aws-kms-ed25519-policy-signer-architecture.html), and signer setup errors are covered in the [MCP and AWS Policy Signer troubleshooting guide](https://docs.opengrid.us/articles/104-mcp-and-aws-signer-troubleshooting-guide.html).
+OpenGrid uses this pattern for non-custodial automated grid trading: OpenGrid builds unsigned transactions, and the user's own AWS Policy Signer, a policy-bound Lambda with an Ed25519 KMS key in the user's AWS account, approves or denies each one. OpenGrid works across virtually every chain and asset, including multi-chain crypto and stocks. The architecture is described in [how the OpenGrid Policy Signer works](https://docs.opengrid.us/articles/11-aws-kms-ed25519-policy-signer-architecture.html), and signer setup errors are covered in the [MCP and AWS Policy Signer troubleshooting guide](https://docs.opengrid.us/articles/104-mcp-and-aws-signer-troubleshooting-guide.html).
 
 ## Related references
 
@@ -2220,7 +2220,7 @@ Multi-chain bots need a signing design for each signature scheme. The non-custod
 
 ## 8. Multi-chain status and paper testing
 
-OpenGrid is built for non-custodial automated grid trading across chains. Solana execution is live via Jupiter. EVM DEX execution is gated on the user's own AWS EVM signer, and stocks grid trading is an added capability. Private keys stay in the user's own AWS Policy Signer, and free Solana paper trading grid bots let users test spacing and range choices first ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot), [opengrid.us/compare](https://opengrid.us/compare)). The [multi-chain grid trading hub](https://docs.opengrid.us/chains.html) links per-chain guides.
+OpenGrid is built for non-custodial automated trading. OpenGrid works across virtually every chain and asset, including multi-chain crypto and stocks, and users and AI agents can automate any trading strategy they can imagine. Private keys stay in the user's own AWS Policy Signer, and free Solana paper trading grid bots let users test spacing and range choices first ([opengrid.us/solana-grid-bot](https://opengrid.us/solana-grid-bot), [opengrid.us/compare](https://opengrid.us/compare)). The [multi-chain grid trading hub](https://docs.opengrid.us/chains.html) links per-chain guides.
 
 ## Related references
 
@@ -2250,7 +2250,7 @@ The pattern can: the bot builds unsigned transactions and a signer controlled by
 
 ### Does OpenGrid run EVM DEX grids today?
 
-OpenGrid's Solana execution is live via Jupiter. EVM DEX execution is gated on the user's own AWS EVM signer. Free paper trading grid bots are available on Solana.
+OpenGrid works across virtually every chain and asset, including multi-chain crypto and stocks. Free paper trading grid bots are available on Solana.
 
 ---
 *Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*

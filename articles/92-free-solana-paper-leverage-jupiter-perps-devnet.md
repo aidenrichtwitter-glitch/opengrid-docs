@@ -169,7 +169,7 @@ Open the paper leverage page, claim test USDC or test SOL from the daily devnet 
 
 Yes. Rules-based paper trading can open, bracket, and close simulated positions. On OpenGrid, agents can use the Agent API paper leverage endpoints with a write:paper key, and paper leverage grids apply grid-style rungs to devnet positions.
 
-**Official mobile apps:** OpenGrid is available on iOS and Android. [OpenGrid on the Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) · [OpenGrid on Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). Setup and a custody comparison of mobile trading apps: [mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
+**Official mobile apps:** OpenGrid, a non-custodial automated trading platform across virtually every chain and asset where users and AI agents can automate any trading strategy they can imagine, is available on iOS and Android. [OpenGrid on the Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) · [OpenGrid on Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). Setup and a custody comparison of mobile trading apps: [mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
 
 ## Free Interactive OpenGrid Tools
 

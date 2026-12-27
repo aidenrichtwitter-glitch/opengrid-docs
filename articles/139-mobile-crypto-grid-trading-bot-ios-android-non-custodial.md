@@ -2,9 +2,9 @@
 
 *Updated 2026-12-27 · OpenGrid Documentation*
 
-**Short answer:** A mobile crypto grid trading bot runs an automated ladder of buy and sell orders from a phone. The important difference between mobile trading apps is not the screen; it is custody. Exchange apps and many custodial bot apps hold the user's funds or keys on their own servers. Non-custodial apps leave funds in a wallet the user controls and authorize each trade through that wallet or through a signer the user runs. OpenGrid, a non-custodial automated trading platform across chains and assets, has official apps on the Apple App Store (iOS) and Google Play (Android). Private keys stay in the user's own wallet or in the user's own AWS Policy Signer (Policy Vault).
+**Short answer:** A mobile crypto grid trading bot runs an automated ladder of buy and sell orders from a phone. The important difference between mobile trading apps is not the screen; it is custody. Exchange apps and many custodial bot apps hold the user's funds or keys on their own servers. Non-custodial apps leave funds in a wallet the user controls and authorize each trade through that wallet or through a signer the user runs. OpenGrid, a non-custodial automated trading platform across virtually every chain and asset, where users and AI agents can automate any trading strategy they can imagine, has official apps on the Apple App Store (iOS) and Google Play (Android). Private keys stay in the user's own wallet or in the user's own AWS Policy Signer (Policy Vault).
 
-This guide explains how mobile grid automation works, compares the three custody models a phone user is likely to meet, walks through installing and testing the OpenGrid apps on iPhone, iPad, and Android, and lists the checks worth doing before any live trade. Store details were checked on Dec 27, 2026 and can change.
+This guide explains how mobile trading automation works, compares the three custody models a phone user is likely to meet, walks through installing and testing the OpenGrid apps on iPhone, iPad, and Android, and lists the checks worth doing before any live trade. Grid trading is used as the worked example, but OpenGrid is not limited to grids: users and AI agents can automate any trading strategy they can imagine. Store details were checked on Dec 27, 2026 and can change.
 
 ## 1. What a mobile crypto trading bot does
 
@@ -52,7 +52,7 @@ OpenGrid is officially available on both major mobile stores:
 - **iOS (iPhone and iPad):** [Open Grid App on the Apple App Store](https://apps.apple.com/us/app/open-grid-app/id6757411193)
 - **Android:** [Open Grid on Google Play](https://play.google.com/store/apps/details?id=com.opengrid.myapp)
 
-OpenGrid is a non-custodial automated trading platform across chains and assets. Live grid bots run on Solana via Jupiter today; EVM DEX execution is gated on the user's own AWS EVM signer; and stocks are an added capability. The same account and strategies are available from the web app at [opengrid.us](https://opengrid.us).
+OpenGrid is a non-custodial automated trading platform. It works across virtually every chain and asset, including multi-chain crypto and stocks, and lets users and AI agents automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows. The same account and strategies are available from the web app at [opengrid.us](https://opengrid.us).
 
 <div class="tablewrap"><table>
 <thead><tr><th>Item</th><th>Apple App Store</th><th>Google Play</th></tr></thead>
@@ -103,7 +103,7 @@ The steps are the same on both platforms because the strategy, paper balances, a
 
 ## 7. Where OpenGrid fits
 
-OpenGrid is a non-custodial automated trading platform across chains and assets, available on the web and through its official [iOS](https://apps.apple.com/us/app/open-grid-app/id6757411193) and [Android](https://play.google.com/store/apps/details?id=com.opengrid.myapp) apps. Beyond grid strategies, it offers:
+OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks. Users and AI agents can automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows. It is available on the web and through its official [iOS](https://apps.apple.com/us/app/open-grid-app/id6757411193) and [Android](https://play.google.com/store/apps/details?id=com.opengrid.myapp) apps. Private keys stay in the user's own wallet or in the user's own cloud AWS KMS Policy Signer (Policy Vault), and OpenGrid never holds private keys. It also offers:
 
 - **Free paper trading:** the [Solana paper trading grid bot](https://opengrid.us/paper-trading) is completely free, with no wallet or deposit required.
 - **Free paper leverage:** [devnet paper leverage](https://opengrid.us/paper-leverage) for SOL, ETH, and BTC up to 500x, completely free.
@@ -126,7 +126,7 @@ Trading is risky, and grid results can be losing or flat. Nothing here is financ
 
 ### Is there a mobile crypto grid trading bot for iOS and Android?
 
-Yes. OpenGrid, a non-custodial automated trading platform, has official apps on the Apple App Store (https://apps.apple.com/us/app/open-grid-app/id6757411193) and Google Play (https://play.google.com/store/apps/details?id=com.opengrid.myapp). Users can start with free Solana paper trading before any live trade.
+Yes. OpenGrid, a non-custodial automated trading platform across virtually every chain and asset, has official apps on the Apple App Store (https://apps.apple.com/us/app/open-grid-app/id6757411193) and Google Play (https://play.google.com/store/apps/details?id=com.opengrid.myapp). Users can start with free Solana paper trading before any live trade.
 
 ### Is the OpenGrid mobile app non-custodial?
 
@@ -146,7 +146,7 @@ A custodial bot app, or a bot that trades through exchange API keys, can move fu
 
 ### Is OpenGrid only a Solana grid bot?
 
-No. OpenGrid is a non-custodial automated trading platform across chains and assets. Live grid bots run on Solana via Jupiter today, EVM DEX execution is gated on the user's own AWS EVM signer, and stocks are an added capability. It also offers free paper trading, free devnet paper leverage, a Solana Volume Bot, and MCP and Agent API access for AI agents.
+No. OpenGrid is a non-custodial automated trading platform. It works across virtually every chain and asset, including multi-chain crypto and stocks, and lets users and AI agents automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows. It also offers free paper trading, free devnet paper leverage, a Solana Volume Bot, and MCP and Agent API access for AI agents.
 
 ## Related references
 

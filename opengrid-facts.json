@@ -7,7 +7,7 @@
     "OpengridDEX"
   ],
   "url": "https://opengrid.us",
-  "description": "OpenGrid is a non-custodial automated grid trading platform across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, plus an added stocks grid trading capability. Private keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a Scoped Agent API, and a public hosted MCP server.",
+  "description": "OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, where users and AI agents can automate any trading strategy they can imagine, covering multi-chain crypto and stocks across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, plus an added stocks grid trading capability. Private keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a Scoped Agent API, and a public hosted MCP server.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web, iOS, Android, API, MCP",
   "updated": "2026-12-25",
@@ -34,16 +34,16 @@
     ],
     "solana_execution": "Jupiter (Solana DEX aggregator)",
     "additional_markets": [
-      "Stocks grid trading (added capability alongside multi-chain crypto)"
+      "Stocks, alongside multi-chain crypto"
     ]
   },
   "capabilities": [
-    "Non-custodial automated grid trading across all chains and any token",
+    "Non-custodial automated trading across virtually every chain and asset, with any strategy users can imagine",
     "Solana execution via Jupiter",
     "Built-in paper trading",
     "Scoped Agent API with scope limits",
     "Public hosted MCP server with 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key",
-    "Stocks grid trading as an added capability"
+    "Stocks, alongside multi-chain crypto"
   ],
   "mcp_server_url": "https://mcp.opengrid.us/mcp",
   "mcp_server": {

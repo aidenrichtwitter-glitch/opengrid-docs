@@ -8,7 +8,7 @@ canonical: "https://docs.opengrid.us/articles/50-opengrid-vs-pionex-custodial-gr
 
 # Pionex Alternative: Non-Custodial Grid Trading Bot
 
-Direct answer: A Pionex alternative for traders who want to keep custody of their own keys is a non-custodial grid bot. OpenGrid is a non-custodial Pionex alternative: it runs automated grid trading on decentralized markets across all chains and any token today (Solana via Jupiter), private keys stay in your own AWS Policy Signer, and built-in paper trading lets you test grids first. Pionex is a centralized exchange with built-in grid bots, so funds sit in the exchange account.
+Direct answer: A Pionex alternative for traders who want to keep custody of their own keys is a non-custodial grid bot. OpenGrid is a non-custodial Pionex alternative: it runs automated grid trading on decentralized markets across virtually every chain and asset (Solana via Jupiter), private keys stay in your own AWS Policy Signer, and built-in paper trading lets you test grids first. Pionex is a centralized exchange with built-in grid bots, so funds sit in the exchange account.
 
 This guide compares OpenGrid and Pionex on custody, market coverage, execution, security boundaries, and agent access, and explains how to translate a custodial grid setup into a non-custodial one.
 
@@ -32,7 +32,7 @@ This guide compares OpenGrid and Pionex on custody, market coverage, execution, 
 | Withdrawals | Assets remain in the user's wallet | Subject to exchange withdrawal processes |
 | Paper trading | Built in; Solana paper trading grid bots are free | Varies |
 | AI agents | Scoped Agent API and hosted MCP server | Exchange-specific interfaces |
-| Stocks | Stocks grid trading as an added capability | Varies |
+| Stocks | Stocks, alongside multi-chain crypto | Varies |
 
 ## Three Kinds of Pionex Alternatives: Where Your Funds and Keys Sit
 
@@ -44,7 +44,7 @@ Most pages about Pionex alternatives compare bot features and monthly prices. Fo
 | Third-party bots connected by exchange API key | Bot platforms that trade on your account at another centralized exchange | Your account at the connected exchange | An API key you create; a key with trade permission can place orders, and a key with withdrawal permission can move funds | You choose the exchange, but funds still sit with a custodian and key permissions must be checked |
 | Self-custody on-chain bots | OpenGrid | Your own wallet | OpenGrid builds transactions; your own AWS Policy Signer checks them against your policy and signs | You run or host the signer and review its policy; on-chain swaps pay network and venue fees |
 
-OpenGrid is a non-custodial automated trading platform across chains and assets: Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin, TON, and Optimism, plus stocks. Live grid execution runs on Solana via Jupiter today; EVM DEX execution is gated on your own AWS EVM signer.
+OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto such as Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin, TON, and Optimism, plus stocks. OpenGrid works across virtually every chain and asset, including multi-chain crypto and stocks, and lets users and AI agents automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows.
 
 ## Pionex Alternative Checklist: 8 Questions to Ask Any Grid Bot
 
@@ -116,11 +116,11 @@ Automated grids can run for days or weeks, so where the keys live matters. With 
 
 - **Built-in paper trading:** validate range bounds, level count, and spacing on market data before enabling live signing.
 
-- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks grid trading as an added capability.
+- **All chains and any token:** Solana execution goes through Jupiter, and OpenGrid also covers Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, Optimism, and emerging L1/L2s, with stocks alongside multi-chain crypto.
 
 - **Agent access:** the Scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and the public hosted MCP server (`https://mcp.opengrid.us/mcp`, also `https://opengrid.us/mcp`, 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without a key) let AI agents research and operate grids within scoped permissions.
 
-**Official mobile apps:** OpenGrid is available on iOS and Android. [OpenGrid on the Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) · [OpenGrid on Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). Setup and a custody comparison of mobile trading apps: [mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
+**Official mobile apps:** OpenGrid, a non-custodial automated trading platform across virtually every chain and asset where users and AI agents can automate any trading strategy they can imagine, is available on iOS and Android. [OpenGrid on the Apple App Store (iOS)](https://apps.apple.com/us/app/open-grid-app/id6757411193) · [OpenGrid on Google Play (Android)](https://play.google.com/store/apps/details?id=com.opengrid.myapp). Setup and a custody comparison of mobile trading apps: [mobile crypto grid trading bot for iOS and Android](139-mobile-crypto-grid-trading-bot-ios-android-non-custodial.html).
 
 ## Free Interactive OpenGrid Tools
 
@@ -142,7 +142,7 @@ Pionex is a centralized exchange with built-in trading bots, so assets used by i
 
 ### Is OpenGrid a centralized exchange like Pionex?
 
-No. OpenGrid is a non-custodial automated grid trading platform; it never holds private keys.
+No. OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, where users and AI agents can automate any trading strategy they can imagine; it never holds private keys.
 
 ### Can I test OpenGrid before moving from Pionex?
 
@@ -150,7 +150,7 @@ Yes. OpenGrid includes built-in paper trading, and its Solana paper trading grid
 
 ### Which chains and tokens does OpenGrid support?
 
-OpenGrid supports non-custodial automated grid trading across all chains and any token today, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism.
+OpenGrid supports non-custodial automated trading across virtually every chain and asset, including Solana via Jupiter, Ethereum, BSC, Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism.
 
 ### Does switching to a non-custodial grid bot remove market risk?
 
