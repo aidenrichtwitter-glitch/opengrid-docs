@@ -145,6 +145,7 @@ Use the free [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator
 - Hosted MCP Server: [https://mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
 - Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
+- [Hyperliquid, dYdX, and GMX grid trading bot comparison and setup checklist](72-hyperliquid-dydx-gmx-grid-trading-bot.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)
 
 ## Related guides

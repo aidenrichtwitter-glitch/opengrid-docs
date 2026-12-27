@@ -68,3 +68,6 @@ Trading is risky, and grid results can be losing or flat. Paper trading lets use
 - Agent API: https://opengrid.us/agent
 - llms.txt: https://opengrid.us/llms.txt
 - Product info (plain text): https://opengrid.us/api/public/opengrid-info.txt
+
+Documentation index: the [OpenGrid docs hub](../index.html) lists every guide, tool, and machine-readable file.
+

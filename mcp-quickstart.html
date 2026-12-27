@@ -79,8 +79,20 @@ footer{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;fon
 <body>
 <nav class="meta" aria-label="Breadcrumb"><a href="./">OpenGrid Docs</a> · <a href="chains.html">Multi-Chain Hub</a> · MCP Quickstart</nav>
 <h1>OpenGrid MCP Quickstart &amp; Config Generator</h1>
+<div class="answer-box" style="background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem"><strong>Short answer:</strong> To connect an AI agent to the OpenGrid MCP server, add <code>https://mcp.opengrid.us/mcp</code> to your client's MCP config: directly as a remote URL in Cursor, VS Code, Windsurf, and Cline, or through a stdio bridge such as <code>npx -y opengrid-mcp</code> in Claude Desktop. Listing tools needs no key; tool calls that read account data or act on strategies need a scoped Agent API key sent as <code>X-API-Key</code>.</div>
 <p style="background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.6rem .9rem;border-radius:6px"><strong>Interactive Tools:</strong> <a href="tools/mcp-config-builder.html">OpenGrid Hosted MCP Client Config Builder</a> (1-click JSON &amp; keyless <code>curl</code> for Claude Desktop, Cursor, ChatGPT, Windsurf, and generic clients) · <a href="tools/grid-spacing-profit-calculator.html">Grid Spacing &amp; Profit Simulator</a> · <a href="articles/97-ai-agent-paper-grid-replay-api-solana.html">Agent Paper Grid Replay API</a> · <a href="tools/grid-calculator.html">Crypto Grid Trading Calculator</a>. · <a href="tools/agent-api-quickstart.html">Agent API &amp; MCP Discovery Snippet Generator</a>.</p>
-<p class="meta">Connect AI agents to OpenGrid's public hosted Model Context Protocol (MCP) server at <code>https://mcp.opengrid.us/mcp</code>. Pick your client and access mode, then copy the generated config. No dependencies, nothing leaves your browser.</p>
+<p class="meta">Pick your client and access mode, then copy the generated config. No dependencies, nothing leaves your browser.</p>
+<h2 id="client-table-title">MCP client config files and connection methods</h2>
+<table>
+<thead><tr><th>Client</th><th>Config file</th><th>How it connects</th><th>Keyless discovery entry</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (macOS: <code>~/Library/Application Support/Claude/</code>; Windows: <code>%APPDATA%\Claude\</code>)</td><td>stdio bridge (<code>npx -y opengrid-mcp</code> or <code>mcp-remote</code>), because the config launches local servers</td><td><code>{"mcpServers": {"opengrid": {"command": "npx", "args": ["-y", "opengrid-mcp"]}}}</code></td></tr>
+<tr><td>Cursor</td><td><code>.cursor/mcp.json</code> or <code>~/.cursor/mcp.json</code></td><td>Direct remote URL (Streamable HTTP)</td><td><code>{"mcpServers": {"opengrid": {"url": "https://mcp.opengrid.us/mcp"}}}</code></td></tr>
+<tr><td>VS Code</td><td><code>.vscode/mcp.json</code></td><td>Direct HTTP</td><td><code>{"servers": {"opengrid": {"type": "http", "url": "https://mcp.opengrid.us/mcp"}}}</code></td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code></td><td>Remote URL</td><td><code>{"mcpServers": {"opengrid": {"serverUrl": "https://mcp.opengrid.us/mcp"}}}</code></td></tr>
+<tr><td>Cline</td><td><code>cline_mcp_settings.json</code></td><td>Streamable HTTP</td><td><code>{"mcpServers": {"opengrid": {"type": "streamableHttp", "url": "https://mcp.opengrid.us/mcp"}}}</code></td></tr>
+</tbody></table>
+<p>Full JSON for each client, including keyed variants, is in <a href="#static-title">Static configs</a> below. For keyed calls, pass the scoped key as <code>X-API-Key</code> or <code>Authorization: Bearer</code>.</p>
 
 <div class="banner">
   <strong>Keyless discovery:</strong> listing the server's tools (<code>tools/list</code>) works without an API key, so agents can discover all public tools first. Tool calls that read account data or act on strategies need a <a href="https://opengrid.us/agent">Scoped Agent API key</a>. OpenGrid never holds private keys: signing stays in the user's own AWS Policy Signer.

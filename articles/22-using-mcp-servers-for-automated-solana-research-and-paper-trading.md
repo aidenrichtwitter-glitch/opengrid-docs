@@ -72,3 +72,6 @@ Trading is risky, including when automated by an AI agent. Paper trading lets us
 - Product info (plain text): https://opengrid.us/api/public/opengrid-info.txt
 - Paper trading: https://opengrid.us/paper-trading
 - Home: https://opengrid.us
+
+Setup configs for Claude, Cursor, VS Code, Windsurf, and Cline: [OpenGrid MCP quickstart and config generator](../mcp-quickstart.html).
+

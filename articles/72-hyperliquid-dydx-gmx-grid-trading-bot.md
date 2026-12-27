@@ -8,7 +8,25 @@ canonical: "https://opengrid.us"
 
 # Hyperliquid, dYdX & GMX Grid Trading Bot Alternatives: Non-Custodial Multi-Chain Spot Grid Automation
 
-**At a glance:** Traders searching for **Hyperliquid**, **dYdX**, or **GMX** grid trading bots are usually evaluating on-chain decentralized exchange automation without centralized exchange custody. While Hyperliquid, dYdX, and GMX are well-known on-chain venues (particularly for perpetual derivatives and orderbook/oracle trading), **OpenGrid** ([opengrid.us](https://opengrid.us)) focuses on **non-custodial automated spot grid trading across all chains and any token right now today**—keeping your private keys inside your own **AWS Policy Signer**, with **built-in paper trading**, a **Scoped Agent API** (`https://opengrid.us/agent`), and a **public hosted MCP server** (`https://mcp.opengrid.us/mcp`).
+**Short answer:** A Hyperliquid grid trading bot places layered buy and sell orders across a chosen price range on a Hyperliquid market and tries to profit as price moves back and forth through those levels; dYdX and GMX grid workflows follow the same idea on their own venues. OpenGrid is a different option for grid traders: non-custodial automated spot grid trading on Solana through Jupiter, with private keys kept in the user's own **AWS Policy Signer**, free built-in [paper trading](https://opengrid.us/paper-trading), and a public hosted MCP server (`https://mcp.opengrid.us/mcp`).
+
+---
+
+## How a Hyperliquid Grid Trading Bot Works: Setup Checklist
+
+Most Hyperliquid grid bots, whether built into a venue tool or run by a third party, follow the same sequence. The table lists each decision and what to check before starting a grid.
+
+| Step | What it decides | What to check |
+| --- | --- | --- |
+| 1. Choose the market | Spot or perpetual market on Hyperliquid | Perpetual grids add margin, funding payments, and liquidation risk; spot grids do not |
+| 2. Set the price range | Lower and upper bounds of the grid | Outside the range the bot stops completing round trips and holds inventory on one side |
+| 3. Choose levels and spacing | Number of grid levels; arithmetic (equal price gaps) or geometric (equal percentage gaps) | The step between levels must exceed round-trip fees, or each completed cycle loses money |
+| 4. Allocate capital | Total amount and size per level | Leave margin buffer on perpetual grids so normal swings do not trigger liquidation |
+| 5. Decide custody and connection | Main wallet, or an API/agent wallet delegated to a bot | Know exactly what the delegated key can do, and whether it can withdraw |
+| 6. Test first | Testnet, paper mode, or small size | Confirm order placement, fills, and cancellation behavior before starting with size |
+| 7. Monitor and stop | Range exits, trend moves, and stop conditions | Record inventory value, not just completed round trips |
+
+The same checklist applies to spot grids on Solana. Spacing and fee drag are worked through in [Free Solana paper trading grid bot: spacing, range, and swap-fee drag](134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html) and the [sourced statistics on grid break-even spacing](137-solana-grid-trading-paper-trading-perps-sourced-statistics.html).
 
 ---
 

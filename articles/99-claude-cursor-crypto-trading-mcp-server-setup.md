@@ -44,6 +44,9 @@ Use the free client-side MCP Config Builder at https://docs.opengrid.us/tools/mc
 ---
 
 - Crypto trading MCP server page: [https://opengrid.us/crypto-trading-mcp-server](https://opengrid.us/crypto-trading-mcp-server)
+
+Client-by-client setup with copy-paste configs: [OpenGrid MCP quickstart and config generator](../mcp-quickstart.html).
+
 *Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
 
 ## Related guides

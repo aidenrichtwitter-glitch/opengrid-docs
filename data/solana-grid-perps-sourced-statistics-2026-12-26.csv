@@ -1,0 +1,25 @@
+statistic,value,unit,period_or_as_of,source_name,source_url
+Solana base fee per signature,5000,lamports,"current docs, checked 2026-12-26",Solana Docs: Fee Structure,https://solana.com/docs/core/fees/fee-structure
+Solana target slot time on mainnet,200,ms,docs checked 2026-12-26,Solana Docs: Compute Budget,https://solana.com/docs/core/fees/compute-budget
+Maximum compute units per transaction,1400000,CU,docs checked 2026-12-26,Solana Docs: Compute Budget,https://solana.com/docs/core/fees/compute-budget
+"Compute units per block (200 ms slots, SIMD-0286 active)",50000000,CU,docs checked 2026-12-26,Solana Docs: Compute Budget,https://solana.com/docs/core/fees/compute-budget
+Solana chain TVL,4071919009,USD,snapshot 2026-12-26 22:18 CT,DefiLlama,https://defillama.com/chain/solana
+"Solana DEX volume, 30 days",36026109633,USD,"trailing 30 days, checked 2026-12-26",DefiLlama,https://defillama.com/dexs/chain/solana
+"Solana DEX volume, 7 days",7536321822,USD,"trailing 7 days, checked 2026-12-26",DefiLlama,https://defillama.com/dexs/chain/solana
+"Jupiter Aggregator volume, 30 days",8071556410,USD,"trailing 30 days, checked 2026-12-26",DefiLlama,https://defillama.com/protocol/jupiter-aggregator
+"Jupiter Aggregator volume, all time",1449430867773,USD,checked 2026-12-26,DefiLlama,https://defillama.com/protocol/jupiter-aggregator
+"Jupiter Perpetual Exchange volume, 30 days",6316150973,USD,"trailing 30 days, checked 2026-12-26",DefiLlama,https://defillama.com/protocol/jupiter-perpetual-exchange
+"Jupiter Perpetual Exchange volume, all time",533672828131,USD,checked 2026-12-26,DefiLlama,https://defillama.com/protocol/jupiter-perpetual-exchange
+"Jupiter Perpetual Exchange fees, 30 days",9509686,USD,"trailing 30 days, checked 2026-12-26",DefiLlama,https://defillama.com/protocol/jupiter-perpetual-exchange
+Jupiter Perpetual Exchange TVL,551877786,USD,data point 2026-12-26 21:31 CT,DefiLlama,https://defillama.com/protocol/jupiter-perpetual-exchange
+"Jupiter Perps leverage range, JLP markets",1.1x-250x,multiple,docs checked 2026-12-26,Jupiter Docs: Perps,https://docs.jup.ag/user-docs/trade/perps
+"Jupiter Perps base fee, JLP markets",0.06,"percent of trade size, open and close",docs checked 2026-12-26,Jupiter Docs: Perps Fees,https://docs.jup.ag/user-docs/trade/perps/fees
+SOL price used for network-fee USD conversion,59.92,USD,last updated 2026-12-26 22:18 CT,CoinGecko,https://www.coingecko.com/en/coins/solana
+"Grid break-even geometric spacing, 0.05% fee tier, percentage costs only",0.100050,percent,computed 2026-12-26,grid_math.py using Solana fee formulas,https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html
+"Grid break-even geometric spacing, 0.15% fee tier, percentage costs only",0.300451,percent,computed 2026-12-26,grid_math.py using Solana fee formulas,https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html
+"Grid break-even geometric spacing, 0.25% fee tier, percentage costs only",0.501253,percent,computed 2026-12-26,grid_math.py using Solana fee formulas,https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html
+"Grid break-even geometric spacing, 0.50% fee tier, percentage costs only",1.005025,percent,computed 2026-12-26,grid_math.py using Solana fee formulas,https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html
+OpenGrid hosted MCP tools,52,"tools (3 keyless, 49 require X-API-Key)",keyless tools/list 2026-12-26,OpenGrid MCP server,https://mcp.opengrid.us/mcp
+OpenGrid paper leverage maximum,500x,"SOL, ETH, BTC on Solana devnet",page checked 2026-12-26,OpenGrid,https://opengrid.us/paper-leverage
+OpenGrid paper leverage daily faucet,10000 test USDC or 100 test SOL,test funds,page checked 2026-12-26,OpenGrid,https://opengrid.us/paper-leverage
+OpenGrid volume bot cycle,up to 9 buys + 1 sell,one atomic transaction,page checked 2026-12-26,OpenGrid,https://opengrid.us/volume-bot

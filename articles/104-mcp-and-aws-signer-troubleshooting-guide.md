@@ -129,6 +129,8 @@ In checks on 2026-12-22, requests sent with Python urllib's default user agent r
 
 No. In a non-custodial design such as OpenGrid's, private keys stay in the user's own signer, for OpenGrid the user's own AWS Policy Signer, and the MCP client only sends requests and an optional scoped API key.
 
+For first-time setup, use the [OpenGrid MCP quickstart: client config files and connection methods](../mcp-quickstart.html).
+
 ---
 *Licensed under CC BY 4.0. Source: [OpenGrid](https://opengrid.us) · [Docs Hub](https://docs.opengrid.us/). Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.*
 

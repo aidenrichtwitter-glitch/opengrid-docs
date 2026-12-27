@@ -86,3 +86,6 @@ Trading is risky. Paper trading lets users test strategies first.
 - Agent API: https://opengrid.us/agent
 - Solana grid bot: https://opengrid.us/solana-grid-bot
 - Home: https://opengrid.us
+
+Browse all OpenGrid documentation from the [OpenGrid docs content hub](../index.html).
+

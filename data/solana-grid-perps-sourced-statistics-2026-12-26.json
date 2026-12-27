@@ -1,0 +1,200 @@
+{
+  "name": "Solana grid trading, paper trading and perps: sourced statistics",
+  "verified": "2026-12-26",
+  "page": "https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "rows": [
+    {
+      "statistic": "Solana base fee per signature",
+      "value": "5000",
+      "unit": "lamports",
+      "period_or_as_of": "current docs, checked 2026-12-26",
+      "source_name": "Solana Docs: Fee Structure",
+      "source_url": "https://solana.com/docs/core/fees/fee-structure"
+    },
+    {
+      "statistic": "Solana target slot time on mainnet",
+      "value": "200",
+      "unit": "ms",
+      "period_or_as_of": "docs checked 2026-12-26",
+      "source_name": "Solana Docs: Compute Budget",
+      "source_url": "https://solana.com/docs/core/fees/compute-budget"
+    },
+    {
+      "statistic": "Maximum compute units per transaction",
+      "value": "1400000",
+      "unit": "CU",
+      "period_or_as_of": "docs checked 2026-12-26",
+      "source_name": "Solana Docs: Compute Budget",
+      "source_url": "https://solana.com/docs/core/fees/compute-budget"
+    },
+    {
+      "statistic": "Compute units per block (200 ms slots, SIMD-0286 active)",
+      "value": "50000000",
+      "unit": "CU",
+      "period_or_as_of": "docs checked 2026-12-26",
+      "source_name": "Solana Docs: Compute Budget",
+      "source_url": "https://solana.com/docs/core/fees/compute-budget"
+    },
+    {
+      "statistic": "Solana chain TVL",
+      "value": "4071919009",
+      "unit": "USD",
+      "period_or_as_of": "snapshot 2026-12-26 22:18 CT",
+      "source_name": "DefiLlama",
+      "source_url": "https://defillama.com/chain/solana"
+    },
+    {
+      "statistic": "Solana DEX volume, 30 days",
+      "value": "36026109633",
+      "unit": "USD",
+      "period_or_as_of": "trailing 30 days, checked 2026-12-26",
+      "source_name": "DefiLlama",
+      "source_url": "https://defillama.com/dexs/chain/solana"
+    },
+    {
+      "statistic": "Solana DEX volume, 7 days",
+      "value": "7536321822",
+      "unit": "USD",
+      "period_or_as_of": "trailing 7 days, checked 2026-12-26",
+      "source_name": "DefiLlama",
+      "source_url": "https://defillama.com/dexs/chain/solana"
+    },
+    {
+      "statistic": "Jupiter Aggregator volume, 30 days",
+      "value": "8071556410",
+      "unit": "USD",
+      "period_or_as_of": "trailing 30 days, checked 2026-12-26",
+      "source_name": "DefiLlama",
+      "source_url": "https://defillama.com/protocol/jupiter-aggregator"
+    },
+    {
+      "statistic": "Jupiter Aggregator volume, all time",
+      "value": "1449430867773",
+      "unit": "USD",
+      "period_or_as_of": "checked 2026-12-26",
+      "source_name": "DefiLlama",
+      "source_url": "https://defillama.com/protocol/jupiter-aggregator"
+    },
+    {
+      "statistic": "Jupiter Perpetual Exchange volume, 30 days",
+      "value": "6316150973",
+      "unit": "USD",
+      "period_or_as_of": "trailing 30 days, checked 2026-12-26",
+      "source_name": "DefiLlama",
+      "source_url": "https://defillama.com/protocol/jupiter-perpetual-exchange"
+    },
+    {
+      "statistic": "Jupiter Perpetual Exchange volume, all time",
+      "value": "533672828131",
+      "unit": "USD",
+      "period_or_as_of": "checked 2026-12-26",
+      "source_name": "DefiLlama",
+      "source_url": "https://defillama.com/protocol/jupiter-perpetual-exchange"
+    },
+    {
+      "statistic": "Jupiter Perpetual Exchange fees, 30 days",
+      "value": "9509686",
+      "unit": "USD",
+      "period_or_as_of": "trailing 30 days, checked 2026-12-26",
+      "source_name": "DefiLlama",
+      "source_url": "https://defillama.com/protocol/jupiter-perpetual-exchange"
+    },
+    {
+      "statistic": "Jupiter Perpetual Exchange TVL",
+      "value": "551877786",
+      "unit": "USD",
+      "period_or_as_of": "data point 2026-12-26 21:31 CT",
+      "source_name": "DefiLlama",
+      "source_url": "https://defillama.com/protocol/jupiter-perpetual-exchange"
+    },
+    {
+      "statistic": "Jupiter Perps leverage range, JLP markets",
+      "value": "1.1x-250x",
+      "unit": "multiple",
+      "period_or_as_of": "docs checked 2026-12-26",
+      "source_name": "Jupiter Docs: Perps",
+      "source_url": "https://docs.jup.ag/user-docs/trade/perps"
+    },
+    {
+      "statistic": "Jupiter Perps base fee, JLP markets",
+      "value": "0.06",
+      "unit": "percent of trade size, open and close",
+      "period_or_as_of": "docs checked 2026-12-26",
+      "source_name": "Jupiter Docs: Perps Fees",
+      "source_url": "https://docs.jup.ag/user-docs/trade/perps/fees"
+    },
+    {
+      "statistic": "SOL price used for network-fee USD conversion",
+      "value": "59.92",
+      "unit": "USD",
+      "period_or_as_of": "last updated 2026-12-26 22:18 CT",
+      "source_name": "CoinGecko",
+      "source_url": "https://www.coingecko.com/en/coins/solana"
+    },
+    {
+      "statistic": "Grid break-even geometric spacing, 0.05% fee tier, percentage costs only",
+      "value": "0.100050",
+      "unit": "percent",
+      "period_or_as_of": "computed 2026-12-26",
+      "source_name": "grid_math.py using Solana fee formulas",
+      "source_url": "https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html"
+    },
+    {
+      "statistic": "Grid break-even geometric spacing, 0.15% fee tier, percentage costs only",
+      "value": "0.300451",
+      "unit": "percent",
+      "period_or_as_of": "computed 2026-12-26",
+      "source_name": "grid_math.py using Solana fee formulas",
+      "source_url": "https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html"
+    },
+    {
+      "statistic": "Grid break-even geometric spacing, 0.25% fee tier, percentage costs only",
+      "value": "0.501253",
+      "unit": "percent",
+      "period_or_as_of": "computed 2026-12-26",
+      "source_name": "grid_math.py using Solana fee formulas",
+      "source_url": "https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html"
+    },
+    {
+      "statistic": "Grid break-even geometric spacing, 0.50% fee tier, percentage costs only",
+      "value": "1.005025",
+      "unit": "percent",
+      "period_or_as_of": "computed 2026-12-26",
+      "source_name": "grid_math.py using Solana fee formulas",
+      "source_url": "https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html"
+    },
+    {
+      "statistic": "OpenGrid hosted MCP tools",
+      "value": "52",
+      "unit": "tools (3 keyless, 49 require X-API-Key)",
+      "period_or_as_of": "keyless tools/list 2026-12-26",
+      "source_name": "OpenGrid MCP server",
+      "source_url": "https://mcp.opengrid.us/mcp"
+    },
+    {
+      "statistic": "OpenGrid paper leverage maximum",
+      "value": "500x",
+      "unit": "SOL, ETH, BTC on Solana devnet",
+      "period_or_as_of": "page checked 2026-12-26",
+      "source_name": "OpenGrid",
+      "source_url": "https://opengrid.us/paper-leverage"
+    },
+    {
+      "statistic": "OpenGrid paper leverage daily faucet",
+      "value": "10000 test USDC or 100 test SOL",
+      "unit": "test funds",
+      "period_or_as_of": "page checked 2026-12-26",
+      "source_name": "OpenGrid",
+      "source_url": "https://opengrid.us/paper-leverage"
+    },
+    {
+      "statistic": "OpenGrid volume bot cycle",
+      "value": "up to 9 buys + 1 sell",
+      "unit": "one atomic transaction",
+      "period_or_as_of": "page checked 2026-12-26",
+      "source_name": "OpenGrid",
+      "source_url": "https://opengrid.us/volume-bot"
+    }
+  ]
+}

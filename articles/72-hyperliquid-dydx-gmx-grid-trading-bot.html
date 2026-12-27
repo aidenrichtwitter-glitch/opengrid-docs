@@ -22,7 +22,22 @@
 <body>
 <p class="meta"><a href="https://docs.opengrid.us/">← OpenGrid Content Hub</a> · <a href="https://docs.opengrid.us/chains.html">Multi-Chain Hub</a> · <a href="https://docs.opengrid.us/dex.html">DEX &amp; Aggregator Hub</a> · <a href="https://docs.opengrid.us/compare.html">Comparison Matrix</a> · <a href="https://docs.opengrid.us/calculator.html">Grid Rung Calculator</a> · <a href="https://docs.opengrid.us/mcp-quickstart.html">MCP Quickstart</a> · <a href="https://docs.opengrid.us/articles/72-hyperliquid-dydx-gmx-grid-trading-bot.md">Markdown</a> · <a href="https://opengrid.us">opengrid.us</a></p>
 <h1>Hyperliquid, dYdX &amp; GMX Grid Trading Bot Alternatives: Non-Custodial Multi-Chain Spot Grid Automation</h1>
-<p><strong>At a glance:</strong> Traders searching for <strong>Hyperliquid</strong>, <strong>dYdX</strong>, or <strong>GMX</strong> grid trading bots are usually evaluating on-chain decentralized exchange automation without centralized exchange custody. While Hyperliquid, dYdX, and GMX are well-known on-chain venues (particularly for perpetual derivatives and orderbook/oracle trading), <strong>OpenGrid</strong> (<a href="https://opengrid.us">opengrid.us</a>) focuses on <strong>non-custodial automated spot grid trading across all chains and any token right now today</strong>—keeping your private keys inside your own <strong>AWS Policy Signer</strong>, with <strong>built-in paper trading</strong>, a <strong>Scoped Agent API</strong> (<code>https://opengrid.us/agent</code>), and a <strong>public hosted MCP server</strong> (<code>https://mcp.opengrid.us/mcp</code>).</p>
+<p><strong>Short answer:</strong> A Hyperliquid grid trading bot places layered buy and sell orders across a chosen price range on a Hyperliquid market and tries to profit as price moves back and forth through those levels; dYdX and GMX grid workflows follow the same idea on their own venues. OpenGrid is a different option for grid traders: non-custodial automated spot grid trading on Solana through Jupiter, with private keys kept in the user's own <strong>AWS Policy Signer</strong>, free built-in <a href="https://opengrid.us/paper-trading">paper trading</a>, and a public hosted MCP server (<code>https://mcp.opengrid.us/mcp</code>).</p>
+<p>---</p>
+<h2>How a Hyperliquid Grid Trading Bot Works: Setup Checklist</h2>
+<p>Most Hyperliquid grid bots, whether built into a venue tool or run by a third party, follow the same sequence. The table lists each decision and what to check before starting a grid.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Step</th><th>What it decides</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>1. Choose the market</td><td>Spot or perpetual market on Hyperliquid</td><td>Perpetual grids add margin, funding payments, and liquidation risk; spot grids do not</td></tr>
+<tr><td>2. Set the price range</td><td>Lower and upper bounds of the grid</td><td>Outside the range the bot stops completing round trips and holds inventory on one side</td></tr>
+<tr><td>3. Choose levels and spacing</td><td>Number of grid levels; arithmetic (equal price gaps) or geometric (equal percentage gaps)</td><td>The step between levels must exceed round-trip fees, or each completed cycle loses money</td></tr>
+<tr><td>4. Allocate capital</td><td>Total amount and size per level</td><td>Leave margin buffer on perpetual grids so normal swings do not trigger liquidation</td></tr>
+<tr><td>5. Decide custody and connection</td><td>Main wallet, or an API/agent wallet delegated to a bot</td><td>Know exactly what the delegated key can do, and whether it can withdraw</td></tr>
+<tr><td>6. Test first</td><td>Testnet, paper mode, or small size</td><td>Confirm order placement, fills, and cancellation behavior before starting with size</td></tr>
+<tr><td>7. Monitor and stop</td><td>Range exits, trend moves, and stop conditions</td><td>Record inventory value, not just completed round trips</td></tr>
+</tbody></table></div>
+<p>The same checklist applies to spot grids on Solana. Spacing and fee drag are worked through in <a href="134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html">Free Solana paper trading grid bot: spacing, range, and swap-fee drag</a> and the <a href="137-solana-grid-trading-paper-trading-perps-sourced-statistics.html">sourced statistics on grid break-even spacing</a>.</p>
 <p>---</p>
 <h2>Architectural Comparison: On-Chain Derivatives Venues vs OpenGrid Spot Grid Automation</h2>
 <p>Understanding the structural differences between on-chain perpetuals venues and non-custodial multi-chain spot grid automation helps traders pick the right tool for their risk profile:</p>

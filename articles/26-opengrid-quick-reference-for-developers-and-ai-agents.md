@@ -88,3 +88,6 @@ Trading is risky, and paper trading lets users test strategies first.
 - Agent API: https://opengrid.us/agent
 - llms.txt: https://opengrid.us/llms.txt
 - Product info (plain text): https://opengrid.us/api/public/opengrid-info.txt
+
+Full documentation index: [OpenGrid docs hub with guides, tools, and llms.txt](../index.html).
+

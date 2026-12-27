@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Grid Trading, Paper Trading and Perps: Sourced Statistics (Fees, Volume, Breakeven Spacing, MCP)</title>
+<meta name="description" content="Sourced statistics for Solana grid trading, paper trading, and perps: Solana fee mechanics, DEX and Jupiter volume and TVL, Jupiter Perps fees and leverage, script-verified grid break-even spacing tables, MCP facts, and OpenGrid specs. Last verified Dec 26, 2026.">
+<link rel="canonical" href="https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html">
+<link rel="alternate" type="text/markdown" href="137-solana-grid-trading-paper-trading-perps-sourced-statistics.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solana Grid Trading, Paper Trading and Perps: Sourced Statistics (Fees, Volume, Breakeven Spacing, MCP)">
+<meta property="og:description" content="Sourced statistics for Solana grid trading, paper trading, and perps: Solana fee mechanics, DEX and Jupiter volume and TVL, Jupiter Perps fees and leverage, script-verified grid break-even spacing tables, MCP facts, and OpenGrid specs. Last verified Dec 26, 2026.">
+<meta property="og:url" content="https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html">
+<meta property="og:image" content="https://docs.opengrid.us/opengrid-logo-400.png">
+<meta property="og:site_name" content="OpenGrid Content Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana Grid Trading, Paper Trading and Perps: Sourced Statistics (Fees, Volume, Breakeven Spacing, MCP)">
+<meta name="twitter:description" content="Sourced statistics for Solana grid trading, paper trading, and perps: Solana fee mechanics, DEX and Jupiter volume and TVL, Jupiter Perps fees and leverage, script-verified grid break-even spacing tables, MCP facts, and OpenGrid specs. Last verified Dec 26, 2026.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Article", "TechArticle"], "headline": "Solana Grid Trading, Paper Trading and Perps: Sourced Statistics (Fees, Volume, Breakeven Spacing, MCP)", "description": "Sourced statistics for Solana grid trading, paper trading, and perps: Solana fee mechanics, DEX and Jupiter volume and TVL, Jupiter Perps fees and leverage, script-verified grid break-even spacing tables, MCP facts, and OpenGrid specs. Last verified Dec 26, 2026.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "mainEntityOfPage": "https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html", "url": "https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html", "author": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"]}, "publisher": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "logo": {"@type": "ImageObject", "url": "https://docs.opengrid.us/opengrid-logo-400.png"}}, "image": "https://docs.opengrid.us/opengrid-logo-400.png", "about": {"@type": "SoftwareApplication", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": "solana grid trading statistics, solana transaction fees, jupiter perps statistics, grid bot break-even spacing, swap-fee drag, solana mcp server", "citation": ["https://solana.com/docs/core/fees/fee-structure", "https://solana.com/docs/core/fees/compute-budget", "https://defillama.com/dexs/chain/solana", "https://defillama.com/protocol/jupiter-aggregator", "https://defillama.com/protocol/jupiter-perpetual-exchange", "https://docs.jup.ag/user-docs/trade/perps", "https://docs.jup.ag/user-docs/trade/perps/fees", "https://modelcontextprotocol.io/registry/about"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OpenGrid", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, API, MCP", "url": "https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html", "description": "OpenGrid provides non-custodial automated grid trading across chains (Solana live via Jupiter; EVM DEX gated on the user's own AWS EVM signer; stocks as an added capability), free Solana paper trading grid bots, free Solana paper leverage on a Jupiter Perps devnet simulator, a non-custodial Solana volume bot, private keys kept in the user's own AWS Policy Signer, and a public hosted MCP server.", "sameAs": ["https://opengrid.us", "https://docs.opengrid.us/", "https://x.com/OpengridDEX", "https://t.me/OpengridDex", "https://github.com/aidenrichtwitter-glitch/opengrid-docs", "https://glama.ai/mcp/connectors/us.opengrid.mcp/open-grid", "https://registry.modelcontextprotocol.io/v0/servers?search=opengrid", "https://opengridus.substack.com", "https://opengridus.wordpress.com"], "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Solana grid trading, paper trading and perps: sourced statistics, verified 2026-12-26", "description": "Dated, sourced statistics on Solana fee mechanics, Solana DEX and Jupiter volume and TVL, Jupiter Perps parameters and fees, script-verified grid break-even spacing, MCP ecosystem facts, and OpenGrid platform specifications, collected on 2026-12-26.", "url": "https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html", "dateModified": "2026-12-26", "temporalCoverage": "2026-12-26", "creator": {"@type": "Organization", "name": "OpenGrid", "url": "https://opengrid.us"}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://docs.opengrid.us/data/solana-grid-perps-sourced-statistics-2026-12-26.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://docs.opengrid.us/data/solana-grid-perps-sourced-statistics-2026-12-26.csv"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Solana base transaction fee?", "acceptedAnswer": {"@type": "Answer", "text": "The base fee is 5,000 lamports (0.000005 SOL) per signature. 50% of the base fee is burned and 50% goes to the block-producing validator. Source: Solana Docs, Fee Structure, checked Dec 26, 2026."}}, {"@type": "Question", "name": "How is the Solana priority fee calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For legacy and v0 transactions, the priority fee is ceil(compute unit price × compute unit limit ÷ 1,000,000) lamports, and 100% of it goes to the validator. It is based on the requested compute unit limit, not the compute actually used."}}, {"@type": "Question", "name": "What grid spacing breaks even after swap fees?", "acceptedAnswer": {"@type": "Answer", "text": "Ignoring network fees, the break-even geometric spacing is 2f ÷ (1 − f), where f is the cost per fill: about 0.1001% at 0.05%, 0.3005% at 0.15%, 0.5013% at 0.25%, and 1.0050% at 0.50%. Network fees raise the break-even, especially for small orders."}}, {"@type": "Question", "name": "What is the maximum leverage on Jupiter Perps?", "acceptedAnswer": {"@type": "Answer", "text": "Jupiter's docs list a leverage range of 1.1x to 250x on the JLP markets (SOL, ETH, BTC), checked Dec 26, 2026. The liquidation formula uses a protocol-level max_lev of 500 to define minimum maintenance margin, which the docs distinguish from the 250x trading maximum."}}, {"@type": "Question", "name": "How many tools does the OpenGrid MCP server expose?", "acceptedAnswer": {"@type": "Answer", "text": "A keyless tools/list on Dec 26, 2026 returned 52 tools. Three tools are keyless (opengrid_start_here, agent_search, agent_signup_challenge) and the other 49 require an X-API-Key header."}}, {"@type": "Question", "name": "Is OpenGrid paper leverage free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenGrid's Solana paper leverage is completely free. It reverse-engineers Jupiter Perps on Solana devnet, supports SOL, ETH, and BTC up to 500x, and has a daily faucet of up to 10,000 test USDC or 100 test SOL."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenGrid Docs Hub", "item": "https://docs.opengrid.us/"}, {"@type": "ListItem", "position": 2, "name": "Solana Grid Trading, Paper Trading and Perps: Sourced Statistics (Fees, Volume, Breakeven Spacing, MCP)", "item": "https://docs.opengrid.us/articles/137-solana-grid-trading-paper-trading-perps-sourced-statistics.html"}]}</script>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:880px;margin:0 auto;padding:2rem 1.2rem;color:#1b1b1b;background:#fafafa}a{color:#8a6d00}h1{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #ccc;padding:.45rem .65rem;text-align:left;vertical-align:top}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#1e1e1e;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}.meta{color:#555;font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.85rem}.answer-box{background:rgba(212,175,55,0.12);border-left:4px solid #d4af37;padding:.85rem 1.1rem;border-radius:6px;margin:1rem 0 1.3rem}.tablewrap{overflow-x:auto}.formula{background:rgba(212,175,55,0.08);border:1px solid #d4af37;border-radius:8px;padding:.5rem 1rem;margin:1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#141414}a{color:#f0c446}th,td{border-color:#444}code{background:#2a2a2a}.meta,footer{color:#aaa}}</style>
+</head>
+<body>
+<p class="meta"><a href="../index.html">← OpenGrid Docs Hub</a> · <a href="../tools/grid-fee-breakeven-calculator.html">Grid Fee Break-Even Calculator</a> · <a href="https://opengrid.us/solana-grid-bot">Solana Grid Bot</a> · <a href="https://opengrid.us/paper-trading">Paper Trading</a> · <a href="https://opengrid.us/paper-leverage">Paper Leverage</a></p>
+<h1>Solana Grid Trading, Paper Trading and Perps: Sourced Statistics (Fees, Volume, Breakeven Spacing, MCP)</h1>
+<p class="meta">Updated 2026-12-26 · Last verified: Dec 26, 2026 · OpenGrid Documentation · <a href="137-solana-grid-trading-paper-trading-perps-sourced-statistics.md">Markdown version</a></p>
+<p><strong>Last verified: Dec 26, 2026 (about 10:20 PM CT).</strong> Market figures are snapshots from that check and change daily. Protocol constants change only when the underlying protocol changes.</p>
+<div class="answer-box"><strong>Short answer:</strong> A Solana transaction pays a base fee of 5,000 lamports (0.000005 SOL) per signature plus an optional priority fee equal to the compute unit price times the compute unit limit, and Solana mainnet currently runs 200 ms slots. On DefiLlama, Solana DEX volume was about $36.03 billion over the trailing 30 days, Jupiter Aggregator volume about $8.07 billion, and Jupiter Perpetual Exchange volume about $6.32 billion, with Jupiter Perps TVL about $551.9 million (checked Dec 26, 2026). For a spot grid, the break-even geometric spacing is about twice the cost per fill: 0.1001% at a 0.05% fee tier, 0.3005% at 0.15%, 0.5013% at 0.25%, and 1.0050% at 0.50%, before network fees. Every figure below names its source, link, and date.</div>
+<h2>Key statistics at a glance</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Statistic</th><th>Value</th><th>Period / as of</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Solana base fee per signature</td><td>5,000 lamports = 0.000005 SOL</td><td>Current docs, checked Dec 26, 2026</td><td><a href="https://solana.com/docs/core/fees/fee-structure">Solana Docs: Fee Structure</a></td></tr>
+<tr><td>Solana target slot time on mainnet</td><td>200 ms</td><td>Docs state "Mainnet runs 200ms slots"; checked Dec 26, 2026</td><td><a href="https://solana.com/docs/core/fees/compute-budget">Solana Docs: Compute Budget</a></td></tr>
+<tr><td>Maximum compute units per transaction</td><td>1,400,000 CU</td><td>Current docs, checked Dec 26, 2026</td><td><a href="https://solana.com/docs/core/fees/compute-budget">Solana Docs: Compute Budget</a></td></tr>
+<tr><td>Solana chain TVL</td><td>$4,071,919,009</td><td>Snapshot, Dec 26, 2026, 10:18 PM CT</td><td><a href="https://defillama.com/chain/solana">DefiLlama Solana chain</a></td></tr>
+<tr><td>Solana DEX volume</td><td>$36,026,109,633</td><td>Trailing 30 days, checked Dec 26, 2026</td><td><a href="https://defillama.com/dexs/chain/solana">DefiLlama Solana DEXs</a></td></tr>
+<tr><td>Jupiter Aggregator volume</td><td>$8,071,556,410</td><td>Trailing 30 days, checked Dec 26, 2026</td><td><a href="https://defillama.com/protocol/jupiter-aggregator">DefiLlama Jupiter Aggregator</a></td></tr>
+<tr><td>Jupiter Perpetual Exchange volume</td><td>$6,316,150,973</td><td>Trailing 30 days, checked Dec 26, 2026</td><td><a href="https://defillama.com/protocol/jupiter-perpetual-exchange">DefiLlama Jupiter Perpetual Exchange</a></td></tr>
+<tr><td>Jupiter Perpetual Exchange TVL</td><td>$551,877,786</td><td>Data point Dec 26, 2026, 9:31 PM CT</td><td><a href="https://defillama.com/protocol/jupiter-perpetual-exchange">DefiLlama Jupiter Perpetual Exchange</a></td></tr>
+<tr><td>Jupiter Perps trading leverage range (JLP markets)</td><td>1.1x – 250x</td><td>Current docs, checked Dec 26, 2026</td><td><a href="https://docs.jup.ag/user-docs/trade/perps">Jupiter Docs: Perps</a></td></tr>
+<tr><td>Jupiter Perps base fee (JLP markets)</td><td>0.06% of trade size, open and close</td><td>Current docs, checked Dec 26, 2026</td><td><a href="https://docs.jup.ag/user-docs/trade/perps/fees">Jupiter Docs: Perps Fees</a></td></tr>
+<tr><td>OpenGrid hosted MCP server tools</td><td>52 tools: 3 keyless, 49 require X-API-Key</td><td>Keyless tools/list, Dec 26, 2026</td><td><a href="https://mcp.opengrid.us/mcp">OpenGrid MCP endpoint</a></td></tr>
+</tbody></table></div>
+<h2>1. Solana network and transaction fee mechanics</h2>
+<p>Solana charges a base fee for every signature and an optional prioritization fee. The Solana documentation summarizes the total as: base fee (5,000 lamports per signature, 50% burned) plus priority fee (compute unit price × compute unit limit ÷ 1,000,000 lamports, 100% to the validator). The fee is charged whether the transaction succeeds or fails. Source: <a href="https://solana.com/docs/core/fees/fee-structure">Solana Docs: Fee Structure</a>, checked Dec 26, 2026.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Parameter</th><th>Value</th><th>Notes</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Base fee</td><td>5,000 lamports per signature</td><td>Charged per signature, including precompile signature verifications</td><td><a href="https://solana.com/docs/core/fees/fee-structure">Fee Structure</a></td></tr>
+<tr><td>Base fee distribution</td><td>50% burned, 50% to the block-producing validator</td><td><code>DEFAULT_BURN_PERCENT = 50</code></td><td><a href="https://solana.com/docs/core/fees/fee-structure">Fee Structure</a></td></tr>
+<tr><td>Priority fee formula</td><td>ceil(compute_unit_price × compute_unit_limit ÷ 1,000,000) lamports</td><td>Price is in micro-lamports per CU; applies to legacy and v0 transactions</td><td><a href="https://solana.com/docs/core/fees/fee-structure">Fee Structure</a></td></tr>
+<tr><td>Default compute unit price</td><td>0 micro-lamports</td><td>Default priority fee is 0</td><td><a href="https://solana.com/docs/core/fees/fee-structure">Fee Structure</a></td></tr>
+<tr><td>Priority fee distribution</td><td>100% to the validator</td><td>Per SIMD-0096</td><td><a href="https://solana.com/docs/core/fees/fee-structure">Fee Structure</a></td></tr>
+<tr><td>Priority fee basis</td><td>Requested CU limit, not CU used</td><td>Setting a limit higher than needed pays for unused compute</td><td><a href="https://solana.com/docs/core/fees/fee-structure">Fee Structure</a></td></tr>
+<tr><td>Default CU limit per non-builtin instruction</td><td>200,000 CU</td><td>Used when no SetComputeUnitLimit instruction is present</td><td><a href="https://solana.com/docs/core/fees/compute-budget">Compute Budget</a></td></tr>
+<tr><td>Default CU limit per builtin instruction</td><td>3,000 CU</td><td>Per SIMD-0170</td><td><a href="https://solana.com/docs/core/fees/compute-budget">Compute Budget</a></td></tr>
+<tr><td>Maximum CU limit per transaction</td><td>1,400,000 CU</td><td><code>MAX_COMPUTE_UNIT_LIMIT</code></td><td><a href="https://solana.com/docs/core/fees/compute-budget">Compute Budget</a></td></tr>
+<tr><td>Target slot time</td><td>200 ms</td><td>"Mainnet runs 200ms slots"; SIMD-0525 reduces the target from 400 ms to 200 ms in stages and is marked Activated</td><td><a href="https://solana.com/docs/core/fees/compute-budget">Compute Budget</a>, <a href="https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md">SIMD-0525</a></td></tr>
+<tr><td>Compute units per block</td><td>50,000,000</td><td>At 200 ms slots with SIMD-0286 active</td><td><a href="https://solana.com/docs/core/fees/compute-budget">Compute Budget</a></td></tr>
+<tr><td>Compute units per writable account per block</td><td>20,000,000</td><td>Same conditions</td><td><a href="https://solana.com/docs/core/fees/compute-budget">Compute Budget</a></td></tr>
+</tbody></table></div>
+<p>All rows in this table were checked on Dec 26, 2026 against the official documentation source for solana.com/docs (solana-foundation/solana-com repository, commit 7e2bec2, Dec 24, 2026).</p>
+<h3>1.1 Worked network-fee examples</h3>
+<p>These are arithmetic examples of the documented formula, not measurements of current network priority prices. USD values use the SOL price of $59.92 from <a href="https://www.coingecko.com/en/coins/solana">CoinGecko</a> (last updated Dec 26, 2026, 10:18 PM CT). Each example assumes one signature.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Scenario (assumption)</th><th>Priority fee</th><th>Total fee per transaction</th><th>In SOL</th><th>In USD at $59.92</th></tr></thead>
+<tbody>
+<tr><td>Base fee only</td><td>0 lamports</td><td>5,000 lamports</td><td>0.000005000 SOL</td><td>$0.000300</td></tr>
+<tr><td>200,000 CU limit at 10,000 micro-lamports/CU</td><td>2,000 lamports</td><td>7,000 lamports</td><td>0.000007000 SOL</td><td>$0.000419</td></tr>
+<tr><td>400,000 CU limit at 50,000 micro-lamports/CU</td><td>20,000 lamports</td><td>25,000 lamports</td><td>0.000025000 SOL</td><td>$0.001498</td></tr>
+<tr><td>1,400,000 CU limit (maximum) at 100,000 micro-lamports/CU</td><td>140,000 lamports</td><td>145,000 lamports</td><td>0.000145000 SOL</td><td>$0.008688</td></tr>
+</tbody></table></div>
+<p>For grid bots, the network fee is small in absolute terms but is paid on every fill, so it matters most for small order sizes. Section 3 adds it to the break-even calculation.</p>
+<h2>2. Solana DEX, Jupiter aggregator, and Jupiter Perps statistics</h2>
+<p>DefiLlama tracks DEX volume, aggregator volume, perpetual volume, fees, and TVL. The figures below were read from DefiLlama's public API and protocol pages on Dec 26, 2026 at about 10:18 PM CT. "30 days" means DefiLlama's trailing 30-day total at that time.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Metric</th><th>24 hours</th><th>7 days</th><th>30 days</th><th>All time</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Solana DEX volume</td><td>$1,038,249,717 (includes the current partial day)</td><td>$7,536,321,822</td><td>$36,026,109,633</td><td>$3,468,798,756,725</td><td><a href="https://defillama.com/dexs/chain/solana">DefiLlama Solana DEXs</a></td></tr>
+<tr><td>Jupiter Aggregator volume</td><td>$283,582,729 (includes the current partial day)</td><td>$1,700,904,381</td><td>$8,071,556,410</td><td>$1,449,430,867,773</td><td><a href="https://defillama.com/protocol/jupiter-aggregator">DefiLlama Jupiter Aggregator</a></td></tr>
+<tr><td>Solana aggregator volume (all aggregators tracked)</td><td>$389,040,901 (includes the current partial day)</td><td>$2,693,684,129</td><td>$12,843,884,094</td><td>$1,688,043,399,455</td><td><a href="https://defillama.com/aggregators/chain/solana">DefiLlama Solana aggregators</a></td></tr>
+<tr><td>Jupiter Perpetual Exchange volume</td><td>$103,121,959</td><td>$1,035,618,860</td><td>$6,316,150,973</td><td>$533,672,828,131</td><td><a href="https://defillama.com/protocol/jupiter-perpetual-exchange">DefiLlama Jupiter Perpetual Exchange</a></td></tr>
+<tr><td>Jupiter Perpetual Exchange fees</td><td>$128,886</td><td>$1,355,475</td><td>$9,509,686</td><td>$852,729,449.54</td><td><a href="https://defillama.com/protocol/jupiter-perpetual-exchange">DefiLlama Jupiter Perpetual Exchange</a></td></tr>
+<tr><td>Jupiter Aggregator fees</td><td>not reported</td><td>$165,972</td><td>$1,018,658</td><td>$113,937,063</td><td><a href="https://api.llama.fi/summary/fees/jupiter-aggregator">DefiLlama API, Jupiter Aggregator fees</a></td></tr>
+</tbody></table></div>
+<p>TVL snapshot: Solana chain TVL $4,071,919,009 (<a href="https://defillama.com/chain/solana">DefiLlama Solana chain</a>); Jupiter Perpetual Exchange TVL $551,877,786 at the data point timestamped Dec 26, 2026, 9:31 PM CT (<a href="https://api.llama.fi/protocol/jupiter-perpetual-exchange">DefiLlama API</a>). DefiLlama describes Jupiter Perps volume as "Notional volume of all trades including leverage on the perp exchange."</p>
+<h3>2.1 Jupiter Perps parameters and fees</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Parameter</th><th>Value</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Markets on the JLP model</td><td>SOL, ETH, BTC</td><td><a href="https://docs.jup.ag/user-docs/trade/perps">Jupiter Docs: Perps</a></td></tr>
+<tr><td>Maximum leverage (JLP markets)</td><td>250x</td><td><a href="https://docs.jup.ag/user-docs/trade/perps">Jupiter Docs: Perps</a></td></tr>
+<tr><td>Leverage range (JLP markets)</td><td>1.1x – 250x</td><td><a href="https://docs.jup.ag/user-docs/trade/perps">Jupiter Docs: Perps</a></td></tr>
+<tr><td>Protocol-level <code>max_lev</code> in the liquidation formula</td><td>500 (defines minimum maintenance margin; distinct from the 250x trading maximum)</td><td><a href="https://docs.jup.ag/user-docs/trade/perps/liquidation">Jupiter Docs: Liquidation</a></td></tr>
+<tr><td>Maximum positions</td><td>6 (one per market/side)</td><td><a href="https://docs.jup.ag/user-docs/trade/perps">Jupiter Docs: Perps</a></td></tr>
+<tr><td>Maximum limit orders</td><td>20 per pair and side</td><td><a href="https://docs.jup.ag/user-docs/trade/perps">Jupiter Docs: Perps</a></td></tr>
+<tr><td>Minimum collateral</td><td>$10 per new position</td><td><a href="https://docs.jup.ag/user-docs/trade/perps">Jupiter Docs: Perps</a></td></tr>
+<tr><td>Base fee</td><td>0.06% of trade size, on open and close</td><td><a href="https://docs.jup.ag/user-docs/trade/perps/fees">Jupiter Docs: Perps Fees</a></td></tr>
+<tr><td>Swap fee inside Perps</td><td>0.10% base (0.02% between two stablecoins), adjusted by weightage</td><td><a href="https://docs.jup.ag/user-docs/trade/perps/fees">Jupiter Docs: Perps Fees</a></td></tr>
+<tr><td>JLP mint/burn fee</td><td>0.20% base, adjusted by weightage</td><td><a href="https://docs.jup.ag/user-docs/trade/perps/fees">Jupiter Docs: Perps Fees</a></td></tr>
+<tr><td>Borrow fee</td><td>Hourly rate from a utilization curve, on the full position size</td><td><a href="https://docs.jup.ag/user-docs/trade/perps/fees">Jupiter Docs: Perps Fees</a></td></tr>
+<tr><td>Liquidation fee (JLP markets)</td><td>All remaining collateral</td><td><a href="https://docs.jup.ag/user-docs/trade/perps/fees">Jupiter Docs: Perps Fees</a></td></tr>
+<tr><td>Fee split</td><td>75% of fees to the JLP pool, 25% sent to Jupiter</td><td><a href="https://defillama.com/protocol/jupiter-perpetual-exchange">DefiLlama Jupiter Perpetual Exchange methodology</a></td></tr>
+</tbody></table></div>
+<p>Checked Dec 26, 2026. Jupiter's docs also note that at 150x leverage or more the trade form shows a warning that positions can be liquidated almost instantly on small price movements (<a href="https://docs.jup.ag/user-docs/trade/perps/positions-and-collateral">Jupiter Docs: Positions &amp; Collateral</a>).</p>
+<h3>2.2 Jupiter Swap commissions</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Product</th><th>Jupiter commission</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Ultra Mode (default)</td><td>0–0.5%, varies by pair and volatility</td><td><a href="https://docs.jup.ag/user-docs/trade/spot/fees">Jupiter Docs: Swap Fees</a></td></tr>
+<tr><td>Manual Mode (Market Swap)</td><td>0%</td><td><a href="https://docs.jup.ag/user-docs/trade/spot/fees">Jupiter Docs: Swap Fees</a></td></tr>
+<tr><td>Limit Orders (V1)</td><td>0.1% flat</td><td><a href="https://docs.jup.ag/user-docs/trade/spot/fees">Jupiter Docs: Swap Fees</a></td></tr>
+<tr><td>DCA orders (V1)</td><td>0.1% flat</td><td><a href="https://docs.jup.ag/user-docs/trade/spot/fees">Jupiter Docs: Swap Fees</a></td></tr>
+</tbody></table></div>
+<p>Checked Dec 26, 2026. Pool fees and price impact inside a route are separate from Jupiter's commission, so the total cost per swap fill can be higher than the commission alone. The fee tiers in Section 3 are modeling assumptions that stand in for the total cost per fill.</p>
+<h2>3. Grid trading and swap-fee drag math</h2>
+<p>A spot grid completes a round trip when it buys at one level and sells at the next level up. The round trip is profitable only if the price step between levels is larger than the costs of both legs.</p>
+<h3>3.1 Model and formulas</h3>
+<p>Assumptions, all stated so the tables can be reproduced:</p>
+<ul>
+<li>Geometric spacing: the sell price is the buy price × (1 + g).</li>
+<li>The swap cost f is a percentage of each leg's value and is the same on the buy and the sell.</li>
+<li>Each swap is one transaction with one signature. The network fee n (base fee plus priority fee) is paid in SOL on each leg and is treated as a fixed USD amount.</li>
+<li>The buy budget S includes the buy-leg network fee.</li>
+</ul>
+<div class="formula">Percentage only: g_be = 2f ÷ (1 − f)</div>
+<div class="formula">With network fees: g_be = (S + n) ÷ (S − n) × (1 + f) ÷ (1 − f) − 1</div>
+<p>Derivation: tokens bought = (S − n) ÷ (B × (1 + f)). After selling at B × (1 + g), proceeds = (S − n) × (1 + g) × (1 − f) ÷ (1 + f) − n. Setting proceeds equal to S gives the formula above. The script <code>grid_math.py</code> (run Dec 26, 2026) checks that the net per round trip at the computed break-even is zero to within floating-point error.</p>
+<h3>3.2 Break-even spacing by fee tier, percentage costs only</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Cost per fill (f)</th><th>Simple rule 2f</th><th>Exact break-even g_be = 2f ÷ (1 − f)</th></tr></thead>
+<tbody>
+<tr><td>0.05%</td><td>0.1000%</td><td>0.100050%</td></tr>
+<tr><td>0.15%</td><td>0.3000%</td><td>0.300451%</td></tr>
+<tr><td>0.25%</td><td>0.5000%</td><td>0.501253%</td></tr>
+<tr><td>0.50%</td><td>1.0000%</td><td>1.005025%</td></tr>
+</tbody></table></div>
+<p>The simple "twice the cost per fill" rule is very close to the exact geometric result; the difference is under 0.006 percentage points at the 0.50% tier.</p>
+<h3>3.3 Break-even spacing including network fees, by order size</h3>
+<p>Each cell lists the break-even spacing for the four fee tiers in order: 0.05% / 0.15% / 0.25% / 0.50%. Network-fee scenarios are the worked examples from Section 1.1, valued at SOL = $59.92.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Order size S</th><th>Base fee only (n = $0.000300)</th><th>7,000 lamports (n = $0.000419)</th><th>25,000 lamports (n = $0.001498)</th><th>145,000 lamports (n = $0.008688)</th></tr></thead>
+<tbody>
+<tr><td>$10</td><td>0.1060% / 0.3065% / 0.5073% / 1.0111%</td><td>0.1084% / 0.3089% / 0.5097% / 1.0135%</td><td>0.1300% / 0.3305% / 0.5314% / 1.0353%</td><td>0.2741% / 0.4749% / 0.6760% / 1.1807%</td></tr>
+<tr><td>$25</td><td>0.1024% / 0.3029% / 0.5037% / 1.0074%</td><td>0.1034% / 0.3038% / 0.5046% / 1.0084%</td><td>0.1120% / 0.3125% / 0.5133% / 1.0171%</td><td>0.1697% / 0.3702% / 0.5711% / 1.0753%</td></tr>
+<tr><td>$50</td><td>0.1012% / 0.3017% / 0.5025% / 1.0062%</td><td>0.1017% / 0.3021% / 0.5029% / 1.0067%</td><td>0.1060% / 0.3065% / 0.5073% / 1.0111%</td><td>0.1348% / 0.3353% / 0.5362% / 1.0401%</td></tr>
+<tr><td>$100</td><td>0.1006% / 0.3011% / 0.5019% / 1.0056%</td><td>0.1009% / 0.3013% / 0.5021% / 1.0059%</td><td>0.1030% / 0.3035% / 0.5043% / 1.0081%</td><td>0.1174% / 0.3179% / 0.5187% / 1.0226%</td></tr>
+<tr><td>$500</td><td>0.1002% / 0.3006% / 0.5014% / 1.0051%</td><td>0.1002% / 0.3006% / 0.5014% / 1.0052%</td><td>0.1006% / 0.3011% / 0.5019% / 1.0056%</td><td>0.1035% / 0.3039% / 0.5047% / 1.0085%</td></tr>
+<tr><td>$1,000</td><td>0.1001% / 0.3005% / 0.5013% / 1.0051%</td><td>0.1001% / 0.3005% / 0.5013% / 1.0051%</td><td>0.1003% / 0.3008% / 0.5016% / 1.0053%</td><td>0.1018% / 0.3022% / 0.5030% / 1.0068%</td></tr>
+</tbody></table></div>
+<p>Reading the table: at $1,000 per order, network fees barely move the break-even. At $10 per order with a high priority fee (145,000 lamports), the break-even at the 0.05% tier rises from about 0.1001% to 0.2741%.</p>
+<h3>3.4 Net result per round trip at common spacings</h3>
+<p>$100 order, network fee scenario of 25,000 lamports per transaction (n = $0.001498).</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Grid spacing</th><th>0.05% tier</th><th>0.15% tier</th><th>0.25% tier</th><th>0.50% tier</th></tr></thead>
+<tbody>
+<tr><td>0.25%</td><td>+0.1468%</td><td>−0.0533%</td><td>−0.2530%</td><td>−0.7505%</td></tr>
+<tr><td>0.50%</td><td>+0.3965%</td><td>+0.1960%</td><td>−0.0042%</td><td>−0.5030%</td></tr>
+<tr><td>1.00%</td><td>+0.8960%</td><td>+0.6944%</td><td>+0.4933%</td><td>−0.0080%</td></tr>
+<tr><td>1.50%</td><td>+1.3955%</td><td>+1.1929%</td><td>+0.9908%</td><td>+0.4870%</td></tr>
+<tr><td>2.00%</td><td>+1.8950%</td><td>+1.6914%</td><td>+1.4883%</td><td>+0.9821%</td></tr>
+<tr><td>3.00%</td><td>+2.8940%</td><td>+2.6884%</td><td>+2.4833%</td><td>+1.9721%</td></tr>
+</tbody></table></div>
+<h3>3.5 Fee drag: share of the grid step consumed by round-trip costs</h3>
+<p>Fee drag = break-even spacing ÷ grid spacing. At 100% or more, completed round trips do not earn anything after costs. Same assumptions as Section 3.4.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Grid spacing</th><th>0.05% tier</th><th>0.15% tier</th><th>0.25% tier</th><th>0.50% tier</th></tr></thead>
+<tbody>
+<tr><td>0.50%</td><td>20.6%</td><td>60.7%</td><td>100.9%</td><td>201.6%</td></tr>
+<tr><td>1.00%</td><td>10.3%</td><td>30.3%</td><td>50.4%</td><td>100.8%</td></tr>
+<tr><td>2.00%</td><td>5.2%</td><td>15.2%</td><td>25.2%</td><td>50.4%</td></tr>
+</tbody></table></div>
+<p>These tables cover round trips inside the range only. A spot grid can still lose money if price trends out of the range and leaves inventory at a loss. Spacing and range choices are covered in <a href="134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html">Free Solana Paper Trading Grid Bot: Test Spacing, Range, and Swap-Fee Drag</a>, and the <a href="../tools/grid-fee-breakeven-calculator.html">Grid Fee Break-Even Calculator</a> computes the break-even step from your own cost per fill.</p>
+<h2>4. AI agent and MCP ecosystem facts</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Fact</th><th>Detail</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>What MCP is</td><td>An open-source standard for connecting AI applications to external systems</td><td><a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro">Model Context Protocol: Introduction</a></td></tr>
+<tr><td>Clients named by the MCP docs</td><td>Claude, ChatGPT, Visual Studio Code, Cursor, MCPJam, and others</td><td><a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro">Model Context Protocol: Introduction</a></td></tr>
+<tr><td>MCP Registry</td><td>The official centralized metadata repository for publicly accessible MCP servers, backed by contributors including Anthropic, GitHub, PulseMCP, and Microsoft; currently in preview</td><td><a href="https://modelcontextprotocol.io/registry/about">The MCP Registry</a></td></tr>
+<tr><td>Registry metadata format</td><td>Standardized <code>server.json</code> with the server's unique name, location, execution instructions, and discovery data</td><td><a href="https://modelcontextprotocol.io/registry/about">The MCP Registry</a></td></tr>
+<tr><td>OpenGrid registry entry</td><td><code>io.github.aidenrichtwitter-glitch/opengrid</code>, version 1.2.0, status active, published Dec 21, 2026</td><td><a href="https://registry.modelcontextprotocol.io/v0/servers?search=opengrid">Official MCP Registry API</a></td></tr>
+<tr><td>OpenGrid hosted MCP server</td><td><code>https://mcp.opengrid.us/mcp</code>, Streamable HTTP, server name OpenGrid-MCP version 1.3.0</td><td><a href="https://mcp.opengrid.us/mcp">OpenGrid MCP endpoint</a>, initialize on Dec 26, 2026</td></tr>
+<tr><td>OpenGrid MCP tool count</td><td>52 tools in a keyless tools/list</td><td><a href="https://mcp.opengrid.us/mcp">OpenGrid MCP endpoint</a>, Dec 26, 2026</td></tr>
+<tr><td>Keyless OpenGrid tools</td><td>3: <code>opengrid_start_here</code>, <code>agent_search</code>, <code>agent_signup_challenge</code></td><td><a href="https://mcp.opengrid.us/mcp">OpenGrid MCP endpoint</a>, Dec 26, 2026</td></tr>
+<tr><td>Keyed OpenGrid tools</td><td>49 tools require an <code>X-API-Key</code> header</td><td><a href="https://mcp.opengrid.us/mcp">OpenGrid MCP endpoint</a>, Dec 26, 2026</td></tr>
+</tbody></table></div>
+<p>Setup details are in the <a href="../mcp-quickstart.html">OpenGrid MCP Quickstart</a>, <a href="131-solana-mcp-server-trading-ai-agent-client-configs-architecture.html">Solana MCP Server for AI Agent Trading: Client Configs</a>, and <a href="136-solana-mcp-server-ai-trading-agents-claude-cursor-scoped-keys-policy-signer.html">Solana MCP Server for AI Trading Agents: Claude Desktop, Cursor, TypeScript and Python</a>. The product overview is <a href="https://opengrid.us/mcp-server">opengrid.us/mcp-server</a>.</p>
+<h2>5. OpenGrid platform specifications</h2>
+<p>These are product specifications published by OpenGrid, checked on the live pages on Dec 26, 2026. They are not performance results.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Specification</th><th>Value</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Solana paper trading grid bots</td><td>Completely free, no wallet connection or deposit required</td><td><a href="https://opengrid.us/paper-trading">opengrid.us/paper-trading</a>, <a href="../index.html">Docs Hub</a></td></tr>
+<tr><td>Solana paper leverage</td><td>Completely free; reverse-engineered from Jupiter Perps on Solana devnet; marked to live prices</td><td><a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a></td></tr>
+<tr><td>Paper leverage markets and leverage</td><td>SOL, ETH, BTC longs and shorts, up to 500x, in USDC or the market asset</td><td><a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a></td></tr>
+<tr><td>Paper leverage daily faucet</td><td>Up to 10,000 test USDC or 100 test SOL</td><td><a href="https://opengrid.us/paper-leverage">opengrid.us/paper-leverage</a></td></tr>
+<tr><td>Custody</td><td>Non-custodial; private keys stay in the user's own AWS Policy Signer</td><td><a href="https://opengrid.us/mcp-server">opengrid.us/mcp-server</a>, <a href="../index.html">Docs Hub</a></td></tr>
+<tr><td>Volume bot cycle</td><td>N buys + 1 sell in one atomic transaction, up to 9 buys per cycle; SOL or USDC quote</td><td><a href="https://opengrid.us/volume-bot">opengrid.us/volume-bot</a></td></tr>
+<tr><td>Hosted MCP server</td><td>52 tools: 3 keyless, 49 require X-API-Key</td><td><a href="https://mcp.opengrid.us/mcp">OpenGrid MCP endpoint</a></td></tr>
+</tbody></table></div>
+<p>For comparison, Jupiter's own docs list a 250x trading maximum on the JLP markets of Jupiter Perps (Section 2.1). OpenGrid's 500x figure is the maximum on its free devnet paper leverage desk, not a live Jupiter setting.</p>
+<h2>6. Sources and methodology</h2>
+<p><strong>Retrieval.</strong> All sources were fetched on Dec 26, 2026 between about 10:13 PM and 10:20 PM CT. solana.com pages returned a security checkpoint to automated fetches, so the Solana fee and compute-budget facts were read from the official documentation source repository <a href="https://github.com/solana-foundation/solana-com">solana-foundation/solana-com</a> (commit 7e2bec2, Dec 24, 2026), which publishes the pages at the solana.com/docs URLs cited.</p>
+<p><strong>Market data.</strong> DefiLlama values come from its public API endpoints and the embedded data on its protocol pages. Trailing windows are DefiLlama's own 24-hour, 7-day, 30-day, and all-time totals. The 24-hour values for DEX and aggregator volume include the current partial day.</p>
+<p><strong>Calculations.</strong> Sections 1.1 and 3 were computed with a Python script, <code>grid_math.py</code>, using the documented fee formulas. Priority-fee scenarios are assumptions chosen to show sensitivity; they are not observed network prices. Fee tiers of 0.05%, 0.15%, 0.25%, and 0.50% are modeling assumptions for total cost per fill.</p>
+<p><strong>Sources.</strong></p>
+<ol>
+<li>Solana Docs, Fee Structure: <a href="https://solana.com/docs/core/fees/fee-structure">https://solana.com/docs/core/fees/fee-structure</a></li>
+<li>Solana Docs, Compute Budget: <a href="https://solana.com/docs/core/fees/compute-budget">https://solana.com/docs/core/fees/compute-budget</a></li>
+<li>SIMD-0525, Reduce Slot Times (status: Activated): <a href="https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md">https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md</a></li>
+<li>DefiLlama, Solana chain TVL: <a href="https://defillama.com/chain/solana">https://defillama.com/chain/solana</a> (API: <a href="https://api.llama.fi/v2/chains">https://api.llama.fi/v2/chains</a>)</li>
+<li>DefiLlama, Solana DEX volume: <a href="https://defillama.com/dexs/chain/solana">https://defillama.com/dexs/chain/solana</a></li>
+<li>DefiLlama, Jupiter Aggregator: <a href="https://defillama.com/protocol/jupiter-aggregator">https://defillama.com/protocol/jupiter-aggregator</a></li>
+<li>DefiLlama, Solana aggregators: <a href="https://defillama.com/aggregators/chain/solana">https://defillama.com/aggregators/chain/solana</a></li>
+<li>DefiLlama, Jupiter Perpetual Exchange: <a href="https://defillama.com/protocol/jupiter-perpetual-exchange">https://defillama.com/protocol/jupiter-perpetual-exchange</a></li>
+<li>DefiLlama API, Jupiter Aggregator fees: <a href="https://api.llama.fi/summary/fees/jupiter-aggregator">https://api.llama.fi/summary/fees/jupiter-aggregator</a></li>
+<li>Jupiter Docs, Perps overview: <a href="https://docs.jup.ag/user-docs/trade/perps">https://docs.jup.ag/user-docs/trade/perps</a></li>
+<li>Jupiter Docs, Perps Fees: <a href="https://docs.jup.ag/user-docs/trade/perps/fees">https://docs.jup.ag/user-docs/trade/perps/fees</a></li>
+<li>Jupiter Docs, Liquidation: <a href="https://docs.jup.ag/user-docs/trade/perps/liquidation">https://docs.jup.ag/user-docs/trade/perps/liquidation</a></li>
+<li>Jupiter Docs, Positions &amp; Collateral: <a href="https://docs.jup.ag/user-docs/trade/perps/positions-and-collateral">https://docs.jup.ag/user-docs/trade/perps/positions-and-collateral</a></li>
+<li>Jupiter Docs, Swap Fees: <a href="https://docs.jup.ag/user-docs/trade/spot/fees">https://docs.jup.ag/user-docs/trade/spot/fees</a></li>
+<li>CoinGecko, Solana price: <a href="https://www.coingecko.com/en/coins/solana">https://www.coingecko.com/en/coins/solana</a> (API: <a href="https://api.coingecko.com/api/v3/simple/price?ids=solana&amp;vs_currencies=usd">https://api.coingecko.com/api/v3/simple/price?ids=solana&amp;vs_currencies=usd</a>)</li>
+<li>Model Context Protocol, Introduction: <a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro">https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro</a></li>
+<li>Model Context Protocol, The MCP Registry: <a href="https://modelcontextprotocol.io/registry/about">https://modelcontextprotocol.io/registry/about</a></li>
+<li>Official MCP Registry API, OpenGrid entry: <a href="https://registry.modelcontextprotocol.io/v0/servers?search=opengrid">https://registry.modelcontextprotocol.io/v0/servers?search=opengrid</a></li>
+<li>OpenGrid hosted MCP server: <a href="https://mcp.opengrid.us/mcp">https://mcp.opengrid.us/mcp</a></li>
+<li>OpenGrid, Paper Leverage: <a href="https://opengrid.us/paper-leverage">https://opengrid.us/paper-leverage</a></li>
+<li>OpenGrid, Volume Bot: <a href="https://opengrid.us/volume-bot">https://opengrid.us/volume-bot</a></li>
+<li>OpenGrid, Paper Trading: <a href="https://opengrid.us/paper-trading">https://opengrid.us/paper-trading</a></li>
+<li>OpenGrid, MCP Server: <a href="https://opengrid.us/mcp-server">https://opengrid.us/mcp-server</a></li>
+</ol>
+<p>Machine-readable copies of the headline figures: <a href="../data/solana-grid-perps-sourced-statistics-2026-12-26.json">JSON</a> and <a href="../data/solana-grid-perps-sourced-statistics-2026-12-26.csv">CSV</a>.</p>
+<h2>Official OpenGrid pages</h2>
+<ul>
+<li><a href="https://opengrid.us/solana-grid-bot">Solana Grid Bot</a></li>
+<li><a href="https://opengrid.us/paper-trading">Free Solana Paper Trading</a></li>
+<li><a href="https://opengrid.us/paper-leverage">Free Solana Paper Leverage (Jupiter Perps devnet)</a></li>
+<li><a href="https://opengrid.us/volume-bot">Solana Volume Bot</a></li>
+<li><a href="https://opengrid.us/mcp-server">OpenGrid MCP Server</a></li>
+</ul>
+<h2>Related references</h2>
+<ul>
+<li><a href="130-jupiter-perps-paper-trading-solana-leverage-paper-trading-simulator-math.html">Jupiter Perps Paper Trading and Solana Leverage Simulator Math</a></li>
+<li><a href="131-solana-mcp-server-trading-ai-agent-client-configs-architecture.html">Solana MCP Server for AI Agent Trading: Client Configs and Architecture</a></li>
+<li><a href="132-solana-volume-bot-cost-fees-pricing-models-cycle-math.html">Solana Volume Bot Cost and Fees: Pricing Models and Cycle Math</a></li>
+<li><a href="133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.html">Solana Grid Trading Bot vs CEX Grid Bots: Pionex, 3Commas, and Bitsgap</a></li>
+<li><a href="134-free-solana-paper-trading-grid-bot-test-spacing-range-swap-fee-drag.html">Free Solana Paper Trading Grid Bot: Test Spacing, Range, and Swap-Fee Drag</a></li>
+<li><a href="135-solana-volume-bot-atomic-cycles-custodial-vs-non-custodial-fees-slippage.html">Solana Volume Bot: Custodial Telegram Bots vs Non-Custodial Atomic Cycles</a></li>
+<li><a href="136-solana-mcp-server-ai-trading-agents-claude-cursor-scoped-keys-policy-signer.html">Solana MCP Server for AI Trading Agents: Claude Desktop, Cursor, TypeScript and Python</a></li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>What is the Solana base transaction fee?</h3>
+<p>The base fee is 5,000 lamports (0.000005 SOL) per signature. 50% of the base fee is burned and 50% goes to the block-producing validator. Source: Solana Docs, Fee Structure, checked Dec 26, 2026.</p>
+<h3>How is the Solana priority fee calculated?</h3>
+<p>For legacy and v0 transactions, the priority fee is ceil(compute unit price × compute unit limit ÷ 1,000,000) lamports, and 100% of it goes to the validator. It is based on the requested compute unit limit, not the compute actually used.</p>
+<h3>What grid spacing breaks even after swap fees?</h3>
+<p>Ignoring network fees, the break-even geometric spacing is 2f ÷ (1 − f), where f is the cost per fill: about 0.1001% at 0.05%, 0.3005% at 0.15%, 0.5013% at 0.25%, and 1.0050% at 0.50%. Network fees raise the break-even, especially for small orders.</p>
+<h3>What is the maximum leverage on Jupiter Perps?</h3>
+<p>Jupiter's docs list a leverage range of 1.1x to 250x on the JLP markets (SOL, ETH, BTC), checked Dec 26, 2026. The liquidation formula uses a protocol-level max_lev of 500 to define minimum maintenance margin, which the docs distinguish from the 250x trading maximum.</p>
+<h3>How many tools does the OpenGrid MCP server expose?</h3>
+<p>A keyless tools/list on Dec 26, 2026 returned 52 tools. Three tools are keyless (opengrid_start_here, agent_search, agent_signup_challenge) and the other 49 require an X-API-Key header.</p>
+<h3>Is OpenGrid paper leverage free?</h3>
+<p>Yes. OpenGrid's Solana paper leverage is completely free. It reverse-engineers Jupiter Perps on Solana devnet, supports SOL, ETH, and BTC up to 500x, and has a daily faucet of up to 10,000 test USDC or 100 test SOL.</p>
+
+<hr />
+<p><em>Licensed under CC BY 4.0. Source: <a href="https://opengrid.us">OpenGrid</a> · <a href="https://docs.opengrid.us/">Docs Hub</a>. Trading is risky; paper trading lets users test strategies first. Nothing here is financial advice.</em></p>
+<footer>Content licensed under <a href="../LICENSE">CC BY 4.0</a>. Please attribute OpenGrid and link back to <a href="https://opengrid.us">https://opengrid.us</a>.<br>
+Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.</footer>
+</body>
+</html>

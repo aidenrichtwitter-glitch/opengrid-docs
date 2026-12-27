@@ -152,4 +152,4 @@ Through the Scoped Agent API at https://opengrid.us/agent or the hosted MCP serv
 - [Cryptohopper & Coinrule Alternatives](../articles/74-cryptohopper-coinrule-alternatives.html)
 - [Crypto Grid Trading Bot Comparison Matrix (2026)](../articles/52-crypto-grid-trading-comparison-matrix-2026.html)
 - [Solana grid trading bot vs CEX grid bots: Pionex, 3Commas, and Bitsgap](133-solana-grid-bot-vs-cex-grid-bots-pionex-3commas-bitsgap-custody-fees.md)
-
+- [Hyperliquid, dYdX, and GMX grid trading bot comparison and setup checklist](72-hyperliquid-dydx-gmx-grid-trading-bot.html)
