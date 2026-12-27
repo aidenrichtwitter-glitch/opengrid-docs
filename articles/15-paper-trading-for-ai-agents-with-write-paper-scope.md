@@ -73,3 +73,7 @@ Trading is risky, and paper results do not predict live results. Paper trading l
 - Agent API: https://opengrid.us/agent
 - Product info (plain text): https://opengrid.us/api/public/opengrid-info.txt
 - llms.txt: https://opengrid.us/llms.txt
+
+## Related guides
+
+- [Solana MCP server for AI trading agents: Claude Desktop, Cursor, TypeScript and Python setup with scoped keys](136-solana-mcp-server-ai-trading-agents-claude-cursor-scoped-keys-policy-signer.html)

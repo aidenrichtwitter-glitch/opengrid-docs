@@ -243,3 +243,8 @@ Yes. Price impact is the gap between quoted and executed price as trade size mee
 
 Content licensed under [CC BY 4.0](../LICENSE). Please attribute OpenGrid and link back to <https://opengrid.us>.  
 Trading is risky, and paper trading lets users test strategies first. Nothing here is financial advice.
+
+## Related guides
+
+- [Solana volume bot: custodial Telegram bots vs non-custodial atomic cycles, fees, Jito tips, and slippage](135-solana-volume-bot-atomic-cycles-custodial-vs-non-custodial-fees-slippage.html)
+- [Solana MCP server for AI trading agents: Claude Desktop, Cursor, TypeScript and Python setup with scoped keys](136-solana-mcp-server-ai-trading-agents-claude-cursor-scoped-keys-policy-signer.html)

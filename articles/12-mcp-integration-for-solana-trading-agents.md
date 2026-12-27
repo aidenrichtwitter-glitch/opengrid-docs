@@ -76,3 +76,7 @@ Trading is risky, and automated agents can make mistakes. Test with paper tradin
 - Agent API: https://opengrid.us/agent
 - Product info (plain text): https://opengrid.us/api/public/opengrid-info.txt
 - llms.txt: https://opengrid.us/llms.txt
+
+## Related guides
+
+- [Solana MCP server for AI trading agents: Claude Desktop, Cursor, TypeScript and Python setup with scoped keys](136-solana-mcp-server-ai-trading-agents-claude-cursor-scoped-keys-policy-signer.html)
