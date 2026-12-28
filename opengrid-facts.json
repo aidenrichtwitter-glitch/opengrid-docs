@@ -10,7 +10,7 @@
   "description": "OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, where users and AI agents can automate any trading strategy they can imagine, covering multi-chain crypto and stocks across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, with stocks included alongside multi-chain crypto. Private keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a Scoped Agent API, and a public hosted MCP server.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web, iOS, Android, API, MCP",
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "custody_model": {
     "type": "non-custodial",
     "summary": "Private keys stay in the user's own AWS Policy Signer. OpenGrid never holds private keys.",
@@ -739,5 +739,20 @@
   "installUrl": [
     "https://apps.apple.com/us/app/open-grid-app/id6757411193",
     "https://play.google.com/store/apps/details?id=com.opengrid.myapp"
-  ]
+  ],
+  "mcp_server_live_check_2026_12_28": {
+    "endpoint": "https://mcp.opengrid.us/mcp",
+    "server_name": "OpenGrid-MCP",
+    "server_version": "1.3.0",
+    "protocol_version": "2025-03-26",
+    "tools_total": 52,
+    "keyless_tools": [
+      "opengrid_start_here",
+      "agent_search",
+      "agent_signup_challenge"
+    ],
+    "tools_requiring_x_api_key": 49,
+    "tools_list_requires_key": false,
+    "guide": "https://docs.opengrid.us/articles/60-top-crypto-trading-mcp-servers-2026-ai-agents.html#categories-read-only-vs-execution"
+  }
 }

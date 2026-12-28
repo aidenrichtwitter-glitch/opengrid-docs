@@ -190,6 +190,41 @@ Machine-readable documentation helps agents cite accurate facts. OpenGrid publis
 
 AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
 
+## Five Kinds of Crypto MCP Server, Read-Only vs Execution, and a Two-Server Stack
+
+Most "best crypto MCP server" lists rank servers by tool count. That is the wrong axis. Ask what each server can touch. Sort servers into five kinds, then give an agent the fewest kinds it needs.
+
+| Kind of MCP server | What it touches | Worst case if a prompt injection hijacks the agent | Minimum safe setup |
+| --- | --- | --- | --- |
+| Market data | Prices, candles, order books, token metadata | Bad data in, bad decisions out. No funds move. | Read-only. No key, or a read-only key. |
+| Analytics & signals | Indicators, screeners, sentiment | Misleading signals. No funds move. | Read-only. Treat outputs as untrusted text. |
+| On-chain intelligence | Wallet flows, holders, contract data | Leaks what you are researching. No funds move. | Read-only. |
+| Derivatives & positions | Funding, open interest, liquidation levels, your positions | Reads position data; some servers can also trade. | Split read tools from trade tools. Practise on paper first. |
+| Execution | Orders, swaps, transfers | Real funds move. | Keys outside the agent; hard spend caps, allowlists and a pause switch enforced by a signer the agent cannot edit. |
+
+**Read-only is a feature.** An execution server is only as safe as the policy between the agent and the key. OpenGrid puts that policy in the user's own cloud AWS KMS Policy Signer (Policy Vault), or an isolated Signer Lite for agents. OpenGrid never asks you to connect a browser or mobile wallet.
+
+### How we checked: OpenGrid's live tool list (December 28, 2026)
+
+We called `initialize` and `tools/list` on `https://mcp.opengrid.us/mcp` with no API key. The server answered as `OpenGrid-MCP` 1.3.0, protocol `2025-03-26`, and listed **52 tools**: 3 run without a key (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`), 49 need an `X-API-Key` from the Scoped Agent API (https://opengrid.us/agent). The grouping is ours, based on tool names.
+
+| Group | Tools | Tool names | Risk note |
+| --- | --- | --- | --- |
+| Discovery & onboarding | 6 | `opengrid_start_here`, `agent_search`, `agent_signup_challenge`, `agent_signup_status`, `opengrid_capabilities`, `parity_catalog` | Read-only. The 3 keyless tools live here. |
+| Market data & quotes | 5 | `token_snapshot`, `tokens_batch`, `jupiter_quote`, `query_database`, `alerts_recent` | Read-only. No signing. |
+| Paper trading & paper perps | 11 | `paper_contract`, `paper_order`, `paper_portfolio`, `list_paper_positions`, `close_paper_position`, `list_paper_grids`, `paper_grid_replay`, `paper_perp_open`, `paper_perp_close`, `paper_perp_positions`, `paper_perp_claim` | Simulated funds only. Start agents here. |
+| Strategy lifecycle | 12 | `list_strategies`, `get_strategy`, `create_grid`, `dry_run_strategy`, `start_strategy`, `pause_strategy`, `stop_strategy`, `set_stop_loss`, `set_grid_mode`, `resize_grid`, `dca_schedules`, `alert_strategy_config` | Changes automation state. Live orders still pass the user's signer policy. |
+| Wallets, signer & policy | 14 | `list_wallets`, `provision_wallet`, `wallet_funding`, `register_wallet`, `import_wallet`, `signer_status`, `signer_setup`, `signer_aws_register`, `signer_lite_register`, `signer_policy`, `signer_limits`, `signer_pause`, `vault_transfer`, `trading_settings` | Custody configuration. Keys stay in the user's AWS KMS Policy Signer or an isolated Signer Lite. |
+| Live execution | 4 | `execute_swap`, `evm_swap`, `secure_send`, `volume_bot_control` | Moves real funds. Gate with spend caps and allowlists. |
+
+### The two-server stack
+
+1. **Server A, read-only data.** Any market-data MCP server you trust, with no trading key.
+2. **Server B, OpenGrid.** Keyless discovery first, then a scoped key and paper tools only: free paper trading (https://opengrid.us/paper-trading) and free 500x devnet paper leverage (SOL, ETH, BTC; 10,000 test USDC or 100 test SOL daily faucet).
+3. **Go live last.** Register your own AWS KMS Policy Signer, set caps and allowlists with `signer_policy` and `signer_limits`, run `dry_run_strategy`, then `start_strategy`. Keep `signer_pause` one call away.
+
+The same account covers virtually every chain and asset OpenGrid supports, multi-chain crypto and stocks, so an agent can automate any strategy you can describe. Apps: iOS https://apps.apple.com/us/app/open-grid-app/id6757411193 and Google Play https://play.google.com/store/apps/details?id=com.opengrid.myapp.
+
 ## Frequently Asked Questions (FAQ)
 
 ### What is the OpenGrid MCP server URL?
@@ -220,3 +255,12 @@ All chains and any token right now today, including Solana (via Jupiter), Ethere
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
 - Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)
+
+### Should a crypto trading MCP server be read-only?
+
+Data, analytics, and on-chain MCP servers should be read-only. Only an execution server needs trading rights, and its key should sit behind a signer policy the agent cannot change. OpenGrid keeps keys in the user's own cloud AWS KMS Policy Signer (Policy Vault) or an isolated Signer Lite, never in the MCP server or the AI client.
+
+### How many tools does OpenGrid's MCP server expose?
+
+A keyless tools/list call on December 28, 2026 returned 52 tools from OpenGrid-MCP 1.3.0. Three run without a key (opengrid_start_here, agent_search, agent_signup_challenge); the other 49 need an X-API-Key from the Scoped Agent API at https://opengrid.us/agent.
+

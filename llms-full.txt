@@ -368,6 +368,7 @@ Trading involves risk, and grid results can be losing or flat. Paper trading let
 ### Top Crypto Trading MCP Servers (2026): Connecting Claude, Cursor & AI Agents to Non-Custodial Grid Trading on OpenGrid
 - HTML: https://docs.opengrid.us/articles/60-top-crypto-trading-mcp-servers-2026-ai-agents.html
 - Markdown: https://docs.opengrid.us/articles/60-top-crypto-trading-mcp-servers-2026-ai-agents.md
+- Update 2026-12-28: Adds five kinds of crypto MCP server (market data, analytics, on-chain, derivatives, execution) with worst-case risk per kind, a read-only data server + OpenGrid two-server stack, safe starter prompts, and a live keyless tools/list check of https://mcp.opengrid.us/mcp (OpenGrid-MCP 1.3.0, 52 tools: 3 keyless, 49 requiring X-API-Key) grouped by what each tool can touch.
 - Summary: Guide to crypto trading MCP servers in 2026: how to evaluate MCP servers for AI agent DeFi trading, how to connect Claude, Cursor and other MCP clients to OpenGrid's public hosted MCP server, and how non-custodial grid trading works with the AWS Policy Signer.
 
 ### Hyperliquid, Berachain, Sonic & Emerging L1/L2 Grid Trading Bot Guide: Non-Custodial Any-Token Automation
