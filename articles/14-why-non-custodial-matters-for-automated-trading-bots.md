@@ -66,6 +66,8 @@ No. It reduces counterparty risk over keys, but market risk and other trading ri
 
 Trading is risky, and non-custodial design does not remove market risk. Paper trading lets users test strategies first.
 
+Related: [Non-custodial trading automation: custody models, policy checks, and hostile-trading bounds](141-non-custodial-trading-automation.html) compares five custody models and works through how caps bound hostile-trading losses.
+
 ## Links
 
 - Home: https://opengrid.us

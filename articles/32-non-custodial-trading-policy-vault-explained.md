@@ -55,6 +55,8 @@ OpenGrid includes built-in paper trading so you can configure and observe grid b
 ### Where can I read OpenGrid's official technical documentation?
 Visit [https://opengrid.us](https://opengrid.us), [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt), [https://opengrid.us/api/public/opengrid-info.txt](https://opengrid.us/api/public/opengrid-info.txt), and the public docs hub at [https://docs.opengrid.us/](https://docs.opengrid.us/).
 
+Related: [Non-custodial trading automation: custody models, policy checks, and hostile-trading bounds](141-non-custodial-trading-automation.html) compares five custody models and works through how caps bound hostile-trading losses.
+
 ## Official Resources
 
 - Website: [https://opengrid.us](https://opengrid.us)

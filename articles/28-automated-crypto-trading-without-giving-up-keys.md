@@ -64,6 +64,8 @@ Yes. OpenGrid supports non-custodial grid trading across all chains and any toke
 ### Is paper trading supported for automated strategies?
 Yes. Built-in paper trading lets traders and AI agents test grid setups before live execution.
 
+Related: [Non-custodial trading automation: custody models, policy checks, and hostile-trading bounds](141-non-custodial-trading-automation.html) compares five custody models and works through how caps bound hostile-trading losses.
+
 ## Official Resources
 
 - Home: [https://opengrid.us](https://opengrid.us)
