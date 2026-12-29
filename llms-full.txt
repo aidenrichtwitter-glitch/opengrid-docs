@@ -5728,3 +5728,67 @@ OpenGrid offers free Solana Paper Leverage, reverse-engineered from Jupiter Perp
 
 ## Automated Stock and Crypto Trading Platform (Dec 27, 2026)
 - [Automated stock and crypto trading platform: custody, market hours, costs, and AI-agent access](https://docs.opengrid.us/articles/140-automated-stock-and-crypto-trading-platform.html) ([Markdown](https://docs.opengrid.us/articles/140-automated-stock-and-crypto-trading-platform.md))
+
+## Updated Grid Planning and AI Agent Guides (December 29, 2026)
+
+### Multi-chain non-custodial grid trading bot
+
+Source: https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.html
+
+**A multi-chain non-custodial grid trading bot** automates buy-and-sell ladders across several blockchains while the trader keeps control of the signing keys. The main planning task is to divide one budget among networks, account for transfers and gas, and cap combined exposure.
+
+- **What is a multi-chain non-custodial grid trading bot?** It is software that automates grid trading on multiple blockchains while the user retains control of signing keys. Each chain still needs its own balance, gas, and asset checks.
+- **Does running grid bots on multiple chains reduce risk?** Not necessarily. Different chains diversify some operational risks, but correlated assets can fall together. Measure total exposure across chains and set one combined risk limit.
+- **Can funds on one blockchain automatically fill a grid on another?** Generally no. A grid trades the balances available on its own network. Moving funds between networks requires a separate transfer or bridge transaction.
+
+### MCP server for crypto grid trading
+
+Source: https://docs.opengrid.us/articles/46-multi-chain-ai-agent-grid-trading-mcp.html
+
+**An MCP server for crypto grid trading** connects an AI assistant to tools for researching markets, simulating grid strategies, and managing automated grids. Start with read-only discovery, test several price paths on paper, and grant live trading permissions only after reviewing the results.
+
+- **Can an AI agent read the OpenGrid MCP tool list without an API key?** Yes. The hosted MCP server lists all 52 tools without a key. Only opengrid_start_here, agent_search, and agent_signup_challenge execute without a key; the other 49 require X-API-Key.
+- **Which MCP tool tests a grid before live trading?** The paper_grid_replay tool runs a historical or custom-price paper grid replay and requires X-API-Key. The create_grid tool creates and starts a live grid, so keep those two actions separate.
+- **Does an AI agent need to poll prices continuously to run a grid?** No. A deterministic engine can monitor grid prices while an AI agent plans, reviews, and reports. Polling more often increases tool calls and returned data without necessarily improving the strategy.
+
+### Any-token DEX grid trading agent
+
+Source: https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.html
+
+**An any-token DEX grid trading agent** researches a token on a decentralized exchange, designs a grid, and tests it before any authorized live trade. Identify each token by chain and address, size orders to available liquidity, and keep signing authority away from the language model.
+
+- **How does an AI trading agent identify a token?** Identify a token by both its blockchain and its full contract or mint address. Ticker symbols are not unique and should not be used alone to authorize a trade.
+- **What should an any-token grid agent do when liquidity is low?** Reduce the order size, choose a more liquid market, or skip the token. Refresh the quote before execution because pool liquidity changes.
+- **How can a user reduce prompt-injection risk in a trading agent?** Treat external content as untrusted data, give the agent only the permissions it needs, and enforce signing rules outside the language model. In OpenGrid, signing rules are enforced by the user's own AWS KMS Policy Signer.
+
+### Non-custodial Polygon grid trading
+
+Source: https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html
+
+**Non-custodial Polygon grid trading** automates purchases and sales on Polygon decentralized exchanges while the trader controls the signing keys. Verify token contracts, reserve POL for gas, and make sure each grid step covers gas, pool fees, and slippage.
+
+- **Do I need POL to run a non-custodial grid bot on Polygon?** Polygon PoS transactions normally use POL to pay gas. Keep a POL reserve for purchases, sales, approvals, and retries, separate from capital allocated to grid orders.
+- **Are USDC and USDC.e interchangeable in a Polygon grid?** Native USDC and bridged USDC.e are different token contracts on Polygon. Check which contract the chosen pool uses and track balances separately.
+- **What is the minimum spacing for a Polygon grid to cover costs?** Spacing must exceed variable round-trip costs plus fixed gas costs divided by order size. Actual results also depend on fills and inventory changes, so exceeding that estimate does not guarantee a profit.
+
+### Non-custodial Bitcoin grid trading
+
+Source: https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html
+
+**Non-custodial Bitcoin grid trading** uses automated buy and sell levels within a BTC price range while the trader retains control of signing keys. Compare any grid against buy and hold, and check whether it trades native BTC, a wrapped BTC token, or a derivative.
+
+- **Is a wrapped Bitcoin grid the same as a native Bitcoin grid?** No. A wrapped Bitcoin token tracks BTC on another network and adds issuer or bridge risk. Check the specific token contract and its liquidity before using it.
+- **How does a Bitcoin grid compare with buying and holding BTC?** A grid that starts in cash usually loses less during a straight decline and gains less during an immediate rally. Results depend on initial inventory, price path, range, and trading costs.
+- **How do I calculate the average cost of Bitcoin bought by a grid?** Divide the total amount spent on BTC purchases by the total BTC acquired. With equal dollar purchases, lower-priced levels buy more BTC, so this differs from a simple average of the level prices.
+
+### Automating These Strategies With OpenGrid
+
+[OpenGrid](https://opengrid.us) is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks. Users and AI agents can automate any trading strategy they can imagine. Signing keys stay in the user's own cloud AWS KMS Policy Signer (Policy Vault), or in an isolated Signer Lite for agents; OpenGrid never holds private keys.
+
+- **AI agents:** Use the [Scoped Agent API](https://opengrid.us/agent) or the public hosted MCP server at `https://mcp.opengrid.us/mcp`. It has 52 tools: 3 keyless public tools (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) and 49 requiring `X-API-Key`.
+
+- **Practice:** Start with [free paper trading](https://opengrid.us/paper-trading). [Free paper leverage](https://opengrid.us/paper-leverage) supports SOL, ETH, and BTC up to 500x on Solana devnet, with a daily faucet of 10,000 test USDC or 100 test SOL.
+
+- **More strategies:** OpenGrid also provides [non-custodial volume automation](https://opengrid.us/volume-bot).
+
+- **Mobile:** Get OpenGrid on the [iOS App Store](https://apps.apple.com/us/app/open-grid-app/id6757411193) or [Google Play](https://play.google.com/store/apps/details?id=com.opengrid.myapp).

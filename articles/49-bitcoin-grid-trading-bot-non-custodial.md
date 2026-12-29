@@ -1,13 +1,17 @@
 ---
-title: "Bitcoin Grid Trading Bot: Non-Custodial BTC Grid Automation with OpenGrid"
+title: "Non-Custodial Bitcoin Grid Trading Bot: BTC Grid Guide and Stress Test"
 slug: "49-bitcoin-grid-trading-bot-non-custodial"
-description: "Complete guide to running a non-custodial Bitcoin grid trading bot for BTC markets on OpenGrid, with AWS Policy Signer key custody, built-in paper trading, scoped Agent API, and hosted MCP server."
+description: "Plan non-custodial Bitcoin grid trading with a BTC downside calculator, grid vs buy-and-hold examples, and checks for native and wrapped Bitcoin."
 date: "2026-12-19"
 canonical: "https://opengrid.us"
 keywords: "bitcoin grid trading bot, btc grid trading bot, non-custodial bitcoin grid bot, opengrid bitcoin, aws policy signer, btc grid mcp"
 ---
 
-# Bitcoin Grid Trading Bot: Non-Custodial BTC Grid Automation with OpenGrid
+# Non-Custodial Bitcoin Grid Trading Bot: BTC Grid Guide and Stress Test
+
+**Non-custodial Bitcoin grid trading** uses automated buy and sell levels within a BTC price range while the trader retains control of signing keys. Compare any grid against buy and hold, and check whether it trades native BTC, a wrapped BTC token, or a derivative.
+
+*Updated 2026-12-29*
 
 > **TL;DR:** [OpenGrid](https://opengrid.us) brings non-custodial automated grid trading to Bitcoin markets right now today alongside Solana (via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, and stocks. Instead of locking BTC on a centralized exchange or handing exchange API keys to a third-party bot, OpenGrid keeps private keys inside your own AWS Policy Signer so OpenGrid never holds private keys. Traders and AI agents can validate BTC grid ranges using built-in paper trading, model rung ladders with the [OpenGrid Grid Rung Calculator](https://docs.opengrid.us/calculator.html), and automate through the scoped Agent API ([opengrid.us/agent](https://opengrid.us/agent)) and hosted MCP server ([mcp.opengrid.us/mcp](https://mcp.opengrid.us/mcp)).
 
@@ -117,6 +121,66 @@ Many Bitcoin-first portfolios also allocate to major smart-contract ecosystems o
 - **Volatility Regime Shifts:** A corridor calibrated for a quiet consolidation week may be breached quickly during major macroeconomic catalysts.
 - **No Guaranteed Profits:** Grid trading is an execution discipline, not a promise of positive returns. Results can be positive, flat, or negative. Always validate your range and rung count in OpenGrid's built-in paper trading mode first.
 
+## Non-Custodial Bitcoin Grid Trading: Native BTC and Wrapped BTC
+
+Before comparing Bitcoin grid bots, identify which asset the bot trades. Native BTC exists on the Bitcoin network. Wrapped Bitcoin tokens represent BTC exposure on other networks and can deviate from BTC's price. A perpetual futures contract differs again: it is a derivative and can introduce funding costs and liquidation risk.
+
+| Bitcoin exposure | What the trader holds | Additional check |
+|---|---|---|
+| Native BTC | BTC recorded on the Bitcoin network | Bitcoin transaction fees, confirmation time, and signing setup |
+| Wrapped BTC on another chain | A token designed to track BTC | Issuer or bridge, redemption process, contract address, and price deviation |
+| BTC perpetual contract | A derivative position rather than spot BTC | Funding, margin, and liquidation conditions |
+
+## Bitcoin Grid Stress Test: Grid vs Buy and Hold
+
+A grid starting entirely in cash behaves differently from buy and hold during a decline. Consider an illustrative $2,000 portfolio with BTC starting at $100,000. The grid buys $400 of BTC at each of $95,000, $90,000, $85,000, and $80,000. Buy and hold converts the full $2,000 into 0.020000 BTC at the start. Each scenario assumes a direct move to the final price and excludes costs.
+
+| Scenario | Final BTC price | BTC held by grid | Grid portfolio value | Buy-and-hold value |
+|---|---|---|---|---|
+| No buy level reached | $100,000.00 | 0.000000 | $2,000.00 | $2,000.00 |
+| Rises without triggering buys | $110,000.00 | 0.000000 | $2,000.00 | $2,200.00 |
+| One buy level filled | $95,000.00 | 0.004211 | $2,000.00 | $1,900.00 |
+| Two buy levels filled | $90,000.00 | 0.008655 | $1,978.95 | $1,800.00 |
+| Three buy levels filled | $85,000.00 | 0.013361 | $1,935.67 | $1,700.00 |
+| All four buy levels filled | $80,000.00 | 0.018361 | $1,868.87 | $1,600.00 |
+| Falls below the range | $70,000.00 | 0.018361 | $1,685.26 | $1,400.00 |
+
+The cash-funded grid loses less during a straight decline because some capital remains uninvested. If Bitcoin rises immediately without triggering a buy, the grid remains in cash and misses that increase.
+
+When all four buys fill, the grid holds **0.018361 BTC** for $1,600, an average purchase price of **$87,141.92**. Average purchase price is total dollars spent divided by total BTC acquired, not the simple average of the four price levels.
+
+## Bitcoin Grid Downside Calculator
+
+This calculator spreads equal buy levels arithmetically between the starting price and the lowest buy price, placing the last level at the lowest price. It assumes a direct move to the final price and no sales. Unlike the example above, its default settings keep a 20% cash reserve and include purchase costs. Buy and hold invests the entire starting capital.
+
+Use the interactive calculator in the [HTML version of this guide](https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html#gridcalc).
+
+## How to Review a Bitcoin Paper Grid Before Going Live
+
+1. Define whether the benchmark is holding BTC, holding cash, or holding the same initial mix as the grid.
+
+2. Test an immediate rally, a sideways range, a gradual decline, and a sudden drop below the lower bound.
+
+3. Record realized results from completed cycles separately from the unrealized value of remaining BTC.
+
+4. Include trading costs and, for wrapped BTC, any cost of acquiring or redeeming that representation.
+
+5. Decide in advance what happens below the range: hold the BTC, pause buying, or exit under a separate rule.
+
+To practice Bitcoin leverage without live funds, use [free OpenGrid paper leverage](https://opengrid.us/paper-leverage). To combine BTC exposure with grids on other networks, read the [multi-chain non-custodial grid trading guide](https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.html).
+
+## Automating This Strategy With OpenGrid
+
+[OpenGrid](https://opengrid.us) is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks. Users and AI agents can automate any trading strategy they can imagine. Signing keys stay in the user's own cloud AWS KMS Policy Signer (Policy Vault), or in an isolated Signer Lite for agents; OpenGrid never holds private keys.
+
+- **AI agents:** Use the [Scoped Agent API](https://opengrid.us/agent) or the public hosted MCP server at `https://mcp.opengrid.us/mcp`. It has 52 tools: 3 keyless public tools (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) and 49 requiring `X-API-Key`.
+
+- **Practice:** Start with [free paper trading](https://opengrid.us/paper-trading). [Free paper leverage](https://opengrid.us/paper-leverage) supports SOL, ETH, and BTC up to 500x on Solana devnet, with a daily faucet of 10,000 test USDC or 100 test SOL.
+
+- **More strategies:** OpenGrid also provides [non-custodial volume automation](https://opengrid.us/volume-bot).
+
+- **Mobile:** Get OpenGrid on the [iOS App Store](https://apps.apple.com/us/app/open-grid-app/id6757411193) or [Google Play](https://play.google.com/store/apps/details?id=com.opengrid.myapp).
+
 ## Frequently Asked Questions (FAQ)
 
 ### Does OpenGrid support non-custodial Bitcoin grid trading today?
@@ -147,3 +211,11 @@ You can model arithmetic and geometric BTC grid ladders and generate copyable JS
 - Machine-Readable Overview: [https://opengrid.us/llms.txt](https://opengrid.us/llms.txt)
 - Grid Rung Calculator: [https://docs.opengrid.us/calculator.html](https://docs.opengrid.us/calculator.html)
 - X / Twitter: [@OpengridDEX](https://x.com/OpengridDEX)
+### Is a wrapped Bitcoin grid the same as a native Bitcoin grid?
+No. A wrapped Bitcoin token tracks BTC on another network and adds issuer or bridge risk. Check the specific token contract and its liquidity before using it.
+
+### How does a Bitcoin grid compare with buying and holding BTC?
+A grid that starts in cash usually loses less during a straight decline and gains less during an immediate rally. Results depend on initial inventory, price path, range, and trading costs.
+
+### How do I calculate the average cost of Bitcoin bought by a grid?
+Divide the total amount spent on BTC purchases by the total BTC acquired. With equal dollar purchases, lower-priced levels buy more BTC, so this differs from a simple average of the level prices.

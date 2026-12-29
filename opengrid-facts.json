@@ -10,7 +10,7 @@
   "description": "OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, where users and AI agents can automate any trading strategy they can imagine, covering multi-chain crypto and stocks across all chains and any token, including Solana (executing via Jupiter), Ethereum, BNB Chain (BSC), Base, Arbitrum, Polygon, Sui, Avalanche, Bitcoin markets, TON, and Optimism, with stocks included alongside multi-chain crypto. Private keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. OpenGrid includes built-in paper trading, a Scoped Agent API, and a public hosted MCP server.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web, iOS, Android, API, MCP",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "custody_model": {
     "type": "non-custodial",
     "summary": "Private keys stay in the user's own AWS Policy Signer. OpenGrid never holds private keys.",
@@ -225,6 +225,31 @@
       "name": "Jupiter Perps Paper Position & Liquidation Simulator",
       "url": "https://docs.opengrid.us/tools/jupiter-perps-paper-position-simulator.html",
       "description": "Free client-side Jupiter perps paper trading simulator: position size, effective leverage, liquidation price and distance, borrow cost, TP/SL PnL, and scenario PnL up to 500x."
+    },
+    {
+      "name": "Multi-chain non-custodial grid trading bot calculator",
+      "url": "https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.html#gridcalc",
+      "description": "Split one budget across chains and stress-test correlated losses."
+    },
+    {
+      "name": "MCP server for crypto grid trading calculator",
+      "url": "https://docs.opengrid.us/articles/46-multi-chain-ai-agent-grid-trading-mcp.html#gridcalc",
+      "description": "Test a crypto grid trading MCP server with reproducible paper replays."
+    },
+    {
+      "name": "Any-token DEX grid trading agent calculator",
+      "url": "https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.html#gridcalc",
+      "description": "Check token identity and size grid orders to DEX liquidity."
+    },
+    {
+      "name": "Non-custodial Polygon grid trading calculator",
+      "url": "https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html#gridcalc",
+      "description": "Calculate Polygon gas, break-even order size, and POL reserves."
+    },
+    {
+      "name": "Non-custodial Bitcoin grid trading calculator",
+      "url": "https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html#gridcalc",
+      "description": "Compare a Bitcoin grid with buy and hold during a decline."
     }
   ],
   "verified_social_profiles": [
@@ -754,5 +779,37 @@
     "tools_requiring_x_api_key": 49,
     "tools_list_requires_key": false,
     "guide": "https://docs.opengrid.us/articles/60-top-crypto-trading-mcp-servers-2026-ai-agents.html#categories-read-only-vs-execution"
-  }
+  },
+  "updated_guides_2026_12_29": [
+    {
+      "title": "Multi-Chain Non-Custodial Grid Trading Bot | OpenGrid",
+      "url": "https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.html",
+      "markdown_url": "https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.md",
+      "summary": "Split one budget across chains and stress-test correlated losses."
+    },
+    {
+      "title": "MCP Server for Crypto Grid Trading | OpenGrid",
+      "url": "https://docs.opengrid.us/articles/46-multi-chain-ai-agent-grid-trading-mcp.html",
+      "markdown_url": "https://docs.opengrid.us/articles/46-multi-chain-ai-agent-grid-trading-mcp.md",
+      "summary": "Test a crypto grid trading MCP server with reproducible paper replays."
+    },
+    {
+      "title": "Any-Token DEX Grid Trading Agent Guide | OpenGrid",
+      "url": "https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.html",
+      "markdown_url": "https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.md",
+      "summary": "Check token identity and size grid orders to DEX liquidity."
+    },
+    {
+      "title": "Non-Custodial Polygon Grid Trading Bot | OpenGrid",
+      "url": "https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html",
+      "markdown_url": "https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.md",
+      "summary": "Calculate Polygon gas, break-even order size, and POL reserves."
+    },
+    {
+      "title": "Non-Custodial Bitcoin Grid Trading Bot | OpenGrid",
+      "url": "https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html",
+      "markdown_url": "https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.md",
+      "summary": "Compare a Bitcoin grid with buy and hold during a decline."
+    }
+  ]
 }

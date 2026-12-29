@@ -2,6 +2,14 @@
 
 > OpenGrid is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks, where users and AI agents can automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows. Keys stay in the user's own AWS Policy Signer; OpenGrid never holds private keys. It provides a scoped Agent API and MCP (Model Context Protocol) so AI agents can research and operate trading strategies. Paper trading is available.
 
+## Updated Grid Planning and AI Agent Guides (December 29, 2026)
+
+- [Multi-chain non-custodial grid trading bot](https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.html) ([Markdown](https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.md)): Split one budget across chains and stress-test correlated losses.
+- [MCP server for crypto grid trading](https://docs.opengrid.us/articles/46-multi-chain-ai-agent-grid-trading-mcp.html) ([Markdown](https://docs.opengrid.us/articles/46-multi-chain-ai-agent-grid-trading-mcp.md)): Test a crypto grid trading MCP server with reproducible paper replays.
+- [Any-token DEX grid trading agent](https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.html) ([Markdown](https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.md)): Check token identity and size grid orders to DEX liquidity.
+- [Non-custodial Polygon grid trading](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html) ([Markdown](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.md)): Calculate Polygon gas, break-even order size, and POL reserves.
+- [Non-custodial Bitcoin grid trading](https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.html) ([Markdown](https://docs.opengrid.us/articles/49-bitcoin-grid-trading-bot-non-custodial.md)): Compare a Bitcoin grid with buy and hold during a decline.
+
 ## Key facts
 - Non-custodial automated trading. It works across virtually every chain and asset, including multi-chain crypto and stocks, and lets users and AI agents automate any trading strategy they can imagine, including custom automated rules, grids, DCA, momentum, mean reversion, scalping, TWAP, volume, and AI-driven workflows.
 - Public hosted MCP server at https://mcp.opengrid.us/mcp (52 MCP tools: 3 execute keyless, 49 require X-API-Key, listed without an API key)

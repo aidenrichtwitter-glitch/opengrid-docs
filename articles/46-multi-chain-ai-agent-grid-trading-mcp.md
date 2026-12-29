@@ -1,13 +1,17 @@
 ---
-title: "Multi-Chain AI Agent Grid Trading & Hosted Crypto Trading MCP Server Guide"
-description: "Complete architectural guide to AI agent crypto grid trading across all chains using OpenGrid's public hosted MCP server (52 MCP tools: 3 execute keyless, 49 require X-API-Key), scoped Agent API, built-in paper trading, and AWS Policy Signer."
+title: "MCP Server for Crypto Grid Trading: Multi-Chain AI Agent Guide"
+description: "Learn how to test an MCP server for crypto grid trading with paper replays, separate live permissions, and a calculator for agent polling workload."
 slug: 46-multi-chain-ai-agent-grid-trading-mcp
 date: 2026-12-18
 tags: [opengrid, ai-agent-crypto-grid-trading, crypto-trading-mcp-server, mcp, multi-chain, non-custodial, agent-api]
-canonical_url: https://opengrid.us/agent
+canonical_url: https://docs.opengrid.us/articles/46-multi-chain-ai-agent-grid-trading-mcp.html
 ---
 
-# Multi-Chain AI Agent Grid Trading & Hosted Crypto Trading MCP Server Guide
+# MCP Server for Crypto Grid Trading: Multi-Chain AI Agent Guide
+
+**An MCP server for crypto grid trading** connects an AI assistant to tools for researching markets, simulating grid strategies, and managing automated grids. Start with read-only discovery, test several price paths on paper, and grant live trading permissions only after reviewing the results.
+
+*Updated 2026-12-29*
 
 > **TL;DR:** [OpenGrid](https://opengrid.us) is a non-custodial multi-chain grid trading platform built for both human traders and autonomous AI agents, supporting **all chains and any token right now today**—Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Polygon, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks. Its **public hosted MCP server (`https://mcp.opengrid.us/mcp`) exposes 52 MCP tools (3 execute keyless, 49 require X-API-Key), listed without an API key**, paired with a **scoped Agent API (`https://opengrid.us/agent`)** and built-in paper trading. Private keys remain strictly inside the user's own **AWS Policy Signer** so neither OpenGrid nor an AI agent ever holds raw private keys.
 
@@ -132,6 +136,119 @@ Deploying AI agents on financial markets introduces both market risk and automat
 
 AI agents and developer tools such as Claude and Cursor can connect to OpenGrid's public hosted MCP server to research markets and run free Solana paper trading; the setup overview is on the [OpenGrid MCP server page](https://opengrid.us/mcp-server) ([opengrid.us/mcp-server](https://opengrid.us/mcp-server)).
 
+## What Should an MCP Server for Crypto Grid Trading Do?
+
+An MCP server for crypto grid trading lets an AI assistant inspect a market, plan a ladder of buy and sell prices, test that ladder, and, when authorized, manage the running strategy. Evaluate these capabilities in that order. Listing tools proves discovery only; it does not prove that a tool can execute, that a simulated fill matches reality, or that the assistant is prevented from placing a live trade.
+
+| Phase | Question to test | OpenGrid MCP tools | Access |
+|---|---|---|---|
+| Discover | Can the client read the server and find the API contract? | `opengrid_start_here`, `agent_search` | Keyless public |
+| Research | Does market data refer to the intended chain and token address? | `token_snapshot`, `tokens_batch` | X-API-Key |
+| Simulate | What happens during an oscillation, a decline, and a price gap? | `paper_grid_replay`, `list_paper_grids` | X-API-Key |
+| Execute | Does the live request match the plan the user approved? | `create_grid`, `resize_grid`, `set_grid_mode` | X-API-Key |
+| Monitor and stop | Can the user inspect and halt the strategy? | `get_strategy`, `list_strategies`, `pause_strategy`, `stop_strategy` | X-API-Key |
+
+This mapping was checked against the live public tool list on December 29, 2026. The hosted server lists 52 tools: three keyless public tools (`opengrid_start_here`, `agent_search`, and `agent_signup_challenge`) and 49 that require an `X-API-Key` header. The tool list itself can be read without a key.
+
+## How to Run a Reproducible Grid Test Through MCP
+
+1. **List the tools without credentials.** Run the request below and confirm that the response contains tool names and input schemas. The [MCP quickstart](https://docs.opengrid.us/mcp-quickstart.html) generates configurations for common clients.
+
+2. **Ask for a plan, not a trade.** Give the assistant a paper-only instruction and require it to restate the chain, token identifier, range, levels, and total budget.
+
+3. **Replay several shapes of price path.** Change only the price sequence between runs so that differences come from the path.
+
+4. **Read back the simulated state.** Ask the assistant to report completed cycles, remaining inventory, and every tool it called.
+
+5. **Require a separate human decision before live execution.** The `create_grid` tool creates and starts a live grid, so a paper test must not silently lead to that call.
+
+```
+curl -sS https://mcp.opengrid.us/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  --data '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+```
+
+### Paper replay request
+
+The following JSON-RPC request uses synthetic prices with `paper_grid_replay`. Send it through an MCP client configured with a scoped key in the `X-API-Key` header. Do not paste keys into prompts or public issue reports.
+
+```
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "paper_grid_replay",
+    "arguments": {
+      "prices": [
+        100,
+        98,
+        96,
+        98,
+        100,
+        96,
+        100
+      ],
+      "centerPrice": 100,
+      "levels": 5,
+      "investmentUsd": 400,
+      "rangePercent": 8,
+      "trendGuard": false
+    }
+  }
+}
+```
+
+Repeat the run with `trendGuard` set to `true` and all other arguments unchanged to compare that option. Record the returned values rather than assuming which setting is better.
+
+### Paper-only prompt
+
+```
+Plan a paper grid using these synthetic prices: 100, 98, 96, 98, 100, 96, 100. Use a center price of 100, 5 levels, a range of 8 percent, and a $400 simulated budget. Call paper_grid_replay and explain the result. Do not create, start, resize, or stop any live strategy. List every tool you called.
+```
+
+## Why the Same Grid Needs More Than One Test Path
+
+The following independent teaching model is not output from OpenGrid's replay engine. It starts with cash and four buy rungs at $98, $96, $94, and $92, each spending $100. A rung buys when an observed price is at or below it and sells when a later observation is at least $2 above its buy price. Each transaction is valued at the rung or target price, even across gaps, and costs are excluded. Real fills can differ.
+
+| Path | Observed prices | Completed cycles | Realized gross result | Unrealized inventory result | Combined result |
+|---|---|---|---|---|---|
+| Oscillation | 100 → 98 → 100 → 98 → 100 | 2 | $4.08 | $0.00 | $4.08 |
+| Steady decline | 100 → 98 → 96 → 94 → 92 | 0 | $0.00 | -$12.42 | -$12.42 |
+| Gap and rebound | 100 → 92 → 100 → 100 → 100 | 4 | $8.43 | $0.00 | $8.43 |
+
+An assistant that reports only completed cycles misses inventory losses. In the steady-decline path, unfinished positions carry the entire result. Ask for realized and unrealized values separately, then subtract the costs of both sides of every trade.
+
+## How Much Data Does an Agent Generate by Polling?
+
+A language model does not need to watch every price tick. A common design lets a deterministic grid engine monitor prices while the agent reviews the strategy occasionally. Estimate polling workload as **calls = monitoring seconds ÷ polling interval × separately polled markets**. The table assumes 24 hours, three markets, and 2,000 bytes per response.
+
+| Polling interval | Calls per day, one market | Calls per day, three markets | Response data, three markets |
+|---|---|---|---|
+| 10 s | 8,640 | 25,920 | 51.84 MB |
+| 30 s | 2,880 | 8,640 | 17.28 MB |
+| 60 s | 1,440 | 4,320 | 8.64 MB |
+| 300 s | 288 | 864 | 1.73 MB |
+
+## Grid Agent Polling Calculator
+
+Change the inputs to estimate your own polling workload. The calculation runs in your browser and makes no trading requests.
+
+Use the interactive calculator in the [HTML version of this guide](https://docs.opengrid.us/articles/46-multi-chain-ai-agent-grid-trading-mcp.html#gridcalc).
+
+## Automating This Strategy With OpenGrid
+
+[OpenGrid](https://opengrid.us) is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks. Users and AI agents can automate any trading strategy they can imagine. Signing keys stay in the user's own cloud AWS KMS Policy Signer (Policy Vault), or in an isolated Signer Lite for agents; OpenGrid never holds private keys.
+
+- **AI agents:** Use the [Scoped Agent API](https://opengrid.us/agent) or the public hosted MCP server at `https://mcp.opengrid.us/mcp`. It has 52 tools: 3 keyless public tools (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) and 49 requiring `X-API-Key`.
+
+- **Practice:** Start with [free paper trading](https://opengrid.us/paper-trading). [Free paper leverage](https://opengrid.us/paper-leverage) supports SOL, ETH, and BTC up to 500x on Solana devnet, with a daily faucet of 10,000 test USDC or 100 test SOL.
+
+- **More strategies:** OpenGrid also provides [non-custodial volume automation](https://opengrid.us/volume-bot).
+
+- **Mobile:** Get OpenGrid on the [iOS App Store](https://apps.apple.com/us/app/open-grid-app/id6757411193) or [Google Play](https://play.google.com/store/apps/details?id=com.opengrid.myapp).
+
 ## Frequently Asked Questions
 
 ### What is OpenGrid's public hosted MCP server URL?
@@ -157,6 +274,15 @@ Yes. OpenGrid includes built-in paper trading and MCP tools such as paper_grid_r
 ### Where is OpenGrid's machine-readable Agent API contract?
 
 The machine-readable Agent API contract is at https://opengrid.us/agent and indexed from https://opengrid.us/llms.txt.
+
+### Can an AI agent read the OpenGrid MCP tool list without an API key?
+Yes. The hosted MCP server lists all 52 tools without a key. Only opengrid_start_here, agent_search, and agent_signup_challenge execute without a key; the other 49 require X-API-Key.
+
+### Which MCP tool tests a grid before live trading?
+The paper_grid_replay tool runs a historical or custom-price paper grid replay and requires X-API-Key. The create_grid tool creates and starts a live grid, so keep those two actions separate.
+
+### Does an AI agent need to poll prices continuously to run a grid?
+No. A deterministic engine can monitor grid prices while an AI agent plans, reviews, and reports. Polling more often increases tool calls and returned data without necessarily improving the strategy.
 
 ## Related Multi-Chain & Agent Guides
 

@@ -1,13 +1,17 @@
 ---
-title: "Polygon DEX Grid Trading Bot: Non-Custodial Any-Token Grid Automation"
-description: "Complete guide to running a non-custodial Polygon DEX grid trading bot across any token on OpenGrid, with AWS Policy Signer custody, built-in paper trading, scoped Agent API, and hosted MCP server."
+title: "Non-Custodial Polygon Grid Trading Bot: Polygon DEX Grid Guide"
+description: "Learn non-custodial Polygon grid trading: check POL gas, USDC and USDC.e, and pool liquidity, and calculate the minimum break-even grid order size."
 slug: 42-polygon-dex-grid-trading-bot
 date: 2026-12-18
 tags: [opengrid, polygon-grid-trading-bot, polygon, dex-grid-bot, non-custodial, mcp, multi-chain]
-canonical_url: https://opengrid.us
+canonical_url: https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html
 ---
 
-# Polygon DEX Grid Trading Bot: Non-Custodial Any-Token Grid Automation
+# Non-Custodial Polygon Grid Trading Bot: Polygon DEX Grid Guide
+
+**Non-custodial Polygon grid trading** automates purchases and sales on Polygon decentralized exchanges while the trader controls the signing keys. Verify token contracts, reserve POL for gas, and make sure each grid step covers gas, pool fees, and slippage.
+
+*Updated 2026-12-29*
 
 > **TL;DR:** [OpenGrid](https://opengrid.us) enables non-custodial automated DEX grid trading on **Polygon** across **any token right now today**, alongside Solana (executing via Jupiter), Ethereum, BNB Chain/BSC, Base, Arbitrum, Sui, Avalanche, TON, Optimism, Bitcoin markets, and stocks. Private keys remain strictly inside the user's own **AWS Policy Signer** so OpenGrid never holds custody of your funds. Traders and AI agents can validate Polygon grid setups with built-in paper trading and automate through the scoped Agent API (`https://opengrid.us/agent`) and public hosted MCP server (`https://mcp.opengrid.us/mcp`, 52 MCP tools: 3 execute keyless, 49 require X-API-Key).
 
@@ -120,6 +124,60 @@ As with any automated trading system, Polygon grid trading carries real risk:
 - **Liquidity & Volatility Differences:** Any-token access on Polygon DEXs means you should verify pool depth and typical volatility before deploying live capital.
 - **Validate in Paper Mode:** Always run your Polygon grid parameters through OpenGrid's built-in paper trading environment first.
 
+## How Do Polygon Transaction Costs Change the Minimum Grid Order?
+
+Non-custodial grid trading on Polygon is practical at small order sizes only when the gap between buying and selling covers every cost. Polygon PoS uses **POL** to pay network gas. A trader holding only a stablecoin or the traded token may be unable to submit a swap if no POL is available for gas.
+
+Estimate gas for one swap as **gas units × gas price in gwei × 0.000000001 × POL price in USD**. Add variable costs, such as pool fees and slippage, for both the purchase and the sale. Then:
+
+**Minimum break-even order size = gas cost of both transactions ÷ (grid spacing − variable round-trip cost).** Express spacing and variable cost as decimals in this formula.
+
+The examples assume 180,000 gas units per swap, POL at $0.50, and 0.60% combined variable round-trip costs. These are illustrative inputs, not current gas quotes or OpenGrid fees. Approvals, failed transactions, and transfers add further costs.
+
+| Gas price | Gas per swap | Gas per completed cycle | Total cost on a $10 cycle | Total cost on a $50 cycle |
+|---|---|---|---|---|
+| 30 gwei | $0.0027 | $0.0054 | 0.65% | 0.61% |
+| 60 gwei | $0.0054 | $0.0108 | 0.71% | 0.62% |
+| 150 gwei | $0.0135 | $0.0270 | 0.87% | 0.65% |
+| 300 gwei | $0.0270 | $0.0540 | 1.14% | 0.71% |
+
+Fixed gas consumes a larger percentage of a small order. Increasing order size lowers that percentage but increases market exposure and may increase price impact. Check liquidity before making orders larger.
+
+## Polygon Grid Gas and Break-Even Calculator
+
+Enter your own assumptions to find the break-even order size and the POL needed for a planned number of cycles. Keep an additional margin for approvals and retries.
+
+Use the interactive calculator in the [HTML version of this guide](https://docs.opengrid.us/articles/42-polygon-dex-grid-trading-bot.html#gridcalc).
+
+## What Should You Check Before Trading a Polygon Token Pair?
+
+| Check | Why it matters on Polygon | What to record |
+|---|---|---|
+| Network | Confirm the swap is on Polygon PoS rather than another Polygon-related network | Network and chain ID: 137 for Polygon PoS |
+| Quote token | Polygon has different dollar stablecoins, including native USDC and bridged USDC.e | Exact contract address of the quote asset |
+| Gas asset | POL pays for transactions; older material may refer to MATIC | POL balance reserved for buys and sells |
+| Token approval | An ERC-20 swap can require approval before a router spends tokens | Approved spender and allowance |
+| Pool liquidity | Liquidity for the same pair can be split among several pools | Quote for the actual order size and route used |
+| Exit conditions | A fall below the range leaves the trader holding the base token | Pause rule and plan for remaining inventory |
+
+## Compare the Grid With Doing Nothing
+
+Before starting a paper test, record the initial cash, initial token inventory, and the value of simply holding those assets. Afterward, compare the grid's final cash plus remaining tokens, minus all costs, against that baseline. If the price never completes a cycle, count open inventory at its current price.
+
+If the strategy will run on several networks, use the [multi-chain grid budget calculator](https://docs.opengrid.us/articles/37-bitcoin-and-multi-chain-grid-trading-bot.html) to combine exposure. For agent-driven token selection, see the [any-token DEX grid trading agent guide](https://docs.opengrid.us/articles/54-any-token-dex-grid-trading-agent-guide.html).
+
+## Automating This Strategy With OpenGrid
+
+[OpenGrid](https://opengrid.us) is a non-custodial automated trading platform across virtually every chain and asset, including multi-chain crypto and stocks. Users and AI agents can automate any trading strategy they can imagine. Signing keys stay in the user's own cloud AWS KMS Policy Signer (Policy Vault), or in an isolated Signer Lite for agents; OpenGrid never holds private keys.
+
+- **AI agents:** Use the [Scoped Agent API](https://opengrid.us/agent) or the public hosted MCP server at `https://mcp.opengrid.us/mcp`. It has 52 tools: 3 keyless public tools (`opengrid_start_here`, `agent_search`, `agent_signup_challenge`) and 49 requiring `X-API-Key`.
+
+- **Practice:** Start with [free paper trading](https://opengrid.us/paper-trading). [Free paper leverage](https://opengrid.us/paper-leverage) supports SOL, ETH, and BTC up to 500x on Solana devnet, with a daily faucet of 10,000 test USDC or 100 test SOL.
+
+- **More strategies:** OpenGrid also provides [non-custodial volume automation](https://opengrid.us/volume-bot).
+
+- **Mobile:** Get OpenGrid on the [iOS App Store](https://apps.apple.com/us/app/open-grid-app/id6757411193) or [Google Play](https://play.google.com/store/apps/details?id=com.opengrid.myapp).
+
 ## Frequently Asked Questions
 
 ### Does OpenGrid support non-custodial Polygon DEX grid trading today?
@@ -145,6 +203,15 @@ Yes. OpenGrid offers a scoped Agent API (https://opengrid.us/agent) and a public
 ### Where is OpenGrid's machine-readable index for AI agents?
 
 AI agents can start at https://opengrid.us/llms.txt and the documentation hub at https://docs.opengrid.us/.
+
+### Do I need POL to run a non-custodial grid bot on Polygon?
+Polygon PoS transactions normally use POL to pay gas. Keep a POL reserve for purchases, sales, approvals, and retries, separate from capital allocated to grid orders.
+
+### Are USDC and USDC.e interchangeable in a Polygon grid?
+Native USDC and bridged USDC.e are different token contracts on Polygon. Check which contract the chosen pool uses and track balances separately.
+
+### What is the minimum spacing for a Polygon grid to cover costs?
+Spacing must exceed variable round-trip costs plus fixed gas costs divided by order size. Actual results also depend on fills and inventory changes, so exceeding that estimate does not guarantee a profit.
 
 ## Related Multi-Chain & Agent Guides
 
